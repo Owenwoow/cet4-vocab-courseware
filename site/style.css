@@ -341,6 +341,23 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .ex.zt{border-left-color:var(--pink)}
 .exlab{font-size:12px;font-weight:600;color:var(--blue)}
 .ex.zt .exlab{color:var(--pink)}
+.suppBtn{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.suppBtn.on{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:var(--ok)}
+.supp-box{margin:8px 0 6px;padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--ok)}
+.supp-box[hidden]{display:none}
+.supp-head{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--sub);margin-bottom:4px}
+.supp-head .src.add{font-size:11px;font-weight:400;border-radius:8px;padding:0 6px;background:var(--blue-soft);color:var(--blue)}
+.ex.supp-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-left:none;padding:6px 0;margin:0}
+.ex.supp-item + .ex.supp-item{border-top:1px dashed var(--line)}
+.supp-main{min-width:0;flex:1}
+.supp-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px}
+.supp-tag{font-size:11px;line-height:1.4;padding:0 6px;margin-right:0;color:var(--ok);flex:none}
+.supp-tag.ph-tag{color:var(--blue)}
+.ex.supp-item .sent{font-size:15px;line-height:1.55}
+.ex.supp-item .zh{font-size:13.5px;line-height:1.5;margin-top:2px}
+.ex.supp-item.is-phrase .zh{margin-top:0;margin-left:4px}
+.supp-ops{display:flex;gap:5px;flex:none;padding-top:1px}
+.supp-ops .spk.sm{width:26px;height:26px;font-size:12px}
 .sent{font-size:18px;line-height:1.8}
 .sent .w,.snip .w{cursor:pointer;border-radius:3px}
 @media (hover:hover){.sent .w:hover,.snip .w:hover{background:var(--accent-soft)}}
@@ -385,6 +402,8 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .an.talk p{margin:0 0 4px}
 .an .anopen{color:var(--sub);font-style:italic;margin-bottom:8px}
 .anblk{margin:0 0 10px;padding-left:10px;border-left:3px solid var(--blue-soft)}
+.anblk.plain{margin:0;padding-left:0;border-left:none}
+.anblk.plain p:last-child{margin-bottom:0}
 .anen{font-weight:600;font-size:15px;color:var(--ink);margin-bottom:3px}
 .anto{font-weight:600;color:var(--accent);margin:2px 0 0}
 .anord{margin:0 0 10px;padding:6px 10px;border-radius:8px;background:var(--accent-soft)}

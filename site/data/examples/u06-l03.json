@@ -1,11 +1,75 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "Heavy rain caused the delay.",
+        "zh": "大雨导致了延误。",
+        "key": [
+          "caused"
+        ]
+      },
+      {
+        "en": "What was the cause of the fire?",
+        "zh": "这场火灾的起因是什么？",
+        "key": [
+          "cause"
+        ]
+      }
+    ],
     "2": [
       {
         "en": "The delay was due to heavy rain.",
         "zh": "延误是大雨造成的。",
         "key": [
           "due"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "Milk is a main ingredient in this cake.",
+        "zh": "牛奶是这个蛋糕的主要原料。",
+        "key": [
+          "ingredient"
+        ]
+      },
+      {
+        "en": "a key ingredient",
+        "zh": "关键要素",
+        "key": [
+          "ingredient"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "en": "Trust is a key element of friendship.",
+        "zh": "信任是友谊的关键要素。",
+        "key": [
+          "element"
+        ]
+      },
+      {
+        "en": "a basic element",
+        "zh": "基本要素",
+        "key": [
+          "element"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "en": "Price is an important factor for buyers.",
+        "zh": "对买家来说，价格是一个重要因素。",
+        "key": [
+          "factor"
+        ]
+      },
+      {
+        "en": "a key factor",
+        "zh": "关键因素",
+        "key": [
+          "factor"
         ]
       }
     ],
@@ -18,12 +82,44 @@
         ]
       }
     ],
+    "9": [
+      {
+        "en": "The angry man cursed the bad weather.",
+        "zh": "那个生气的男人咒骂糟糕的天气。",
+        "key": [
+          "cursed"
+        ]
+      },
+      {
+        "en": "break the curse",
+        "zh": "打破魔咒",
+        "key": [
+          "curse"
+        ]
+      }
+    ],
     "11": [
       {
         "en": "They accused the seller of hiding the damage.",
         "zh": "他们指责卖家隐瞒了损坏情况。",
         "key": [
           "accused"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "Please excuse me for being late.",
+        "zh": "请原谅我迟到了。",
+        "key": [
+          "excuse"
+        ]
+      },
+      {
+        "en": "make an excuse",
+        "zh": "找借口",
+        "key": [
+          "excuse"
         ]
       }
     ],
@@ -45,6 +141,38 @@
         ]
       }
     ],
+    "19": [
+      {
+        "en": "The film critic liked the new movie.",
+        "zh": "那位影评人喜欢这部新电影。",
+        "key": [
+          "critic"
+        ]
+      },
+      {
+        "en": "an art critic",
+        "zh": "艺术评论家",
+        "key": [
+          "critic"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "Do not criticise others too quickly.",
+        "zh": "不要太快批评别人。",
+        "key": [
+          "criticise"
+        ]
+      },
+      {
+        "en": "criticise a plan",
+        "zh": "批评一个计划",
+        "key": [
+          "criticise"
+        ]
+      }
+    ],
     "22": [
       {
         "en": "A cracked screen is a critical problem for this device.",
@@ -60,6 +188,22 @@
         "zh": "价格是挑选笔记本电脑的一项标准。",
         "key": [
           "criterion"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "She insisted on paying for the dinner.",
+        "zh": "她坚持要付晚饭钱。",
+        "key": [
+          "insisted"
+        ]
+      },
+      {
+        "en": "insist on going",
+        "zh": "坚持要去",
+        "key": [
+          "insist"
         ]
       }
     ],
@@ -81,12 +225,60 @@
         ]
       }
     ],
+    "30": [
+      {
+        "en": "The teacher praised him for his hard work.",
+        "zh": "老师表扬了他的努力学习。",
+        "key": [
+          "praised"
+        ]
+      },
+      {
+        "en": "win high praise",
+        "zh": "赢得高度赞扬",
+        "key": [
+          "praise"
+        ]
+      }
+    ],
     "31": [
       {
         "en": "The small enterprise sells handmade bags online.",
         "zh": "这家小企业在网上销售手工包。",
         "key": [
           "enterprise"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "The young entrepreneur opened a coffee shop.",
+        "zh": "那位年轻企业家开了一家咖啡店。",
+        "key": [
+          "entrepreneur"
+        ]
+      },
+      {
+        "en": "a young entrepreneur",
+        "zh": "一位年轻企业家",
+        "key": [
+          "entrepreneur"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "My dog likes to accompany me on walks.",
+        "zh": "我的狗喜欢陪我散步。",
+        "key": [
+          "accompany"
+        ]
+      },
+      {
+        "en": "accompany a friend",
+        "zh": "陪伴朋友",
+        "key": [
+          "accompany"
         ]
       }
     ],
@@ -99,12 +291,76 @@
         ]
       }
     ],
+    "37": [
+      {
+        "en": "She will chair the meeting this afternoon.",
+        "zh": "她今天下午将主持这次会议。",
+        "key": [
+          "chair"
+        ]
+      },
+      {
+        "en": "sit on a chair",
+        "zh": "坐在椅子上",
+        "key": [
+          "chair"
+        ]
+      }
+    ],
     "39": [
       {
         "en": "The app helps you harness the power of your phone camera.",
         "zh": "这个应用能帮你充分利用手机相机的功能。",
         "key": [
           "harness"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "Two teams will compete for the first prize.",
+        "zh": "两支队伍将争夺一等奖。",
+        "key": [
+          "compete"
+        ]
+      },
+      {
+        "en": "compete in a race",
+        "zh": "参加赛跑竞争",
+        "key": [
+          "compete"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "He is a competent cook in our kitchen.",
+        "zh": "他是我们厨房里一位称职的厨师。",
+        "key": [
+          "competent"
+        ]
+      },
+      {
+        "en": "a competent teacher",
+        "zh": "一位称职的老师",
+        "key": [
+          "competent"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "She worked hard to complete the task.",
+        "zh": "她努力完成了这项任务。",
+        "key": [
+          "complete"
+        ]
+      },
+      {
+        "en": "complete a form",
+        "zh": "填写表格",
+        "key": [
+          "complete"
         ]
       }
     ],
@@ -117,6 +373,38 @@
         ]
       }
     ],
+    "47": [
+      {
+        "en": "She works in finance after college.",
+        "zh": "大学毕业后她在金融行业工作。",
+        "key": [
+          "finance"
+        ]
+      },
+      {
+        "en": "personal finance",
+        "zh": "个人理财",
+        "key": [
+          "finance"
+        ]
+      }
+    ],
+    "49": [
+      {
+        "en": "Online commerce makes shopping easier today.",
+        "zh": "如今网上贸易让购物变得更容易了。",
+        "key": [
+          "commerce"
+        ]
+      },
+      {
+        "en": "world commerce",
+        "zh": "世界贸易",
+        "key": [
+          "commerce"
+        ]
+      }
+    ],
     "50": [
       {
         "en": "Rice is an important commodity in many countries.",
@@ -126,12 +414,252 @@
         ]
       }
     ],
+    "51": [
+      {
+        "en": "This store sells daily goods at low prices.",
+        "zh": "这家商店低价出售日用商品。",
+        "key": [
+          "goods"
+        ]
+      },
+      {
+        "en": "daily goods",
+        "zh": "日用商品",
+        "key": [
+          "goods"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "The old merchant sold tea in the town.",
+        "zh": "那位老商人在镇上卖茶。",
+        "key": [
+          "merchant"
+        ]
+      },
+      {
+        "en": "a tea merchant",
+        "zh": "茶商",
+        "key": [
+          "merchant"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "The shop has winter coats in stock.",
+        "zh": "这家店有冬季大衣现货。",
+        "key": [
+          "stock"
+        ]
+      },
+      {
+        "en": "out of stock",
+        "zh": "缺货；脱销",
+        "key": [
+          "stock"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "The two towns trade fruit and rice.",
+        "zh": "这两个城镇相互买卖水果和大米。",
+        "key": [
+          "trade"
+        ]
+      },
+      {
+        "en": "fair trade",
+        "zh": "公平贸易",
+        "key": [
+          "trade"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "The red star is their famous trademark.",
+        "zh": "红星是他们著名的商标。",
+        "key": [
+          "trademark"
+        ]
+      },
+      {
+        "en": "a famous trademark",
+        "zh": "著名商标",
+        "key": [
+          "trademark"
+        ]
+      }
+    ],
+    "57": [
+      {
+        "en": "We need to make a monthly budget.",
+        "zh": "我们需要制定每月预算。",
+        "key": [
+          "budget"
+        ]
+      },
+      {
+        "en": "on a tight budget",
+        "zh": "预算紧张",
+        "key": [
+          "budget"
+        ]
+      }
+    ],
+    "59": [
+      {
+        "en": "Our target is to read ten books.",
+        "zh": "我们的目标是读十本书。",
+        "key": [
+          "target"
+        ]
+      },
+      {
+        "en": "hit the target",
+        "zh": "击中目标；达到目标",
+        "key": [
+          "target"
+        ]
+      }
+    ],
     "61": [
       {
         "en": "Ticket sales are the museum's main source of revenue.",
         "zh": "门票收入是这家博物馆的主要收入来源。",
         "key": [
           "revenue"
+        ]
+      }
+    ],
+    "62": [
+      {
+        "en": "Many tall trees grow along this avenue.",
+        "zh": "这条大街两旁长着许多大树。",
+        "key": [
+          "avenue"
+        ]
+      },
+      {
+        "en": "a quiet avenue",
+        "zh": "安静的大街",
+        "key": [
+          "avenue"
+        ]
+      }
+    ],
+    "64": [
+      {
+        "en": "The movie grossed ten million dollars.",
+        "zh": "这部电影总票房收入达一千万美元。",
+        "key": [
+          "grossed"
+        ]
+      },
+      {
+        "en": "gross weight",
+        "zh": "毛重",
+        "key": [
+          "gross"
+        ]
+      }
+    ],
+    "65": [
+      {
+        "en": "Tourism helps grow the local economy.",
+        "zh": "旅游业有助于发展当地经济。",
+        "key": [
+          "economy"
+        ]
+      },
+      {
+        "en": "grow the economy",
+        "zh": "发展经济",
+        "key": [
+          "economy"
+        ]
+      }
+    ],
+    "67": [
+      {
+        "en": "The economist gave a talk on jobs.",
+        "zh": "那位经济学家做了一场关于就业的演讲。",
+        "key": [
+          "economist"
+        ]
+      },
+      {
+        "en": "a famous economist",
+        "zh": "著名经济学家",
+        "key": [
+          "economist"
+        ]
+      }
+    ],
+    "69": [
+      {
+        "en": "We need scientific facts to answer this.",
+        "zh": "我们需要科学事实来回答这个问题。",
+        "key": [
+          "scientific"
+        ]
+      },
+      {
+        "en": "a scientific method",
+        "zh": "科学方法",
+        "key": [
+          "scientific"
+        ]
+      }
+    ],
+    "70": [
+      {
+        "en": "In the story, the evil king loses.",
+        "zh": "在故事里，邪恶的国王输了。",
+        "key": [
+          "evil"
+        ]
+      },
+      {
+        "en": "good and evil",
+        "zh": "善与恶",
+        "key": [
+          "evil"
+        ]
+      }
+    ],
+    "71": [
+      {
+        "en": "This farm produces fresh milk and eggs.",
+        "zh": "这个农场生产新鲜牛奶和鸡蛋。",
+        "key": [
+          "produces"
+        ]
+      },
+      {
+        "en": "fresh produce",
+        "zh": "新鲜农产品",
+        "key": [
+          "produce"
+        ]
+      }
+    ],
+    "73": [
+      {
+        "en": "The car industry brings many jobs here.",
+        "zh": "汽车行业给这里带来了许多工作岗位。",
+        "key": [
+          "industry"
+        ]
+      },
+      {
+        "en": "heavy industry",
+        "zh": "重工业",
+        "key": [
+          "industry"
         ]
       }
     ],

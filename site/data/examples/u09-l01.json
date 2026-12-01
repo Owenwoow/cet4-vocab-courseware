@@ -9,12 +9,53 @@
         ]
       }
     ],
+    "2": [
+      {
+        "en": "a small packet of tea",
+        "zh": "一小包茶叶",
+        "key": [
+          "packet"
+        ]
+      },
+      {
+        "en": "She put a packet of sugar in her bag.",
+        "zh": "她把一小包糖放进了包里。",
+        "key": [
+          "packet"
+        ]
+      }
+    ],
     "3": [
       {
         "en": "Your parcel will arrive by Friday.",
         "zh": "你的包裹会在星期五前送到。",
         "key": [
           "parcel"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "en": "a clean bath towel",
+        "zh": "一条干净的浴巾",
+        "key": [
+          "towel"
+        ]
+      },
+      {
+        "en": "Please dry your hands with this towel.",
+        "zh": "请用这条毛巾擦干手。",
+        "key": [
+          "towel"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "She covered her face with a thin veil.",
+        "zh": "她用一条薄面纱遮住了脸。",
+        "key": [
+          "veil"
         ]
       }
     ],
@@ -33,6 +74,15 @@
         "zh": "如果密码太弱，这个应用会发出警告。",
         "key": [
           "issue"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "en": "a heavy burden",
+        "zh": "沉重的负担",
+        "key": [
+          "burden"
         ]
       }
     ],
@@ -81,6 +131,22 @@
         ]
       }
     ],
+    "25": [
+      {
+        "en": "Oranges are rich in vitamin C.",
+        "zh": "橙子富含维生素 C。",
+        "key": [
+          "vitamin"
+        ]
+      },
+      {
+        "en": "Many fruits give us daily vitamins.",
+        "zh": "许多水果能为我们提供日常所需的维生素。",
+        "key": [
+          "vitamins"
+        ]
+      }
+    ],
     "26": [
       {
         "en": "Beans and eggs are inexpensive sources of protein.",
@@ -105,6 +171,15 @@
         "zh": "这家公司想改善自己在网上的形象。",
         "key": [
           "image"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "Can you imagine life without phones?",
+        "zh": "你能想象没有手机的生活吗？",
+        "key": [
+          "imagine"
         ]
       }
     ],
@@ -141,6 +216,38 @@
         "zh": "你可以用信用卡或手机付款。",
         "key": [
           "credit"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "a loyal friend",
+        "zh": "一位忠诚的朋友",
+        "key": [
+          "loyal"
+        ]
+      },
+      {
+        "en": "Dogs are loyal to their owners.",
+        "zh": "狗对主人很忠诚。",
+        "key": [
+          "loyal"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "the royal family",
+        "zh": "王室成员",
+        "key": [
+          "royal"
+        ]
+      },
+      {
+        "en": "They visited the royal palace in London.",
+        "zh": "他们参观了伦敦的皇家宫殿。",
+        "key": [
+          "royal"
         ]
       }
     ],

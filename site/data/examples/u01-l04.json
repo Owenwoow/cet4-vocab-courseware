@@ -1,5 +1,103 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "Warm tea can help cure a cold.",
+        "zh": "热茶能帮助治好感冒。",
+        "key": [
+          "cure"
+        ]
+      },
+      {
+        "en": "a cure for the cold",
+        "zh": "治感冒的方法",
+        "key": [
+          "cure"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "Please give me an accurate answer.",
+        "zh": "请给我一个准确的答案。",
+        "key": [
+          "accurate"
+        ]
+      },
+      {
+        "en": "an accurate map",
+        "zh": "精确的地图",
+        "key": [
+          "accurate"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "Children feel secure when their parents are near.",
+        "zh": "父母在身边时，孩子们会感到安心。",
+        "key": [
+          "secure"
+        ]
+      },
+      {
+        "en": "a secure place",
+        "zh": "安全的地方",
+        "key": [
+          "secure"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "en": "The team came to rescue the lost boy.",
+        "zh": "救援队赶来营救那个走失的男孩。",
+        "key": [
+          "rescue"
+        ]
+      },
+      {
+        "en": "a rescue team",
+        "zh": "救援队",
+        "key": [
+          "rescue"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "en": "Be careful not to injure your back.",
+        "zh": "小心别伤到你的背。",
+        "key": [
+          "injure"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "The nurse cleaned the wound on his arm.",
+        "zh": "护士清理了他手臂上的伤口。",
+        "key": [
+          "wound"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "Too much sun can harm your skin.",
+        "zh": "晒太多太阳会伤害你的皮肤。",
+        "key": [
+          "harm"
+        ]
+      },
+      {
+        "en": "do harm to our eyes",
+        "zh": "对我们的眼睛有害",
+        "key": [
+          "harm"
+        ]
+      }
+    ],
     "9": [
       {
         "en": "Wet floors are a safety hazard, so please walk slowly.",
@@ -36,12 +134,69 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "The dollar is a major world currency.",
+        "zh": "美元是一种主要的世界货币。",
+        "key": [
+          "currency"
+        ]
+      },
+      {
+        "en": "foreign currency",
+        "zh": "外币",
+        "key": [
+          "currency"
+        ]
+      }
+    ],
+    "17": [
+      {
+        "en": "We got a rental car for the trip.",
+        "zh": "我们租了一辆车去旅行。",
+        "key": [
+          "rental"
+        ]
+      },
+      {
+        "en": "bike rental",
+        "zh": "自行车租赁",
+        "key": [
+          "rental"
+        ]
+      }
+    ],
     "18": [
       {
         "en": "We signed a one-year lease for the apartment.",
         "zh": "我们签了一年的公寓租约。",
         "key": [
           "lease"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "They will release the new movie next Friday.",
+        "zh": "他们将在下周五上映这部新电影。",
+        "key": [
+          "release"
+        ]
+      },
+      {
+        "en": "release a bird",
+        "zh": "放飞一只鸟",
+        "key": [
+          "release"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "I saw my old friend recently.",
+        "zh": "我最近见到了我的老朋友。",
+        "key": [
+          "recently"
         ]
       }
     ],
@@ -63,6 +218,22 @@
         ]
       }
     ],
+    "25": [
+      {
+        "en": "This bread is hard and stale.",
+        "zh": "这面包又硬又不新鲜了。",
+        "key": [
+          "stale"
+        ]
+      },
+      {
+        "en": "stale air",
+        "zh": "污浊的空气",
+        "key": [
+          "stale"
+        ]
+      }
+    ],
     "27": [
       {
         "en": "The museum shows contemporary art from around the world.",
@@ -81,12 +252,85 @@
         ]
       }
     ],
+    "30": [
+      {
+        "en": "This area has abundant water and sunshine.",
+        "zh": "这个地区有充足的水源和阳光。",
+        "key": [
+          "abundant"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "A massive stone blocked the mountain road.",
+        "zh": "一块巨石挡住了山路。",
+        "key": [
+          "massive"
+        ]
+      },
+      {
+        "en": "a massive tree",
+        "zh": "一棵大树",
+        "key": [
+          "massive"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "A foot massage feels great after walking.",
+        "zh": "走完路做个足部按摩感觉棒极了。",
+        "key": [
+          "massage"
+        ]
+      },
+      {
+        "en": "a back massage",
+        "zh": "背部按摩",
+        "key": [
+          "massage"
+        ]
+      }
+    ],
     "35": [
       {
         "en": "Numerous families use this park on weekends.",
         "zh": "许多家庭周末都会来这个公园。",
         "key": [
           "Numerous"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "If you multiply three by four, you get twelve.",
+        "zh": "三乘以四等于十二。",
+        "key": [
+          "multiply"
+        ]
+      },
+      {
+        "en": "multiply quickly",
+        "zh": "快速成倍增加",
+        "key": [
+          "multiply"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "My brother plays guitar in a rock band.",
+        "zh": "我哥哥在一个摇滚乐队里弹吉他。",
+        "key": [
+          "band"
+        ]
+      },
+      {
+        "en": "a school band",
+        "zh": "校园乐队",
+        "key": [
+          "band"
         ]
       }
     ],
@@ -108,6 +352,31 @@
         ]
       }
     ],
+    "48": [
+      {
+        "en": "Are you available to help me tomorrow?",
+        "zh": "你明天有空帮我吗？",
+        "key": [
+          "available"
+        ]
+      },
+      {
+        "en": "tickets available now",
+        "zh": "现已有票可买",
+        "key": [
+          "available"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "She had lunch with a colleague today.",
+        "zh": "她今天和一位同事吃了午饭。",
+        "key": [
+          "colleague"
+        ]
+      }
+    ],
     "52": [
       {
         "en": "The personnel office can help you update your work records.",
@@ -117,12 +386,60 @@
         ]
       }
     ],
+    "53": [
+      {
+        "en": "The hotel staff are very friendly to guests.",
+        "zh": "这家酒店的员工对客人非常友好。",
+        "key": [
+          "staff"
+        ]
+      },
+      {
+        "en": "office staff",
+        "zh": "办公室职员",
+        "key": [
+          "staff"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "Please put all your stuff in this box.",
+        "zh": "请把你所有的东西都放进这个盒子里。",
+        "key": [
+          "stuff"
+        ]
+      },
+      {
+        "en": "pack your stuff",
+        "zh": "收拾你的东西",
+        "key": [
+          "stuff"
+        ]
+      }
+    ],
     "56": [
       {
         "en": "The program is designed for adolescents who are learning to cook.",
         "zh": "这个项目是为正在学习烹饪的青少年设计的。",
         "key": [
           "adolescents"
+        ]
+      }
+    ],
+    "59": [
+      {
+        "en": "My elder sister teaches math at a school.",
+        "zh": "我姐姐在一所学校教数学。",
+        "key": [
+          "elder"
+        ]
+      },
+      {
+        "en": "respect our elders",
+        "zh": "尊重我们的长辈",
+        "key": [
+          "elders"
         ]
       }
     ],
@@ -141,6 +458,33 @@
         "zh": "她的祖父母在20世纪50年代从意大利移居国外。",
         "key": [
           "emigrated"
+        ]
+      }
+    ],
+    "62": [
+      {
+        "en": "Many birds migrate south before winter comes.",
+        "zh": "许多鸟类在冬天到来前会向南迁徙。",
+        "key": [
+          "migrate"
+        ]
+      }
+    ],
+    "63": [
+      {
+        "en": "Please write your first name and surname here.",
+        "zh": "请在这里写下你的名字和姓氏。",
+        "key": [
+          "surname"
+        ]
+      }
+    ],
+    "64": [
+      {
+        "en": "Only one student passed, namely Tom.",
+        "zh": "只有一位学生通过了，也就是汤姆。",
+        "key": [
+          "namely"
         ]
       }
     ]

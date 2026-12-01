@@ -1,5 +1,23 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "Press the button to turn on the light.",
+        "zh": "按下按钮打开灯。",
+        "key": [
+          "Press"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "en": "He feels a lot of pressure at work.",
+        "zh": "他在工作中感到很大压力。",
+        "key": [
+          "pressure"
+        ]
+      }
+    ],
     "3": [
       {
         "en": "Rainy days sometimes depress me.",
@@ -18,6 +36,31 @@
         ]
       }
     ],
+    "7": [
+      {
+        "en": "Please remind me to call Mom tonight.",
+        "zh": "请提醒我今晚给妈妈打电话。",
+        "key": [
+          "remind"
+        ]
+      },
+      {
+        "en": "This old photo reminds me of home.",
+        "zh": "这张老照片让我想起了家。",
+        "key": [
+          "reminds"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "The company had to recall those unsafe bikes.",
+        "zh": "那家公司不得不召回那些不安全的自行车。",
+        "key": [
+          "recall"
+        ]
+      }
+    ],
     "12": [
       {
         "en": "Please express your needs clearly.",
@@ -27,12 +70,71 @@
         ]
       }
     ],
+    "13": [
+      {
+        "en": "Cars move fast on the new expressway.",
+        "zh": "汽车在新的高速公路上行驶得很快。",
+        "key": [
+          "expressway"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "Draw a vertical line on the paper.",
+        "zh": "在纸上画一条竖线。",
+        "key": [
+          "vertical"
+        ]
+      }
+    ],
     "20": [
       {
         "en": "Everyone deserves justice, no matter who they are.",
         "zh": "无论是谁，每个人都应得到公正对待。",
         "key": [
           "justice"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "en": "We played on the school basketball court.",
+        "zh": "我们在学校的篮球场上打球。",
+        "key": [
+          "court"
+        ]
+      },
+      {
+        "en": "The case will go to court next week.",
+        "zh": "这个案子下周将开庭审理。",
+        "key": [
+          "court"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "You can get a free trial for seven days.",
+        "zh": "你可以获得七天的免费试用。",
+        "key": [
+          "trial"
+        ]
+      },
+      {
+        "en": "The trial will start next Monday.",
+        "zh": "审判将于下周一开始。",
+        "key": [
+          "trial"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "The police work hard to stop crime.",
+        "zh": "警方努力阻止犯罪。",
+        "key": [
+          "crime"
         ]
       }
     ],
@@ -90,6 +192,22 @@
         ]
       }
     ],
+    "39": [
+      {
+        "en": "The river flows slowly to the sea.",
+        "zh": "这条河缓缓流向大海。",
+        "key": [
+          "flows"
+        ]
+      },
+      {
+        "en": "traffic flow",
+        "zh": "交通流量",
+        "key": [
+          "flow"
+        ]
+      }
+    ],
     "41": [
       {
         "en": "Your ticket is valid until the end of the month.",
@@ -99,12 +217,30 @@
         ]
       }
     ],
+    "44": [
+      {
+        "en": "The boy begged his mother for a toy.",
+        "zh": "小男孩恳求妈妈给他买个玩具。",
+        "key": [
+          "begged"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "Check the sender before you verify the payment request.",
         "zh": "验证付款请求前先检查发件人。",
         "key": [
           "verify"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "The police talked to a witness.",
+        "zh": "警方和一位目击者谈了话。",
+        "key": [
+          "witness"
         ]
       }
     ],
@@ -126,12 +262,66 @@
         ]
       }
     ],
+    "52": [
+      {
+        "en": "Parents sacrifice a lot for their children.",
+        "zh": "父母为孩子牺牲了很多。",
+        "key": [
+          "sacrifice"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "The thief was sent to prison.",
+        "zh": "那个小偷被送进了监狱。",
+        "key": [
+          "prison"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "Do not punish him for a small mistake.",
+        "zh": "不要因为一个小错误惩罚他。",
+        "key": [
+          "punish"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "He got a penalty for breaking the rule.",
+        "zh": "他因违反规定而受到处罚。",
+        "key": [
+          "penalty"
+        ]
+      }
+    ],
+    "57": [
+      {
+        "en": "He felt deep guilt after telling a lie.",
+        "zh": "撒谎后他感到深深的愧疚。",
+        "key": [
+          "guilt"
+        ]
+      }
+    ],
     "65": [
       {
         "en": "A small discount is an incentive to shop today.",
         "zh": "小折扣会促使顾客今天购物。",
         "key": [
           "incentive"
+        ]
+      }
+    ],
+    "66": [
+      {
+        "en": "We need to execute the plan carefully.",
+        "zh": "我们需要认真执行这个计划。",
+        "key": [
+          "execute"
         ]
       }
     ],

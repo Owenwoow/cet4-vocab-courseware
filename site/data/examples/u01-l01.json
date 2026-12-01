@@ -1,11 +1,29 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "People hope to travel into space one day.",
+        "zh": "人们希望有一天能去太空旅行。",
+        "key": [
+          "space"
+        ]
+      }
+    ],
     "2": [
       {
         "en": "The novel introduces readers to a universe of strange creatures.",
         "zh": "这部小说把读者带入一个充满奇异生物的宇宙。",
         "key": [
           "universe"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "Our class will unite to help the new student.",
+        "zh": "我们班会团结起来帮助新同学。",
+        "key": [
+          "unite"
         ]
       }
     ],
@@ -45,6 +63,15 @@
         ]
       }
     ],
+    "10": [
+      {
+        "en": "We have an annual meeting every spring.",
+        "zh": "我们每年春天都有一次年度会议。",
+        "key": [
+          "annual"
+        ]
+      }
+    ],
     "11": [
       {
         "en": "The new rule caused controversy among parents and teachers.",
@@ -63,12 +90,30 @@
         ]
       }
     ],
+    "14": [
+      {
+        "en": "a nasty smell",
+        "zh": "一股难闻的气味",
+        "key": [
+          "nasty"
+        ]
+      }
+    ],
     "22": [
       {
         "en": "The job involves answering customer emails.",
         "zh": "这份工作包括回复客户邮件。",
         "key": [
           "involves"
+        ]
+      }
+    ],
+    "23": [
+      {
+        "en": "Please buy your train ticket in advance.",
+        "zh": "请提前买好火车票。",
+        "key": [
+          "advance"
         ]
       }
     ],
@@ -96,6 +141,33 @@
         "zh": "一点阳光就能让这个房间的颜色更加鲜明。",
         "key": [
           "enhance"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "Good sleep enables us to study well.",
+        "zh": "充足的睡眠让我们能够学得更好。",
+        "key": [
+          "enables"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "Music and art enrich our daily life.",
+        "zh": "音乐和艺术丰富了我们的日常生活。",
+        "key": [
+          "enrich"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "Please fasten your seat belt before the car moves.",
+        "zh": "汽车开动前请系好安全带。",
+        "key": [
+          "fasten"
         ]
       }
     ],
@@ -153,12 +225,39 @@
         ]
       }
     ],
+    "49": [
+      {
+        "en": "My dad watches a news programme every night.",
+        "zh": "我爸爸每天晚上都会看一档新闻节目。",
+        "key": [
+          "programme"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "Please inform us before you leave the room.",
+        "zh": "离开房间前请通知我们。",
+        "key": [
+          "inform"
+        ]
+      }
+    ],
     "53": [
       {
         "en": "The bank will notify you by text when your card is ready.",
         "zh": "银行卡办好后，银行会发短信通知你。",
         "key": [
           "notify"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "There is a noticeable change in the weather.",
+        "zh": "天气有了明显的变化。",
+        "key": [
+          "noticeable"
         ]
       }
     ]

@@ -1,5 +1,32 @@
 {
   "entries": {
+    "2": [
+      {
+        "en": "Everyone clapped at the end of the show.",
+        "zh": "演出结束时大家都鼓起了掌。",
+        "key": [
+          "clapped"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "Be careful not to slip on the wet floor.",
+        "zh": "小心别在湿滑的地面上滑倒。",
+        "key": [
+          "slip"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "en": "The team chose a short slogan.",
+        "zh": "这支队伍选了一句简短的口号。",
+        "key": [
+          "slogan"
+        ]
+      }
+    ],
     "7": [
       {
         "en": "The trail is steep, so take your time.",
@@ -24,6 +51,22 @@
         "zh": "我们定个时间安排下次通话吧。",
         "key": [
           "establish"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "The children love to play on the slide.",
+        "zh": "孩子们喜欢玩滑梯。",
+        "key": [
+          "slide"
+        ]
+      },
+      {
+        "en": "The car began to slide on the ice.",
+        "zh": "汽车在冰面上开始打滑。",
+        "key": [
+          "slide"
         ]
       }
     ],
@@ -72,12 +115,39 @@
         ]
       }
     ],
+    "26": [
+      {
+        "en": "Let us split the cost of the meal.",
+        "zh": "我们平摊这顿饭的费用吧。",
+        "key": [
+          "split"
+        ]
+      }
+    ],
     "28": [
       {
         "en": "The balloon swelled in the heat.",
         "zh": "气球在热气中膨胀了。",
         "key": [
           "swelled"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "The museum has an old sword on show.",
+        "zh": "博物馆里展出一把古剑。",
+        "key": [
+          "sword"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "Follow the red arrow to the exit.",
+        "zh": "顺着红色箭头走向出口。",
+        "key": [
+          "arrow"
         ]
       }
     ],
@@ -114,6 +184,15 @@
         "zh": "离开前请确保每扇窗户都关好了。",
         "key": [
           "ensure"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "I cannot guarantee that he will come tomorrow.",
+        "zh": "我不能保证他明天会来。",
+        "key": [
+          "guarantee"
         ]
       }
     ],

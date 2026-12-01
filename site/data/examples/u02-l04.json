@@ -1,5 +1,78 @@
 {
   "entries": {
+    "3": [
+      {
+        "en": "The happy couple smiled in the photo.",
+        "zh": "这对幸福的情侣在照片里微笑着。",
+        "key": [
+          "couple"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "a double room",
+        "zh": "一间双人房",
+        "key": [
+          "double"
+        ]
+      },
+      {
+        "en": "The price of milk will double next month.",
+        "zh": "下个月牛奶价格将会翻倍。",
+        "key": [
+          "double"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "en": "get a divorce",
+        "zh": "离婚",
+        "key": [
+          "divorce"
+        ]
+      },
+      {
+        "en": "His parents decided to divorce last spring.",
+        "zh": "他的父母去年春天决定离婚。",
+        "key": [
+          "divorce"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "a single ticket",
+        "zh": "一张单程票",
+        "key": [
+          "single"
+        ]
+      },
+      {
+        "en": "Not a single student missed the class.",
+        "zh": "没有一个学生缺席这节课。",
+        "key": [
+          "single"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "a singular noun",
+        "zh": "单数名词",
+        "key": [
+          "singular"
+        ]
+      },
+      {
+        "en": "She showed singular skill on the piano.",
+        "zh": "她在钢琴上展现出非凡的技艺。",
+        "key": [
+          "singular"
+        ]
+      }
+    ],
     "9": [
       {
         "en": "She made a small gesture to show that the seat was taken.",
@@ -18,12 +91,103 @@
         ]
       }
     ],
+    "11": [
+      {
+        "en": "I did not recognise him in that hat.",
+        "zh": "他戴着那顶帽子，我没认出他来。",
+        "key": [
+          "recognise"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "face a new challenge",
+        "zh": "面对新挑战",
+        "key": [
+          "challenge"
+        ]
+      },
+      {
+        "en": "Learning to swim was a big challenge.",
+        "zh": "学游泳是个不小的挑战。",
+        "key": [
+          "challenge"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "en": "raise the flag",
+        "zh": "升旗",
+        "key": [
+          "flag"
+        ]
+      },
+      {
+        "en": "The red flag waved in the wind.",
+        "zh": "红旗在风中飘扬。",
+        "key": [
+          "flag"
+        ]
+      }
+    ],
     "14": [
       {
         "en": "The recent surge in rent has made it hard for students to find a room.",
         "zh": "最近租金猛涨，学生很难找到房间。",
         "key": [
           "surge"
+        ]
+      }
+    ],
+    "16": [
+      {
+        "en": "a global problem",
+        "zh": "全球性问题",
+        "key": [
+          "global"
+        ]
+      },
+      {
+        "en": "English is a useful global language today.",
+        "zh": "如今英语是一门有用的全球通用语言。",
+        "key": [
+          "global"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "The warm fire began to glow softly.",
+        "zh": "温暖的炉火开始柔和地发亮。",
+        "key": [
+          "glow"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "She danced across the stage with grace.",
+        "zh": "她优雅地舞过舞台。",
+        "key": [
+          "grace"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "full of charm",
+        "zh": "充满魅力",
+        "key": [
+          "charm"
+        ]
+      },
+      {
+        "en": "The old town has a special charm.",
+        "zh": "这座老城有一种独特的魅力。",
+        "key": [
+          "charm"
         ]
       }
     ],
@@ -36,12 +200,53 @@
         ]
       }
     ],
+    "31": [
+      {
+        "en": "do me a favour",
+        "zh": "帮我一个忙",
+        "key": [
+          "favour"
+        ]
+      },
+      {
+        "en": "Could you do me a quick favour?",
+        "zh": "能帮我一个小忙吗？",
+        "key": [
+          "favour"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "What flavour of tea do you like?",
+        "zh": "你喜欢什么口味的茶？",
+        "key": [
+          "flavour"
+        ]
+      }
+    ],
     "35": [
       {
         "en": "An eminent scientist gave a talk at our school.",
         "zh": "一位杰出的科学家在我们学校做了演讲。",
         "key": [
           "eminent"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "a prominent writer",
+        "zh": "一位知名作家",
+        "key": [
+          "prominent"
+        ]
+      },
+      {
+        "en": "She is a prominent doctor in town.",
+        "zh": "她是镇上一位知名的医生。",
+        "key": [
+          "prominent"
         ]
       }
     ],
@@ -54,12 +259,85 @@
         ]
       }
     ],
+    "45": [
+      {
+        "en": "a splendid idea",
+        "zh": "一个绝妙的主意",
+        "key": [
+          "splendid"
+        ]
+      },
+      {
+        "en": "We had a splendid view from the hill.",
+        "zh": "我们从山坡上看到了极美的风景。",
+        "key": [
+          "splendid"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "What a marvellous day for a walk!",
+        "zh": "多么适合散步的美好一天！",
+        "key": [
+          "marvellous"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "The children stopped to marvel at the huge waterfall.",
         "zh": "孩子们停下来，惊叹于这座巨大的瀑布。",
         "key": [
           "marvel"
+        ]
+      }
+    ],
+    "49": [
+      {
+        "en": "no wonder",
+        "zh": "难怪",
+        "key": [
+          "wonder"
+        ]
+      },
+      {
+        "en": "I wonder where my keys are now.",
+        "zh": "我想知道我的钥匙现在在哪儿。",
+        "key": [
+          "wonder"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "a magic show",
+        "zh": "一场魔术表演",
+        "key": [
+          "magic"
+        ]
+      },
+      {
+        "en": "The kids loved watching the magic show.",
+        "zh": "孩子们很喜欢看这场魔术表演。",
+        "key": [
+          "magic"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "a member of parliament",
+        "zh": "一名国会议员",
+        "key": [
+          "parliament"
+        ]
+      },
+      {
+        "en": "The new parliament meets in this hall.",
+        "zh": "新一届议会在这个大厅里开会。",
+        "key": [
+          "parliament"
         ]
       }
     ],
@@ -72,12 +350,85 @@
         ]
       }
     ],
+    "59": [
+      {
+        "en": "a travel bureau",
+        "zh": "一家旅行社",
+        "key": [
+          "bureau"
+        ]
+      },
+      {
+        "en": "Call the weather bureau before your trip.",
+        "zh": "出发前先给气象局打个电话。",
+        "key": [
+          "bureau"
+        ]
+      }
+    ],
+    "60": [
+      {
+        "en": "a federal law",
+        "zh": "一项联邦法律",
+        "key": [
+          "federal"
+        ]
+      },
+      {
+        "en": "The federal law protects wild animals.",
+        "zh": "这项联邦法律保护野生动物。",
+        "key": [
+          "federal"
+        ]
+      }
+    ],
+    "61": [
+      {
+        "en": "Strict rules govern how this game works.",
+        "zh": "严格的规则支配着这个游戏的运行方式。",
+        "key": [
+          "govern"
+        ]
+      }
+    ],
     "62": [
       {
         "en": "The office administers the scholarship program.",
         "zh": "该办公室负责管理奖学金项目。",
         "key": [
           "administers"
+        ]
+      }
+    ],
+    "66": [
+      {
+        "en": "the health ministry",
+        "zh": "卫生部",
+        "key": [
+          "ministry"
+        ]
+      },
+      {
+        "en": "The health ministry helps local schools.",
+        "zh": "卫生部协助当地学校。",
+        "key": [
+          "ministry"
+        ]
+      }
+    ],
+    "69": [
+      {
+        "en": "lead the way",
+        "zh": "带路",
+        "key": [
+          "lead"
+        ]
+      },
+      {
+        "en": "Please lead the guests into the room.",
+        "zh": "请把客人领进房间。",
+        "key": [
+          "lead"
         ]
       }
     ],
@@ -90,12 +441,30 @@
         ]
       }
     ],
+    "74": [
+      {
+        "en": "Bad weather seemed to doom our trip.",
+        "zh": "坏天气似乎注定会毁掉我们的旅行。",
+        "key": [
+          "doom"
+        ]
+      }
+    ],
     "77": [
       {
         "en": "The new guidelines explain how to borrow books online.",
         "zh": "新指南说明了如何在线借书。",
         "key": [
           "guidelines"
+        ]
+      }
+    ],
+    "78": [
+      {
+        "en": "Bring a compass when you hike alone.",
+        "zh": "独自徒步时带上一个指南针。",
+        "key": [
+          "compass"
         ]
       }
     ]

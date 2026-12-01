@@ -1,1 +1,418 @@
-{"entries":{"5":[{"en":"The guide tried to enlighten us about the history of the old town.","zh":"导游努力让我们了解这座古镇的历史。","key":["enlighten"]}],"10":[{"en":"The report highlights three ways to save energy at home.","zh":"报告重点介绍了三种在家节约能源的方法。","key":["highlights"]}],"26":[{"en":"The two small schools consolidated into one larger school.","zh":"两所小学校合并成了一所规模更大的学校。","key":["consolidated"]}],"30":[{"en":"The bulk of our luggage stayed in the car.","zh":"我们大部分行李都留在车里。","key":["bulk"]}],"31":[{"en":"We baked a fresh batch of cookies for the class.","zh":"我们为全班新烤了一批饼干。","key":["batch"]}],"40":[{"en":"Prices fluctuate during the holiday season.","zh":"节日期间价格会有波动。","key":["fluctuate"]}],"47":[{"en":"The medicine can penetrate the skin and ease the pain.","zh":"药物可以渗入皮肤，缓解疼痛。","key":["penetrate"]}],"48":[{"en":"A paper filter removes coffee grounds from the drink.","zh":"纸滤网能把咖啡渣从饮料中过滤掉。","key":["filter"]}],"55":[{"en":"The café offers a wide range of hot and cold beverages.","zh":"这家咖啡馆提供各种冷热饮料。","key":["beverages"]}],"58":[{"en":"Video calls have become commonplace at work.","zh":"视频通话在工作中已经很常见。","key":["commonplace"]}]}}
+{
+  "entries": {
+    "1": [
+      {
+        "en": "a bright beam of light",
+        "zh": "一束明亮的光线",
+        "key": [
+          "beam"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "en": "a bright sunny day",
+        "zh": "晴朗明亮的一天",
+        "key": [
+          "bright"
+        ]
+      },
+      {
+        "en": "She is a bright young student.",
+        "zh": "她是个聪明的年轻学生。",
+        "key": [
+          "bright"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "Please turn on the light.",
+        "zh": "请把灯打开。",
+        "key": [
+          "light"
+        ]
+      },
+      {
+        "en": "This box is very light.",
+        "zh": "这个箱子很轻。",
+        "key": [
+          "light"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "en": "The guide tried to enlighten us about the history of the old town.",
+        "zh": "导游努力让我们了解这座古镇的历史。",
+        "key": [
+          "enlighten"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "en": "The children jumped with delight.",
+        "zh": "孩子们高兴地跳了起来。",
+        "key": [
+          "delight"
+        ]
+      },
+      {
+        "en": "a look of pure delight",
+        "zh": "满脸纯粹的喜悦",
+        "key": [
+          "delight"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "The report highlights three ways to save energy at home.",
+        "zh": "报告重点介绍了三种在家节约能源的方法。",
+        "key": [
+          "highlights"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "warm morning sunlight",
+        "zh": "温暖的晨光",
+        "key": [
+          "sunlight"
+        ]
+      },
+      {
+        "en": "Plants need water and sunlight to grow.",
+        "zh": "植物生长需要水和阳光。",
+        "key": [
+          "sunlight"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "en": "watch the sunset",
+        "zh": "看日落",
+        "key": [
+          "sunset"
+        ]
+      },
+      {
+        "en": "The sky turned red at sunset.",
+        "zh": "日落时天空变红了。",
+        "key": [
+          "sunset"
+        ]
+      }
+    ],
+    "18": [
+      {
+        "en": "Please do not tear this page.",
+        "zh": "请不要撕这一页。",
+        "key": [
+          "tear"
+        ]
+      },
+      {
+        "en": "A tear ran down her face.",
+        "zh": "一滴眼泪顺着她的脸滑落。",
+        "key": [
+          "tear"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "blow out the candles",
+        "zh": "吹灭蜡烛",
+        "key": [
+          "candles"
+        ]
+      },
+      {
+        "en": "She put a candle on the cake.",
+        "zh": "她在蛋糕上插了一根蜡烛。",
+        "key": [
+          "candle"
+        ]
+      }
+    ],
+    "21": [
+      {
+        "en": "cancel a trip",
+        "zh": "取消旅行",
+        "key": [
+          "cancel"
+        ]
+      },
+      {
+        "en": "We had to cancel our plan because of rain.",
+        "zh": "因为下雨，我们只好取消计划。",
+        "key": [
+          "cancel"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "en": "the school canteen",
+        "zh": "学校食堂",
+        "key": [
+          "canteen"
+        ]
+      },
+      {
+        "en": "Students eat lunch in the canteen.",
+        "zh": "学生们在食堂吃午饭。",
+        "key": [
+          "canteen"
+        ]
+      }
+    ],
+    "23": [
+      {
+        "en": "feel a bit dizzy",
+        "zh": "觉得有点头晕",
+        "key": [
+          "dizzy"
+        ]
+      },
+      {
+        "en": "I feel dizzy after standing up fast.",
+        "zh": "猛地站起来后我觉得头晕。",
+        "key": [
+          "dizzy"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "solid wood",
+        "zh": "实木；坚固的木头",
+        "key": [
+          "solid"
+        ]
+      },
+      {
+        "en": "Ice is water in its solid form.",
+        "zh": "冰是水的固态形式。",
+        "key": [
+          "solid"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "The two small schools consolidated into one larger school.",
+        "zh": "两所小学校合并成了一所规模更大的学校。",
+        "key": [
+          "consolidated"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "drink plenty of fluids",
+        "zh": "多补充液体；多喝水",
+        "key": [
+          "fluids"
+        ]
+      },
+      {
+        "en": "Drink more fluids when you have a cold.",
+        "zh": "感冒时多喝些水。",
+        "key": [
+          "fluids"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "en": "liquid soap",
+        "zh": "洗手液；液体肥皂",
+        "key": [
+          "liquid"
+        ]
+      },
+      {
+        "en": "Oil is a yellow liquid.",
+        "zh": "油是一种黄色的液体。",
+        "key": [
+          "liquid"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "The bulk of our luggage stayed in the car.",
+        "zh": "我们大部分行李都留在车里。",
+        "key": [
+          "bulk"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "We baked a fresh batch of cookies for the class.",
+        "zh": "我们为全班新烤了一批饼干。",
+        "key": [
+          "batch"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "a patch on his jacket",
+        "zh": "他夹克上的一个补丁",
+        "key": [
+          "patch"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "minimum age",
+        "zh": "最低年龄",
+        "key": [
+          "minimum"
+        ]
+      },
+      {
+        "en": "The minimum age for this job is eighteen.",
+        "zh": "这份工作的最低年龄要求是十八岁。",
+        "key": [
+          "minimum"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "maximum speed",
+        "zh": "最高速度",
+        "key": [
+          "maximum"
+        ]
+      },
+      {
+        "en": "The maximum score on this test is one hundred.",
+        "zh": "这次考试的满分是一百分。",
+        "key": [
+          "maximum"
+        ]
+      }
+    ],
+    "40": [
+      {
+        "en": "Prices fluctuate during the holiday season.",
+        "zh": "节日期间价格会有波动。",
+        "key": [
+          "fluctuate"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "soap bubbles",
+        "zh": "肥皂泡",
+        "key": [
+          "bubbles"
+        ]
+      },
+      {
+        "en": "Kids love blowing soap bubbles in the park.",
+        "zh": "孩子们喜欢在公园里吹肥皂泡。",
+        "key": [
+          "bubbles"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "The medicine can penetrate the skin and ease the pain.",
+        "zh": "药物可以渗入皮肤，缓解疼痛。",
+        "key": [
+          "penetrate"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "A paper filter removes coffee grounds from the drink.",
+        "zh": "纸滤网能把咖啡渣从饮料中过滤掉。",
+        "key": [
+          "filter"
+        ]
+      }
+    ],
+    "49": [
+      {
+        "en": "This drink has no alcohol in it.",
+        "zh": "这杯饮料里不含酒精。",
+        "key": [
+          "alcohol"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "a can of soda",
+        "zh": "一罐汽水",
+        "key": [
+          "soda"
+        ]
+      },
+      {
+        "en": "He ordered a cold soda with lunch.",
+        "zh": "他午饭时点了一杯冰汽水。",
+        "key": [
+          "soda"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "a tobacco shop",
+        "zh": "烟草店",
+        "key": [
+          "tobacco"
+        ]
+      },
+      {
+        "en": "Tobacco is very bad for your health.",
+        "zh": "烟草对健康非常有害。",
+        "key": [
+          "tobacco"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "The café offers a wide range of hot and cold beverages.",
+        "zh": "这家咖啡馆提供各种冷热饮料。",
+        "key": [
+          "beverages"
+        ]
+      }
+    ],
+    "57": [
+      {
+        "en": "a common mistake",
+        "zh": "一个常见的错误",
+        "key": [
+          "common"
+        ]
+      }
+    ],
+    "58": [
+      {
+        "en": "Video calls have become commonplace at work.",
+        "zh": "视频通话在工作中已经很常见。",
+        "key": [
+          "commonplace"
+        ]
+      }
+    ]
+  }
+}

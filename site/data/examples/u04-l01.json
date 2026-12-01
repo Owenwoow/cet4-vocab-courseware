@@ -1,5 +1,21 @@
 {
   "entries": {
+    "2": [
+      {
+        "en": "We should reserve a table for dinner.",
+        "zh": "我们应该预订一张晚餐桌。",
+        "key": [
+          "reserve"
+        ]
+      },
+      {
+        "en": "reserve a room online",
+        "zh": "在网上预订房间",
+        "key": [
+          "reserve"
+        ]
+      }
+    ],
     "3": [
       {
         "en": "You deserve a break after working all morning.",
@@ -18,12 +34,30 @@
         ]
       }
     ],
+    "6": [
+      {
+        "en": "Wear a hat to protect your eyes from the sun.",
+        "zh": "戴上帽子保护眼睛免受阳光照射。",
+        "key": [
+          "protect"
+        ]
+      }
+    ],
     "7": [
       {
         "en": "The app can detect when your phone is overheating.",
         "zh": "这款应用能检测到手机是否过热。",
         "key": [
           "detect"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "en": "Good habits can prevent many health problems.",
+        "zh": "好习惯能预防很多健康问题。",
+        "key": [
+          "prevent"
         ]
       }
     ],
@@ -36,6 +70,31 @@
         ]
       }
     ],
+    "11": [
+      {
+        "en": "He made a high bid for the old painting.",
+        "zh": "他为那幅古画出了高价。",
+        "key": [
+          "bid"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "a ban on plastic bags",
+        "zh": "塑料袋禁令",
+        "key": [
+          "ban"
+        ]
+      },
+      {
+        "en": "The school decided to ban phones in class.",
+        "zh": "学校决定禁止在课堂上使用手机。",
+        "key": [
+          "ban"
+        ]
+      }
+    ],
     "14": [
       {
         "en": "The museum prohibits visitors from taking photos.",
@@ -45,12 +104,48 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "The shop displays new clothes in the window.",
+        "zh": "这家店在橱窗里陈列新款衣服。",
+        "key": [
+          "displays"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "Thick fog and dense smoke covered the street.",
+        "zh": "大雾和浓烟笼罩了街道。",
+        "key": [
+          "dense"
+        ]
+      }
+    ],
     "25": [
       {
         "en": "Please condense your notes into three short points.",
         "zh": "请把笔记精简成三个要点。",
         "key": [
           "condense"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "Bright colors often fade in the sun.",
+        "zh": "鲜艳的颜色在太阳下容易褪色。",
+        "key": [
+          "fade"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "en": "This compact bag fits easily under the seat.",
+        "zh": "这个小巧紧凑的包很容易放进座位底下。",
+        "key": [
+          "compact"
         ]
       }
     ],
@@ -72,12 +167,46 @@
         ]
       }
     ],
+    "38": [
+      {
+        "en": "We need adequate time to finish the work.",
+        "zh": "我们需要足够的时间来完成这项工作。",
+        "key": [
+          "adequate"
+        ]
+      }
+    ],
     "39": [
       {
         "en": "One cup of yogurt is roughly equivalent to a glass of milk.",
         "zh": "一杯酸奶大致相当于一杯牛奶。",
         "key": [
           "equivalent"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "a sense of humor",
+        "zh": "幽默感",
+        "key": [
+          "sense"
+        ]
+      },
+      {
+        "en": "His words make no sense to me.",
+        "zh": "他的话对我来说毫无意义。",
+        "key": [
+          "sense"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "Good sleep is important for mental health.",
+        "zh": "良好的睡眠对心理健康很重要。",
+        "key": [
+          "mental"
         ]
       }
     ],
@@ -90,6 +219,42 @@
         ]
       }
     ],
+    "49": [
+      {
+        "en": "One small mistake is rarely fatal.",
+        "zh": "一个小错误很少会是致命的。",
+        "key": [
+          "fatal"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "The total cost of the trip was low.",
+        "zh": "这次旅行的总花费不高。",
+        "key": [
+          "total"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "Most young people like reading digital books.",
+        "zh": "大多数年轻人喜欢看电子书。",
+        "key": [
+          "digital"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "She has a real talent for music.",
+        "zh": "她在音乐方面很有天赋。",
+        "key": [
+          "talent"
+        ]
+      }
+    ],
     "53": [
       {
         "en": "A good night's sleep is vital for learning.",
@@ -99,12 +264,30 @@
         ]
       }
     ],
+    "54": [
+      {
+        "en": "Teamwork is crucial to winning the game.",
+        "zh": "团队合作对赢得比赛至关重要。",
+        "key": [
+          "crucial"
+        ]
+      }
+    ],
     "57": [
       {
         "en": "Oil from the spill could contaminate the nearby river.",
         "zh": "泄漏的油可能会污染附近的河流。",
         "key": [
           "contaminate"
+        ]
+      }
+    ],
+    "62": [
+      {
+        "en": "We entertained our friends at home on Sunday.",
+        "zh": "周日我们在家里招待了朋友。",
+        "key": [
+          "entertained"
         ]
       }
     ],

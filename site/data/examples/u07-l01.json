@@ -9,12 +9,53 @@
         ]
       }
     ],
+    "3": [
+      {
+        "en": "We are bound to win this game.",
+        "zh": "我们一定会赢下这场比赛。",
+        "key": [
+          "bound"
+        ]
+      },
+      {
+        "en": "a train bound for Beijing",
+        "zh": "开往北京的火车",
+        "key": [
+          "bound"
+        ]
+      }
+    ],
     "5": [
       {
         "en": "The trip broadened my horizons.",
         "zh": "这次旅行开阔了我的眼界。",
         "key": [
           "horizons"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "en": "Do not sit on the edge of the table.",
+        "zh": "不要坐在桌子边缘。",
+        "key": [
+          "edge"
+        ]
+      },
+      {
+        "en": "the edge of the knife",
+        "zh": "刀刃",
+        "key": [
+          "edge"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "We planted a green hedge along the garden wall.",
+        "zh": "我们沿着花园墙种了一排绿色的树篱。",
+        "key": [
+          "hedge"
         ]
       }
     ],
@@ -36,6 +77,15 @@
         ]
       }
     ],
+    "12": [
+      {
+        "en": "Please show your passport at the airport.",
+        "zh": "请在机场出示你的护照。",
+        "key": [
+          "passport"
+        ]
+      }
+    ],
     "14": [
       {
         "en": "Please give specific examples from your daily life.",
@@ -51,6 +101,15 @@
         "zh": "我对耳机的音质很挑剔。",
         "key": [
           "particular"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "She went to see a heart specialist yesterday.",
+        "zh": "她昨天去看了心脏病专科医生。",
+        "key": [
+          "specialist"
         ]
       }
     ],
@@ -81,12 +140,55 @@
         ]
       }
     ],
+    "28": [
+      {
+        "en": "This old car has a troublesome noise.",
+        "zh": "这辆旧车有个让人烦的异响。",
+        "key": [
+          "troublesome"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "Sorry to bother you, can I ask a question?",
+        "zh": "抱歉打扰你，我能问个问题吗？",
+        "key": [
+          "bother"
+        ]
+      },
+      {
+        "en": "Do not bother about this small mistake.",
+        "zh": "别为这个小错误烦心。",
+        "key": [
+          "bother"
+        ]
+      }
+    ],
     "30": [
       {
         "en": "A cold has plagued me all week.",
         "zh": "我整个星期都被感冒困扰。",
         "key": [
           "plagued"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "Loud music at night really annoys the neighbors.",
+        "zh": "晚上吵闹的音乐真的很惹邻居生气。",
+        "key": [
+          "annoys"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "He tried to ignore the noise outside the window.",
+        "zh": "他试着不去理会窗外的噪音。",
+        "key": [
+          "ignore"
         ]
       }
     ],
@@ -114,6 +216,15 @@
         "zh": "我乐观地认为我们能解决这个问题。",
         "key": [
           "optimistic"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "He feels pessimistic about the test result.",
+        "zh": "他对这次考试结果感到悲观。",
+        "key": [
+          "pessimistic"
         ]
       }
     ]

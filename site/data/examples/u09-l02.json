@@ -9,6 +9,24 @@
         ]
       }
     ],
+    "2": [
+      {
+        "en": "He has a considerable number of old books.",
+        "zh": "他有相当多数量的旧书。",
+        "key": [
+          "considerable"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "She is a diligent student in our class.",
+        "zh": "她是我们班上一名勤奋的学生。",
+        "key": [
+          "diligent"
+        ]
+      }
+    ],
     "6": [
       {
         "en": "To be frank, I do not like the new layout.",
@@ -27,6 +45,31 @@
         ]
       }
     ],
+    "9": [
+      {
+        "en": "We have an oral English test tomorrow.",
+        "zh": "我们明天有一场英语口语测试。",
+        "key": [
+          "oral"
+        ]
+      },
+      {
+        "en": "oral health",
+        "zh": "口腔健康",
+        "key": [
+          "oral"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "People of different racial groups live here.",
+        "zh": "不同种族的人群住在这里。",
+        "key": [
+          "racial"
+        ]
+      }
+    ],
     "13": [
       {
         "en": "The company made a radical change to its privacy policy.",
@@ -36,12 +79,30 @@
         ]
       }
     ],
+    "15": [
+      {
+        "en": "Patience is an important virtue in life.",
+        "zh": "耐心是生活中一项重要的美德。",
+        "key": [
+          "virtue"
+        ]
+      }
+    ],
     "17": [
       {
         "en": "Sharing the photo without permission would violate her privacy.",
         "zh": "未经允许分享照片会侵犯她的隐私。",
         "key": [
           "violate"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "They isolated the sick dog from other pets.",
+        "zh": "他们把生病的狗和其他宠物隔离开。",
+        "key": [
+          "isolated"
         ]
       }
     ],
@@ -60,6 +121,15 @@
         "zh": "这个应用可以让你设定屏幕使用时间的上限。",
         "key": [
           "limit"
+        ]
+      }
+    ],
+    "23": [
+      {
+        "en": "Space is infinite and full of stars.",
+        "zh": "太空是无限的，布满了星星。",
+        "key": [
+          "infinite"
         ]
       }
     ],
@@ -90,12 +160,98 @@
         ]
       }
     ],
+    "29": [
+      {
+        "en": "Our teacher always emphasises reading every day.",
+        "zh": "我们老师总是强调每天都要阅读。",
+        "key": [
+          "emphasises"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "She is a professional tennis player now.",
+        "zh": "她现在是一名职业网球运动员。",
+        "key": [
+          "professional"
+        ]
+      },
+      {
+        "en": "professional advice",
+        "zh": "专业建议",
+        "key": [
+          "professional"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "He hopes to enter the teaching profession.",
+        "zh": "他希望进入教师这个行业。",
+        "key": [
+          "profession"
+        ]
+      }
+    ],
     "33": [
       {
         "en": "I confess that I forgot to save the file.",
         "zh": "我承认我忘记保存文件了。",
         "key": [
           "confess"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "The big bed occupies half of the room.",
+        "zh": "这张大床占了房间的一半。",
+        "key": [
+          "occupies"
+        ]
+      },
+      {
+        "en": "Reading occupies most of her free time.",
+        "zh": "阅读占据了她大部分空闲时间。",
+        "key": [
+          "occupies"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "Please write your name and occupation here.",
+        "zh": "请在这里写下你的姓名和职业。",
+        "key": [
+          "occupation"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "The barber cut my hair very short.",
+        "zh": "理发师把我的头发剪得很短。",
+        "key": [
+          "barber"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "She is just an amateur singer.",
+        "zh": "她只是一位业余歌手。",
+        "key": [
+          "amateur"
+        ]
+      }
+    ],
+    "39": [
+      {
+        "en": "My grandfather is a war veteran.",
+        "zh": "我的爷爷是一位退伍老兵。",
+        "key": [
+          "veteran"
         ]
       }
     ],
@@ -126,12 +282,66 @@
         ]
       }
     ],
+    "43": [
+      {
+        "en": "Put the chair on firm ground.",
+        "zh": "把椅子放在坚实的地面上。",
+        "key": [
+          "firm"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "Both sides affirmed their wish for peace.",
+        "zh": "双方都确认了他们对和平的愿望。",
+        "key": [
+          "affirmed"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "The king proclaimed a holiday for the whole city.",
+        "zh": "国王为全城宣布了一天假日。",
+        "key": [
+          "proclaimed"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "People warmly acclaimed the young singer.",
+        "zh": "人们热烈赞扬这位年轻的歌手。",
+        "key": [
+          "acclaimed"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "She looked at the gift and exclaimed happily.",
+        "zh": "她看着礼物，开心地叫了起来。",
+        "key": [
+          "exclaimed"
+        ]
+      }
+    ],
     "49": [
       {
         "en": "Please do not whisper during the film.",
         "zh": "看电影时请不要低声说话。",
         "key": [
           "whisper"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "I really admire my mother for her kindness.",
+        "zh": "我真的很钦佩妈妈的善良。",
+        "key": [
+          "admire"
         ]
       }
     ],

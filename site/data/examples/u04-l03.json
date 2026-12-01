@@ -1,5 +1,32 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "Can you translate this short sentence into Chinese?",
+        "zh": "你能把这个短句翻译成中文吗？",
+        "key": [
+          "translate"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "en": "Doctors can transplant a healthy heart today.",
+        "zh": "如今医生可以移植健康的心脏。",
+        "key": [
+          "transplant"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "A fresh coat of paint can transform a room.",
+        "zh": "刷一层新油漆就能让房间焕然一新。",
+        "key": [
+          "transform"
+        ]
+      }
+    ],
     "6": [
       {
         "en": "The payment system records each transaction automatically.",
@@ -18,12 +45,46 @@
         ]
       }
     ],
+    "8": [
+      {
+        "en": "public transit",
+        "zh": "公共交通",
+        "key": [
+          "transit"
+        ]
+      },
+      {
+        "en": "The package was lost in transit.",
+        "zh": "包裹在运送途中弄丢了。",
+        "key": [
+          "transit"
+        ]
+      }
+    ],
     "9": [
       {
         "en": "The instructions are transparent and easy to follow.",
         "zh": "说明内容清晰易懂，照着做就可以。",
         "key": [
           "transparent"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "Her joy was apparent to everyone in the room.",
+        "zh": "房间里的每个人都看得出她的喜悦。",
+        "key": [
+          "apparent"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "It soon became evident that he was right.",
+        "zh": "很快大家就看出来他是对的。",
+        "key": [
+          "evident"
         ]
       }
     ],
@@ -36,6 +97,22 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "Hold the stair rail when you walk down.",
+        "zh": "下楼时抓好楼梯扶手。",
+        "key": [
+          "rail"
+        ]
+      },
+      {
+        "en": "travel by rail",
+        "zh": "乘火车出行",
+        "key": [
+          "rail"
+        ]
+      }
+    ],
     "18": [
       {
         "en": "The satellite entered orbit around Earth.",
@@ -45,12 +122,78 @@
         ]
       }
     ],
+    "19": [
+      {
+        "en": "Online shopping saw a big boom last year.",
+        "zh": "去年网购迎来了大繁荣。",
+        "key": [
+          "boom"
+        ]
+      },
+      {
+        "en": "a loud boom",
+        "zh": "一声巨响",
+        "key": [
+          "boom"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "Roses usually bloom in late spring.",
+        "zh": "玫瑰通常在暮春时节开花。",
+        "key": [
+          "bloom"
+        ]
+      },
+      {
+        "en": "in full bloom",
+        "zh": "盛开着",
+        "key": [
+          "bloom"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "en": "The bad news brought deep gloom to the team.",
+        "zh": "坏消息让整个团队陷入深深的沮丧。",
+        "key": [
+          "gloom"
+        ]
+      }
+    ],
     "23": [
       {
         "en": "A short walk can boost your energy in the afternoon.",
         "zh": "下午短暂散步能让你恢复精神。",
         "key": [
           "boost"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "He always boasts about his fast car.",
+        "zh": "他总是吹嘘自己的车开得快。",
+        "key": [
+          "boasts"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "Never eat raw meat or fish.",
+        "zh": "千万别吃生肉或生鱼。",
+        "key": [
+          "raw"
+        ]
+      },
+      {
+        "en": "raw materials",
+        "zh": "原材料",
+        "key": [
+          "raw"
         ]
       }
     ],
@@ -72,6 +215,15 @@
         ]
       }
     ],
+    "32": [
+      {
+        "en": "Farmers plough the fields in early spring.",
+        "zh": "农民们在早春耕地。",
+        "key": [
+          "plough"
+        ]
+      }
+    ],
     "33": [
       {
         "en": "The town depends on irrigation during the dry season.",
@@ -90,12 +242,71 @@
         ]
       }
     ],
+    "36": [
+      {
+        "en": "a domestic flight",
+        "zh": "国内航班",
+        "key": [
+          "domestic"
+        ]
+      },
+      {
+        "en": "People share domestic work at home.",
+        "zh": "大家在家里分担家务活。",
+        "key": [
+          "domestic"
+        ]
+      }
+    ],
     "37": [
       {
         "en": "We take turns doing household chores.",
         "zh": "我们轮流做家务。",
         "key": [
           "chores"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "The movie was slow and dull.",
+        "zh": "这部电影节奏拖沓又枯燥。",
+        "key": [
+          "dull"
+        ]
+      }
+    ],
+    "39": [
+      {
+        "en": "That was a dumb mistake to make.",
+        "zh": "犯下那个愚蠢的错误太不应该了。",
+        "key": [
+          "dumb"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "What is on your schedule for today?",
+        "zh": "你今天的日程上有什么安排？",
+        "key": [
+          "schedule"
+        ]
+      },
+      {
+        "en": "ahead of schedule",
+        "zh": "提前",
+        "key": [
+          "schedule"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "The school has a new reading scheme.",
+        "zh": "学校推出了一项新的阅读计划。",
+        "key": [
+          "scheme"
         ]
       }
     ],
@@ -114,6 +325,99 @@
         "zh": "简短的晚间惯例能帮助她睡前放松。",
         "key": [
           "routine"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "Read this short passage and answer the question.",
+        "zh": "读完这段短文并回答问题。",
+        "key": [
+          "passage"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "They painted the exterior of the house white.",
+        "zh": "他们把房子的外墙刷成了白色。",
+        "key": [
+          "exterior"
+        ]
+      }
+    ],
+    "49": [
+      {
+        "en": "This cream is for external use only.",
+        "zh": "这支药膏仅供外用。",
+        "key": [
+          "external"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "Radio is still a useful medium for news.",
+        "zh": "广播至今仍是传递新闻的有用媒介。",
+        "key": [
+          "medium"
+        ]
+      },
+      {
+        "en": "a medium size",
+        "zh": "中号尺码",
+        "key": [
+          "medium"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "Can you locate the town on this map?",
+        "zh": "你能在这张地图上找到那个镇吗？",
+        "key": [
+          "locate"
+        ]
+      }
+    ],
+    "61": [
+      {
+        "en": "You can check the map on our website.",
+        "zh": "你可以在我们的网站上查看地图。",
+        "key": [
+          "website"
+        ]
+      }
+    ],
+    "62": [
+      {
+        "en": "A spider built a web near the window.",
+        "zh": "一只蜘蛛在窗户附近织了张网。",
+        "key": [
+          "web"
+        ]
+      },
+      {
+        "en": "search the web",
+        "zh": "在网上搜索",
+        "key": [
+          "web"
+        ]
+      }
+    ],
+    "63": [
+      {
+        "en": "Click the blue button to save your work.",
+        "zh": "点击蓝色按钮来保存你的内容。",
+        "key": [
+          "Click"
+        ]
+      },
+      {
+        "en": "double click",
+        "zh": "双击",
+        "key": [
+          "click"
         ]
       }
     ]

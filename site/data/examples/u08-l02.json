@@ -9,6 +9,15 @@
         ]
       }
     ],
+    "3": [
+      {
+        "en": "This road connects the two towns.",
+        "zh": "这条路把两个镇子连接起来。",
+        "key": [
+          "connects"
+        ]
+      }
+    ],
     "4": [
       {
         "en": "Please give me a coherent plan, step by step.",
@@ -18,12 +27,53 @@
         ]
       }
     ],
+    "5": [
+      {
+        "en": "team cohesion",
+        "zh": "团队凝聚力",
+        "key": [
+          "cohesion"
+        ]
+      },
+      {
+        "en": "Team cohesion keeps the group together.",
+        "zh": "团队凝聚力让整个集体团结在一起。",
+        "key": [
+          "cohesion"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "My knee joint hurts after running.",
+        "zh": "跑步后我的膝关节有点疼。",
+        "key": [
+          "joint"
+        ]
+      },
+      {
+        "en": "a joint effort",
+        "zh": "共同努力",
+        "key": [
+          "joint"
+        ]
+      }
+    ],
     "9": [
       {
         "en": "The new library integrates books, music, and video in one app.",
         "zh": "这个新图书馆应用把书籍、音乐和视频整合在一起。",
         "key": [
           "integrates"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "Wet paper will disintegrate quickly in water.",
+        "zh": "湿纸在水中很快就会散开碎掉。",
+        "key": [
+          "disintegrate"
         ]
       }
     ],
@@ -63,12 +113,53 @@
         ]
       }
     ],
+    "15": [
+      {
+        "en": "Babies often cling to their mothers.",
+        "zh": "小宝宝常常紧紧抱住妈妈。",
+        "key": [
+          "cling"
+        ]
+      }
+    ],
     "17": [
       {
         "en": "Stick with the plan for one more week.",
         "zh": "再坚持这个计划一周。",
         "key": [
           "Stick"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "A bird sat on a tree branch.",
+        "zh": "一只小鸟停在树枝上。",
+        "key": [
+          "branch"
+        ]
+      },
+      {
+        "en": "a local bank branch",
+        "zh": "当地的银行分行",
+        "key": [
+          "branch"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "The old tree has a thick trunk.",
+        "zh": "这棵老树有一根粗壮的树干。",
+        "key": [
+          "trunk"
+        ]
+      },
+      {
+        "en": "The elephant uses its long trunk to drink.",
+        "zh": "大象用长鼻子喝水。",
+        "key": [
+          "trunk"
         ]
       }
     ],
@@ -99,12 +190,69 @@
         ]
       }
     ],
+    "28": [
+      {
+        "en": "calm your nerves",
+        "zh": "稳住情绪",
+        "key": [
+          "nerves"
+        ]
+      },
+      {
+        "en": "She had the nerve to speak up.",
+        "zh": "她有勇气大胆开口说出来。",
+        "key": [
+          "nerve"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "go to church on Sunday",
+        "zh": "周日去教堂做礼拜",
+        "key": [
+          "church"
+        ]
+      },
+      {
+        "en": "They got married in an old church.",
+        "zh": "他们在一家老教堂里结了婚。",
+        "key": [
+          "church"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "May God bless you and your family.",
+        "zh": "愿上天保佑你和你的家人。",
+        "key": [
+          "bless"
+        ]
+      }
+    ],
     "36": [
       {
         "en": "The town celebrates the harvest with a street festival.",
         "zh": "小镇通过街头节庆庆祝丰收。",
         "key": [
           "celebrates"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "a wedding banquet",
+        "zh": "婚宴",
+        "key": [
+          "banquet"
+        ]
+      },
+      {
+        "en": "They held a big banquet for all guests.",
+        "zh": "他们为所有来宾举办了一场盛大的宴会。",
+        "key": [
+          "banquet"
         ]
       }
     ],
@@ -117,6 +265,58 @@
         ]
       }
     ],
+    "41": [
+      {
+        "en": "cook with natural gas",
+        "zh": "用天然气做饭",
+        "key": [
+          "gas"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "carbon footprint",
+        "zh": "碳足迹",
+        "key": [
+          "carbon"
+        ]
+      },
+      {
+        "en": "Black smoke puts more carbon into the air.",
+        "zh": "黑烟会向空气中排放更多碳。",
+        "key": [
+          "carbon"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "Silicon is used to make computer chips.",
+        "zh": "硅被用来制造电脑芯片。",
+        "key": [
+          "Silicon"
+        ]
+      }
+    ],
+    "45": [
+      {
+        "en": "Every drop of water has many tiny atoms.",
+        "zh": "每一滴水里都有许多微小的原子。",
+        "key": [
+          "atoms"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "Electrons move fast around the atom.",
+        "zh": "电子绕着原子高速运动。",
+        "key": [
+          "Electrons"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "Turn off the lights to save electricity.",
@@ -126,12 +326,126 @@
         ]
       }
     ],
+    "48": [
+      {
+        "en": "The dog buried a bone in the yard.",
+        "zh": "小狗把一根骨头埋在了院子里。",
+        "key": [
+          "buried"
+        ]
+      }
+    ],
+    "49": [
+      {
+        "en": "cheer up a sad friend",
+        "zh": "让难过的朋友振作起来",
+        "key": [
+          "cheer"
+        ]
+      },
+      {
+        "en": "Fans cheered loudly for the home team.",
+        "zh": "球迷们大声为主队加油欢呼。",
+        "key": [
+          "cheered"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "with pleasure",
+        "zh": "十分乐意地",
+        "key": [
+          "pleasure"
+        ]
+      },
+      {
+        "en": "It is a pleasure to meet you.",
+        "zh": "很高兴见到你。",
+        "key": [
+          "pleasure"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "This soft chair is very comfortable.",
+        "zh": "这把软椅坐起来非常舒服。",
+        "key": [
+          "comfortable"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "a kiss on the cheek",
+        "zh": "在脸颊上亲一下",
+        "key": [
+          "cheek"
+        ]
+      },
+      {
+        "en": "Two big tears ran down her cheeks.",
+        "zh": "两颗大大的泪珠顺着她的脸颊滑落。",
+        "key": [
+          "cheeks"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "This heavy box is hard to lift.",
+        "zh": "这个重箱子很难抬起来。",
+        "key": [
+          "lift"
+        ]
+      },
+      {
+        "en": "take the lift up",
+        "zh": "乘电梯上去",
+        "key": [
+          "lift"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "The sun rises in the east.",
+        "zh": "太阳从东方升起。",
+        "key": [
+          "rises"
+        ]
+      },
+      {
+        "en": "Prices continue to rise this year.",
+        "zh": "今年物价仍在继续上涨。",
+        "key": [
+          "rise"
+        ]
+      }
+    ],
     "57": [
       {
         "en": "A small error can arise when the app is offline.",
         "zh": "应用离线时可能会出现一个小错误。",
         "key": [
           "arise"
+        ]
+      }
+    ],
+    "58": [
+      {
+        "en": "arouse strong interest",
+        "zh": "引起浓厚兴趣",
+        "key": [
+          "arouse"
+        ]
+      },
+      {
+        "en": "The loud noise aroused the sleeping dog.",
+        "zh": "巨大的响声惊醒了正在睡觉的狗。",
+        "key": [
+          "aroused"
         ]
       }
     ],

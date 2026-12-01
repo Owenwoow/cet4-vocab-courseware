@@ -1,11 +1,43 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "We drove along the coast after lunch.",
+        "zh": "午饭后我们沿着海岸开车。",
+        "key": [
+          "coast"
+        ]
+      },
+      {
+        "en": "on the east coast",
+        "zh": "在东海岸",
+        "key": [
+          "coast"
+        ]
+      }
+    ],
     "11": [
       {
         "en": "The club embraces people of every age and skill level.",
         "zh": "这个俱乐部接纳各个年龄和不同技能水平的人。",
         "key": [
           "embraces"
+        ]
+      }
+    ],
+    "14": [
+      {
+        "en": "Let us sit in the shade under this big tree.",
+        "zh": "我们坐在这棵大树下的阴凉处吧。",
+        "key": [
+          "shade"
+        ]
+      },
+      {
+        "en": "in the shade",
+        "zh": "在阴凉处",
+        "key": [
+          "shade"
         ]
       }
     ],
@@ -36,12 +68,135 @@
         ]
       }
     ],
+    "19": [
+      {
+        "en": "The blind man walked slowly with a stick.",
+        "zh": "那位盲人拄着拐杖慢慢地走。",
+        "key": [
+          "blind"
+        ]
+      },
+      {
+        "en": "a blind spot",
+        "zh": "盲点；盲区",
+        "key": [
+          "blind"
+        ]
+      }
+    ],
+    "21": [
+      {
+        "en": "Bend your knees when you pick up the box.",
+        "zh": "搬起箱子时要弯曲膝盖。",
+        "key": [
+          "Bend"
+        ]
+      },
+      {
+        "en": "a sharp bend",
+        "zh": "急转弯",
+        "key": [
+          "bend"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "en": "Twist the cap to open the bottle.",
+        "zh": "拧开瓶盖来打开瓶子。",
+        "key": [
+          "Twist"
+        ]
+      },
+      {
+        "en": "I twisted my ankle on the stairs.",
+        "zh": "我在楼梯上扭伤了脚踝。",
+        "key": [
+          "twisted"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "Please stir the hot soup with a spoon.",
+        "zh": "请用勺子搅一搅热汤。",
+        "key": [
+          "stir"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "We climbed up the tall mountain in three hours.",
+        "zh": "我们用了三个小时爬上这座高山。",
+        "key": [
+          "mountain"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "Children played near the park fountain.",
+        "zh": "孩子们在公园喷泉旁玩耍。",
+        "key": [
+          "fountain"
+        ]
+      }
+    ],
     "28": [
       {
         "en": "A kind teacher can have a profound effect on a child's confidence.",
         "zh": "一位友善的老师能对孩子的自信心产生深远影响。",
         "key": [
           "profound"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "Good habits lay the foundation for future success.",
+        "zh": "好习惯为未来的成功打下基础。",
+        "key": [
+          "foundation"
+        ]
+      },
+      {
+        "en": "the foundation of a building",
+        "zh": "建筑的地基",
+        "key": [
+          "foundation"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "The movie is based on a true story.",
+        "zh": "这部电影是根据真实故事改编的。",
+        "key": [
+          "based"
+        ]
+      },
+      {
+        "en": "We need a strong base for this table.",
+        "zh": "我们需要给这张桌子配一个结实的底座。",
+        "key": [
+          "base"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "Water and food are basic human needs.",
+        "zh": "水和食物是人的基本需求。",
+        "key": [
+          "basic"
+        ]
+      },
+      {
+        "en": "basic English skills",
+        "zh": "基础英语技能",
+        "key": [
+          "basic"
         ]
       }
     ],
@@ -54,6 +209,22 @@
         ]
       }
     ],
+    "33": [
+      {
+        "en": "Costs continue to mount every year.",
+        "zh": "费用每年都在不断增加。",
+        "key": [
+          "mount"
+        ]
+      },
+      {
+        "en": "mount a horse",
+        "zh": "骑上马",
+        "key": [
+          "mount"
+        ]
+      }
+    ],
     "34": [
       {
         "en": "The total amount includes tax and delivery.",
@@ -63,12 +234,60 @@
         ]
       }
     ],
+    "36": [
+      {
+        "en": "The plane began to ascend through the clouds.",
+        "zh": "飞机开始穿过云层上升。",
+        "key": [
+          "ascend"
+        ]
+      },
+      {
+        "en": "ascend the stairs",
+        "zh": "走上楼梯",
+        "key": [
+          "ascend"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "Wait here while I descend the stairs.",
+        "zh": "我下楼时请在这里等一下。",
+        "key": [
+          "descend"
+        ]
+      },
+      {
+        "en": "The sun began to descend behind the hills.",
+        "zh": "太阳开始落到山后。",
+        "key": [
+          "descend"
+        ]
+      }
+    ],
     "38": [
       {
         "en": "The number of calls declined after the company fixed the app.",
         "zh": "公司修好应用后，来电数量减少了。",
         "key": [
           "declined"
+        ]
+      }
+    ],
+    "39": [
+      {
+        "en": "Walk slowly up the steep incline.",
+        "zh": "沿着这个陡坡慢慢往上走。",
+        "key": [
+          "incline"
+        ]
+      },
+      {
+        "en": "incline to agree",
+        "zh": "倾向于同意",
+        "key": [
+          "incline"
         ]
       }
     ]

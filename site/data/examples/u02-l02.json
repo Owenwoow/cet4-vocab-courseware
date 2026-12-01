@@ -1,11 +1,54 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "Please sign your name at the bottom.",
+        "zh": "请在底部签上你的名字。",
+        "key": [
+          "sign"
+        ]
+      },
+      {
+        "en": "a clear sign of spring",
+        "zh": "春天的明显迹象",
+        "key": [
+          "sign"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "Please put your signature on this paper.",
+        "zh": "请在这张纸上签个名。",
+        "key": [
+          "signature"
+        ]
+      }
+    ],
     "5": [
       {
         "en": "The coach assigned each player a practice partner.",
         "zh": "教练给每位队员安排了一名练习搭档。",
         "key": [
           "assigned"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "They will despatch the team to help today.",
+        "zh": "他们今天将派这支队伍去帮忙。",
+        "key": [
+          "despatch"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "He decided to resign from his job.",
+        "zh": "他决定辞去自己的工作。",
+        "key": [
+          "resign"
         ]
       }
     ],
@@ -36,6 +79,24 @@
         ]
       }
     ],
+    "13": [
+      {
+        "en": "Warm clothes are necessary in winter.",
+        "zh": "冬天穿暖和的衣服很有必要。",
+        "key": [
+          "necessary"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "en": "Change is an inevitable part of life.",
+        "zh": "变化是生活中不可避免的一部分。",
+        "key": [
+          "inevitable"
+        ]
+      }
+    ],
     "17": [
       {
         "en": "The school appointed Maya to lead the science club.",
@@ -63,6 +124,22 @@
         ]
       }
     ],
+    "27": [
+      {
+        "en": "Walking in the park is great recreation.",
+        "zh": "在公园散步是很好的消遣。",
+        "key": [
+          "recreation"
+        ]
+      },
+      {
+        "en": "a recreation room",
+        "zh": "娱乐室",
+        "key": [
+          "recreation"
+        ]
+      }
+    ],
     "28": [
       {
         "en": "The rule seemed arbitrary because nobody explained it.",
@@ -78,6 +155,22 @@
         "zh": "桥封闭了，我们需要换一条路线。",
         "key": [
           "alternative"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "Please turn off the light switch.",
+        "zh": "请关掉电灯开关。",
+        "key": [
+          "switch"
+        ]
+      },
+      {
+        "en": "We can switch seats on the train.",
+        "zh": "我们可以在火车上换座位。",
+        "key": [
+          "switch"
         ]
       }
     ],
@@ -99,12 +192,46 @@
         ]
       }
     ],
+    "38": [
+      {
+        "en": "I like the simple style of this room.",
+        "zh": "我喜欢这个房间简洁的风格。",
+        "key": [
+          "style"
+        ]
+      }
+    ],
+    "40": [
+      {
+        "en": "He made a small model of a ship.",
+        "zh": "他做了一个小船模型。",
+        "key": [
+          "model"
+        ]
+      },
+      {
+        "en": "a role model",
+        "zh": "榜样，模范",
+        "key": [
+          "model"
+        ]
+      }
+    ],
     "41": [
       {
         "en": "You can modify the text before you print the form.",
         "zh": "打印表格前，你可以修改文字。",
         "key": [
           "modify"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "She is very modest about her good grades.",
+        "zh": "她对自己的好成绩非常谦虚。",
+        "key": [
+          "modest"
         ]
       }
     ],

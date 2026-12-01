@@ -1,5 +1,14 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "The shop can deliver the package tomorrow.",
+        "zh": "这家店明天可以把包裹送到。",
+        "key": [
+          "deliver"
+        ]
+      }
+    ],
     "2": [
       {
         "en": "A plant cell has a wall that helps it keep its shape.",
@@ -36,6 +45,54 @@
         ]
       }
     ],
+    "8": [
+      {
+        "en": "The baby likes to suck its thumb.",
+        "zh": "宝宝喜欢吮自己的大拇指。",
+        "key": [
+          "suck"
+        ]
+      },
+      {
+        "en": "suck in fresh air",
+        "zh": "吸入新鲜空气",
+        "key": [
+          "suck"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "en": "daily water intake",
+        "zh": "每日饮水量",
+        "key": [
+          "intake"
+        ]
+      },
+      {
+        "en": "Try to reduce your daily sugar intake.",
+        "zh": "尽量减少你每天的糖分摄入量。",
+        "key": [
+          "intake"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "She drank her juice with a straw.",
+        "zh": "她用吸管喝果汁。",
+        "key": [
+          "straw"
+        ]
+      },
+      {
+        "en": "a paper straw",
+        "zh": "一根纸吸管",
+        "key": [
+          "straw"
+        ]
+      }
+    ],
     "11": [
       {
         "en": "I need time to digest all this information.",
@@ -54,12 +111,30 @@
         ]
       }
     ],
+    "14": [
+      {
+        "en": "My uncle had knee surgery last week.",
+        "zh": "我叔叔上周做了膝盖手术。",
+        "key": [
+          "surgery"
+        ]
+      }
+    ],
     "15": [
       {
         "en": "I keep a physical copy of the ticket in my bag.",
         "zh": "我把一张纸质车票放在包里。",
         "key": [
           "physical"
+        ]
+      }
+    ],
+    "16": [
+      {
+        "en": "The physician asked me a few questions about my sleep.",
+        "zh": "医生问了我几个关于睡眠的问题。",
+        "key": [
+          "physician"
         ]
       }
     ],
@@ -81,6 +156,31 @@
         ]
       }
     ],
+    "22": [
+      {
+        "en": "a small dose of medicine",
+        "zh": "一小剂药",
+        "key": [
+          "dose"
+        ]
+      }
+    ],
+    "23": [
+      {
+        "en": "a sore throat",
+        "zh": "喉咙痛",
+        "key": [
+          "sore"
+        ]
+      },
+      {
+        "en": "sore muscles",
+        "zh": "肌肉酸痛",
+        "key": [
+          "sore"
+        ]
+      }
+    ],
     "24": [
       {
         "en": "She took a tablet with a glass of water.",
@@ -90,12 +190,121 @@
         ]
       }
     ],
+    "25": [
+      {
+        "en": "take a pill with water",
+        "zh": "用水吞服一片药",
+        "key": [
+          "pill"
+        ]
+      },
+      {
+        "en": "The doctor gave me some sleeping pills.",
+        "zh": "医生给了我一些安眠药。",
+        "key": [
+          "pills"
+        ]
+      }
+    ],
     "27": [
       {
         "en": "Resetting the router is a headache every time.",
         "zh": "每次重置路由器都很让人头疼。",
         "key": [
           "headache"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "en": "Early tests can help find cancer in time.",
+        "zh": "早期检查有助于及时发现癌症。",
+        "key": [
+          "cancer"
+        ]
+      },
+      {
+        "en": "lung cancer",
+        "zh": "肺癌",
+        "key": [
+          "cancer"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "Too much sugar is bad for people with diabetes.",
+        "zh": "摄入太多糖对糖尿病患者不好。",
+        "key": [
+          "diabetes"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "Healthy eating and exercise help fight obesity.",
+        "zh": "健康饮食和运动有助于对抗肥胖。",
+        "key": [
+          "obesity"
+        ]
+      },
+      {
+        "en": "childhood obesity",
+        "zh": "儿童肥胖",
+        "key": [
+          "obesity"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "lean against the wall",
+        "zh": "靠在墙上",
+        "key": [
+          "lean"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "She has a slender figure.",
+        "zh": "她身材苗条。",
+        "key": [
+          "slender"
+        ]
+      },
+      {
+        "en": "a slender chance",
+        "zh": "一线希望；微小的机会",
+        "key": [
+          "slender"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "He carried a bundle of old newspapers.",
+        "zh": "他抱着一捆旧报纸。",
+        "key": [
+          "bundle"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "I restored the files from a backup.",
+        "zh": "我从备份中恢复了文件。",
+        "key": [
+          "restored"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "We recovered the deleted files.",
+        "zh": "我们找回了被删除的文件。",
+        "key": [
+          "recovered"
         ]
       }
     ],
@@ -140,6 +349,22 @@
         ]
       }
     ],
+    "44": [
+      {
+        "en": "My favorite subject at school is history.",
+        "zh": "我在学校最喜欢的科目是历史。",
+        "key": [
+          "subject"
+        ]
+      },
+      {
+        "en": "change the subject",
+        "zh": "转移话题",
+        "key": [
+          "subject"
+        ]
+      }
+    ],
     "45": [
       {
         "en": "It's a common phenomenon in cold weather: your phone battery drains faster.",
@@ -167,6 +392,47 @@
         ]
       }
     ],
+    "49": [
+      {
+        "en": "We gave our old clothes to a local charity.",
+        "zh": "我们把旧衣服捐给了当地一家慈善机构。",
+        "key": [
+          "charity"
+        ]
+      },
+      {
+        "en": "give money to charity",
+        "zh": "向慈善机构捐款",
+        "key": [
+          "charity"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "She devotes two hours a day to reading.",
+        "zh": "她每天花两小时读书。",
+        "key": [
+          "devotes"
+        ]
+      },
+      {
+        "en": "devote time to family",
+        "zh": "把时间留给家人",
+        "key": [
+          "devote"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "a delicate teacup",
+        "zh": "一只精致的茶杯",
+        "key": [
+          "delicate"
+        ]
+      }
+    ],
     "53": [
       {
         "en": "Good sleep contributes to better health.",
@@ -189,24 +455,6 @@
         "zh": "她把自己的进步归功于每天练习。",
         "key": [
           "attributes"
-        ]
-      }
-    ],
-    "35": [
-      {
-        "en": "I restored the files from a backup.",
-        "zh": "我从备份中恢复了文件。",
-        "key": [
-          "restored"
-        ]
-      }
-    ],
-    "36": [
-      {
-        "en": "We recovered the deleted files.",
-        "zh": "我们找回了被删除的文件。",
-        "key": [
-          "recovered"
         ]
       }
     ]

@@ -9,6 +9,38 @@
         ]
       }
     ],
+    "2": [
+      {
+        "en": "We should utilise every minute before the test.",
+        "zh": "我们应该利用好考前的每一分钟。",
+        "key": [
+          "utilise"
+        ]
+      },
+      {
+        "en": "utilise free time",
+        "zh": "利用空闲时间",
+        "key": [
+          "utilise"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "This parking rule is applicable to all cars.",
+        "zh": "这条停车规定适用于所有车辆。",
+        "key": [
+          "applicable"
+        ]
+      },
+      {
+        "en": "be applicable to students",
+        "zh": "适用于学生",
+        "key": [
+          "applicable"
+        ]
+      }
+    ],
     "4": [
       {
         "en": "This appliance uses less power than the old one.",
@@ -24,6 +56,31 @@
         "zh": "学校将在下个月实施这项新规定。",
         "key": [
           "implement"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "en": "This farm supplies fresh milk to local shops.",
+        "zh": "这家农场向当地商店供应鲜奶。",
+        "key": [
+          "supplies"
+        ]
+      },
+      {
+        "en": "the water supply",
+        "zh": "供水",
+        "key": [
+          "supply"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "She reads short stories to supplement her class notes.",
+        "zh": "她通过读短篇故事来补充课堂笔记。",
+        "key": [
+          "supplement"
         ]
       }
     ],
@@ -54,6 +111,54 @@
         ]
       }
     ],
+    "11": [
+      {
+        "en": "He has a tendency to talk too fast.",
+        "zh": "他说话往往太快。",
+        "key": [
+          "tendency"
+        ]
+      },
+      {
+        "en": "a growing tendency",
+        "zh": "日益增长的趋势",
+        "key": [
+          "tendency"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "Short videos are a big trend among young people.",
+        "zh": "短视频在年轻人中是一大潮流。",
+        "key": [
+          "trend"
+        ]
+      },
+      {
+        "en": "follow the latest trend",
+        "zh": "紧跟最新潮流",
+        "key": [
+          "trend"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "en": "The library will extend its hours next week.",
+        "zh": "图书馆下周将延长开放时间。",
+        "key": [
+          "extend"
+        ]
+      },
+      {
+        "en": "extend the deadline",
+        "zh": "延长截止日期",
+        "key": [
+          "extend"
+        ]
+      }
+    ],
     "14": [
       {
         "en": "Stretch your legs after sitting for a long time.",
@@ -81,6 +186,54 @@
         ]
       }
     ],
+    "17": [
+      {
+        "en": "Two strong teams will contend for the top prize.",
+        "zh": "两支强队将争夺最高奖项。",
+        "key": [
+          "contend"
+        ]
+      },
+      {
+        "en": "Some doctors contend that sleep helps memory.",
+        "zh": "一些医生认为睡眠有助于记忆。",
+        "key": [
+          "contend"
+        ]
+      }
+    ],
+    "18": [
+      {
+        "en": "I intend to visit my uncle this Sunday.",
+        "zh": "我打算这个周日去看望我叔叔。",
+        "key": [
+          "intend"
+        ]
+      },
+      {
+        "en": "intend to stay home",
+        "zh": "打算待在家里",
+        "key": [
+          "intend"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "She had no intention of hurting your feelings.",
+        "zh": "她无意伤害你的感情。",
+        "key": [
+          "intention"
+        ]
+      },
+      {
+        "en": "with good intentions",
+        "zh": "出于好意",
+        "key": [
+          "intentions"
+        ]
+      }
+    ],
     "20": [
       {
         "en": "The child pretended to be asleep.",
@@ -99,12 +252,53 @@
         ]
       }
     ],
+    "23": [
+      {
+        "en": "This computer game can simulate real city driving.",
+        "zh": "这款电脑游戏可以模拟真实的城市驾驶。",
+        "key": [
+          "simulate"
+        ]
+      }
+    ],
     "24": [
       {
         "en": "A short break can stimulate new ideas.",
         "zh": "短暂休息能激发新的想法。",
         "key": [
           "stimulate"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "The coach's words helped spur the team to win.",
+        "zh": "教练的话激励了球队去争取胜利。",
+        "key": [
+          "spur"
+        ]
+      },
+      {
+        "en": "spur new ideas",
+        "zh": "激发新点子",
+        "key": [
+          "spur"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "Little kids often imitate the way their parents talk.",
+        "zh": "小孩子经常模仿父母说话的方式。",
+        "key": [
+          "imitate"
+        ]
+      },
+      {
+        "en": "imitate a bird's voice",
+        "zh": "模仿鸟叫声",
+        "key": [
+          "imitate"
         ]
       }
     ],
@@ -126,6 +320,54 @@
         ]
       }
     ],
+    "29": [
+      {
+        "en": "Her handwriting is neat and easy to read.",
+        "zh": "她的字迹工整，很容易看清。",
+        "key": [
+          "handwriting"
+        ]
+      },
+      {
+        "en": "neat handwriting",
+        "zh": "工整的字迹",
+        "key": [
+          "handwriting"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "It took me hours to convince him to stay.",
+        "zh": "我花了好几个小时才说服他留下来。",
+        "key": [
+          "convince"
+        ]
+      },
+      {
+        "en": "convince me of the truth",
+        "zh": "使我确信真相",
+        "key": [
+          "convince"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "Please wait for me in the hotel lobby.",
+        "zh": "请在酒店大堂等我。",
+        "key": [
+          "lobby"
+        ]
+      },
+      {
+        "en": "in the school lobby",
+        "zh": "在学校大厅里",
+        "key": [
+          "lobby"
+        ]
+      }
+    ],
     "33": [
       {
         "en": "The storm caused a disaster for the small island.",
@@ -144,12 +386,37 @@
         ]
       }
     ],
+    "36": [
+      {
+        "en": "I only have a vague memory of that day.",
+        "zh": "我对那天只有模糊的记忆。",
+        "key": [
+          "vague"
+        ]
+      },
+      {
+        "en": "a vague answer",
+        "zh": "含糊的回答",
+        "key": [
+          "vague"
+        ]
+      }
+    ],
     "42": [
       {
         "en": "The screen size is one important dimension of the design.",
         "zh": "屏幕尺寸是设计中的一个重要方面。",
         "key": [
           "dimension"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "Tall stone columns stand in front of the hall.",
+        "zh": "大厅前面立着高大的石柱。",
+        "key": [
+          "columns"
         ]
       }
     ]

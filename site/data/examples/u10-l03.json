@@ -1,5 +1,46 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "He joined the school drama club.",
+        "zh": "他加入了学校的戏剧社。",
+        "key": [
+          "drama"
+        ]
+      },
+      {
+        "en": "watch a TV drama",
+        "zh": "看电视剧",
+        "key": [
+          "drama"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "en": "There was a dramatic change in the weather.",
+        "zh": "天气发生了巨大的变化。",
+        "key": [
+          "dramatic"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "We need to take drastic steps to save water.",
+        "zh": "我们需要采取果断措施来节约用水。",
+        "key": [
+          "drastic"
+        ]
+      },
+      {
+        "en": "a drastic cut in price",
+        "zh": "价格大幅削减",
+        "key": [
+          "drastic"
+        ]
+      }
+    ],
     "6": [
       {
         "en": "That is a ridiculous price for a used phone.",
@@ -15,6 +56,15 @@
         "zh": "每天阅读能提高孩子的读写能力。",
         "key": [
           "literacy"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "Give me the literal meaning of this word.",
+        "zh": "告诉我这个词的字面意思。",
+        "key": [
+          "literal"
         ]
       }
     ],
@@ -36,12 +86,30 @@
         ]
       }
     ],
+    "14": [
+      {
+        "en": "The doctor talked to the patient.",
+        "zh": "医生和病人谈了话。",
+        "key": [
+          "patient"
+        ]
+      }
+    ],
     "16": [
       {
         "en": "Which brand of headphones do you use?",
         "zh": "你用哪个牌子的耳机？",
         "key": [
           "brand"
+        ]
+      }
+    ],
+    "18": [
+      {
+        "en": "Look at the price tag on the coat.",
+        "zh": "看看这件外套上的价格标签。",
+        "key": [
+          "tag"
         ]
       }
     ],
@@ -72,12 +140,30 @@
         ]
       }
     ],
+    "22": [
+      {
+        "en": "My aunt is a housewife who loves cooking.",
+        "zh": "我姑姑是一位热爱烹饪的家庭主妇。",
+        "key": [
+          "housewife"
+        ]
+      }
+    ],
     "23": [
       {
         "en": "The new road reduced the gap between the two towns.",
         "zh": "新修的道路缩短了两个镇之间的距离。",
         "key": [
           "gap"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "My father parked the car in the garage.",
+        "zh": "我爸爸把车停进了车库。",
+        "key": [
+          "garage"
         ]
       }
     ],
@@ -90,12 +176,46 @@
         ]
       }
     ],
+    "29": [
+      {
+        "en": "She is the host of a TV show.",
+        "zh": "她是一档电视节目的主持人。",
+        "key": [
+          "host"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "The dog gave us a hostile look.",
+        "zh": "那条狗敌意地看了我们一眼。",
+        "key": [
+          "hostile"
+        ]
+      },
+      {
+        "en": "a hostile attitude",
+        "zh": "敌对的态度",
+        "key": [
+          "hostile"
+        ]
+      }
+    ],
     "32": [
       {
         "en": "She crafted a clear reply to the customer.",
         "zh": "她精心写了一封清楚的回复给客户。",
         "key": [
           "crafted"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "A fast jet flew across the blue sky.",
+        "zh": "一架高速喷气式飞机飞过蓝天。",
+        "key": [
+          "jet"
         ]
       }
     ],
@@ -108,12 +228,107 @@
         ]
       }
     ],
+    "38": [
+      {
+        "en": "This airline flies to over thirty cities.",
+        "zh": "这家航空公司飞往三十多个城市。",
+        "key": [
+          "airline"
+        ]
+      }
+    ],
+    "39": [
+      {
+        "en": "The morning flight leaves at nine.",
+        "zh": "早班飞机九点起飞。",
+        "key": [
+          "flight"
+        ]
+      },
+      {
+        "en": "miss a flight",
+        "zh": "误机",
+        "key": [
+          "flight"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "Her brother wants to be a pilot.",
+        "zh": "她哥哥想成为一名飞行员。",
+        "key": [
+          "pilot"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "He wore a plain white shirt.",
+        "zh": "他穿了一件朴素的白衬衫。",
+        "key": [
+          "plain"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "She always complains about the cold weather.",
+        "zh": "她总是抱怨天气太冷。",
+        "key": [
+          "complains"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "The boy plunged into the swimming pool.",
+        "zh": "小男孩一头扎进了游泳池。",
+        "key": [
+          "plunged"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "The little boy nearly drowned in the river.",
+        "zh": "小男孩差点在河里淹死。",
+        "key": [
+          "drowned"
+        ]
+      }
+    ],
     "49": [
       {
         "en": "Cut the apple into thin slices.",
         "zh": "把苹果切成薄片。",
         "key": [
           "slices"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "Would you like some fish and chips?",
+        "zh": "你想吃点炸鱼薯条吗？",
+        "key": [
+          "chips"
+        ]
+      },
+      {
+        "en": "a bag of potato chips",
+        "zh": "一袋薯片",
+        "key": [
+          "chips"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "Cutting onions always makes my eyes water.",
+        "zh": "切洋葱总是让我流眼泪。",
+        "key": [
+          "onions"
         ]
       }
     ],
@@ -126,6 +341,47 @@
         ]
       }
     ],
+    "53": [
+      {
+        "en": "tomato sauce",
+        "zh": "番茄酱",
+        "key": [
+          "sauce"
+        ]
+      },
+      {
+        "en": "He put some hot sauce on his noodles.",
+        "zh": "他在面条里加了点辣酱。",
+        "key": [
+          "sauce"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "Her uncle works as a chef in a hotel.",
+        "zh": "她叔叔在一家酒店当主厨。",
+        "key": [
+          "chef"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "We will dine at a nice restaurant tonight.",
+        "zh": "今晚我们要在一家不错的餐厅吃饭。",
+        "key": [
+          "dine"
+        ]
+      },
+      {
+        "en": "dine out",
+        "zh": "外出就餐",
+        "key": [
+          "dine"
+        ]
+      }
+    ],
     "57": [
       {
         "en": "Chew your food well before you swallow.",
@@ -135,12 +391,48 @@
         ]
       }
     ],
+    "61": [
+      {
+        "en": "Grandpa likes to take a nap after lunch.",
+        "zh": "爷爷喜欢午饭后睡个午觉。",
+        "key": [
+          "nap"
+        ]
+      }
+    ],
     "63": [
       {
         "en": "I still have one puzzle to solve in this game.",
         "zh": "这个游戏里我还有一道谜题要解。",
         "key": [
           "puzzle"
+        ]
+      }
+    ],
+    "65": [
+      {
+        "en": "Many young people rebel against strict rules.",
+        "zh": "许多年轻人反抗严苛的规矩。",
+        "key": [
+          "rebel"
+        ]
+      }
+    ],
+    "66": [
+      {
+        "en": "A riot broke out in the city center.",
+        "zh": "市中心爆发了一场骚乱。",
+        "key": [
+          "riot"
+        ]
+      }
+    ],
+    "72": [
+      {
+        "en": "He held a small key in his palm.",
+        "zh": "他手心里握着一把小钥匙。",
+        "key": [
+          "palm"
         ]
       }
     ]

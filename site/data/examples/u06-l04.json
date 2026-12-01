@@ -27,6 +27,22 @@
         ]
       }
     ],
+    "10": [
+      {
+        "en": "a monthly pension",
+        "zh": "每月的养老金",
+        "key": [
+          "pension"
+        ]
+      },
+      {
+        "en": "My grandfather gets a pension every month.",
+        "zh": "我爷爷每个月都会领一笔养老金。",
+        "key": [
+          "pension"
+        ]
+      }
+    ],
     "14": [
       {
         "en": "The airline rewarded passengers for reporting the lost bag.",
@@ -72,6 +88,22 @@
         ]
       }
     ],
+    "20": [
+      {
+        "en": "in detail",
+        "zh": "详细地",
+        "key": [
+          "detail"
+        ]
+      },
+      {
+        "en": "Tell me all the details of your trip.",
+        "zh": "把你这次旅行的细节都告诉我吧。",
+        "key": [
+          "details"
+        ]
+      }
+    ],
     "23": [
       {
         "en": "A language barrier can make travel difficult.",
@@ -108,12 +140,224 @@
         ]
       }
     ],
+    "33": [
+      {
+        "en": "sufficient time",
+        "zh": "充足的时间",
+        "key": [
+          "sufficient"
+        ]
+      },
+      {
+        "en": "We have sufficient food for three days.",
+        "zh": "我们有够吃三天的充足食物。",
+        "key": [
+          "sufficient"
+        ]
+      }
+    ],
     "34": [
       {
         "en": "The guide gives only a superficial overview of the topic.",
         "zh": "这份指南只对主题作了表面的概述。",
         "key": [
           "superficial"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "lower prices",
+        "zh": "更低的价格",
+        "key": [
+          "lower"
+        ]
+      },
+      {
+        "en": "Please lower your voice in the library.",
+        "zh": "在图书馆里请压低声音。",
+        "key": [
+          "lower"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "It hurts when I swallow water.",
+        "zh": "我咽水的时候喉咙疼。",
+        "key": [
+          "swallow"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "a stone pillar",
+        "zh": "一根石柱",
+        "key": [
+          "pillar"
+        ]
+      },
+      {
+        "en": "Tall stone pillars hold up the old roof.",
+        "zh": "高大的石柱支撑着古老的屋顶。",
+        "key": [
+          "pillars"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "follow the rules",
+        "zh": "遵守规则",
+        "key": [
+          "follow"
+        ]
+      },
+      {
+        "en": "Please follow me to the front door.",
+        "zh": "请跟我到前门去。",
+        "key": [
+          "follow"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "a spy movie",
+        "zh": "一部谍战片",
+        "key": [
+          "spy"
+        ]
+      },
+      {
+        "en": "He likes to watch old spy movies.",
+        "zh": "他喜欢看老谍战片。",
+        "key": [
+          "spy"
+        ]
+      }
+    ],
+    "45": [
+      {
+        "en": "every aspect of life",
+        "zh": "生活的方方面面",
+        "key": [
+          "aspect"
+        ]
+      },
+      {
+        "en": "We should think about every aspect of the plan.",
+        "zh": "我们应该把计划的方方面面都考虑到。",
+        "key": [
+          "aspect"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "The wheels spin fast on the road.",
+        "zh": "车轮在路上飞快地转动。",
+        "key": [
+          "spin"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "the main suspect",
+        "zh": "主要嫌疑人",
+        "key": [
+          "suspect"
+        ]
+      },
+      {
+        "en": "I suspect he forgot his bag at school.",
+        "zh": "我怀疑他把包忘在学校了。",
+        "key": [
+          "suspect"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "pay by cheque",
+        "zh": "用支票付款",
+        "key": [
+          "cheque"
+        ]
+      },
+      {
+        "en": "She wrote a cheque for fifty dollars.",
+        "zh": "她开了一张五十美元的支票。",
+        "key": [
+          "cheque"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "examine the map",
+        "zh": "仔细查看地图",
+        "key": [
+          "examine"
+        ]
+      },
+      {
+        "en": "The doctor examined my eyes very carefully.",
+        "zh": "医生非常仔细地检查了我的眼睛。",
+        "key": [
+          "examined"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "a computer monitor",
+        "zh": "一台电脑显示器",
+        "key": [
+          "monitor"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "their respective rooms",
+        "zh": "他们各自的房间",
+        "key": [
+          "respective"
+        ]
+      },
+      {
+        "en": "The children went back to their respective seats.",
+        "zh": "孩子们回到了各自的座位上。",
+        "key": [
+          "respective"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "good job prospects",
+        "zh": "良好的就业前景",
+        "key": [
+          "prospects"
+        ]
+      },
+      {
+        "en": "The young doctor has very bright prospects.",
+        "zh": "这位年轻医生前途十分光明。",
+        "key": [
+          "prospects"
+        ]
+      }
+    ],
+    "57": [
+      {
+        "en": "People often speculate about his past.",
+        "zh": "人们经常猜测他的过去。",
+        "key": [
+          "speculate"
         ]
       }
     ],
@@ -135,12 +379,60 @@
         ]
       }
     ],
+    "61": [
+      {
+        "en": "You made a very good point.",
+        "zh": "你说得很有道理。",
+        "key": [
+          "point"
+        ]
+      },
+      {
+        "en": "point at the map",
+        "zh": "指着地图",
+        "key": [
+          "point"
+        ]
+      }
+    ],
     "62": [
       {
         "en": "I had only a vague notion of how the device worked.",
         "zh": "我对这台设备的工作原理只有模糊的概念。",
         "key": [
           "notion"
+        ]
+      }
+    ],
+    "63": [
+      {
+        "en": "a basic concept",
+        "zh": "一个基本概念",
+        "key": [
+          "concept"
+        ]
+      },
+      {
+        "en": "This new concept is easy to learn.",
+        "zh": "这个新概念很容易学。",
+        "key": [
+          "concept"
+        ]
+      }
+    ],
+    "65": [
+      {
+        "en": "expect good news",
+        "zh": "期待好消息",
+        "key": [
+          "expect"
+        ]
+      },
+      {
+        "en": "I expect to see you next week.",
+        "zh": "我期待下周见到你。",
+        "key": [
+          "expect"
         ]
       }
     ],

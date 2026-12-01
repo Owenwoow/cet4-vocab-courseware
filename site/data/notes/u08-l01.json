@@ -17,20 +17,9 @@
    "an": {
     "talk": [
      {
-      "t": "They worry assistants will one day",
-      "s": "你多半会翻成「他们担心助手」，然后卡住：worry 后面怎么直接就是 assistants？口语里 worry 后面的 that 常常省略，补回去是 They worry (that) assistants will…，担心的内容就是后面整句话。one day 配着 will，是「有一天」，指将来的某一天。\n→ 他们担心，有一天助手会"
-     },
-     {
-      "t": "be used to deliver advertising",
-      "s": "看到 used to 你可能马上想到「过去常常」。别急，前面有 be，后面的 to 接的是动词原形 deliver，这是 be used to do，「被用来做某事」。如果后面是 doing，才是「习惯于」。主语 assistants 是被拿来用的东西，所以是被动。\n→ 被用来发送广告"
-     },
-     {
-      "t": "directly to us",
-      "s": "这块照字面翻就行：directly 是「直接」，to us 是「向我们」，deliver 的对象。\n→ 直接向我们"
+      "s": "这句说的是大家对智能语音助手的担忧。先看主干：They worry (that) ...，「他们担心一件事」，英文口语和阅读里经常把 that 省掉。担心什么呢？assistants will one day be used to deliver advertising——这里 be used to do 是「被用来做某事」（不是「习惯于」），deliver 原来指送快递，放到广告上就是「推送、投放」，directly to us 就是「直接推到我们面前」。连起来就是：他们担心智能助手哪天会被用来直接向我们推送广告。"
      }
-    ],
-    "sum": "他们担心，有朝一日智能助手会被用来直接向我们推送广告。",
-    "cmp": "和书上几乎一样，书上用括号补了「智能」，说明 assistants 指智能助手。"
+    ]
    }
   },
   "Changes in brain cells can affect communication between different regions of the brain.": {
@@ -44,16 +33,9 @@
    "an": {
     "talk": [
      {
-      "t": "Changes in",
-      "s": "把 **change in** 当作一个表达整体来理解，它常表示「……的变化」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "cells",
-      "s": "先看本句的关键词 **cell**。词条中 **cell** 的常见词性是 n.，常见义项包括「细胞；牢房；小房间；手机」。本句的中文译文是「脑细胞的变化会影响大脑不同区域之间的交流。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "看着长，其实语序跟中文几乎一模一样，从头顺下来就行。主语是 Changes in brain cells（脑细胞里的变化），谓语是 can affect（会影响）。影响什么呢？communication between different regions of the brain——region 是「区域」，between 是「在……之间」，也就是「大脑不同区域之间的信息传递」。整句意思是：脑细胞一变，大脑各个区域之间的沟通就会受影响。"
      }
-    ],
-    "sum": "脑细胞的变化会影响大脑不同区域之间的交流。",
-    "cmp": "原译「脑细胞的变化会影响大脑不同区域之间的交流。」表达了句子的主要意思。阅读时重点留意 cells 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "It seems simple enough to distinguish between the organism and the surrounding environment.": {
@@ -77,17 +59,9 @@
    "an": {
     "talk": [
      {
-      "t": "It seems simple enough",
-      "s": "你多半会翻成「它似乎足够简单」。问一句：「它」是谁？句子里根本找不到。这个 It 是个占位的，真正要说的事在后面 to distinguish 那一大块，所以 It 先不翻，等看完后面再回头。simple enough 说白了就是「很简单」。\n→ ……似乎很简单"
-     },
-     {
-      "t": "to distinguish between the organism and the surrounding environment",
-      "s": "看到 distinguish between，眼睛往后找 and——找到了：distinguish between A and B，区分 A 和 B。A 是 the organism，B 是 the surrounding environment。surrounding 在这里是「周围的」，别当成「包围」。\n→ 区分生物体和周围的环境"
+      "s": "句首的 It 没有具体指谁，只是先占个位置，真正想说「似乎很简单」的事情在后面的 to distinguish...。distinguish between A and B 是阅读高频搭配，意思是「把 A 和 B 区分开」；surrounding 是「周围的」。所以倒回来看，中文更顺的说法是：把生物和它周围的环境区分开，听起来挺简单的。"
      }
-    ],
-    "order": "英文先说「似乎很简单」，再说「简单的是什么」；中文习惯先说事情、再下判断，所以把 to distinguish 那一块提到前面当主语。",
-    "sum": "区分生物体和它周围的环境，似乎很简单。",
-    "cmp": "和书上基本一样，书上说「生物」，我写「生物体」，意思更准一点，两个都对。"
+    ]
    }
   },
   "This is evidence that our immune system really doesn't function so well when we age.": {
@@ -95,21 +69,9 @@
    "an": {
     "talk": [
      {
-      "t": "This is evidence that",
-      "s": "你多半会翻成「这是证据，那个……」，把 that 当成「那个」。先看 that 后面：our immune system doesn't function，主语谓语都齐了，没缺东西，说明 that 不是在替 evidence 做句子成分，而是在交代证据的内容，就是「证明……的证据」。中文常把名词 evidence 换成动词「表明」。\n→ 这表明"
-     },
-     {
-      "t": "our immune system really doesn't function so well",
-      "s": "function 你可能只认识名词「功能」。这里 doesn't 后面跟它，它是动词，「起作用、运转」。function so well 是「运转得很好」，前面加 not 就是「不能很好地运转」，really 是「确实」。\n→ 我们的免疫系统确实不能很好地发挥作用"
-     },
-     {
-      "t": "when we age",
-      "s": "age 在这里也是动词，「变老」。你可能翻成「当我们变老的时候」，也行，但中文更常说「随着年龄增长」。\n→ 随着年龄的增长"
+      "s": "一提到人上年纪抵抗力下降，就可以用上这句。主干是 This is evidence（这就是证据），后面 that 引导的同位语从句具体说明是什么证据：our immune system（我们的免疫系统）在变老（when we age）时，function 没那么好了。注意 function 在这里不是名词「功能」，而是动词「运转、发挥作用」。"
      }
-    ],
-    "order": "中文习惯先交代「什么时候」，所以把「随着年龄的增长」提到免疫系统前面。",
-    "sum": "这表明，随着年龄增长，我们的免疫系统确实不能很好地运转。",
-    "cmp": "和书上基本一样，书上也把「随着年龄的增长」提前了。「发挥作用」和「运转」都对。"
+    ]
    }
   },
   "Some people are absorbed in the past but not open to new memories, but that's not the case for me.": {
@@ -133,20 +95,9 @@
    "an": {
     "talk": [
      {
-      "t": "Some people are absorbed in the past",
-      "s": "你多半会翻成「有些人被过去吸收了」。念一遍，是不是有点怪？be absorbed in 是一个整体，「全神贯注于、沉浸在」，这里沉浸的是过去，也就是「沉湎于过去」。不用翻出「被」。\n→ 有些人沉湎于过去"
-     },
-     {
-      "t": "but not open to new memories",
-      "s": "open to 你可能翻成「向新回忆敞开」，太文绉绉了。be open to 就是「乐于接受」，前面加了 not，就是「不愿接受」。memories 在这里是「回忆」。\n→ 却不愿接受新的回忆"
-     },
-     {
-      "t": "but that's not the case for me",
-      "s": "你可能把 the case 当成「案件」，放回去试试：那不是我的案件？不通。be the case 是「情况属实、事实如此」，that's not the case 就是「并非如此」，for me 是「对我来说」。\n→ 但我并非如此"
+      "s": "这句话里藏着三个特别地道的表达，连起来就像在聊个人性格：前半句 be absorbed in 字面是「被吸进去」，其实就是「一头扎进……、沉湎于……」；not open to 字面「不对……敞开」，也就是「不愿接受新回忆」。最后 that's not the case for me 在阅读和听力里极其常见，case 不是「案子」，整句意思是「但我可不是这样」。"
      }
-    ],
-    "sum": "有些人沉湎于过去，不愿接受新的回忆，但我不是这样。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "Nowadays forests are increasingly welcome because they suck in carbon pollution from the air.": {
@@ -160,16 +111,9 @@
    "an": {
     "talk": [
      {
-      "t": "Nowadays forests are increasingly welcome",
-      "s": "你多半会翻成「现在森林越来越被欢迎」。念一遍，别扭吧？这里 welcome 是形容词，are welcome 就是「受欢迎」，不是被动。increasingly 是「越来越」。\n→ 如今森林越来越受欢迎"
-     },
-     {
-      "t": "because they suck in carbon pollution from the air",
-      "s": "because 带的是原因状语从句，就是「说明为什么」。suck in 你可能翻成「吸进来」，没错，这里说白了就是「吸收」。你可能会照英文顺序翻成「吸收碳污染从空气」，不通，from the air 要提到动词前面，说成「从空气中」。\n→ 因为它们从空气中吸收碳污染"
+      "s": "讲环保时经常能见到这句：主干是森林如今越来越受欢迎（increasingly welcome），后面用 because 解释原因。核心搭配 suck in 字面是「吸进去」，用来形容森林时就是把空气里的碳污染（carbon pollution）「吸收掉」，画面感很强。"
      }
-    ],
-    "sum": "如今森林越来越受欢迎，因为它们能吸收空气中的碳污染。",
-    "cmp": "意思一样。书上是「从空气中吸收碳污染」，我把「空气中的」放在「碳污染」前面，两种都顺。"
+    ]
    }
   },
   "People who prioritise breakfasts tend to have lower calorie but higher nutritional intake.": {
@@ -183,21 +127,9 @@
    "an": {
     "talk": [
      {
-      "t": "People who prioritise breakfasts",
-      "s": "who 指谁？把 People 和 breakfasts 放回去试：人优先考虑早餐，说得通；早餐优先考虑什么，说不通。所以 who 指 People。prioritise 是动词，「把……放在首位」，说白了就是「优先吃早餐」。\n→ 优先吃早餐的人"
-     },
-     {
-      "t": "tend to have",
-      "s": "你多半会翻成「倾向于有」。念一遍，生硬吧？tend to do 中文说「往往……」就顺了。至于 have，后面接的是 intake，「有摄入」不通，中文不用单独翻它，直接说「摄入」。\n→ 往往……摄入"
-     },
-     {
-      "t": "lower calorie but higher nutritional intake",
-      "s": "lower calorie 后面好像缺了名词，你可能翻成「更低的卡路里」。眼睛往后找 intake：higher nutritional intake 是「更高的营养摄入」，前半截省略了同一个 intake，补回去是 lower calorie (intake)，「热量摄入较低」。calorie 在这里是名词，当修饰语用。\n→ 热量摄入较低，但营养摄入较高"
+      "s": "这是典型的健康类阅读句。先认出在说哪群人：People who prioritise breakfasts——prioritise 是「把……放在优先位置」，也就是「重视吃早饭的人」。后面 tend to 表示「往往会、倾向于」；calorie 是「卡路里、热量」，nutritional 是「营养的」，两个词一起修饰最后的 intake（摄入量）。整句大意很清楚：重视吃早饭的人，往往摄入的热量更低、营养却更高。"
      }
-    ],
-    "order": "英文是 have + 两个并列的 intake，中文把 have 和 tend to 合并成「往往」，再分别说「热量摄入」和「营养摄入」。",
-    "sum": "优先吃早餐的人往往热量摄入较低，营养摄入却较高。",
-    "cmp": "书上是「摄入的热量较低，但营养较高」，后半句省了「摄入」，意思能懂；我补成「营养摄入较高」，和前半句对得更整齐。"
+    ]
    }
   },
   "It adds a layer of straw to the inside of the cup.": {
@@ -211,16 +143,9 @@
    "an": {
     "talk": [
      {
-      "t": "a layer of",
-      "s": "把 **a layer of** 当作一个表达整体来理解，它常表示「一层」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "straw",
-      "s": "先看本句的关键词 **straw**。词条中 **straw** 的常见词性是 n.，常见义项包括「稻草；吸管」。本句的中文译文是「它在杯子里面加一层稻草。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "想象做一个保温或环保纸杯的工艺：add A to B 是「把 A 加到 B 上」，这里的 A 是 a layer of straw（一层稻草），layer 表示「层」，B 则是 the inside of the cup（杯子内壁）。整句就是在说往杯子里面加了一层稻草。"
      }
-    ],
-    "sum": "它在杯子里面加一层稻草。",
-    "cmp": "原译「它在杯子里面加一层稻草。」表达了句子的主要意思。阅读时重点留意 straw 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "But you can't force the child to think carefully, enjoy books, digest complex information.": {
@@ -239,16 +164,9 @@
    "an": {
     "talk": [
      {
-      "t": "But you can't force the child to think carefully",
-      "s": "你多半会翻成「你不能强迫孩子去仔细想」。意思没错，但要认出结构：force 后面先跟人（the child），再跟 to think。to think 是 to do 短语，就是「要做的那件事」。force sb. to do 记成一个整体：强迫某人做某事。\n→ 但你不能强迫孩子仔细思考"
-     },
-     {
-      "t": "enjoy books, digest complex information",
-      "s": "这两个动作前面没有 to，你可能会愣住。其实它们和 think 是并列的，都挂在 force the child to 后面，把 to 补回去就懂了：to enjoy books，to digest……。enjoy books 字面是「享受书」，补个动作说「享受读书」。digest 本义是「消化食物」，这里消化的是信息，说「消化、吸收」。\n→ 享受读书，消化复杂的信息"
+      "s": "家长逼孩子学习往往适得其反，这句正是在说这件事。核心框架是 force sb. to do sth.（强迫某人做某事），后面并列了三个动作：仔细思考、享受读书、以及 digest complex information。digest 除了指胃里「消化食物」，在阅读里常引申为「消化、领悟」复杂信息（complex information）。"
      }
-    ],
-    "sum": "但你不能强迫孩子认真思考、享受读书、消化复杂的信息。",
-    "cmp": "和书上基本一样，书上用「仔细思考」，我写「认真思考」，都行。"
+    ]
    }
   },
   "He is being treated at a clinic.": {
@@ -256,17 +174,9 @@
    "an": {
     "talk": [
      {
-      "t": "He is being treated",
-      "s": "你多半会翻成「他正在被治疗」。念一遍，中文不这么说。is being treated 是被动的进行时，就是「他正被别人怎么样」——被医生治疗。中文少用「被」，说「接受治疗」就顺了。\n→ 他正在接受治疗"
-     },
-     {
-      "t": "at a clinic",
-      "s": "这块照字面翻就行：clinic 是诊所，at 是「在」。\n→ 在一家诊所"
+      "s": "句中的 is being treated 是现在进行时的被动语态，表示「正在接受治疗」，比单纯的 is treated 更强调眼下正在进行；at a clinic 则是「在一家诊所里」。"
      }
-    ],
-    "order": "「在诊所」放到「接受治疗」前面，中文习惯先说地点。",
-    "sum": "他正在一家诊所接受治疗。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "He was wrongly diagnosed.": {
@@ -274,12 +184,9 @@
    "an": {
     "talk": [
      {
-      "t": "He was wrongly diagnosed",
-      "s": "你多半会翻成「他被错误地诊断了」。念一遍，意思懂，但很生硬。was diagnosed 是被动，就是「他被别人怎么样了」——被医生诊断。wrongly 是「错误地」，把「错误地诊断」合成一个词，中文直接说「误诊」。\n→ 他被误诊了"
+      "s": "别看只有四个词，信息量很直接：was diagnosed 是被动语态「被诊断」，中间插入副词 wrongly（错误地），合起来就是日常就医最怕遇到的「他被误诊了」。"
      }
-    ],
-    "sum": "他被误诊了。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "Health insurance and clinical guidelines promote treatment with drugs and surgery.": {
@@ -293,16 +200,9 @@
    "an": {
     "talk": [
      {
-      "t": "treatment with",
-      "s": "把 **treatment with** 当作一个表达整体来理解，它常表示「用……治疗」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "surgery",
-      "s": "先看本句的关键词 **surgery**。词条中 **surgery** 的常见词性是 n.，常见义项包括「外科手术；诊室；门诊处」。本句的中文译文是「健康保险和临床指导方针提倡用药物和手术治疗。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "句子骨架其实就一句「某某提倡某种治疗」，只是生词堆得多：health insurance 是「医保、健康保险」，clinical guidelines 是「临床指南」，promote 是「提倡、推广」，treatment with drugs and surgery 就是「用药物和手术来治疗」。把这几个词认全，整句就顺了：医保和临床指南都提倡用药物和手术治疗。"
      }
-    ],
-    "sum": "健康保险和临床指导方针提倡用药物和手术治疗。",
-    "cmp": "原译「健康保险和临床指导方针提倡用药物和手术治疗。」表达了句子的主要意思。阅读时重点留意 surgery 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "What mattered most was the residents' physical health and mental status.": {
@@ -310,16 +210,9 @@
    "an": {
     "talk": [
      {
-      "t": "What mattered most",
-      "s": "你多半会翻成「什么最重要」，把 what 当成了疑问词。放回整句看：What …… was ……，what 带的是主语从句，就是「……的那件事」。matter 当动词是「要紧、重要」，所以 What mattered most 就是「最重要的（事）」。\n→ 最重要的"
-     },
-     {
-      "t": "was the residents' physical health and mental status",
-      "s": "这块照字面翻就行：residents' 是「居民的」，physical health 是身体健康，mental status 是心理状态。\n→ 是居民的身体健康和心理状态"
+      "s": "看到句首的 What mattered most，别当成问句——这里 what 相当于「……的那件事」，matter 是动词「要紧、重要」，合起来就是「最重要的事情」。后面的 residents' 是「居民的」，physical health（身体健康）和 mental status（心理状态）正好是一对反义搭配，四级阅读常成对考。"
      }
-    ],
-    "sum": "最重要的是居民的身体健康和心理状态。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "They can save patients trouble visiting physicians.": {
@@ -333,16 +226,9 @@
    "an": {
     "talk": [
      {
-      "t": "They can save patients trouble",
-      "s": "你多半会翻成「他们可以节省患者麻烦」。念一遍，是不是怪？save sb. trouble 是固定搭配，save 后面连跟两样东西：先是人，再是麻烦，意思是「帮某人省去麻烦」。\n→ 他们可以帮患者省去麻烦"
-     },
-     {
-      "t": "visiting physicians",
-      "s": "visiting physicians 是 -ing 短语，紧跟在 trouble 后面，说明是什么事的麻烦，就是「去看医生」这件事。physician 是医生，你可能只认识 doctor，记住它特指看病的医生。\n→ 去看医生的"
+      "s": "这句的关键在 save，它这里既不是「救命」也不是「存钱」，而是 save sb. trouble——「帮某人省去麻烦」。省去什么麻烦呢？紧跟在后面的 visiting physicians（去看医生）。所以整句说的是：他们能帮病人省去跑去看医生的麻烦。"
      }
-    ],
-    "sum": "他们能帮患者省去去看医生的麻烦。",
-    "cmp": "意思和书上一样，书上说「为患者省去看医生的麻烦」，更简洁。"
+    ]
    }
   },
   "I have to go to the dentist tomorrow.": {
@@ -361,16 +247,9 @@
    "an": {
     "talk": [
      {
-      "t": "have to",
-      "s": "**have to do** 表示「必须、不得不」。这里后面接 go，说明说话者明天必须去某个地方。"
-     },
-     {
-      "t": "go to the dentist",
-      "s": "**go to the dentist** 是固定表达，意思是「去看牙医」。dentist 是名词，指牙医；这里不是单纯强调去某个地点，而是说去接受牙科诊疗。\n\n**句子结构：**I 是主语，have to go 是谓语部分，tomorrow 交代时间。中文通常把时间放在句首，所以译成「我明天得去看牙医」。"
+      "s": "平时说「明天得去看牙医」，英文习惯用 go to the dentist，前面不用加 see，定冠词 the 也常带着，既指牙医本人，也指牙医诊所。"
      }
-    ],
-    "sum": "我明天得去看牙医。",
-    "cmp": "原译「我明天得去看牙医。」表达了句子的主要意思。阅读时重点留意 dentist 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The two pictures are similar, although not identical.": {
@@ -378,16 +257,9 @@
    "an": {
     "talk": [
      {
-      "t": "The two pictures are similar",
-      "s": "你多半会翻成「这两幅图片是相似的」。中文少说「是……的」，直接说「很相似」就行。\n→ 这两幅画很相似"
-     },
-     {
-      "t": "although not identical",
-      "s": "although 带的是让步状语从句，就是「虽然……」，这里省略了 they are，补回去是 although (they are) not identical。你多半会翻成「虽然不是相同的」，意思差不多，但 identical 是「一模一样的」，not identical 就是「不完全一样」。\n→ 但不完全相同"
+      "s": "对比两张图片找不同时正好能用到这句。前半句说它们很像（similar），后面用 although 引出转折，把相同部分省略掉了，完整意思是 although they are not identical——「虽然并不一模一样」。"
      }
-    ],
-    "sum": "这两幅画很相似，但并不完全一样。",
-    "cmp": "和书上基本一样，书上用「但不完全相同」，我写成「但并不完全一样」，更口语。"
+    ]
    }
   },
   "It clearly aims to form children's identity through play.": {
@@ -401,17 +273,9 @@
    "an": {
     "talk": [
      {
-      "t": "It clearly aims to form",
-      "s": "你多半会翻成「它清楚地目标形成」，不通。aim to do 是「目的是做某事」，to form 是 to do 短语，说它想做的事。clearly 放在句首翻成「很明显」更顺。\n→ 很明显，它的目的是形成"
-     },
-     {
-      "t": "children's identity through play",
-      "s": "through 你可能想翻成「穿过」。这里不是，through play 是「通过游戏」，是做事的方法，要提到动词前。identity 书上译成「身份」，它在这里指孩子对「我是谁」的认识，说「自我认同」会更准。\n→ 孩子的身份，通过游戏"
+      "s": "聊到儿童玩具或早教产品的设计意图时常有这类表达。aim to do sth. 是「旨在做某事」，form 在这里不是名词「表格、形式」，而是动词「塑造、形成」；整句是说它明显想通过玩耍来塑造孩子的自我认同（identity）。"
      }
-    ],
-    "order": "「通过游戏」是方法，中文先说方法再说做什么，所以提到「形成」前面。",
-    "sum": "很明显，它的目的是通过游戏培养孩子的自我认同。",
-    "cmp": "意思对，书上用「身份」，我写「自我认同」更贴近 identity 在这里的意思；「形成」我换成了「培养」，更顺口。"
+    ]
    }
   },
   "Postal services work hard to identify items that require priority treatment.": {
@@ -430,17 +294,9 @@
    "an": {
     "talk": [
      {
-      "t": "Postal services work hard to identify items",
-      "s": "你多半会翻成「邮政服务努力地工作来识别物品」。这个 to 不是「来」，work hard to do 是「努力去做某事」，to identify 是 to do 短语，说努力的目标。\n→ 邮政服务部门努力识别物品"
-     },
-     {
-      "t": "that require priority treatment",
-      "s": "that 指谁？候选有 items 和 Postal services，放回去试：Postal services require priority treatment，邮政服务需要优先处理，说不通；items require priority treatment，物品需要优先处理，对。所以 that 带的是定语从句，就是给 items 补一段说明。priority treatment 是「优先处理」。\n→ 需要优先处理的"
+      "s": "想象快递分拣中心挑急件的场景：主干是 Postal services work hard to identify items（邮政部门努力识别物品）。后面的 that 引导定语从句修饰 items，说明是「需要优先处理（priority treatment）的」包裹。"
      }
-    ],
-    "order": "定语从句要提到名词前面，中文说「需要优先处理的物品」。",
-    "sum": "邮政部门努力识别出需要优先处理的物品。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "It will have considerable side effects if taken in large doses.": {
@@ -459,17 +315,9 @@
    "an": {
     "talk": [
      {
-      "t": "It will have considerable side effects",
-      "s": "considerable 你可能翻成「值得考虑的」，这里不是，它是「相当大的」。side effects 是「副作用」。\n→ 会有相当大的副作用"
-     },
-     {
-      "t": "if taken in large doses",
-      "s": "你多半会翻成「如果被拿在大剂量里」。if 后面只有 taken，没有主语，其实省略了 it is，补回去是 if (it is) taken，这是被动，就是「它被别人怎么样」——被服用。take 对药来说是「服用」，in large doses 是「大剂量地」，说白了就是「大量」。\n→ 如果大量服用"
+      "s": "像药品说明书里的提醒。前半句要注意 considerable——它和「考虑」没关系，意思是「相当大的、可观的」；side effects 就是常听说的「副作用」。后半句 if taken in large doses 省掉了主语和 is（完整是 if it is taken），in large doses 就是「大剂量地」。翻成中文习惯把条件放前面：如果大剂量服用，就会有相当大的副作用。"
      }
-    ],
-    "order": "英文把 if 放后面，中文的「如果」几乎总是放前面。",
-    "sum": "如果大量服用，会有相当大的副作用。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "Flu symptoms including fever and chills, sore throat and body aches come on suddenly.": {
@@ -483,16 +331,9 @@
    "an": {
     "talk": [
      {
-      "t": "Flu symptoms including fever and chills, sore throat and body aches",
-      "s": "一长串名词，别被带跑。including 是 -ing 短语，用来举例，就是「其中包括」。你多半会翻成「包括发烧和寒战……的流感症状」，太长。先把主语看成 Flu symptoms，眼睛往后找谓语 come on。sore 是「疼痛的」，sore throat 就是喉咙痛。\n→ 流感症状，比如发烧、寒战、喉咙痛和身体疼痛"
-     },
-     {
-      "t": "come on suddenly",
-      "s": "come on 你多半只认识「快点」，放回去念：流感症状「快点」？不通。这里指病症「开始出现」，suddenly 是「突然」。\n→ 会突然出现"
+      "s": "别被中间那一长串病症吓住，整句的主干特别短：Flu symptoms come on suddenly（流感症状会突然袭来），其中 come on 形容病症时不是「加油」，而是「发作、出现」。中间 including ... 那一大段只是顺手举了几个例子：发烧（fever）、发冷打寒战（chills）、喉咙痛（sore throat）和浑身酸痛（body aches）。"
      }
-    ],
-    "sum": "流感症状，比如发烧、寒战、喉咙痛和身体疼痛，会突然出现。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "It involves buying lots of tablets and software.": {
@@ -511,16 +352,9 @@
    "an": {
     "talk": [
      {
-      "t": "It involves buying",
-      "s": "你多半会翻成「它涉及买」。involve 后面接动词要用 -ing，buying 是 -ing 短语，就是「买东西」这件事。involve 在这里说白了是「需要、要做」。\n→ 它需要购买"
-     },
-     {
-      "t": "lots of tablets and software",
-      "s": "tablets 你多半会翻成「药片」，放回去念：买大量药片和软件？药片和软件不搭。这里和 software 并列，是「平板电脑」。lots of 就是「大量的」。\n→ 大量的平板电脑和软件"
+      "s": "学校或公司搞数字化教学时经常面对这类开销。involve 后面习惯接动名词（doing），表示「涉及、需要做某事」。tablet 既可以指吃下去的「药片」，但既然和后面的 software（软件）并列，这里指的显然就是「平板电脑」。"
      }
-    ],
-    "sum": "它需要购买大量平板电脑和软件。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "I took a pill to help settle my nerves.": {
@@ -539,16 +373,9 @@
    "an": {
     "talk": [
      {
-      "t": "I took a pill",
-      "s": "你多半会翻成「我拿了一片药」。念一遍，不对劲。take a pill 是固定搭配，药要说「吃」。\n→ 我吃了一片药"
-     },
-     {
-      "t": "to help settle my nerves",
-      "s": "to help settle 是 to do 短语，在这里表目的，就是「为了……」。settle 你可能翻成「解决」，翻成「解决我的神经」就怪了。settle one's nerves 是让紧张的神经平静下来。help 可以弱化，不必硬译。\n→ 帮助自己平静下来"
+      "s": "上台或考试前紧张到心慌，吃颗镇静药就可以这么说。take a pill 是「吃一片药」；后面的不定式表示目的，settle 在这里不是「定居」，而是「使平静、安抚」，settle my nerves 就是「让紧张的神经定下来」。"
      }
-    ],
-    "sum": "我吃了一片药，让紧张的神经平静下来。",
-    "cmp": "意思一样。书上是「帮助放松一下神经」，把 help 译成了「帮助」；我省掉它，更简洁。"
+    ]
    }
   },
   "He was taken to hospital in an ambulance.": {
@@ -562,17 +389,9 @@
    "an": {
     "talk": [
      {
-      "t": "He was taken to hospital",
-      "s": "你多半会翻成「他被带到医院」。was taken 是被动，就是「他被别人怎么样了」，被送。taken to 是「被送往」。中文可以保留「被」，也可以说「有人把他送到」。\n→ 他被送往医院"
-     },
-     {
-      "t": "in an ambulance",
-      "s": "这块照字面翻就行：ambulance 是救护车，in 在这里表方式，就是「用、乘」。\n→ 用救护车"
+      "s": "突发状况送医抢救时的标准表达：was taken to hospital 是被动语态「被送往医院」，注意英式英语里去医院就医常不加 the。后面坐哪种车送过去用介词 in，所以「坐救护车」就是 in an ambulance。"
      }
-    ],
-    "order": "中文习惯先说怎么送，再说送到哪，所以「救护车」提到「送往医院」前面。",
-    "sum": "他被救护车送往医院。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "The access codes may be another financial headache for students.": {
@@ -586,12 +405,9 @@
    "an": {
     "talk": [
      {
-      "t": "headache for students",
-      "s": "**headache** 本义是「头痛」，也常用来比喻「令人头疼的事情」。**a headache for somebody** 就是「让某人头疼的事」。这里 financial 修饰 headache，说明这种麻烦与经济负担有关。\n\n**句子结构：**主语是 The access codes，谓语是 may be，another financial headache for students 是表语，说明访问码可能成为学生面临的另一项经济难题。"
+      "s": "大学生买教材还得额外花钱买网课激活码（access codes），真够让人脑壳疼的。这句里的 headache 不是生理上的「头疼」，而是引申为「令人头疼的事」，前面加上 financial，就是「另一件让人发愁的开销难题」。"
      }
-    ],
-    "sum": "访问码可能是令学生们头疼的另一个经济问题。",
-    "cmp": "原译「访问码可能是令学生们头疼的另一个经济问题。」表达了句子的主要意思。阅读时重点留意 headache 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "There are many people who recover from cancer, stroke, or heart disease.": {
@@ -610,16 +426,9 @@
    "an": {
     "talk": [
      {
-      "t": "There are many people",
-      "s": "你多半会翻成「那里有许多人」。放回去念，不对：There are 开头是「有……」的句型，there 不是「那里」。\n→ 有许多人"
-     },
-     {
-      "t": "who recover from cancer, stroke, or heart disease",
-      "s": "who 带的是定语从句，就是给前面的名词补一段说明。放回去试：many people recover from cancer，许多人从癌症中康复，对。recover from 是「从……中康复」，stroke 是中风，heart disease 是心脏病。\n→ 从癌症、中风或心脏病中康复的"
+      "s": "医学进步让不少重病不再等于绝症。主干是 There are many people（有很多人），后面 who 引导的定语从句说明是哪些人：recover from 表示「从……中康复」，后面并列了三种常见重病——癌症（cancer）、中风（stroke）和心脏病（heart disease）。"
      }
-    ],
-    "sum": "有许多人从癌症、中风或心脏病中康复了。",
-    "cmp": "和书上意思一样，书上把 There are 的「有」省掉，直接说「许多人……」，更简洁。"
+    ]
    }
   },
   "Diabetes patients are advised to eat more plant-based food.": {
@@ -633,16 +442,9 @@
    "an": {
     "talk": [
      {
-      "t": "Diabetes patients are advised",
-      "s": "你多半会翻成「糖尿病患者被建议」。念一遍，别扭吧？are advised 是被动，就是「患者被别人怎么样了」——被劝告。中文少用「被」，把动手的人藏起来，直接说「建议……」。\n→ 建议糖尿病患者"
-     },
-     {
-      "t": "to eat more plant-based food",
-      "s": "眼睛往 advised 后面找 to：to eat 是 to do 短语，说建议做的事。plant-based 你可能翻成「以植物为基础的」，太绕，说「植物性的」。more 是「更多」，放在动词前说「多吃」。\n→ 多吃植物性食物"
+      "s": "日常看健康饮食建议时很常见这种句式。主干用被动语态 are advised to do 表示「被建议做某事」，比直接说医生要求委婉得多。Diabetes patients 是「糖尿病患者」，后面的 plant-based food 则是「以植物为基础的食物」，也就是蔬菜谷物这类植物性食物。"
      }
-    ],
-    "sum": "建议糖尿病患者多吃植物性食物。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "The food industry plays a major role in fighting obesity.": {
@@ -656,17 +458,9 @@
    "an": {
     "talk": [
      {
-      "t": "The food industry plays a major role",
-      "s": "你多半会翻成「食品业扮演一个主要的角色」，也可以，但中文更常说「发挥重要作用」。play a role in 是固定搭配，眼睛往后找 in。\n→ 食品业发挥着重要作用"
-     },
-     {
-      "t": "in fighting obesity",
-      "s": "in 后面是 fighting，这是 -ing 短语，介词后面的动词就用 -ing，就是「抗击肥胖」这件事。你多半会翻成「在抗击肥胖中」，in 在这里说成「在……方面」更顺。\n→ 在抗击肥胖方面"
+      "s": "讨论公共健康问题时，责任往往不止在个人。这里用到高频搭配 play a major role in（在……中发挥重要作用），后面接动名词短语 fighting obesity——「对抗肥胖」，food industry 则指「食品行业」。"
      }
-    ],
-    "order": "「在抗击肥胖方面」放前面，中文先说范围，再说作用。",
-    "sum": "食品业在抗击肥胖方面发挥着重要作用。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "How do you manage to stay so slim?": {
@@ -680,16 +474,9 @@
    "an": {
     "talk": [
      {
-      "t": "How do you manage to stay",
-      "s": "你多半会翻成「你怎么管理去保持」。manage 在这里不是「管理」，manage to do 是「设法做到」，to stay 是 to do 短语，说做到的事。How 问的是方法。\n→ 你是怎么设法保持"
-     },
-     {
-      "t": "so slim",
-      "s": "这块照字面翻就行：so 是「这么」，slim 是「苗条的」。\n→ 这么苗条的"
+      "s": "夸别人身材保持得好、顺便讨教秘诀，口语里正可以这么问。manage to do sth. 不是「管理」，而是「设法做到、成功做到某事」；stay slim 则是「保持苗条」，stay 在这儿当系动词「保持（某种状态）」用。"
      }
-    ],
-    "sum": "你是怎么做到身材这么苗条的？",
-    "cmp": "意思和书上一样。书上用「把身材保持得这么苗条」，我换成「做到」，更口语。"
+    ]
    }
   },
   "I lean toward the latter view.": {
@@ -703,12 +490,9 @@
    "an": {
     "talk": [
      {
-      "t": "lean toward the latter view",
-      "s": "**lean** 本义是「倾斜、倚靠」，也可以表示态度或选择上的「倾向于」。**lean toward** 是固定搭配，表示「倾向于」。the latter view 指前面提到的两种观点中的后一种。\n\n**句子结构：**I 是主语，lean toward 是谓语，the latter view 是 toward 的宾语。整句就是「我倾向于后一种观点」。"
+      "s": "两个观点摆在面前二选一，你想站后者就可以这么表态。lean 本意是身体往一边「倾斜」，搭配 toward 就引申为「倾向于（某种看法）」；the latter view 里的 latter 指两者中的「后者」。"
      }
-    ],
-    "sum": "我倾向于后一种观点。",
-    "cmp": "原译「我倾向于后一种观点。」表达了句子的主要意思。阅读时重点留意 lean 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "These claims are based on slender evidence.": {
@@ -722,16 +506,9 @@
    "an": {
     "talk": [
      {
-      "t": "These claims are based on",
-      "s": "你多半会翻成「这些说法被基于」。念一遍，不通。be based on 是固定搭配，虽然形式上是被动（be + 过去分词），中文直接说「基于、建立在……之上」。\n→ 这些说法基于"
-     },
-     {
-      "t": "slender evidence",
-      "s": "slender 你多半只认识「苗条」，翻成「苗条的证据」就怪了。放在证据上，是「单薄、不足」的意思，换成「微弱的」。\n→ 微弱的证据"
+      "s": "想象有人放了一堆狠话，但拿不出什么像样的实锤，英文就可以这么说。claim 是「说法、声称」，evidence 是「证据」，中间的 be based on 连起来就是「建立在……上、以……为依据」，虽然长得像被动语态，直接当固定搭配记就行。平时背 slender 先想到「身材苗条」，形容证据时，细得像一根丝一样，自然就成了「单薄、微弱」——合起来就是「这些说法依据太单薄了」。"
      }
-    ],
-    "sum": "这些说法的依据很薄弱。",
-    "cmp": "意思一样。书上是「基于微弱的证据」，更贴近原文，我换成了一个更短的说法。"
+    ]
    }
   },
   "A bundle containing thousands of pounds got stolen.": {
@@ -745,16 +522,9 @@
    "an": {
     "talk": [
      {
-      "t": "A bundle containing thousands of pounds",
-      "s": "你多半会翻成「一捆包含数千英镑」，不通顺。containing 是 -ing 短语，紧跟在名词后面，给 bundle 补说明，就是「里面装着……的」。pounds 在这里是货币「英镑」，不是重量单位。bundle 是「一捆」。\n→ 一捆装着数千英镑的东西"
-     },
-     {
-      "t": "got stolen",
-      "s": "got 你可能想翻成「得到」，翻成「得到被偷」就怪了。get + 过去分词也是被动，got stolen 就是 was stolen，被偷了。\n→ 被偷了"
+      "s": "一句话说清结构：A bundle got stolen 是主干，「一捆东西被偷了」（get + 过去分词是英语里很口语化的被动，比 was stolen 更带「倒霉、突发」的语气）。中间的 containing thousands of pounds 用来补充说明这是怎样一捆东西——里面装着几千英镑。"
      }
-    ],
-    "sum": "一捆装着数千英镑的钱被偷了。",
-    "cmp": "意思一样，书上补了「现金」，让你知道这一捆是什么；我写成「钱」。"
+    ]
    }
   },
   "They were badly damaged but restored.": {
@@ -762,16 +532,9 @@
    "an": {
     "talk": [
      {
-      "t": "They were badly damaged",
-      "s": "你多半会翻成「它们被严重地损坏了」。意思对，但是 were damaged 是被动，就是「它们被别人怎么样了」。中文说「严重受损」就行，不必加「被」。\n→ 它们严重受损"
-     },
-     {
-      "t": "but restored",
-      "s": "你多半会翻成「但是恢复了」。念一遍，谁恢复的？它们自己恢复吗？restore 是「使恢复、修复」，需要别人动手，所以 but 后面省略了 were，补回去是 but (were) restored，也是被动。\n→ 但已得到修复"
+      "s": "聊起老建筑或古画翻新时很常用这句。主语 they 后面用了被动语态 were damaged（遭到损坏），副词 badly 强调损坏程度「严重」，后面的 but restored 承接前面省略了 were，合起来就是「受损严重但后来修复好了」。"
      }
-    ],
-    "sum": "它们严重受损，但已经修复了。",
-    "cmp": "和书上基本一样，书上用「得到修复」，我写「修复了」。"
+    ]
    }
   },
   "He's still recovering from his operation.": {
@@ -785,12 +548,9 @@
    "an": {
     "talk": [
      {
-      "t": "recovering from his operation",
-      "s": "**recover** 是动词，表示「恢复、康复」。**recover from something** 表示「从某事中恢复」。这里用现在进行时 He's recovering，强调恢复过程仍在持续；still 则进一步说明这个过程还没有结束。\n\n**句子结构：**He's = He is，构成现在进行时；recovering from his operation 是谓语部分，his operation 指他接受的手术。中文可调整语序，译为「手术后，他仍在恢复之中」。"
+      "s": "探病后向朋友汇报病人近况，用这句再合适不过。recover from 是核心搭配，表示「从疾病或创伤中恢复过来」，后面接的 operation 在医学语境里就是「手术」，用现在进行时态强调人还在康复过程里。"
      }
-    ],
-    "sum": "手术后，他仍在恢复之中。",
-    "cmp": "原译「手术后，他仍在恢复之中。」表达了句子的主要意思。阅读时重点留意 recovering 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The incident has received wide coverage in the press.": {
@@ -804,17 +564,9 @@
    "an": {
     "talk": [
      {
-      "t": "The incident has received wide coverage",
-      "s": "你多半会翻成「这个事件已经收到了广泛的覆盖」。念一遍，不对。coverage 在新闻里不是「覆盖」，是「报道」。receive coverage 字面是「得到报道」，中文就说「被报道」。\n→ 这个事件得到了广泛报道"
-     },
-     {
-      "t": "in the press",
-      "s": "这块照字面翻就行：the press 是新闻界、媒体，in 是「在……中」。\n→ 在新闻界"
+      "s": "一件事闹大、各家媒体争相报道时就会这么说。incident 指「事件」，the press 泛指「新闻界、媒体」。coverage 虽然是从 cover（覆盖）变来的，但在媒体语境里专指「新闻报道」，wide coverage 就是「广泛的报道」。"
      }
-    ],
-    "order": "「在新闻界」放在动作前面，中文习惯先说范围。",
-    "sum": "这个事件已在新闻界得到广泛报道。",
-    "cmp": "意思一样。书上用「被新闻界广泛报道」，是被动；我用「得到」，更顺。"
+    ]
    }
   },
   "That hasn't stopped thousands of winter depressives from trying to heal themselves.": {
@@ -838,20 +590,9 @@
    "an": {
     "talk": [
      {
-      "t": "That hasn't stopped",
-      "s": "你多半会翻成「那没有停止」。停止什么？后面没交代。stop 后面如果跟人，常是 stop sb. from doing，「阻止某人做某事」。眼睛往后找 from——找到了，from trying。所以 stop 的是「人」，不是「事情」。\n→ 那并没有阻止"
-     },
-     {
-      "t": "thousands of winter depressives",
-      "s": "thousands of 不是具体的数字，是「成千上万的」。depressives 你可能不认识，这里是名词，指「抑郁症患者」，winter 是「冬季的」，合起来是冬季抑郁症患者。\n→ 成千上万的冬季抑郁症患者"
-     },
-     {
-      "t": "from trying to heal themselves",
-      "s": "你可能翻成「从试图治愈他们自己」。from 前面已经和 stop 配成「阻止……做」，所以不翻「从」。trying to 是「试图」，themselves 就是那些患者自己，中文说「自己」就够了。\n→ 试图治愈自己"
+      "s": "读到冬天容易情绪低落的话题时会遇到这句。核心句型是 stop sb. from doing sth.（阻止某人做某事），其中 winter depressives 指「冬季抑郁症患者」。后面的 heal 强调伤口或心理上的「治愈、复原」，heal themselves 就是「自我疗愈」。"
      }
-    ],
-    "sum": "这并没有阻止成千上万的冬季抑郁症患者尝试自己治好自己。",
-    "cmp": "和书上基本一样，只是书上说「试图治愈自己」，我换成了「尝试自己治好自己」，两个都对。"
+    ]
    }
   },
   "But many tech home remedies can be explained by a little science.": {
@@ -870,16 +611,9 @@
    "an": {
     "talk": [
      {
-      "t": "But many tech home remedies",
-      "s": "remedy 你多半会翻成「补救办法」，这里放在 home remedies 里，指的是「疗法、偏方」。tech 是「科技的」，所以是「许多科技方面的家庭疗法」。\n→ 许多科技家庭疗法"
-     },
-     {
-      "t": "can be explained by a little science",
-      "s": "你多半会翻成「可以被一点科学解释」。can be explained 是被动，就是「疗法被别人怎么样」——被解释。中文少用「被」，把 science 请出来：用什么解释？一点科学。a little 是「一点」，by 在这里是「用」。\n→ 可以用一点科学来解释"
+      "s": "看到 home remedies 别往「补救办法」上硬套，生活里它就是「家庭小偏方、土办法」；前面加个 tech，指的是网上常传的那些「数码小偏方」（比如手机进水放米缸）。后半句 can be explained by 是被动语态，不用硬翻成「被……解释」，顺着中文说「其实用一点科学知识就能解释得通」。"
      }
-    ],
-    "sum": "不过，许多科技类的家庭疗法，用一点科学知识就能解释。",
-    "cmp": "意思和书上一样。书上直接说「用一点科学来解释」，我把「科学」补成「科学知识」。"
+    ]
    }
   },
   "They also had talk therapy with a nurse before and after quit day.": {
@@ -893,16 +627,9 @@
    "an": {
     "talk": [
      {
-      "t": "therapy",
-      "s": "先看本句的关键词 **therapy**。词条中 **therapy** 的常见词性是 n.，常见义项包括「治疗；心理治疗」。本句的中文译文是「他们还在戒烟日前后与护士进行了谈话治疗。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "before and after",
-      "s": "把 **before and after** 当作一个表达整体来理解，它常表示「在……之前和之后」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**从句连接词交代了时间、原因、条件或让步关系，先找出主句，再看从句补充了什么信息。"
+      "s": "这句讲的是戒烟辅导流程：talk therapy 字面就是「谈话治疗」，也就是心理或行为疏导。with a nurse 说明沟通对象是护士，时间状语 before and after quit day 指「戒烟日的前后」，这里的 quit 表示「戒掉、停止」。"
      }
-    ],
-    "sum": "他们还在戒烟日前后与护士进行了谈话治疗。",
-    "cmp": "原译「他们还在戒烟日前后与护士进行了谈话治疗。」表达了句子的主要意思。阅读时重点留意 therapy 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The elephant was given medical treatment for many days.": {
@@ -916,17 +643,9 @@
    "an": {
     "talk": [
      {
-      "t": "The elephant was given medical treatment",
-      "s": "你多半会翻成「大象被给了医学治疗」。念一遍，是不是怪？was given 是被动，就是「大象被别人怎么样了」——被给予治疗，其实就是「接受了治疗」。medical treatment 是「医学治疗」。\n→ 这头大象接受了医学治疗"
-     },
-     {
-      "t": "for many days",
-      "s": "这块照字面翻就行：for 加一段时间，就是「持续……」。\n→ 持续多天"
+      "s": "受伤的大象在救助站接受了多天救治，就能这么描述。句型上用了被动语态 was given（被给予），中文直接顺成「接受了」更自然；medical treatment 指「医学治疗」，for many days 交代了持续时间。"
      }
-    ],
-    "order": "「多天」放到「治疗」前面，说成「多天的治疗」，更顺。",
-    "sum": "这头大象接受了多天的医学治疗。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "Look at your talk and pick out a few words or sentences which you can inject with humour.": {
@@ -960,21 +679,9 @@
    "an": {
     "talk": [
      {
-      "t": "Look at your talk and pick out",
-      "s": "句子一上来就是动词，没有主语，这是祈使句，就是「请你……」。talk 你可能翻成「谈话」，这里是名词「演讲」。pick out 是「挑选出」。\n→ 请看一看你的演讲，挑出"
-     },
-     {
-      "t": "a few words or sentences",
-      "s": "这块照字面翻就行：a few 是「几个」。\n→ 几个词或句子"
-     },
-     {
-      "t": "which you can inject with humour",
-      "s": "which 指谁？放回去试：words 可以注入幽默，通；sentences 也通。所以指前面的 words or sentences。which 带的是定语从句，就是给它们补一段说明。inject A with B 是「给 A 注入 B」，眼睛往后找 with。inject 本义是「注射」，这里就是「加进去」。\n→ 你可以给它们加入幽默的"
+      "s": "这是在教人做演讲润色：先看演讲稿（look at your talk），再用 pick out「挑出」几句词句。后面 which 引导定语从句修饰这些词句，用到搭配 inject ... with ...，把原本「注射药水」的动作借用过来，表示往话里「注入」幽默感。"
      }
-    ],
-    "order": "定语从句要提到名词前面，中文说「可以加点幽默的词或句子」。",
-    "sum": "请看一看你的演讲，挑出几个可以加点幽默的词或句子。",
-    "cmp": "意思一样。书上多了「仔细」和「巧妙」，原句里没有对应的词，我没加，更贴近原文。"
+    ]
    }
   },
   "Most college professors agree the kind of exam they choose largely depends on the subject.": {
@@ -988,20 +695,9 @@
    "an": {
     "talk": [
      {
-      "t": "Most college professors agree",
-      "s": "你可能想把 agree 后面的 the kind of exam 当成「同意这种考试」。放回去念，不通。agree 后面是一整句话，省略了 that，补回去是 agree (that) ……，这是宾语从句，就是「同意的内容」。\n→ 大多数大学教授都同意"
-     },
-     {
-      "t": "the kind of exam they choose",
-      "s": "这里 they choose 前面也省略了 that，补回去是 the kind of exam (that) they choose，这是定语从句，给 exam 补说明，就是「他们选择的考试类型」。\n→ 他们选择的考试形式"
-     },
-     {
-      "t": "largely depends on the subject",
-      "s": "subject 你多半会翻成「主题」，这里是「学科」。depends on 眼睛往后找 on，是「取决于」。largely 是「在很大程度上」。\n→ 在很大程度上取决于学科"
+      "s": "大学里不同课程怎么考试，其实大有讲究。主句是 Most college professors agree，后面接了省略 that 的宾语从句；从句主语是 the kind of exam（考试类型），中间 they choose 修饰它；谓语 depends on 表示「取决于」，largely 是「很大程度上」，最后的 subject 指「学科、科目」。"
      }
-    ],
-    "sum": "大多数大学教授都认为，他们选择什么形式的考试，在很大程度上取决于学科。",
-    "cmp": "意思一样。书上多了「性质」，原句只有 the subject，我没加。"
+    ]
    }
   },
   "Muscle performance can also be affected by a phenomenon called \"central fatigue\".": {
@@ -1015,16 +711,9 @@
    "an": {
     "talk": [
      {
-      "t": "Muscle performance can also be affected by",
-      "s": "你多半会翻成「肌肉表现也可以被……影响」。can be affected 是被动，就是「肌肉表现被别人怎么样了」，被影响。中文说「受到……影响」更顺。also 是「也」。\n→ 肌肉表现也会受到……的影响"
-     },
-     {
-      "t": "a phenomenon called \"central fatigue\"",
-      "s": "called 是过去分词（-ed）短语，放在名词后面，给名词补说明，相当于 which is called，就是「被称为」。phenomenon 是「现象」。中文把长说明放到名词前面：一种叫作「中枢疲劳」的现象。\n→ 一种叫作「中枢疲劳」的现象"
+      "s": "运动后浑身没劲，有时不只是肌肉本身累了。句子主干用被动语态 can also be affected by，表示「也会受到……的影响」；phenomenon 是「现象」，后面的 called central fatigue 是过去分词短语作后置定语，说明这种现象叫作「中枢疲劳」。"
      }
-    ],
-    "sum": "肌肉表现也会受到一种叫作「中枢疲劳」的现象的影响。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "Her mother objected to Eric's flying lessons.": {
@@ -1038,12 +727,9 @@
    "an": {
     "talk": [
      {
-      "t": "objected to Eric's flying lessons",
-      "s": "**object** 作动词时表示「反对」。**object to something** 是固定搭配，to 是介词，后面可以接名词或动名词，不要误认为这里是不定式标记。Eric's flying lessons 指埃里克的飞行课程。\n\n**句子结构：**Her mother 是主语，objected to 是谓语，Eric's flying lessons 是介词 to 的宾语。整句表达的是「她母亲反对埃里克的飞行课」。"
+      "s": "家人不赞成学开飞机，就会用上这句。object 这里读作重音在后的动词，意思是「反对」，后面必须接介词 to 才能引出反对的对象，不能直接跟名词；flying lessons 就是「飞行课程」。"
      }
-    ],
-    "sum": "她母亲反对（她上）埃里克的飞行课。",
-    "cmp": "原译「她母亲反对（她上）埃里克的飞行课。」表达了句子的主要意思。阅读时重点留意 objected 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "They reject using toilet paper with unnecessary features.": {
@@ -1057,17 +743,9 @@
    "an": {
     "talk": [
      {
-      "t": "They reject using toilet paper",
-      "s": "reject 后面接动词要用 -ing，using toilet paper 是 -ing 短语，就是「使用卫生纸」这件事。reject doing 就是「拒绝做某事」。\n→ 他们拒绝使用卫生纸"
-     },
-     {
-      "t": "with unnecessary features",
-      "s": "你多半会翻成「和不必要的功能一起」。放回去念，不通。这里的 with 是「带有」，说明是什么样的卫生纸，features 是「功能」。\n→ 带有不必要功能的"
+      "s": "买日用品只挑实用款、拒绝花里胡哨的溢价，说的就是这句。reject 表示「拒绝、抵制」，后面跟动名词 using 表示拒绝做某事；toilet paper 是「卫生纸」，with unnecessary features 修饰它，意为「带有多余功能的」。"
      }
-    ],
-    "order": "「带有不必要功能的」要提到「卫生纸」前面，中文说「带有不必要功能的卫生纸」。",
-    "sum": "他们拒绝使用带有不必要功能的卫生纸。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "Business schools grade their students in part on their performance in group projects.": {
@@ -1086,16 +764,9 @@
    "an": {
     "talk": [
      {
-      "t": "Business schools grade their students",
-      "s": "grade 你多半当成名词「成绩」，翻成「商学院成绩他们的学生」就不通了。这里是动词，「给……评分」。\n→ 商学院给学生评分"
-     },
-     {
-      "t": "in part on their performance in group projects",
-      "s": "in part 是「部分地」。眼睛往后找 on：grade A on B 是「根据 B 给 A 评分」，B 就是 their performance in group projects，「他们在小组项目中的表现」。你多半会翻成「部分在他们的表现上」，不通，换成「部分依据」。\n→ 部分依据他们在小组项目中的表现"
+      "s": "想象商学院期末怎么给学生打分。这里 grade 不是名词「成绩」，而是动词「给……打分」；in part 是「部分地」；后面的 on 表示「依据、凭着」。连起来就是：商学院给学生打分，有一部分要看他们在小组项目（group projects）里的表现。"
      }
-    ],
-    "sum": "商学院给学生评分，部分依据他们在小组项目中的表现。",
-    "cmp": "意思一样。书上把句子转成了「评分部分取决于……」，更像中文；我保持英文的结构，用「部分依据」，也通顺。"
+    ]
    }
   },
   "It received an incredibly large number of donated books.": {
@@ -1109,16 +780,9 @@
    "an": {
     "talk": [
      {
-      "t": "large number of",
-      "s": "把 **a large number of** 当作一个表达整体来理解，它常表示「大量的」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "donated",
-      "s": "先看本句的关键词 **donate**。词条中 **donate** 的常见词性是 v.，常见义项包括「捐赠；赠予」。本句的中文译文是「它收到了数量惊人的捐赠书籍。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "图书馆或乡村学校收到各界捐书时，很适合用这句夸一下规模。主谓宾很清楚：It received ... books（它收到了……书）。中间用 an incredibly large number of 来修饰数量「多得惊人」，donated 则是过去分词作定语，表示「被捐赠的」。"
      }
-    ],
-    "sum": "它收到了数量惊人的捐赠书籍。",
-    "cmp": "原译「它收到了数量惊人的捐赠书籍。」表达了句子的主要意思。阅读时重点留意 donated 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "She decided to devote all her time to cultivating and developing it.": {
@@ -1142,16 +806,9 @@
    "an": {
     "talk": [
      {
-      "t": "She decided to devote all her time",
-      "s": "decided to 后面的 devote 是 to do 短语，说她决定做的事。你多半会翻成「她决定奉献所有的时间」，念一遍，奉献给谁？devote A to B 是固定搭配，眼睛往后找 to，A 是 all her time。\n→ 她决定把她所有的时间"
-     },
-     {
-      "t": "to cultivating and developing it",
-      "s": "这个 to 后面是 cultivating，不是动词原形，所以它不是 to do，而是 devote … to 里的介词 to，后面接 -ing 短语，就是「做某事」这件事。cultivate 本义「耕种」，这里是「培养」。\n→ 用来培养和发展它"
+      "s": "一个人下定决心深耕一件事，就会用到 devote ... to ... 这个黄金搭配。这里 devote all her time to 表示「把全部时间都投入到……」；特别注意这个 to 是介词，所以后面接的两个动词「培育（cultivating）」和「发展（developing）」都要用 ing 形式。"
      }
-    ],
-    "sum": "她决定把所有的时间都用来培养和发展它。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "A variety of factors contribute to the long-run increase in the share of young adults living with their parents.": {
@@ -1180,21 +837,9 @@
    "an": {
     "talk": [
      {
-      "t": "A variety of factors contribute to",
-      "s": "先看主干：A variety of factors 是主语，意思是「多种因素」；contribute to 是谓语。这个词组不总是「为……作贡献」——后面接 increase（增长）这样的结果时，更适合解释为「促成、导致」。\n→ 多种因素共同促成了"
-     },
-     {
-      "t": "the long-run increase in the share of young adults",
-      "s": "后面是一串名词短语，先抓中心词 increase（增长）。increase in 表示「……方面的增长」；the share 是「所占比例」，long-run 是「长期的」。所以这里说的是某个比例在长期内不断上升。\n→ 年轻人所占比例的长期增长"
-     },
-     {
-      "t": "living with their parents.",
-      "s": "living with their parents 紧跟在 young adults 后面，补充说明是哪一类年轻人：与父母同住的年轻人。注意，整句的谓语已经是 contribute to，所以 living 不是新的谓语，而是修饰 young adults 的 -ing 短语。\n→ 与父母同住的年轻人"
+      "s": "分析社会现象成因时很常用这句。主干是 A variety of factors contribute to the increase（多种因素促成了这一增长），contribute to 在这里翻成「导致、促成」，long-run 是「长期的」。后面的 in the share of 说明是「比例上的」增长，末尾 living with their parents 修饰年轻人，指「和父母同住」。"
      }
-    ],
-    "order": "英文把 living with their parents 放在 young adults 后面补充说明；中文习惯把修饰语放到中心词前面，所以要先说「与父母同住的年轻人」，再说他们所占的比例。",
-    "sum": "多种因素共同促成了与父母同住的年轻人所占比例的长期上升。",
-    "cmp": "书上译文用「导致」，这里用「促成」，两者都能表达 contribute to；「促成」语气稍微温和一些。把 living with their parents 提前，是为了符合中文的修饰顺序。"
+    ]
    }
   },
   "The scientific establishment is not very good at distributing money.": {
@@ -1208,16 +853,9 @@
    "an": {
     "talk": [
      {
-      "t": "The scientific establishment",
-      "s": "establishment 你多半会翻成「建立」，翻成「科学的建立」就不对了。the establishment 指的是有影响力的权威机构，scientific establishment 就是「科学界」。\n→ 科学界"
-     },
-     {
-      "t": "is not very good at distributing money",
-      "s": "be good at 是「擅长」，眼睛往后找 at。at 后面是 distributing money，这是 -ing 短语，就是「分配资金」这件事。你多半会翻成「不是很擅长于分配钱」，意思对，但 money 在这里更像「资金」。not very 是「不太」。\n→ 在分配资金方面并不擅长"
+      "s": "科研经费怎么分常引发吐槽，这句就在点出这个问题。主语 the scientific establishment 指「科学界（的权威体制）」，be good at doing sth. 是「擅长做某事」，否定后就是「不太擅长」；distribute 在这里指把资金「分配、拨付」下去。"
      }
-    ],
-    "sum": "科学界不太擅长分配资金。",
-    "cmp": "意思和书上一样，书上说「在分配资金方面并不擅长」，把「方面」补上了。"
+    ]
    }
   },
   "Mistakes crack their self-confidence because they attribute errors to a lack of ability, which they feel powerless to change.": {
@@ -1246,20 +884,9 @@
    "an": {
     "talk": [
      {
-      "t": "Mistakes crack their self-confidence",
-      "s": "先看作者怎么描述错误的影响。crack 本义是「使……裂开」，这里不是字面上的裂开，而是形容错误会损伤一个人的自信心。英文常让事物直接作主语，中文可以顺着意思说「错误会打击他们的自信心」。\n→ 错误会打击他们的自信心，"
-     },
-     {
-      "t": "because they attribute errors to a lack of ability,",
-      "s": "because 引出原因。重点是 attribute A to B：把 A 归因于 B。A 是 errors（错误），B 是 a lack of ability（能力不足）。这里 attribute 是动词，不是名词「属性」；他们认为自己犯错，是因为能力不够。\n→ 因为他们把错误归因于能力不足，"
-     },
-     {
-      "t": "which they feel powerless to change.",
-      "s": "最后的 which 指向前面的 a lack of ability，而不是 errors。可以把意思补完整：他们觉得自己无力改变的，是「能力不足」这件事。feel powerless to do 表示「感到无力做某事」，to change 的对象要从前文找。\n→ 而他们又觉得这种不足是自己无力改变的。"
+      "s": "这句在讲犯错后容易陷入的心理内耗。主句 Mistakes crack their self-confidence 里的 crack 原意是「裂开」，这里指「击碎自信」。后面 because 点明原因：他们用 attribute A to B，把失误「归咎于」能力不足（a lack of ability），而末尾 which 从句补充说，他们觉得自己无力改变这一点。"
      }
-    ],
-    "sum": "错误会打击他们的自信心，因为他们把错误归因于能力不足，而他们又觉得这种不足是自己无力改变的。",
-    "cmp": "书上译文把 which 后面的对象省略了；这里补出「这种不足」，能让中文读者清楚知道他们无力改变的是什么。"
+    ]
    }
   },
   "The child may feel that he owes her an apology.": {
@@ -1273,29 +900,9 @@
    "an": {
     "talk": [
      {
-      "t": "The child may feel",
-      "s": "你可能把 may 翻成「可以」，孩子可以觉得？不通。may 在这里是「可能」，表示推测。\n→ 这孩子可能觉得"
-     },
-     {
-      "t": "that he owes her an apology",
-      "s": "that 你多半会翻成「那个」。放回去念：觉得那个他欠她……，不通。feel 后面的 that 带的是宾语从句，就是「觉得的内容」，that 本身不用翻。owe sb. sth. 是「欠某人某物」，owes her an apology 字面就是「欠她一个道歉」。\n→ 他欠她一个道歉"
+      "s": "做错事心里过意不去，觉得「欠人家一句对不起」，就能用上这句。结构是 owe sb. sth.（欠某人某物），这里宾语不是钱，而是 an apology（一个道歉），合起来就是「欠她一个道歉」。"
      }
-    ],
-    "sum": "这孩子可能觉得，自己欠她一个道歉。",
-    "cmp": "和书上基本一样，我把 he 换成了「自己」，指代更清楚。"
-   }
-  },
-  "The heart is an organ.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "organ",
-      "s": "先看本句的关键词 **organ**。词条中 **organ** 的常见词性是 n.，常见义项包括「（人体或动植物的）器官；（官方的）机构；风琴」。本句的中文译文是「心脏是一个器官。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "心脏是一个器官。",
-    "cmp": "原译「心脏是一个器官。」表达了句子的主要意思。阅读时重点留意 organ 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "They organise their own laboratory work.": {
@@ -1303,12 +910,9 @@
    "an": {
     "talk": [
      {
-      "t": "organise",
-      "s": "先看本句的关键词 **organise**。词条中 **organise** 的常见词性是 v.，常见义项包括「组织；安排；处理；分配」。本句的中文译文是「他们组织自己的实验室工作。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "这句话直接把实验室里的日常搬了过来：organise 是「组织、安排」，后面的 laboratory work 就是「实验室工作」。中间加上 their own 强调「他们自己的」，整句说的就是「他们自己安排实验工作」，结构非常干净。"
      }
-    ],
-    "sum": "他们组织自己的实验室工作。",
-    "cmp": "原译「他们组织自己的实验室工作。」表达了句子的主要意思。阅读时重点留意 organise 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "I've got a dental appointment at 3 o'clock.": {
@@ -1316,25 +920,9 @@
    "an": {
     "talk": [
      {
-      "t": "dental",
-      "s": "先看本句的关键词 **dental**。词条中 **dental** 的常见词性是 adj.，常见义项包括「牙齿的；牙科的」。本句的中文译文是「我约了3点看牙医。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "约了三点看牙，地道口语就可以这么说：I've got 相当于 I have，a dental appointment 指「牙科预约」，比直接说 see a dentist 更偏正式预约。"
      }
-    ],
-    "sum": "我约了3点看牙医。",
-    "cmp": "原译「我约了3点看牙医。」表达了句子的主要意思。阅读时重点留意 dental 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "They discovered Iceland in the ninth century.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "discovered",
-      "s": "先看本句的关键词 **discover**。词条中 **discover** 的常见词性是 v.，常见义项包括「发现；发觉；了解到」。本句的中文译文是「他们在九世纪发现了冰岛。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "他们在九世纪发现了冰岛。",
-    "cmp": "原译「他们在九世纪发现了冰岛。」表达了句子的主要意思。阅读时重点留意 discovered 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "He was a popular guest at charity benefits and public events.": {
@@ -1342,12 +930,9 @@
    "an": {
     "talk": [
      {
-      "t": "charity",
-      "s": "先看本句的关键词 **charity**。词条中 **charity** 的常见词性是 n.，常见义项包括「慈善；慈善团体；仁爱」。本句的中文译文是「他是慈善活动和公开场合中备受青睐的嘉宾。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "描述一位常给公益活动捧场的名人，就可以这么写。popular guest 是「受欢迎的嘉宾」，后面并列了两个场合：public events 是「公开活动」，而 charity benefits 里的 benefit 在这儿指「慈善义演或筹款活动」，和 charity（慈善）连用很常见。"
      }
-    ],
-    "sum": "他是慈善活动和公开场合中备受青睐的嘉宾。",
-    "cmp": "原译「他是慈善活动和公开场合中备受青睐的嘉宾。」表达了句子的主要意思。阅读时重点留意 charity 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Life is precious, and delicate.": {
@@ -1355,12 +940,9 @@
    "an": {
     "talk": [
      {
-      "t": "delicate",
-      "s": "先看本句的关键词 **delicate**。词条中 **delicate** 的常见词性是 adj.，常见义项包括「易碎的，脆弱的；精致的；熟练的」。本句的中文译文是「生命是宝贵的，也是脆弱的。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "感叹生命可贵时常有这样简短有力的一句。precious 是「珍贵的、宝贵的」，而 delicate 平时形容瓷器「精致、易碎」，用来形容生命（life）时，就自然转成了「脆弱的、经不起折腾的」。"
      }
-    ],
-    "sum": "生命是宝贵的，也是脆弱的。",
-    "cmp": "原译「生命是宝贵的，也是脆弱的。」表达了句子的主要意思。阅读时重点留意 delicate 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   }
  }

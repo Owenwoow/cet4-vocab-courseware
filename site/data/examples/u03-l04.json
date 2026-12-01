@@ -1,11 +1,75 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "a luxury hotel",
+        "zh": "一家豪华酒店",
+        "key": [
+          "luxury"
+        ]
+      },
+      {
+        "en": "Eating out every day is a luxury for us.",
+        "zh": "每天在外面吃饭对我们来说是一种奢侈。",
+        "key": [
+          "luxury"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "en": "a hidden treasure",
+        "zh": "一笔隐藏的宝藏",
+        "key": [
+          "treasure"
+        ]
+      },
+      {
+        "en": "We should treasure our time with family.",
+        "zh": "我们应该珍惜和家人在一起的时光。",
+        "key": [
+          "treasure"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "a beloved teacher",
+        "zh": "一位深受喜爱的老师",
+        "key": [
+          "beloved"
+        ]
+      },
+      {
+        "en": "The old dog is a beloved pet in our home.",
+        "zh": "这只老狗是我们家深受喜爱的宠物。",
+        "key": [
+          "beloved"
+        ]
+      }
+    ],
     "6": [
       {
         "en": "We should appreciate the volunteers who give their time every weekend.",
         "zh": "我们应该感谢每个周末抽出时间做志愿服务的人。",
         "key": [
           "appreciate"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "valuable advice",
+        "zh": "宝贵的建议",
+        "key": [
+          "valuable"
+        ]
+      },
+      {
+        "en": "This old watch is very valuable to me.",
+        "zh": "这块旧手表对我来说非常珍贵。",
+        "key": [
+          "valuable"
         ]
       }
     ],
@@ -18,12 +82,37 @@
         ]
       }
     ],
+    "10": [
+      {
+        "en": "Can you estimate the cost of this trip?",
+        "zh": "你能估算一下这次旅行的费用吗？",
+        "key": [
+          "estimate"
+        ]
+      }
+    ],
     "11": [
       {
         "en": "I reckon the walk will take about twenty minutes.",
         "zh": "我估计步行大约需要二十分钟。",
         "key": [
           "reckon"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "en": "an intimate friend",
+        "zh": "一位密友",
+        "key": [
+          "intimate"
+        ]
+      },
+      {
+        "en": "They had an intimate talk over a cup of tea.",
+        "zh": "他们喝着茶进行了一次亲密的交谈。",
+        "key": [
+          "intimate"
         ]
       }
     ],
@@ -36,6 +125,15 @@
         ]
       }
     ],
+    "15": [
+      {
+        "en": "The train is slowly approaching the station.",
+        "zh": "火车正慢慢驶近车站。",
+        "key": [
+          "approaching"
+        ]
+      }
+    ],
     "16": [
       {
         "en": "The team expended a great deal of effort on the design.",
@@ -45,12 +143,73 @@
         ]
       }
     ],
+    "17": [
+      {
+        "en": "cut daily expenditure",
+        "zh": "削减日常开支",
+        "key": [
+          "expenditure"
+        ]
+      },
+      {
+        "en": "The family tried to cut down on food expenditure.",
+        "zh": "这家人试图减少食品开支。",
+        "key": [
+          "expenditure"
+        ]
+      }
+    ],
+    "18": [
+      {
+        "en": "Beijing is the capital of China.",
+        "zh": "北京是中国的首都。",
+        "key": [
+          "capital"
+        ]
+      }
+    ],
     "21": [
       {
         "en": "The hall has a capacity of 300 people.",
         "zh": "这个大厅可容纳300人。",
         "key": [
           "capacity"
+        ]
+      }
+    ],
+    "23": [
+      {
+        "en": "They stayed in a small wooden cabin.",
+        "zh": "他们住在一间小木屋里。",
+        "key": [
+          "cabin"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "Many cattle are eating grass on the hill.",
+        "zh": "山坡上有许多牛在吃草。",
+        "key": [
+          "cattle"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "Please do not touch that broken wire.",
+        "zh": "请不要碰那根断掉的电线。",
+        "key": [
+          "wire"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "en": "This fruit grows well in a warm region.",
+        "zh": "这种水果在温暖的地区长势很好。",
+        "key": [
+          "region"
         ]
       }
     ],
@@ -81,12 +240,117 @@
         ]
       }
     ],
+    "36": [
+      {
+        "en": "rob a bank",
+        "zh": "抢劫银行",
+        "key": [
+          "rob"
+        ]
+      },
+      {
+        "en": "Two men tried to rob the small shop.",
+        "zh": "两名男子企图抢劫那家小店。",
+        "key": [
+          "rob"
+        ]
+      }
+    ],
     "38": [
       {
         "en": "Small shops thrive when local people support them.",
         "zh": "当地居民支持小店时，小店就能兴旺发展。",
         "key": [
           "thrive"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "reach a peace accord",
+        "zh": "达成和平协议",
+        "key": [
+          "accord"
+        ]
+      },
+      {
+        "en": "Her words accord with what she did.",
+        "zh": "她的话与她的所作所为一致。",
+        "key": [
+          "accord"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "break a world record",
+        "zh": "打破世界纪录",
+        "key": [
+          "record"
+        ]
+      },
+      {
+        "en": "Please keep a record of your daily work.",
+        "zh": "请把你每天的工作做个记录。",
+        "key": [
+          "record"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "an audio book",
+        "zh": "有声书",
+        "key": [
+          "audio"
+        ]
+      },
+      {
+        "en": "The audio quality of this video is very clear.",
+        "zh": "这段视频的音质非常清晰。",
+        "key": [
+          "audio"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "a large audience",
+        "zh": "大批观众",
+        "key": [
+          "audience"
+        ]
+      },
+      {
+        "en": "The young singer smiled at the whole audience.",
+        "zh": "这位年轻的歌手向全场观众微笑。",
+        "key": [
+          "audience"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "We regard her as our best friend.",
+        "zh": "我们把她看作我们最好的朋友。",
+        "key": [
+          "regard"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "regardless of the weather",
+        "zh": "不管天气如何",
+        "key": [
+          "regardless"
+        ]
+      },
+      {
+        "en": "They went out for a walk regardless of rain.",
+        "zh": "他们不顾下雨出去散步了。",
+        "key": [
+          "regardless"
         ]
       }
     ],
@@ -105,6 +369,38 @@
         "zh": "消防员迅速扑灭了火焰。",
         "key": [
           "extinguished"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "a natural instinct",
+        "zh": "一种天生的本能",
+        "key": [
+          "instinct"
+        ]
+      },
+      {
+        "en": "Birds fly south before winter by instinct.",
+        "zh": "鸟类凭本能在冬天来临前飞往南方。",
+        "key": [
+          "instinct"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "a bee sting",
+        "zh": "蜜蜂蜇伤",
+        "key": [
+          "sting"
+        ]
+      },
+      {
+        "en": "A bee can sting if you get too close.",
+        "zh": "如果你靠得太近，蜜蜂可能会蜇人。",
+        "key": [
+          "sting"
         ]
       }
     ]

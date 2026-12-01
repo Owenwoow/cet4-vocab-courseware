@@ -1,5 +1,21 @@
 {
   "entries": {
+    "2": [
+      {
+        "en": "We visited an ancient city on our trip.",
+        "zh": "我们在旅途中参观了一座古城。",
+        "key": [
+          "ancient"
+        ]
+      },
+      {
+        "en": "ancient history",
+        "zh": "古代史",
+        "key": [
+          "ancient"
+        ]
+      }
+    ],
     "3": [
       {
         "en": "The two sides reached a consensus after a long meeting.",
@@ -33,6 +49,31 @@
         "zh": "老师评估了每位学生的阅读能力。",
         "key": [
           "assessed"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "en": "The total cost must not exceed fifty dollars.",
+        "zh": "总费用不能超过五十美元。",
+        "key": [
+          "exceed"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "The small village lies just beyond those hills.",
+        "zh": "那个小村庄就在那些山丘的那边。",
+        "key": [
+          "beyond"
+        ]
+      },
+      {
+        "en": "beyond my reach",
+        "zh": "我够不着",
+        "key": [
+          "beyond"
         ]
       }
     ],
@@ -72,12 +113,60 @@
         ]
       }
     ],
+    "19": [
+      {
+        "en": "She wants to excel in her music class.",
+        "zh": "她想在音乐课上表现突出。",
+        "key": [
+          "excel"
+        ]
+      },
+      {
+        "en": "excel at sports",
+        "zh": "擅长体育运动",
+        "key": [
+          "excel"
+        ]
+      }
+    ],
     "21": [
       {
         "en": "We wandered through the market and tried some snacks.",
         "zh": "我们在市场里闲逛，还尝了些小吃。",
         "key": [
           "wandered"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "My English is making good progress this term.",
+        "zh": "这学期我的英语取得了很好的进步。",
+        "key": [
+          "progress"
+        ]
+      },
+      {
+        "en": "make fast progress",
+        "zh": "进步很快",
+        "key": [
+          "progress"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "The water in the small lake stayed static.",
+        "zh": "小湖里的水一直静止不动。",
+        "key": [
+          "static"
+        ]
+      },
+      {
+        "en": "stay static",
+        "zh": "保持静止；保持不变",
+        "key": [
+          "static"
         ]
       }
     ],
@@ -90,12 +179,69 @@
         ]
       }
     ],
+    "32": [
+      {
+        "en": "Good teachers know how to motivate their students.",
+        "zh": "好老师知道如何激励他们的学生。",
+        "key": [
+          "motivate"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "Please remove your shoes before entering the room.",
+        "zh": "进屋前请脱掉鞋子。",
+        "key": [
+          "remove"
+        ]
+      },
+      {
+        "en": "remove the old paint",
+        "zh": "去掉旧油漆",
+        "key": [
+          "remove"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "Her voice was full of strong emotion.",
+        "zh": "她的声音里充满了强烈的感情。",
+        "key": [
+          "emotion"
+        ]
+      },
+      {
+        "en": "show no emotion",
+        "zh": "不露声色",
+        "key": [
+          "emotion"
+        ]
+      }
+    ],
     "35": [
       {
         "en": "Try to stay rational when you compare phone plans.",
         "zh": "比较手机套餐时尽量保持理性。",
         "key": [
           "rational"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "The train moved at a very slow rate.",
+        "zh": "火车以很慢的速度行驶。",
+        "key": [
+          "rate"
+        ]
+      },
+      {
+        "en": "a high success rate",
+        "zh": "很高的成功率",
+        "key": [
+          "rate"
         ]
       }
     ],
@@ -108,12 +254,133 @@
         ]
       }
     ],
+    "39": [
+      {
+        "en": "They live in a remote village near the sea.",
+        "zh": "他们住在海边一个偏远的村庄里。",
+        "key": [
+          "remote"
+        ]
+      },
+      {
+        "en": "a remote mountain town",
+        "zh": "一个偏僻的山城",
+        "key": [
+          "remote"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "We must take quick action to help them.",
+        "zh": "我们必须迅速采取行动去帮助他们。",
+        "key": [
+          "action"
+        ]
+      },
+      {
+        "en": "take action now",
+        "zh": "马上采取行动",
+        "key": [
+          "action"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "Do you know the exact time of the train?",
+        "zh": "你知道火车的准确时间吗？",
+        "key": [
+          "exact"
+        ]
+      },
+      {
+        "en": "the exact same color",
+        "zh": "完全相同的颜色",
+        "key": [
+          "exact"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "The actual cost was much higher than we thought.",
+        "zh": "实际花费比我们想的要高得多。",
+        "key": [
+          "actual"
+        ]
+      },
+      {
+        "en": "in actual life",
+        "zh": "在实际生活中",
+        "key": [
+          "actual"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "She gave me some practical advice on study.",
+        "zh": "她给了我一些学习上的实用建议。",
+        "key": [
+          "practical"
+        ]
+      },
+      {
+        "en": "a practical plan",
+        "zh": "一个切实可行的计划",
+        "key": [
+          "practical"
+        ]
+      }
+    ],
     "49": [
       {
         "en": "We held a virtual meeting because the roads were closed.",
         "zh": "由于道路封闭，我们举行了线上会议。",
         "key": [
           "virtual"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "I found a small fragment of glass there.",
+        "zh": "我在那里发现了一小块玻璃碎片。",
+        "key": [
+          "fragment"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "He only finished a small fraction of his work.",
+        "zh": "他只完成了一小部分工作。",
+        "key": [
+          "fraction"
+        ]
+      },
+      {
+        "en": "a tiny fraction",
+        "zh": "极小的一部分",
+        "key": [
+          "fraction"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "They gave each child a small portion of cake.",
+        "zh": "他们分给每个孩子一小份蛋糕。",
+        "key": [
+          "portion"
+        ]
+      },
+      {
+        "en": "a large portion",
+        "zh": "很大一份",
+        "key": [
+          "portion"
         ]
       }
     ],
@@ -126,6 +393,15 @@
         ]
       }
     ],
+    "55": [
+      {
+        "en": "We saw a big dinosaur skeleton in the museum.",
+        "zh": "我们在博物馆里看到了一个巨大的恐龙骨架。",
+        "key": [
+          "skeleton"
+        ]
+      }
+    ],
     "57": [
       {
         "en": "The app gives new users a simple framework for planning a budget.",
@@ -135,12 +411,44 @@
         ]
       }
     ],
+    "62": [
+      {
+        "en": "We buy fresh fruit and bread every morning.",
+        "zh": "我们每天早上都会买新鲜水果和面包。",
+        "key": [
+          "fresh"
+        ]
+      },
+      {
+        "en": "fresh air",
+        "zh": "新鲜空气",
+        "key": [
+          "fresh"
+        ]
+      }
+    ],
     "64": [
       {
         "en": "These plants flourish in warm, sunny places.",
         "zh": "这些植物在温暖、阳光充足的地方长得茂盛。",
         "key": [
           "flourish"
+        ]
+      }
+    ],
+    "65": [
+      {
+        "en": "We need two cups of flour to make bread.",
+        "zh": "我们做面包需要两杯面粉。",
+        "key": [
+          "flour"
+        ]
+      },
+      {
+        "en": "a bag of flour",
+        "zh": "一袋面粉",
+        "key": [
+          "flour"
         ]
       }
     ]

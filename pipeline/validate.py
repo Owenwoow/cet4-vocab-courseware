@@ -313,11 +313,9 @@ def check_talk(r, where, s, an):
                 r.err(where, f"第 {i} 块的英文片段 {t[:30]!r} 不在原句里，或顺序不对（要按句中先后）")
             else:
                 pos = j + len(t)
-    if "order" in an and not str(an["order"]).strip():
-        r.err(where, "order 写了但是空的（不需要就删掉这个字段）")
-    for k in ("sum", "cmp"):
-        if not str(an.get(k, "")).strip():
-            r.err(where, f"缺少 {k}（{'合起来的译文' if k == 'sum' else '和书译的对照'}）")
+    for k in ("order", "sum", "cmp"):
+        if k in an and not str(an[k]).strip():
+            r.err(where, f"{k} 写了但是空的（不需要就删掉这个字段）")
 
 
 def check_roots(r, data):

@@ -1,5 +1,37 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "This small device plays music very well.",
+        "zh": "这个小设备播放音乐效果很好。",
+        "key": [
+          "device"
+        ]
+      },
+      {
+        "en": "a smart device",
+        "zh": "智能设备",
+        "key": [
+          "device"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "en": "Our school needs new sports equipment.",
+        "zh": "我们学校需要新的体育器材。",
+        "key": [
+          "equipment"
+        ]
+      },
+      {
+        "en": "office equipment",
+        "zh": "办公设备",
+        "key": [
+          "equipment"
+        ]
+      }
+    ],
     "3": [
       {
         "en": "The firefighters used breathing apparatus in the smoke.",
@@ -36,12 +68,60 @@
         ]
       }
     ],
+    "11": [
+      {
+        "en": "He paid a large sum for the car.",
+        "zh": "他花了一大笔钱买这辆车。",
+        "key": [
+          "sum"
+        ]
+      },
+      {
+        "en": "a large sum of money",
+        "zh": "一大笔钱",
+        "key": [
+          "sum"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "The ticket price includes lunch and a drink.",
+        "zh": "票价里包含午餐和一杯饮料。",
+        "key": [
+          "includes"
+        ]
+      },
+      {
+        "en": "The tour includes three famous city parks.",
+        "zh": "这次游览包含三个著名的城市公园。",
+        "key": [
+          "includes"
+        ]
+      }
+    ],
     "14": [
       {
         "en": "The app removes duplicate photos to eliminate clutter.",
         "zh": "这个应用会删除重复照片，清理杂乱文件。",
         "key": [
           "eliminate"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "en": "Everyone in our class came except Tom.",
+        "zh": "我们班除了汤姆大家都来了。",
+        "key": [
+          "except"
+        ]
+      },
+      {
+        "en": "The shop is open every day except Sunday.",
+        "zh": "这家店除了周日每天都开门。",
+        "key": [
+          "except"
         ]
       }
     ],
@@ -60,6 +140,40 @@
         "zh": "这张照片生动地展现了这场风暴。",
         "key": [
           "vivid"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "Only two birds survived the cold winter.",
+        "zh": "只有两只鸟熬过了这个寒冬。",
+        "key": [
+          "survived"
+        ]
+      },
+      {
+        "en": "Plants cannot survive without water and sunlight.",
+        "zh": "植物没有水和阳光就活不下去。",
+        "key": [
+          "survive"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "en": "She put a soft red carpet on the floor.",
+        "zh": "她在地板上铺了一块软软的红地毯。",
+        "key": [
+          "carpet"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "Put a warm blanket on the bed.",
+        "zh": "在床上铺一条暖和的毯子。",
+        "key": [
+          "blanket"
         ]
       }
     ],
@@ -99,12 +213,92 @@
         ]
       }
     ],
+    "30": [
+      {
+        "en": "He has a small scar on his left hand.",
+        "zh": "他左手上有一道小伤疤。",
+        "key": [
+          "scar"
+        ]
+      },
+      {
+        "en": "a deep scar",
+        "zh": "一道深深的伤疤",
+        "key": [
+          "scar"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "Tree roots grow deep under the ground.",
+        "zh": "树根深深扎在地下。",
+        "key": [
+          "roots"
+        ]
+      },
+      {
+        "en": "the root of the problem",
+        "zh": "问题的根源",
+        "key": [
+          "root"
+        ]
+      }
+    ],
     "34": [
       {
         "en": "The children watched a cartoon after school.",
         "zh": "孩子们放学后看了一部动画片。",
         "key": [
           "cartoon"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "We plan to paint the wall white.",
+        "zh": "我们打算把墙刷成白色。",
+        "key": [
+          "paint"
+        ]
+      },
+      {
+        "en": "She likes to paint flowers in spring.",
+        "zh": "她喜欢在春天画花。",
+        "key": [
+          "paint"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "Look at the sales chart on page five.",
+        "zh": "请看第五页上的销售图表。",
+        "key": [
+          "chart"
+        ]
+      },
+      {
+        "en": "a bar chart",
+        "zh": "柱状图",
+        "key": [
+          "chart"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "a major air carrier",
+        "zh": "大型航空公司",
+        "key": [
+          "carrier"
+        ]
+      },
+      {
+        "en": "The mail carrier comes to our street early.",
+        "zh": "邮递员很早就来我们这条街。",
+        "key": [
+          "carrier"
         ]
       }
     ],
@@ -117,12 +311,44 @@
         ]
       }
     ],
+    "44": [
+      {
+        "en": "Cars and buses are common road vehicles.",
+        "zh": "小汽车和公交车都是常见的道路交通工具。",
+        "key": [
+          "vehicles"
+        ]
+      },
+      {
+        "en": "motor vehicles",
+        "zh": "机动车辆",
+        "key": [
+          "vehicles"
+        ]
+      }
+    ],
     "52": [
       {
         "en": "There was a breakdown in communication between the teams.",
         "zh": "两个团队之间的沟通中断了。",
         "key": [
           "breakdown"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "There is a thin crack in the wall.",
+        "zh": "墙上有一道细裂缝。",
+        "key": [
+          "crack"
+        ]
+      },
+      {
+        "en": "The thin ice began to crack.",
+        "zh": "薄冰开始裂开了。",
+        "key": [
+          "crack"
         ]
       }
     ],

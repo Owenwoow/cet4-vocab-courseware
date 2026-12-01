@@ -9,12 +9,94 @@
         ]
       }
     ],
+    "2": [
+      {
+        "en": "We took a direct flight to Beijing.",
+        "zh": "我们坐直飞航班去了北京。",
+        "key": [
+          "direct"
+        ]
+      },
+      {
+        "en": "Can you direct me to the nearest bank?",
+        "zh": "你能给我指路去最近的银行吗？",
+        "key": [
+          "direct"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "We walked in the wrong direction.",
+        "zh": "我们走错了方向。",
+        "key": [
+          "direction"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "The coach instructed us how to swim.",
+        "zh": "教练教我们怎么游泳。",
+        "key": [
+          "instructed"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "back and forth",
+        "zh": "来来回回地",
+        "key": [
+          "forth"
+        ]
+      },
+      {
+        "en": "The kids ran back and forth in the yard.",
+        "zh": "孩子们在院子里来回奔跑。",
+        "key": [
+          "forth"
+        ]
+      }
+    ],
     "9": [
       {
         "en": "The forthcoming report will include the latest figures.",
         "zh": "即将发布的报告将包含最新数据。",
         "key": [
           "forthcoming"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "look forward to",
+        "zh": "期待，盼望",
+        "key": [
+          "forward"
+        ]
+      },
+      {
+        "en": "Please take one step forward.",
+        "zh": "请向前迈一步。",
+        "key": [
+          "forward"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "first and foremost",
+        "zh": "首先，最重要的是",
+        "key": [
+          "foremost"
+        ]
+      },
+      {
+        "en": "She is our foremost writer of short stories.",
+        "zh": "她是我们最杰出的短篇小说作家。",
+        "key": [
+          "foremost"
         ]
       }
     ],
@@ -45,6 +127,63 @@
         ]
       }
     ],
+    "17": [
+      {
+        "en": "The tall tree casts a cool shadow.",
+        "zh": "这棵大树投下一片阴凉的树影。",
+        "key": [
+          "casts"
+        ]
+      },
+      {
+        "en": "the whole cast of the play",
+        "zh": "这部剧的全体演员",
+        "key": [
+          "cast"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "They broadcast the football match every Sunday.",
+        "zh": "他们每周日转播这场足球赛。",
+        "key": [
+          "broadcast"
+        ]
+      },
+      {
+        "en": "a live radio broadcast",
+        "zh": "一次电台现场直播",
+        "key": [
+          "broadcast"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "social status",
+        "zh": "社会地位",
+        "key": [
+          "status"
+        ]
+      },
+      {
+        "en": "What is the status of my order?",
+        "zh": "我的订单现在是什么状态？",
+        "key": [
+          "status"
+        ]
+      }
+    ],
+    "21": [
+      {
+        "en": "There is a stone statue in the park.",
+        "zh": "公园里有一座石雕像。",
+        "key": [
+          "statue"
+        ]
+      }
+    ],
     "22": [
       {
         "en": "The new law protects everyone's liberty to speak freely.",
@@ -63,12 +202,46 @@
         ]
       }
     ],
+    "26": [
+      {
+        "en": "My uncle is always generous to kids.",
+        "zh": "我叔叔对孩子们总是很大方。",
+        "key": [
+          "generous"
+        ]
+      },
+      {
+        "en": "She was generous with her time.",
+        "zh": "她很乐意花时间帮别人。",
+        "key": [
+          "generous"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "Don't be so mean to your little brother.",
+        "zh": "别对你弟弟这么刻薄。",
+        "key": [
+          "mean"
+        ]
+      }
+    ],
     "28": [
       {
         "en": "The only means of reaching the island is by boat.",
         "zh": "到达这座岛的唯一方式是乘船。",
         "key": [
           "means"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "Who is the author of this book?",
+        "zh": "这本书的作者是谁？",
+        "key": [
+          "author"
         ]
       }
     ],
@@ -90,6 +263,79 @@
         ]
       }
     ],
+    "33": [
+      {
+        "en": "She gave me a genuine smile.",
+        "zh": "她给了我一个真诚的微笑。",
+        "key": [
+          "genuine"
+        ]
+      },
+      {
+        "en": "a genuine gold ring",
+        "zh": "一枚纯金戒指",
+        "key": [
+          "genuine"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "Everyone thinks she is a math genius.",
+        "zh": "大家都觉得她是个数学天才。",
+        "key": [
+          "genius"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "an elite football team",
+        "zh": "一支精英足球队",
+        "key": [
+          "elite"
+        ]
+      },
+      {
+        "en": "She went to an elite school in Beijing.",
+        "zh": "她进了北京的一所名校。",
+        "key": [
+          "elite"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "on the previous day",
+        "zh": "在前一天",
+        "key": [
+          "previous"
+        ]
+      },
+      {
+        "en": "I met him at a previous meeting.",
+        "zh": "我在上次的会上见过他。",
+        "key": [
+          "previous"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "prior to the meeting",
+        "zh": "在会议之前",
+        "key": [
+          "prior"
+        ]
+      },
+      {
+        "en": "Please call us prior to your visit.",
+        "zh": "来访前请先给我们打电话。",
+        "key": [
+          "prior"
+        ]
+      }
+    ],
     "38": [
       {
         "en": "Safety is our top priority during the trip.",
@@ -99,12 +345,137 @@
         ]
       }
     ],
+    "40": [
+      {
+        "en": "a sense of inferiority",
+        "zh": "自卑感",
+        "key": [
+          "inferiority"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "a sense of superiority",
+        "zh": "优越感",
+        "key": [
+          "superiority"
+        ]
+      }
+    ],
+    "45": [
+      {
+        "en": "supreme power",
+        "zh": "至高无上的权力",
+        "key": [
+          "supreme"
+        ]
+      },
+      {
+        "en": "The king held supreme power in the land.",
+        "zh": "国王在这片土地上握有最高权力。",
+        "key": [
+          "supreme"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "The two teams reached a mutual agreement.",
         "zh": "两个团队达成了共同协议。",
         "key": [
           "mutual"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "the telecommunications industry",
+        "zh": "电信行业",
+        "key": [
+          "telecommunications"
+        ]
+      },
+      {
+        "en": "She works for a telecommunications company.",
+        "zh": "她在一家电信公司工作。",
+        "key": [
+          "telecommunications"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "People in our community help each other.",
+        "zh": "我们社区里的人们互帮互助。",
+        "key": [
+          "community"
+        ]
+      },
+      {
+        "en": "a local community center",
+        "zh": "一家当地的社区中心",
+        "key": [
+          "community"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "Walk two blocks and turn left.",
+        "zh": "走两个街区然后向左转。",
+        "key": [
+          "blocks"
+        ]
+      },
+      {
+        "en": "A big rock blocked the narrow road.",
+        "zh": "一块大石头挡住了窄路。",
+        "key": [
+          "blocked"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "People often associate red with good luck.",
+        "zh": "人们常把红色和好运联系在一起。",
+        "key": [
+          "associate"
+        ]
+      },
+      {
+        "en": "a close business associate",
+        "zh": "一位密切的商业伙伴",
+        "key": [
+          "associate"
+        ]
+      }
+    ],
+    "58": [
+      {
+        "en": "a close ally",
+        "zh": "一位亲密盟友",
+        "key": [
+          "ally"
+        ]
+      }
+    ],
+    "60": [
+      {
+        "en": "Our office uses a fast computer network.",
+        "zh": "我们办公室使用高速电脑网络。",
+        "key": [
+          "network"
+        ]
+      }
+    ],
+    "61": [
+      {
+        "en": "People meet new friends in cyberspace.",
+        "zh": "人们在网络空间里结识新朋友。",
+        "key": [
+          "cyberspace"
         ]
       }
     ],

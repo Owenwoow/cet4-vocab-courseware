@@ -9,12 +9,105 @@
         ]
       }
     ],
+    "2": [
+      {
+        "en": "We worked together to accomplish the task on time.",
+        "zh": "我们一起努力按时完成了任务。",
+        "key": [
+          "accomplish"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "She worked hard to achieve her dream.",
+        "zh": "她努力工作以实现自己的梦想。",
+        "key": [
+          "achieve"
+        ]
+      }
+    ],
     "4": [
       {
         "en": "He fulfilled his promise to call every week.",
         "zh": "他履行了每周打一次电话的承诺。",
         "key": [
           "fulfilled"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "en": "Please fill this glass with warm water.",
+        "zh": "请把这只杯子倒满温水。",
+        "key": [
+          "fill"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "The content of this story is easy to follow.",
+        "zh": "这个故事的内容很容易理解。",
+        "key": [
+          "content"
+        ]
+      },
+      {
+        "en": "sugar content",
+        "zh": "含糖量",
+        "key": [
+          "content"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "Her hard work did not satisfy the teacher.",
+        "zh": "她的努力并没有让老师满意。",
+        "key": [
+          "satisfy"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "en": "The classroom was completely empty after school.",
+        "zh": "放学后教室里空无一人。",
+        "key": [
+          "empty"
+        ]
+      },
+      {
+        "en": "an empty bottle",
+        "zh": "一个空瓶子",
+        "key": [
+          "empty"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "Let us set a realistic goal for this week.",
+        "zh": "我们为这周定一个切合实际的目标吧。",
+        "key": [
+          "realistic"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "en": "I did not realise how late it was.",
+        "zh": "我刚才没意识到时间已经这么晚了。",
+        "key": [
+          "realise"
+        ]
+      },
+      {
+        "en": "realise a dream",
+        "zh": "实现梦想",
+        "key": [
+          "realise"
         ]
       }
     ],
@@ -45,6 +138,15 @@
         ]
       }
     ],
+    "17": [
+      {
+        "en": "Mark the exam date on your wall calendar.",
+        "zh": "把考试日期标在你的挂历上。",
+        "key": [
+          "calendar"
+        ]
+      }
+    ],
     "18": [
       {
         "en": "We deem this room safe for children.",
@@ -63,6 +165,33 @@
         ]
       }
     ],
+    "20": [
+      {
+        "en": "The rain stopped, and the game could resume.",
+        "zh": "雨停了，比赛得以继续进行。",
+        "key": [
+          "resume"
+        ]
+      }
+    ],
+    "21": [
+      {
+        "en": "Old cars usually consume a lot of gas.",
+        "zh": "旧车通常很费油。",
+        "key": [
+          "consume"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "They cooked traditional food for the family dinner.",
+        "zh": "他们为家庭聚餐做了传统食物。",
+        "key": [
+          "traditional"
+        ]
+      }
+    ],
     "25": [
       {
         "en": "It is a convention to take off your shoes at the door.",
@@ -72,12 +201,48 @@
         ]
       }
     ],
+    "26": [
+      {
+        "en": "The shop worker smiled warmly at every customer.",
+        "zh": "店员对每位顾客都报以热情的微笑。",
+        "key": [
+          "customer"
+        ]
+      }
+    ],
     "27": [
       {
         "en": "The designer met with her client to discuss the new logo.",
         "zh": "设计师和客户会面，讨论新标志。",
         "key": [
           "client"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "en": "We called a travel agent to book our tickets.",
+        "zh": "我们联系了旅行社代理帮忙订票。",
+        "key": [
+          "agent"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "She found a summer job through a local agency.",
+        "zh": "她通过当地一家中介机构找到了暑期工作。",
+        "key": [
+          "agency"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "The deputy manager led the meeting this morning.",
+        "zh": "今天早上的会议由副经理主持。",
+        "key": [
+          "deputy"
         ]
       }
     ],
@@ -99,12 +264,96 @@
         ]
       }
     ],
+    "34": [
+      {
+        "en": "Her uncle makes a living by teaching music.",
+        "zh": "她的叔叔靠教音乐谋生。",
+        "key": [
+          "living"
+        ]
+      },
+      {
+        "en": "all living things",
+        "zh": "所有生物",
+        "key": [
+          "living"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "The small fish was still alive in the bowl.",
+        "zh": "那条小鱼在鱼缸里还活着。",
+        "key": [
+          "alive"
+        ]
+      },
+      {
+        "en": "stay alive",
+        "zh": "活下去；存活",
+        "key": [
+          "alive"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "A fierce wind blew all through the night.",
+        "zh": "一阵狂风刮了一整夜。",
+        "key": [
+          "fierce"
+        ]
+      },
+      {
+        "en": "a fierce dog",
+        "zh": "一只凶猛的狗",
+        "key": [
+          "fierce"
+        ]
+      }
+    ],
     "39": [
       {
         "en": "Never share your password; it could become a threat to your privacy.",
         "zh": "不要分享密码，否则可能威胁到你的隐私。",
         "key": [
           "threat"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "Do not panic when you see a hard question.",
+        "zh": "遇到难题时不要惊慌。",
+        "key": [
+          "panic"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "I felt uneasy walking home alone at night.",
+        "zh": "我晚上独自走回家时感到心神不安。",
+        "key": [
+          "uneasy"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "Clean water helps stop the spread of disease.",
+        "zh": "干净的水有助于阻止疾病传播。",
+        "key": [
+          "disease"
+        ]
+      }
+    ],
+    "45": [
+      {
+        "en": "Parents often feel anxious before a big test.",
+        "zh": "家长在大考前常常会感到焦虑。",
+        "key": [
+          "anxious"
         ]
       }
     ]

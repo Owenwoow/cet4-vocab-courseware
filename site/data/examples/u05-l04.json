@@ -1,11 +1,52 @@
 {
   "entries": {
+    "3": [
+      {
+        "en": "He is busy with his academic work.",
+        "zh": "他忙着自己的学业。",
+        "key": [
+          "academic"
+        ]
+      },
+      {
+        "en": "academic year",
+        "zh": "学年",
+        "key": [
+          "academic"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "Students ask questions on the school forum.",
+        "zh": "学生们在校园论坛上提问。",
+        "key": [
+          "forum"
+        ]
+      }
+    ],
     "8": [
       {
         "en": "The university reduced tuition for students from low-income families.",
         "zh": "这所大学为低收入家庭的学生减免了学费。",
         "key": [
           "tuition"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "en": "My aunt is an expert in cooking.",
+        "zh": "我阿姨是烹饪方面的专家。",
+        "key": [
+          "expert"
+        ]
+      },
+      {
+        "en": "a computer expert",
+        "zh": "电脑专家",
+        "key": [
+          "expert"
         ]
       }
     ],
@@ -36,6 +77,22 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "This science theory is easy to understand.",
+        "zh": "这个科学理论很容易理解。",
+        "key": [
+          "theory"
+        ]
+      },
+      {
+        "en": "in theory",
+        "zh": "在理论上",
+        "key": [
+          "theory"
+        ]
+      }
+    ],
     "17": [
       {
         "en": "The school has a clear policy on phone use in class.",
@@ -45,12 +102,37 @@
         ]
       }
     ],
+    "20": [
+      {
+        "en": "The little girl loves stories about a princess.",
+        "zh": "这个小女孩喜欢听公主的故事。",
+        "key": [
+          "princess"
+        ]
+      }
+    ],
     "24": [
       {
         "en": "Volunteers joined a campaign to clean the river.",
         "zh": "志愿者参加了清理河流的活动。",
         "key": [
           "campaign"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "en": "She is an undergraduate at a top university.",
+        "zh": "她是一所顶尖大学的本科生。",
+        "key": [
+          "undergraduate"
+        ]
+      },
+      {
+        "en": "undergraduate students",
+        "zh": "本科生",
+        "key": [
+          "undergraduate"
         ]
       }
     ],
@@ -81,12 +163,80 @@
         ]
       }
     ],
+    "40": [
+      {
+        "en": "Many birds breed in spring.",
+        "zh": "许多鸟在春天繁殖。",
+        "key": [
+          "breed"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "She is an intelligent girl who learns fast.",
+        "zh": "她是个学得很快的聪明女孩。",
+        "key": [
+          "intelligent"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "Be careful with that sharp knife.",
+        "zh": "小心那把锋利的刀。",
+        "key": [
+          "sharp"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "What shape is the birthday cake?",
+        "zh": "这个生日蛋糕是什么形状的？",
+        "key": [
+          "shape"
+        ]
+      },
+      {
+        "en": "keep in good shape",
+        "zh": "保持好身材；保持良好状态",
+        "key": [
+          "shape"
+        ]
+      }
+    ],
     "45": [
       {
         "en": "We should acknowledge the people who helped with the project.",
         "zh": "我们应该感谢那些为项目提供帮助的人。",
         "key": [
           "acknowledge"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "He was a pioneer in modern space travel.",
+        "zh": "他是现代太空旅行的先驱。",
+        "key": [
+          "pioneer"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "Children often learn new games from their peers.",
+        "zh": "孩子们常从同龄伙伴那里学新游戏。",
+        "key": [
+          "peers"
+        ]
+      },
+      {
+        "en": "peer pressure",
+        "zh": "同辈压力",
+        "key": [
+          "peer"
         ]
       }
     ],
@@ -105,6 +255,15 @@
         "zh": "这门课程遵循兼顾艺术与科学的课程体系。",
         "key": [
           "curriculum"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "She plans to study sociology at college.",
+        "zh": "她打算在大学学习社会学。",
+        "key": [
+          "sociology"
         ]
       }
     ],

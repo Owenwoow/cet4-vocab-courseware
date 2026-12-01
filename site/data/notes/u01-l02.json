@@ -17,21 +17,9 @@
    "an": {
     "talk": [
      {
-      "t": "One city on the west coast of America",
-      "s": "你多半会照着英文顺序翻成「一个城市，在美国的西海岸上」。念一遍，是不是像在报路线？英文是「小的在前、大的在后」，中文习惯从大到小：先说美国，再说西海岸，最后才是那个城市。\n→ 美国西海岸的一个城市"
-     },
-     {
-      "t": "has banned single-use bottles",
-      "s": "ban 你可能只当成名词「禁令」，这里是动词「禁止」。has banned 是现在完成，说的是「已经禁了」。别急着翻宾语，先眼睛往后找 from：ban A from B，就是「禁止 A 出现在 B 里」。single-use 是「一次性的」。\n→ 已经禁止一次性瓶子"
-     },
-     {
-      "t": "from its property and events",
-      "s": "你可能把 from 翻成「来自」：「一次性瓶子来自它的财产和活动」，读起来不知所云。这个 from 是上面 ban … from 的后半截，所以要翻成「在……中（使用）」。its 指谁？候选是 America 和 city：放回去试，美国的财产和活动？管不到那么大；这个城市的财产和活动，说得通。\n→ 在这个城市的场地和活动中使用"
+      "s": "想象美国西海岸有座城市下令「限塑」。主干很清晰：One city has banned single-use bottles（一座城市禁止了一次性瓶子）。ban sth. from ... 是「禁止某物进入某处」；single-use 用连字符拼成「一次性使用的」；property 这里指公有场地，events 指公共活动。"
      }
-    ],
-    "order": "ban A from B 不要按顺序硬译，先想好「禁止在 B 里用 A」，再把 A、B 分别安进去。",
-    "sum": "美国西海岸有个城市，已经禁止在市属场所和市里的活动中使用一次性瓶子。",
-    "cmp": "意思和书上一样。书上把 property 译成「公有财产处所」，比较书面；我按「市属场所」说得口语一些。"
+    ]
    }
   },
   "I usually have a piece of toast for breakfast every day.": {
@@ -50,20 +38,9 @@
    "an": {
     "talk": [
      {
-      "t": "a piece of",
-      "s": "把 **a piece of** 当作一个表达整体来理解，它常表示「一片」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "toast",
-      "s": "先看本句的关键词 **toast**。词条中 **toast** 的常见词性是 v. / n.，常见义项包括「为……干杯；烤；吐司；祝酒，敬酒」。本句的参考译文是「我通常每天早餐吃一片吐司。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "for breakfast",
-      "s": "把 **for breakfast** 当作一个表达整体来理解，它常表示「作为早餐」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "很生活化的早餐场景。英文里 toast 表示「吐司、烤面包片」时通常是不可数名词，说「一片吐司」要搭量词 a piece of toast；后面的 for breakfast 表示「当作早餐」。顺带一提，toast 作动词还能表示「烤（面包）」或「举杯敬酒」。"
      }
-    ],
-    "sum": "我通常每天早餐吃一片吐司。",
-    "cmp": "参考译文「我通常每天早餐吃一片吐司。」表达了句子的主要意思。阅读时重点留意 toast 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "People laughed when he said that he wanted to sail around the world.": {
@@ -77,21 +54,9 @@
    "an": {
     "talk": [
      {
-      "t": "People laughed",
-      "s": "这块照字面翻就行：laughed 是「笑了」。\n→ 人们笑了"
-     },
-     {
-      "t": "when he said that",
-      "s": "你多半会翻成「当他说那个」。念一遍，that 怎么成了「那个」？when 带的是时间状语从句，就是「……的时候」。said that 后面的 that 是引出内容的标志，后面整段是 said 的宾语从句，就是「他说了什么」，that 本身不用翻。\n→ 在他说的时候"
-     },
-     {
-      "t": "he wanted to sail around the world",
-      "s": "你多半会翻成「他想要航行在世界周围」，太绕了。wanted to sail 是 to do 结构，就是「想去做某事」。sail around the world 是绕着地球航行一圈，中文叫「环球航行」。\n→ 他想环球航行"
+      "s": "别人一听他的大梦想就笑出了声。句子是 when 引导的时间状语从句，主句就两个词 People laughed；从句里套了个宾语从句，核心动作是 sail around the world（环球航行）。sail 本义是「帆」，作动词直接指「开船航行、乘船远航」。"
      }
-    ],
-    "order": "英文先说「人们笑了」，再说「什么时候」；中文习惯先说时间，把「他说想环球航行时」提到前面。",
-    "sum": "他说想环球航行的时候，人们都笑了。",
-    "cmp": "几乎一样，书上把「他」说了两遍（「当他说他想……」），我省掉一个，更顺。"
+    ]
    }
   },
   "They settled on a small island north of England.": {
@@ -105,16 +70,9 @@
    "an": {
     "talk": [
      {
-      "t": "island",
-      "s": "先看本句的关键词 **island**。词条中 **island** 的常见词性是 n.，常见义项包括「岛」。本句的参考译文是「他们在英格兰北部的一个小岛上定居了。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "north of",
-      "s": "把 **north of** 当作一个表达整体来理解，它常表示「在……以北」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "重点看两个位置关系。动词 settle 在这里不是「解决」，而是「定居、安顿下来」，常搭配 on 或 in；后面的 north of England 直接作后置定语修饰 island，意思是「在英格兰以北的（一个小岛上）」，前面不用再额外加 in the。"
      }
-    ],
-    "sum": "他们在英格兰北部的一个小岛上定居了。",
-    "cmp": "参考译文「他们在英格兰北部的一个小岛上定居了。」表达了句子的主要意思。阅读时重点留意 island 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "He lost his way on a beach.": {
@@ -124,21 +82,7 @@
      "b": "lose one's way",
      "m": "迷路"
     }
-   ],
-   "an": {
-    "talk": [
-     {
-      "t": "lost his way",
-      "s": "把 **lose one's way** 当作一个表达整体来理解，它常表示「迷路」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "beach",
-      "s": "先看本句的关键词 **beach**。词条中 **beach** 的常见词性是 n.，常见义项包括「海滩，沙滩，海滨」。本句的参考译文是「他在海滩上迷了路。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "他在海滩上迷了路。",
-    "cmp": "参考译文「他在海滩上迷了路。」表达了句子的主要意思。阅读时重点留意 beach 的语境用法，以及上面标出的搭配和句子结构。"
-   }
+   ]
   },
   "I remember sitting on a bench with my aunt at a yoga studio.": {
    "ph": [
@@ -151,16 +95,9 @@
    "an": {
     "talk": [
      {
-      "t": "I remember sitting",
-      "s": "你多半会翻成「我记得要坐」。放回去试试：记得要去坐？后面说的是和阿姨坐在某处，是已经发生的事。remember 后面接 -ing（sitting）是「记得做过某事」，接 to do 才是「记得要去做」。\n→ 我记得曾经坐在"
-     },
-     {
-      "t": "on a bench with my aunt at a yoga studio",
-      "s": "这块照字面翻就行，只要把顺序理一下：bench 是「长凳」，with my aunt 是「和阿姨一起」，at a yoga studio 是「在瑜伽工作室」。中文把「和谁」放前面，地点从大说到小。\n→ 和阿姨一起，在瑜伽工作室的长凳上"
+      "s": "这是在回忆一件过去的小事。关键搭配是 remember doing sth.，表示「记得曾经做过某事」，所以这里用 sitting；如果换成 remember to do 则变成「记得要去做（还没做）」。句尾的 yoga studio 是「瑜伽工作室」，bench 指长凳。"
      }
-    ],
-    "sum": "我记得曾经和阿姨一起坐在瑜伽工作室的长凳上。",
-    "cmp": "意思一样，书上多说了一个「我」（「我记得我和阿姨……」），我省掉了。"
+    ]
    }
   },
   "Several boats lay at anchor in the harbour.": {
@@ -174,16 +111,9 @@
    "an": {
     "talk": [
      {
-      "t": "lay at anchor",
-      "s": "把 **lie at anchor** 当作一个表达整体来理解，它常表示「（船）停泊」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "harbour",
-      "s": "先看本句的关键词 **harbour**。词条中 **harbour** 的常见词性是 n. / v.，常见义项包括「港口；庇护；包含」。本句的参考译文是「港口停泊着几条船。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "画面感很强的一句：几条小船静静停在港湾里。注意动词 lay 是 lie（躺、停泊）的过去式，别跟「放置」搞混；at anchor 是航海常见固定搭配，意思是「抛锚停泊着」；harbour（美式拼作 harbor）就是「港口、海港」。"
      }
-    ],
-    "sum": "港口停泊着几条船。",
-    "cmp": "参考译文「港口停泊着几条船。」表达了句子的主要意思。阅读时重点留意 harbour 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Evil behavior is typically thought to embrace one or both forms.": {
@@ -197,16 +127,9 @@
    "an": {
     "talk": [
      {
-      "t": "Evil behavior is typically thought to",
-      "s": "你多半会翻成「邪恶的行为通常被想成要……」，念一遍，不知道在说什么。be thought to do 是一个固定搭配，就是「被认为……」。typically 放在中间，是「通常」。\n→ 邪恶的行为通常被认为"
-     },
-     {
-      "t": "embrace one or both forms",
-      "s": "embrace 你一定先想到「拥抱」。放回去试试：邪恶行为拥抱一种形式？行为又没有手臂。主语是个抽象的东西，embrace 就要换成「包含、涵盖」。one or both forms 照字面翻就行。\n→ 包含一种或两种形式"
+      "s": "读起来偏书面，但骨架很简单：Evil behavior is thought to ...（邪恶行为通常被认为……），中间插了个 typically（通常）。动词 embrace 常见意思是「拥抱」，在议论文里常引申成「包含、涵盖」，就像张开双臂把东西全揽进来一样，这里指包含其中一种或两种形式。"
      }
-    ],
-    "sum": "一般认为，邪恶的行为包含其中一种形式，或者两种形式兼有。",
-    "cmp": "和书上基本一样，书上是「被认为包含一种或两种形式」，保留了被动。我改成「一般认为」，中文更顺。"
+    ]
    }
   },
   "It is a place in Upper New York Bay formerly used for exiles.": {
@@ -220,16 +143,9 @@
    "an": {
     "talk": [
      {
-      "t": "It is a place in Upper New York Bay",
-      "s": "这块照字面翻就行：a place in …… 是「……的一个地方」，Upper New York Bay 是地名「上纽约湾」。\n→ 这是上纽约湾的一个地方"
-     },
-     {
-      "t": "formerly used for exiles",
-      "s": "你多半会翻成「以前被用于流放」。念一遍，不通：exiles 带 s，是名词「被流放的人」，不是动词。used for exiles 是 -ed 短语（过去分词短语），放在 place 后面补一段说明，相当于 which was used for exiles，就是「这个地方以前被用来干什么」。formerly 是「以前」。\n→ 以前是供流放者使用的"
+      "s": "这句在介绍一处带点历史色彩的地点。Upper New York Bay 是专有名词「上纽约湾」；后面的 formerly used for exiles 相当于一个省略了 which was 的定语，修饰前面的 place。formerly 是「从前、以前」，exile 指「流放者」。"
      }
-    ],
-    "sum": "这是上纽约湾里的一个地方，以前是供流放者使用的。",
-    "cmp": "意思相近。书上的「所在地」是意译，我的说法更贴近 used for 本身。"
+    ]
    }
   },
   "They have to look for food and shelter underground.": {
@@ -248,20 +164,9 @@
    "an": {
     "talk": [
      {
-      "t": "have to",
-      "s": "把 **have to** 当作一个表达整体来理解，它常表示「不得不」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "look for",
-      "s": "把 **look for** 当作一个表达整体来理解，它常表示「寻找」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "shelter",
-      "s": "先看本句的关键词 **shelter**。词条中 **shelter** 的常见词性是 n. / v.，常见义项包括「掩蔽；避难所；提供庇护；躲避」。本句的参考译文是「他们不得不在地下寻找食物和避难所。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "描写的像是野外动物的求生日常。look for 是「寻找」；shelter 既能指抽象的「庇护」，也能指具体的「避难所、栖身之处」，跟 food 放在一起常用来概括生存最需要的「吃和住」；句末的 underground 直接作副词「在地下」。"
      }
-    ],
-    "sum": "他们不得不在地下寻找食物和避难所。",
-    "cmp": "参考译文「他们不得不在地下寻找食物和避难所。」表达了句子的主要意思。阅读时重点留意 shelter 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Most animals seek shade when temperatures in the Sahara Desert soar to 120 degrees Fahrenheit.": {
@@ -280,17 +185,9 @@
    "an": {
     "talk": [
      {
-      "t": "Most animals seek shade",
-      "s": "你多半会翻成「大多数动物寻找阴影」。意思差不多，但动物找的不是地上的影子，是能躲太阳的地方。shade 在这里是「阴凉处」。\n→ 大多数动物会寻找阴凉处"
-     },
-     {
-      "t": "when temperatures in the Sahara Desert soar to 120 degrees Fahrenheit",
-      "s": "soar 你可能只认识「翱翔」，可是主语是 temperatures，气温不会飞，它是「猛地升高、飙升」。to 后面跟的是升到的数值。Fahrenheit 是「华氏」，120 华氏度大约是 49 摄氏度，不要当成 120 摄氏度吓一跳。temperatures in the Sahara Desert 是「撒哈拉沙漠的气温」。\n→ 当撒哈拉沙漠的气温飙升到华氏 120 度时"
+      "s": "脑补一下撒哈拉沙漠正午暴晒的画面就很好懂。主干是 Most animals seek shade（大多数动物寻找阴凉处），seek 比 look for 更书面一点。后面的时间从句里，temperatures soar to ... 形容温度「飙升到」，120 degrees Fahrenheit 是「120 华氏度」。"
      }
-    ],
-    "order": "英文把 when 放在后面，中文习惯先说「气温一升高」，再说「动物就怎样」，所以把后半句提到前面。",
-    "sum": "撒哈拉沙漠的气温一飙升到华氏 120 度，大多数动物就会去找阴凉的地方。",
-    "cmp": "意思一样。书上用「当……时」，我用「一……就」，更能表现气温一高、动物就躲的因果关系。"
+    ]
    }
   },
   "New roads are cutting into the green belt.": {
@@ -309,16 +206,9 @@
    "an": {
     "talk": [
      {
-      "t": "cutting into",
-      "s": "把 **cut into** 当作一个表达整体来理解，它常表示「侵占、切入」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "belt",
-      "s": "先看本句的关键词 **belt**。词条中 **belt** 的常见词性是 n. / v.，常见义项包括「地带；腰带；猛击；用带子系住」。本句的参考译文是「一条条新路在逐渐吞噬着绿化地带。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **belt** 在这里也要结合这个搭配理解：地带；腰带；猛击；用带子系住。\n\n**句子结构：**注意 -ing 形式的作用：它可能是进行时的一部分，也可能是动名词或现在分词作修饰，不能一律按进行时翻译。"
+      "s": "城市扩张时经常会遇到的画面。cut into 字面是「切入」，用在土地、预算或时间上，常带有「侵占、削减、吞噬」的意思。green belt 不是「绿腰带」，而是城市规划里的「绿化带」，所以整句说的是新修的道路正一点点侵占城市绿化带。"
      }
-    ],
-    "sum": "一条条新路在逐渐吞噬着绿化地带。",
-    "cmp": "参考译文「一条条新路在逐渐吞噬着绿化地带。」表达了句子的主要意思。阅读时重点留意 belt 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "It will help strengthen their emotional bonds.": {
@@ -332,16 +222,9 @@
    "an": {
     "talk": [
      {
-      "t": "It will help strengthen",
-      "s": "你多半会翻成「它会帮助加强」。念一遍，「帮助」一般要有个被帮的人，这里并没有。help 后面直接接动词，是 help (to) do 把 to 省掉的写法，就是「有助于做某事」。\n→ 它将有助于加强"
-     },
-     {
-      "t": "their emotional bonds",
-      "s": "这块照字面翻就行。bond 你可能只认识「债券」，这里是「纽带、联系」，emotional bonds 就是「情感上的联系」。\n→ 他们的情感联系"
+      "s": "虽然只有七个词，但有几个四级高频词。strengthen 是 strength 加上动词后缀 -en 变成的「加强、巩固」；bond 在金融里叫「债券」，用在人与人之间就是把心连在一起的「纽带、情感联结」，复数 emotional bonds 指「情感联系」。"
      }
-    ],
-    "sum": "这将有助于加深他们的感情联系。",
-    "cmp": "几乎一样，我用「加深」，书上用「加强」，两个都对。"
+    ]
    }
   },
   "The ties that bind us together are so feeble.": {
@@ -360,20 +243,9 @@
    "an": {
     "talk": [
      {
-      "t": "The ties that bind",
-      "s": "ties 你可能当动词「系、绑」，这里是复数名词「纽带」。that 指谁？候选是 ties 和 us：放回去试，纽带把我们联系起来，说得通；我们联系纽带，说不通。所以 that 指 ties，后面是修饰它的从句。\n→ 联系……的纽带"
-     },
-     {
-      "t": "us together",
-      "s": "bind 单独看是「捆、系」，眼睛往后找 together：bind … together 是「把……联系在一起」。注意 us 夹在中间，是被联系的对象。\n→ 把我们联系在一起"
-     },
-     {
-      "t": "are so feeble",
-      "s": "这块照字面翻就行：feeble 是「虚弱的」，形容纽带就是「脆弱」。so 是「如此」。\n→ 是如此脆弱"
+      "s": "抓主干来看其实就一句话：The ties are so feeble（这些纽带太脆弱了）。中间 that bind us together 是定语从句，用来说明是什么样的纽带。tie 作名词指「关系、联系」，bind 是「把……绑在一起、维系」，feeble 则是「微弱的、脆弱的」。"
      }
-    ],
-    "sum": "维系我们的那些纽带实在太脆弱了。",
-    "cmp": "意思和书上一样。书上用「联系在一起」，我换成「维系」，更书面也更短。"
+    ]
    }
   },
   "Intelligent people are more prone to silly mistakes because of blind spots in how they use logic.": {
@@ -392,20 +264,9 @@
    "an": {
     "talk": [
      {
-      "t": "Intelligent people are more prone to silly mistakes",
-      "s": "你多半会翻成「聪明的人更倾向于愚蠢的错误」。念一遍，「倾向于错误」是不是有点怪？be prone to 后面跟名词时，中文要补上动词：「容易犯……」。\n→ 聪明的人更容易犯愚蠢的错误"
-     },
-     {
-      "t": "because of blind spots",
-      "s": "看到 because of，先记住它后面跟的是名词，不是一整句话，翻成「因为」就行。blind spots 你可能拆成「盲的点」，其实是一个词，「盲点」，指想不到、看不见的地方。\n→ 因为存在盲点"
-     },
-     {
-      "t": "in how they use logic",
-      "s": "你可能想翻成「在如何他们使用逻辑中」，太绕了。in 后面接 how they use logic 这一整块，当成「他们使用逻辑的方式」。放回 blind spots 后面，盲点在哪？在用逻辑的时候。\n→ 他们在运用逻辑时"
+      "s": "很有洞察力的一句话：聪明人反而更容易栽在低级错误上。核心搭配是 be prone to sth.，意思是「容易发生……、有……倾向」，前面加 more 就是「更容易」。because of 后面点出原因：blind spots（盲点、盲区），具体是在他们运用逻辑（logic）的方式上存在盲点。"
      }
-    ],
-    "sum": "聪明的人更容易犯愚蠢的错误，原因是他们在运用逻辑时有盲点。",
-    "cmp": "和书上几乎一样，书上把 because of 后面的名词短语说成了带「存在」的完整短句，读起来更顺。"
+    ]
    }
   },
   "He is a deaf person working in IT.": {
@@ -413,17 +274,9 @@
    "an": {
     "talk": [
      {
-      "t": "He is a deaf person",
-      "s": "这块照字面翻就行：deaf 是「失聪的」，a deaf person 就是「一个失聪的人」。\n→ 他是一个失聪的人"
-     },
-     {
-      "t": "working in IT",
-      "s": "你多半会翻成「他是一个失聪的人，在信息技术里工作」，当成了另一句话。可是 working 前面没有 is，它不是「正在工作」，而是 -ing 短语（现在分词短语），跟在 person 后面补充说明，相当于 who works in IT，就是「这个人是干什么的」。IT 是信息技术行业。\n→ 在信息技术行业工作的"
+      "s": "这句介绍了人物的两个特点，结构很清爽。前半句 He is a deaf person（他是一位听障人士），后面直接用现在分词短语 working in IT 作后置定语，相当于 who works in IT，点出「他在信息技术行业工作」。deaf 也可引申为「充耳不闻的」。"
      }
-    ],
-    "order": "英文把说明放在 person 后面，中文要放到「人」前面：在信息技术行业工作的失聪人士。",
-    "sum": "他是一名在信息技术行业工作的失聪人士。",
-    "cmp": "意思和书上一样，我把「失聪者」说成了「失聪人士」。"
+    ]
    }
   },
   "The doctor told me to avoid bending and stretching.": {
@@ -442,16 +295,9 @@
    "an": {
     "talk": [
      {
-      "t": "The doctor told me to",
-      "s": "你多半会翻成「医生告诉我去」。念一遍，像在指路。tell sb. to do 是固定搭配，就是「叫某人做某事」，to 后面接的是医生要我做的事。\n→ 医生叮嘱我要"
-     },
-     {
-      "t": "avoid bending and stretching",
-      "s": "你多半会翻成「避免弯曲和拉伸」。意思能懂，可是说的是人，人怎么「弯曲」？说「弯腰」更自然。avoid 后面接 -ing，不能接 to do；bending and stretching 是两个 -ing 动作并在一起，当 avoid 的宾语，就是「做弯腰、伸展这类动作」。\n→ 避免弯腰和伸展"
+      "s": "像是腰扭伤或刚做完手术时医生交代的注意事项。核心结构是 tell sb. to do sth.（告诉某人做某事），动词 avoid 后面必须接动名词形式，所以用 bending and stretching，分别指「弯腰（弯曲）」和「拉伸、伸展」。"
      }
-    ],
-    "sum": "医生叮嘱我要避免弯腰和伸展。",
-    "cmp": "书上的「弯曲和拉伸」是直译，能看懂；说人的动作用「弯腰」更自然。"
+    ]
    }
   },
   "Twist the wire to form a circle.": {
@@ -459,17 +305,9 @@
    "an": {
     "talk": [
      {
-      "t": "Twist the wire",
-      "s": "你多半会翻成「扭曲这根铁丝」。念一遍，好像要把铁丝弄坏。Twist 开头没有主语，是祈使句，就是在叫你动手做。这里 twist 是「拧、扭」的动作。\n→ 拧这根铁丝"
-     },
-     {
-      "t": "to form a circle",
-      "s": "to form 是 to do 短语，这里说的是目的：做这个动作是为了什么？为了 form a circle。你多半会翻成「去形成一个圆圈」，不顺，换成「……成一个圈」就通了。\n→ 使它成为一个圈"
+      "s": "很像手工课或说明书里的一步操作。祈使句开头 Twist the wire 是「把铁丝扭弯」，后面的不定式 to form a circle 表示目的，「让它形成一个圆环」。wire 指「金属丝、铁丝、电线」，form 在这里作动词「构成、形成」。"
      }
-    ],
-    "order": "英文先说动作、再说目的；中文用「把……拧成……」，把两块并成一句。",
-    "sum": "把铁丝拧成一个圈。",
-    "cmp": "意思一样。书上说「弯成一个环」，我保留了 twist 的「拧」，「圈」和「环」都行。"
+    ]
    }
   },
   "If you mix blue and yellow, you get green.": {
@@ -477,16 +315,9 @@
    "an": {
     "talk": [
      {
-      "t": "If you mix blue and yellow",
-      "s": "这块照字面翻就行：If 带的是条件状语从句，就是「如果……」。mix A and B 是「把 A 和 B 混在一起」。\n→ 如果把蓝色和黄色混在一起"
-     },
-     {
-      "t": "you get green",
-      "s": "你多半会翻成「你得到绿色」。前面刚有个「你」，这里又一个，念一遍很啰嗦。这种句子说的是普遍规律，you 泛指任何人，中文可以省掉。get 在这里是「得到」。\n→ 就会得到绿色"
+      "s": "一条美术课就知道的调色规律。句子用 If 引导条件句，因为讲的是客观真理或必然结果，主句和从句都用一般现在时（mix ... get），不用将来时 will。mix A and B 就是「把 A 和 B 混在一起」。"
      }
-    ],
-    "sum": "把蓝色和黄色混在一起，就会得到绿色。",
-    "cmp": "意思一样。书上保留了两个「你」，更字面；我省掉了，更像平常说话。"
+    ]
    }
   },
   "It's a book that really stirs the imagination.": {
@@ -494,17 +325,9 @@
    "an": {
     "talk": [
      {
-      "t": "It's a book",
-      "s": "这块照字面翻就行：It's 是 It is 的缩写，a book 是「一本书」。\n→ 这是一本书"
-     },
-     {
-      "t": "that really stirs the imagination",
-      "s": "你多半会翻成「那真的搅动想象力」。that 不是「那个」：它后面直接跟着动词 stirs，说明 that 在从句里当主语，这是定语从句，就是给前面的名词补一段说明。that 指谁？放回去试：这本书激发想象力，说得通。stir 本义是「搅拌」，stir the imagination 就是「激发想象力」。\n→ 能真正激发想象力的"
+      "s": "夸一本书特别有感染力时可以这么用。主干是 It's a book，后面 that 引导定语从句说明这是本怎样的书。stir 本义是「拿勺子搅拌」，用到精神层面，就像把沉睡的想象力「搅动起来」，也就是「激发、打动」，stir the imagination 就是「激发想象力」。"
      }
-    ],
-    "order": "英文把说明放在 book 后面，中文要放到「书」前面。",
-    "sum": "这是一本真正能激发想象力的书。",
-    "cmp": "几乎一样，只是「真正」和「能」的先后不同，意思没变。"
+    ]
    }
   },
   "To enjoy the magnificence of a mountain, you have to look upwards in most cases.": {
@@ -523,21 +346,9 @@
    "an": {
     "talk": [
      {
-      "t": "To enjoy the magnificence of a mountain",
-      "s": "句子开头是 To，后面又跟动词 enjoy，还有个逗号，你多半会翻成「去享受大山的壮丽」。这个 To 放在逗号前，是「为了、要想」，说的是目的。enjoy 搭配 magnificence 这类名词，翻成「欣赏」更自然。magnificence 是 magnificent 变来的名词，「壮丽」。\n→ 要欣赏大山的壮丽"
-     },
-     {
-      "t": "you have to look upwards",
-      "s": "这块照字面翻就行：have to 是「必须」，look upwards 是「向上看」，说得文一点就是「仰视」。\n→ 你必须仰视"
-     },
-     {
-      "t": "in most cases",
-      "s": "你多半会老老实实放在句末：「你必须仰视，在大多数情况下」。念一遍，是不是像补了一句？这类说明范围的短语，中文习惯放在句子前面。\n→ 在大多数情况下"
+      "s": "站在山脚下看大山，脖子总得往后仰。开头 To enjoy the magnificence of a mountain 是不定式放句首表目的，其中 magnificence 是「壮丽、宏伟」。主句是 you have to look upwards（你得抬头仰望），句末的 in most cases 是「在大多数情况下」。"
      }
-    ],
-    "order": "中文先说「在大多数情况下」，再说「要欣赏……」，最后才是「你必须仰视」。",
-    "sum": "大多数情况下，要欣赏一座山的壮丽，你都得抬头仰视。",
-    "cmp": "意思一样。书上写「在大多数情况下，要欣赏大山的壮丽，你必须仰视」，顺序也一样，只是我把「必须」说成「都得」。"
+    ]
    }
   },
   "The new cream is marketed as the fountain of youth.": {
@@ -556,16 +367,9 @@
    "an": {
     "talk": [
      {
-      "t": "The new cream is marketed as",
-      "s": "你多半会翻成「这种新面霜被市场为」。market 你只认识名词「市场」，所以卡住了。is marketed 是被动，就是「面霜被别人怎么样了」，market 在这里是动词「推销、营销」，marketed as 就是「被宣传成……」。\n→ 这种新面霜被宣传成"
-     },
-     {
-      "t": "the fountain of youth",
-      "s": "这块照字面翻就行：fountain 本义是「喷泉」，这里是「源泉」，the fountain of youth 就是「青春之泉」，让人保持年轻的东西。\n→ 青春之泉"
+      "s": "很典型的一句护肤品广告套路。cream 在这里指「面霜、乳霜」；market 平时当「市场」，作动词表示「把……推向市场、营销」，be marketed as 就是「被包装推广成……」。fountain 本义是「泉水、喷泉」，the fountain of youth 是典故「青春之泉」。"
      }
-    ],
-    "sum": "这种新面霜被宣传成「青春之泉」。",
-    "cmp": "意思一样。书上用「营销」，我用「宣传」，更口语。"
+    ]
    }
   },
   "Many people believe that passion and commitment are the foundations of strong romantic relationships.": {
@@ -573,16 +377,9 @@
    "an": {
     "talk": [
      {
-      "t": "Many people believe that",
-      "s": "你多半会翻成「许多人相信那」。念一遍，「那」放在这里不通。believe 后面的 that 引出的是宾语从句，就是「他们相信的内容」，that 本身不用翻。\n→ 许多人认为"
-     },
-     {
-      "t": "passion and commitment are the foundations of strong romantic relationships",
-      "s": "你可能把 romantic 翻成「浪漫的」、strong 翻成「强壮的」，变成「强壮浪漫的关系」，不通。romantic relationships 是「恋爱关系」，strong 在这里是「牢固的」。foundation 本义是「地基」，foundations of 就是「……的基础」。\n→ 激情和承诺是牢固的恋爱关系的基础"
+      "s": "讨论感情长久靠什么的一句话。主干是 Many people believe that ...，宾语从句的主语是两个名词：passion（激情）和 commitment（投入、承诺）。foundation 字面是「建筑的地基」，比喻恋爱关系时，就是支撑这段关系稳固的「根基、基础」。"
      }
-    ],
-    "sum": "许多人认为，激情与承诺是牢固恋爱关系的基础。",
-    "cmp": "几乎一样，我把「和」换成「与」，少了一个「的」。"
+    ]
    }
   },
   "Then students select an adviser, based on shared academic interests.": {
@@ -596,17 +393,9 @@
    "an": {
     "talk": [
      {
-      "t": "Then students select an adviser",
-      "s": "这块照字面翻就行：Then 是「然后」，select 是「选择」，adviser 是「导师」。\n→ 然后学生选择导师"
-     },
-     {
-      "t": "based on shared academic interests",
-      "s": "你多半会翻成「被基于共同的学术兴趣」。念一遍，别扭。based on 是 -ed 短语（过去分词短语），原来是 be based on「被建立在……之上」，中文直接说「根据」。shared 是形容词「共同的」，不是「被分享的」，academic 是「学术的」。\n→ 根据共同的学术兴趣"
+      "s": "想象新生选导师的场景。前半句是主干：students select an adviser（学生选择导师），select 比 choose 稍微正式一点。逗号后的 based on shared academic interests 补充选导师的依据：based on 是「根据、基于」，academic interests 指「学术兴趣」，shared 表示「共同的」。"
      }
-    ],
-    "order": "英文把 based on 放在句尾，中文习惯把「根据……」放在动词前面。",
-    "sum": "然后，学生会根据共同的学术兴趣来选导师。",
-    "cmp": "意思一样，我加了「会」「来」，更口语。"
+    ]
    }
   },
   "The diving suit and a set of basic tools needed for skin-diving can be bought for 20 dollars.": {
@@ -620,21 +409,9 @@
    "an": {
     "talk": [
      {
-      "t": "The diving suit and a set of basic tools",
-      "s": "这块照字面翻就行：diving suit 是「潜水衣」，a set of 是「一套」，basic 是「基本的」。主语是两样东西：潜水衣和一套工具。\n→ 潜水衣和一套基本工具"
-     },
-     {
-      "t": "needed for skin-diving",
-      "s": "你多半会翻成「被需要的为了自由潜水」。念一遍，不通。needed 是 -ed 短语（过去分词短语），放在名词后面补充说明，相当于 that are needed，就是「被需要的」，中文说「……所需的」。skin-diving 就是「自由潜水」。\n→ 自由潜水所需的"
-     },
-     {
-      "t": "can be bought for 20 dollars",
-      "s": "你多半会翻成「可以被买为20美元」。can be bought 是被动加情态：be bought 是「被买」，加上 can 就是「可以被买到」，中文少用「被」，说「能买到」。for 20 dollars 这里是「花20美元」。\n→ 花20美元就能买到"
+      "s": "别被长主语吓住，主干其实就是「……只要 20 美元就能买到」。主语是 diving suit（潜水服）和 a set of basic tools（一套基本工具），后面的 needed for skin-diving 说明工具是「自由潜水所需的」。can be bought for 20 dollars 就是「花 20 美元就能买到」。"
      }
-    ],
-    "order": "英文主语很长、动作在最后；中文先说「花20美元就能买到」，再说买到什么。",
-    "sum": "花20美元就能买到自由潜水所需的潜水衣和一套基本工具。",
-    "cmp": "意思一样。书上把价钱放在句尾（「只需20美元」），我把它提前，更像平时说话。"
+    ]
    }
   },
   "All members of the committee work on a voluntary basis.": {
@@ -648,12 +425,9 @@
    "an": {
     "talk": [
      {
-      "t": "basis",
-      "s": "先看本句的关键词 **basis**。词条中 **basis** 的常见词性是 n.，常见义项包括「原因；基础；基准」。本句的参考译文是「委员会的所有成员都在自愿的基础上工作。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **basis** 在这里也要结合这个搭配理解：原因；基础；基准。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "重点看末尾的固定搭配：on a ... basis，意思是「以……为方式、在……的基础上」，比如按天算就是 on a daily basis。这里的 voluntary 是「自愿的、无偿的」，committee 指「委员会」，全句意思是「委员会的所有成员都是自愿义务工作的」。"
      }
-    ],
-    "sum": "委员会的所有成员都在自愿的基础上工作。",
-    "cmp": "参考译文「委员会的所有成员都在自愿的基础上工作。」表达了句子的主要意思。阅读时重点留意 basis 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "As the popularity of exercise continues to mount, so does scientific evidence of its health benefits.": {
@@ -672,16 +446,9 @@
    "an": {
     "talk": [
      {
-      "t": "As the popularity of exercise continues to mount",
-      "s": "mount 你可能只知道「爬上」，这里是「增加、上升」，continues to mount 就是「持续上升」。popularity of exercise 你可能翻成「运动的流行」，换成一句话更顺：「运动越来越受欢迎」。As 在这里是「随着」。\n→ 随着运动越来越受欢迎"
-     },
-     {
-      "t": "so does scientific evidence of its health benefits",
-      "s": "so 站在句首，后面紧跟 does，这是倒装，意思是「……也一样」。does 是在替前面的 continues to mount 说话，所以证据同样是「在增加」。你可能翻成「所以科学证据……」，那就错了。its 指谁？候选是 popularity 和 exercise：放回去试，「流行的健康益处」不通；「运动的健康益处」说得通。\n→ 说明运动对健康有益的科学证据也越来越多"
+      "s": "这句用「As ..., so does ...」呼应，表示「随着……，……也一样」。前半句 mount 作动词指「逐步上升、不断增加」，所以运动的普及度（popularity）持续攀升；后半句用 so does 承接，指证明运动有益健康的科学证据（scientific evidence）也随之增多。"
      }
-    ],
-    "sum": "随着运动越来越受欢迎，证明运动有益健康的科学证据也越来越多。",
-    "cmp": "书上的后半句「科学证据也证明了运动对健康的益处」，丢掉了「证据也在增加」的意思，「证明了」是书上自己加的动作。我的译法保留了 so does 的「也在增加」。"
+    ]
    }
   },
   "During the course of trying various things, you will gain a large amount of social experience.": {
@@ -700,16 +467,9 @@
    "an": {
     "talk": [
      {
-      "t": "During the course of trying various things",
-      "s": "你多半会翻成「在尝试各种事情的课程期间」。course 你只认识「课程」，这里 the course of 是「过程」，during the course of 合起来是「在……的过程中」。of 后面的 trying various things 是 -ing 短语，就是「尝试各种事情」这件事。\n→ 在尝试各种事情的过程中"
-     },
-     {
-      "t": "you will gain a large amount of social experience",
-      "s": "这块照字面翻就行：you 泛指，gain 是「获得」，a large amount of 是「大量的」，后面接 experience 这种不可数名词，social experience 是「社会经验」。\n→ 你会获得大量的社会经验"
+      "s": "一句很实在的成长感悟。开头 During the course of ... 相当于「在……的过程中」，course 这里不是「课程」，而是「过程、进程」；various 是「各种各样的」。主句里 gain 是「获得、积累」，a large amount of 专门修饰后面的不可数名词 social experience（社会经验）。"
      }
-    ],
-    "sum": "在尝试各种事情的过程中，你会积累大量的社会经验。",
-    "cmp": "几乎一样，我用「积累」，书上用「获得」。"
+    ]
    }
   },
   "The children cheered up when they saw the balloons ascending slowly into the sky.": {
@@ -733,17 +493,9 @@
    "an": {
     "talk": [
      {
-      "t": "The children cheered up",
-      "s": "你多半会翻成「孩子们欢呼了上去」。cheer 你认识「欢呼」，后面又跟着 up，不知道往哪放。cheer up 是一个整体，意思是「高兴起来、振作起来」，up 表示状态变好，不是往上。\n→ 孩子们高兴起来"
-     },
-     {
-      "t": "when they saw the balloons ascending slowly into the sky",
-      "s": "你多半会翻成「当他们看见气球、上升、缓缓进入天空」，断成了几截。其实 ascending slowly into the sky 是 -ing 短语，紧跟在 the balloons 后面，说的是气球正在怎么样：see sth. doing 就是「看到某物正在做某事」。when 带的是时间状语从句，就是「……的时候」。\n→ 他们看到气球慢慢升上天空的时候"
+      "s": "一群孩子看见气球升空开心起来的画面。主句是 The children cheered up，cheer up 是「高兴起来、振作起来」。when 从句里用到了 see sth. doing 结构，表示看见气球「正在缓缓上升」，ascend 比 rise 正式，强调「稳步升高、攀升」。"
      }
-    ],
-    "order": "英文先说「孩子们高兴起来」，再说「什么时候」；中文把时间提前。",
-    "sum": "孩子们看到气球慢慢升上天空时，都高兴起来。",
-    "cmp": "书上译成「欢呼起来」，把动作说得更具体；我写「高兴起来」，更接近 cheer up 常见的意思，两个都说得通。"
+    ]
    }
   },
   "We managed to reach the top of the mountain, and half an hour later we began to descend.": {
@@ -762,16 +514,9 @@
    "an": {
     "talk": [
      {
-      "t": "We managed to reach the top of the mountain",
-      "s": "你多半会翻成「我们管理到达山顶」。managed 你只认识「管理」，念一遍不通。manage to do 是固定搭配，就是「设法做成某事」，to reach 是 to do 短语，说的是做成了什么：到达 the top of the mountain，山顶。\n→ 我们设法登上了山顶"
-     },
-     {
-      "t": "and half an hour later we began to descend",
-      "s": "你多半会翻成「我们开始下降」。念一遍，人又不是飞机。前半句说的是到了山顶，所以这里的 descend 就是「下山」。began to descend 是 begin to do，就是「开始做某事」，half an hour later 是「半小时后」。\n→ 半小时后我们开始下山"
+      "s": "两个并列分句连在一起记一次爬山过程。前半句的 manage to do sth. 别只翻成「管理」，最常考的意思是「设法做到、好不容易完成」，这里指成功登顶。后半句 half an hour later（半小时后）引出下山动作，descend 跟 ascend 是一对反义词，表示「下来、下降」。"
      }
-    ],
-    "sum": "我们设法登上了山顶，半小时后就开始下山了。",
-    "cmp": "几乎一样，书上说「成功到达」，我说「设法登上」，意思都对。"
+    ]
    }
   },
   "Research has revealed an enormous decline in reading.": {
@@ -785,12 +530,9 @@
    "an": {
     "talk": [
      {
-      "t": "decline",
-      "s": "先看本句的关键词 **decline**。词条中 **decline** 的常见词性是 v. / n.，常见义项包括「下降，衰落；谢绝；减少，下降」。本句的参考译文是「研究显示，阅读量大幅下降。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **decline** 在这里也要结合这个搭配理解：下降，衰落；谢绝；减少，下降。\n\n**句子结构：**注意 -ing 形式的作用：它可能是进行时的一部分，也可能是动名词或现在分词作修饰，不能一律按进行时翻译。"
+      "s": "结构非常直接：研究揭示了一个现象。reveal 是「揭示、显示」，enormous 表示程度很大，相当于「巨大的、大幅的」。核心词 decline 在这里作名词，常搭配介词 in，an enormous decline in reading 就是「阅读量的大幅下滑」；作动词时它还能表示委婉「谢绝」。"
      }
-    ],
-    "sum": "研究显示，阅读量大幅下降。",
-    "cmp": "参考译文「研究显示，阅读量大幅下降。」表达了句子的主要意思。阅读时重点留意 decline 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "I incline to the view that we should take no action at this stage.": {
@@ -814,21 +556,9 @@
    "an": {
     "talk": [
      {
-      "t": "I incline to the view",
-      "s": "你多半会翻成「我倾斜到这个观点」。incline 本义是「倾斜」，想法往一边靠，就是「倾向于」。这里的 to 后面接的是名词 the view，所以 to 是介词，不是 to do。\n→ 我倾向于这样一个观点"
-     },
-     {
-      "t": "that we should",
-      "s": "你多半会翻成「我倾向于那个我们应该的观点」，读不通。view 后面的 that 带的是同位语从句，就是说明「这个观点到底是什么」。放回去试：we should take no action 是完整的一句话，不缺主语也不缺宾语，所以不是给 view 补说明的定语从句，that 本身不用翻。\n→ 即我们应该"
-     },
-     {
-      "t": "take no action at this stage",
-      "s": "这块照字面翻就行：take action 是「采取行动」，加上 no 就是「不采取任何行动」。at this stage 是「在这个阶段」。\n→ 在现阶段不采取任何行动"
+      "s": "很地道的一句表达态度的话。incline 本义是「倾斜」，incline to the view 把「身体倾向一边」引申成「心里赞同、倾向于某种观点」。后面的 that 引导同位语从句，把 view 的具体内容摊开来讲：take no action（不采取行动），at this stage 指「在现阶段」。"
      }
-    ],
-    "order": "at this stage 放到前面更顺：现阶段我们不应采取任何行动。",
-    "sum": "我倾向于认为，现阶段我们不应采取任何行动。",
-    "cmp": "几乎一样，我把「在这个阶段」说成「现阶段」，并补上「任何」来对应 no。"
+    ]
    }
   },
   "The menu included roast grouse.": {
@@ -836,51 +566,9 @@
    "an": {
     "talk": [
      {
-      "t": "roast",
-      "s": "先看本句的关键词 **roast**。词条中 **roast** 的常见词性是 v. / n. / adj.，常见义项包括「烤；烘；烤肉；庆祝会；烤的，焙的」。本句的参考译文是「菜单里有烤松鸡肉。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "虽然只有五个词，但结尾的 grouse（松鸡）平时很少见。menu 是「菜单」，include 是「包含」，roast 在这里作形容词放在名词前，表示「烤制的」。就像餐厅里常见的 roast beef（烤牛肉）、roast duck（烤鸭）一样，这里说的是「菜单里有烤松鸡肉」。"
      }
-    ],
-    "sum": "菜单里有烤松鸡肉。",
-    "cmp": "参考译文「菜单里有烤松鸡肉。」表达了句子的主要意思。阅读时重点留意 roast 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "We spent our vacation at the shore.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "shore",
-      "s": "先看本句的关键词 **shore**。词条中 **shore** 的常见词性是 n.，常见义项包括「岸，滨」。本句的参考译文是「我们的假期在海滨度过。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "我们的假期在海滨度过。",
-    "cmp": "参考译文「我们的假期在海滨度过。」表达了句子的主要意思。阅读时重点留意 shore 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "We travelled further inland the next day.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "inland",
-      "s": "先看本句的关键词 **inland**。词条中 **inland** 的常见词性是 adv. / adj.，常见义项包括「向（或在）内陆；内陆的」。本句的参考译文是「我们第二天继续向内陆行进。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "我们第二天继续向内陆行进。",
-    "cmp": "参考译文「我们第二天继续向内陆行进。」表达了句子的主要意思。阅读时重点留意 inland 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "He has completely shaved his head.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "shaved",
-      "s": "先看本句的关键词 **shave**。词条中 **shave** 的常见词性是 v. / n.，常见义项包括「剃，刮去（毛发）；削减，调低；刮脸，剃须」。本句的参考译文是「他剃了一个光头。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "他剃了一个光头。",
-    "cmp": "参考译文「他剃了一个光头。」表达了句子的主要意思。阅读时重点留意 shaved 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Blend together the eggs, sugar and flour.": {
@@ -888,12 +576,9 @@
    "an": {
     "talk": [
      {
-      "t": "Blend",
-      "s": "先看本句的关键词 **blend**。词条中 **blend** 的常见词性是 v.，常见义项包括「混合，融合」。本句的参考译文是「把鸡蛋、糖和面粉混合到一起。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "一句标准的烘焙菜谱指令。平时习惯把 together 放句末（blend ... together），但在列举好几样食材时，为了不让副词拖在最后太远，常直接说 blend together A, B and C，表示「把这些材料拌匀」。注意末尾 flour 是「面粉」，别和「花」flower 弄混。"
      }
-    ],
-    "sum": "把鸡蛋、糖和面粉混合到一起。",
-    "cmp": "参考译文「把鸡蛋、糖和面粉混合到一起。」表达了句子的主要意思。阅读时重点留意 Blend 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Beijing has a profound cultural background.": {
@@ -901,12 +586,9 @@
    "an": {
     "talk": [
      {
-      "t": "profound",
-      "s": "先看本句的关键词 **profound**。词条中 **profound** 的常见词性是 adj.，常见义项包括「影响深远的；深切的；理解深刻的；深厚的」。本句的参考译文是「北京有着深厚的文化底蕴。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**注意 -ing 形式的作用：它可能是进行时的一部分，也可能是动名词或现在分词作修饰，不能一律按进行时翻译。"
+      "s": "只有六个词，但核心亮点在形容词 profound 上。它不光能形容水「深」，用来夸历史、文化、思想或影响时，表示「深厚的、渊博的、影响深远的」。a profound cultural background 合起来就是「深厚的文化底蕴」。"
      }
-    ],
-    "sum": "北京有着深厚的文化底蕴。",
-    "cmp": "参考译文「北京有着深厚的文化底蕴。」表达了句子的主要意思。阅读时重点留意 profound 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The rocket soared (up) into the air.": {
@@ -914,12 +596,9 @@
    "an": {
     "talk": [
      {
-      "t": "soared",
-      "s": "先看本句的关键词 **soar**。词条中 **soar** 的常见词性是 v.，常见义项包括「急升，猛增；高飞；升空」。本句的参考译文是「火箭升空了。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "画面感很干脆：火箭直冲云霄。动词 soar 本身就带有「高飞、猛地向上冲」的方向感，所以后面括号里的 up 加不加都可以，口语或文章里常直接写 soared into the air，意思不变，都是「升空、腾空而起」。"
      }
-    ],
-    "sum": "火箭升空了。",
-    "cmp": "参考译文「火箭升空了。」表达了句子的主要意思。阅读时重点留意 soared 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   }
  }

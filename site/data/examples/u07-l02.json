@@ -1,5 +1,21 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "Many students opt for online classes.",
+        "zh": "很多学生选择网课。",
+        "key": [
+          "opt"
+        ]
+      },
+      {
+        "en": "opt out of the plan",
+        "zh": "选择退出这项计划",
+        "key": [
+          "opt"
+        ]
+      }
+    ],
     "2": [
       {
         "en": "Seat belts are compulsory in this car.",
@@ -9,12 +25,46 @@
         ]
       }
     ],
+    "7": [
+      {
+        "en": "We listened to a history lecture today.",
+        "zh": "我们今天听了一场历史讲座。",
+        "key": [
+          "lecture"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "They will elect a new class monitor.",
+        "zh": "他们将选举一位新班长。",
+        "key": [
+          "elect"
+        ]
+      },
+      {
+        "en": "elect a new leader",
+        "zh": "选举一位新领导人",
+        "key": [
+          "elect"
+        ]
+      }
+    ],
     "9": [
       {
         "en": "The poll asked people which app they use most.",
         "zh": "这项民意调查询问人们最常用哪个应用。",
         "key": [
           "poll"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "I like to collect old train tickets.",
+        "zh": "我喜欢收集旧火车票。",
+        "key": [
+          "collect"
         ]
       }
     ],
@@ -36,12 +86,46 @@
         ]
       }
     ],
+    "14": [
+      {
+        "en": "This song has a very fast rhythm.",
+        "zh": "这首歌的节奏非常快。",
+        "key": [
+          "rhythm"
+        ]
+      }
+    ],
     "15": [
       {
         "en": "Please use a friendly tone in your reply.",
         "zh": "请用友好的语气回复。",
         "key": [
           "tone"
+        ]
+      }
+    ],
+    "18": [
+      {
+        "en": "Kids love to play games outdoors.",
+        "zh": "孩子们喜欢在户外做游戏。",
+        "key": [
+          "outdoors"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "He started a new business venture.",
+        "zh": "他开启了一项新的商业事业。",
+        "key": [
+          "venture"
+        ]
+      },
+      {
+        "en": "a joint venture",
+        "zh": "合资企业",
+        "key": [
+          "venture"
         ]
       }
     ],
@@ -63,12 +147,87 @@
         ]
       }
     ],
+    "30": [
+      {
+        "en": "These new shoes fit me very well.",
+        "zh": "这双新鞋非常适合我。",
+        "key": [
+          "fit"
+        ]
+      },
+      {
+        "en": "keep fit",
+        "zh": "保持健康",
+        "key": [
+          "fit"
+        ]
+      }
+    ],
     "31": [
       {
         "en": "Regular exercise improves your well-being.",
         "zh": "规律锻炼有益于身心健康。",
         "key": [
           "well-being"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "Running helps build strong leg muscles.",
+        "zh": "跑步有助于练出强壮的腿部肌肉。",
+        "key": [
+          "muscles"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "This small cake has many calories.",
+        "zh": "这个小蛋糕含有很多卡路里。",
+        "key": [
+          "calories"
+        ]
+      },
+      {
+        "en": "low in calories",
+        "zh": "低热量的",
+        "key": [
+          "calories"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "She is always full of energy.",
+        "zh": "她总是精力充沛。",
+        "key": [
+          "energy"
+        ]
+      },
+      {
+        "en": "save energy",
+        "zh": "节约能源",
+        "key": [
+          "energy"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "The little boy looks very energetic.",
+        "zh": "这个小男孩看起来精力充沛。",
+        "key": [
+          "energetic"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "My phone battery is almost dead.",
+        "zh": "我的手机电池快没电了。",
+        "key": [
+          "battery"
         ]
       }
     ],
@@ -81,12 +240,73 @@
         ]
       }
     ],
+    "39": [
+      {
+        "en": "We need a dynamic team leader.",
+        "zh": "我们需要一位充满活力的团队领导。",
+        "key": [
+          "dynamic"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "The star is clearly visible tonight.",
+        "zh": "今晚那颗星星清晰可见。",
+        "key": [
+          "visible"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "Air is invisible to our eyes.",
+        "zh": "空气对我们的眼睛来说是看不见的。",
+        "key": [
+          "invisible"
+        ]
+      }
+    ],
     "43": [
       {
         "en": "I need to revise my notes before the exam.",
         "zh": "考试前我需要复习笔记。",
         "key": [
           "revise"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "Good lighting helps protect your vision.",
+        "zh": "良好的照明有助于保护你的视力。",
+        "key": [
+          "vision"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "This book has rich visual design.",
+        "zh": "这本书有着丰富的视觉设计。",
+        "key": [
+          "visual"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "We share the same view on this.",
+        "zh": "我们对这件事看法一致。",
+        "key": [
+          "view"
+        ]
+      },
+      {
+        "en": "have a nice view",
+        "zh": "拥有美好的风景",
+        "key": [
+          "view"
         ]
       }
     ],
@@ -99,6 +319,15 @@
         ]
       }
     ],
+    "49": [
+      {
+        "en": "She stood there and gazed at the sea.",
+        "zh": "她站在那里凝望着大海。",
+        "key": [
+          "gazed"
+        ]
+      }
+    ],
     "50": [
       {
         "en": "I glanced at the map before we left.",
@@ -108,12 +337,37 @@
         ]
       }
     ],
+    "54": [
+      {
+        "en": "That story turned into a big scandal.",
+        "zh": "那个故事成了一桩大丑闻。",
+        "key": [
+          "scandal"
+        ]
+      }
+    ],
     "55": [
       {
         "en": "I browsed the website for a few minutes.",
         "zh": "我在网站上浏览了几分钟。",
         "key": [
           "browsed"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "The mountain is a wonderful sight.",
+        "zh": "那座山是一道美妙的风景。",
+        "key": [
+          "sight"
+        ]
+      },
+      {
+        "en": "lose sight of",
+        "zh": "看不见；忽略",
+        "key": [
+          "sight"
         ]
       }
     ],

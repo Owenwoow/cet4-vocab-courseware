@@ -17,17 +17,9 @@
    "an": {
     "talk": [
      {
-      "t": "Saying \"no\" is sometimes seen as",
-      "s": "你多半会翻成「说不有时候被看作……」。念一遍，「被看作」有点硬。Saying 开头当主语，就是「说不」这件事。seen as 是「被视为」，中文更爱换成「有人把……当成」。\n→ 说「不」有时被视为"
-     },
-     {
-      "t": "a luxury that only those in power can afford",
-      "s": "that 指谁？放回去试：只有当权者能负担起「一种奢侈」，说得通；放回 Saying：只有当权者能负担「说不」？也勉强，但 that 紧跟在 luxury 后面，指 luxury 最自然。你可能把 afford 翻成「给得起」，这里是「承受得起、享受得起」。those in power 是「当权的人」。\n→ 一种只有当权者才负担得起的奢侈"
+      "s": "主干是 Saying \"no\" is sometimes seen as a luxury，动名词短语做主语，表示「说不这件事有时被看作一种奢侈品」。后面 that 引导定语从句修饰 luxury：those in power 指「掌权的人」，afford 是「负担得起」。合起来就是，有时候连拒绝都成了只有当权者才享有的奢侈。"
      }
-    ],
-    "order": "中文把 that 后面的内容整个提到「奢侈」前面，当成长长的定语：「只有当权者才负担得起的奢侈」。",
-    "sum": "说「不」有时被看作一种奢侈，只有掌权的人才享受得起。",
-    "cmp": "意思一样，书上「只有当权者能负担得起」是拆成了两小句；我把它压成一个定语，也可以。"
+    ]
    }
   },
   "The destruction of these treasures was a loss for mankind that no amount of money could make up.": {
@@ -46,17 +38,9 @@
    "an": {
     "talk": [
      {
-      "t": "The destruction of these treasures was a loss for mankind",
-      "s": "你多半会翻成「这些宝藏的毁灭是人类的一个损失」。念一遍，能懂，但 destruction 是名词，中文里连着「的」用着很重。把它换回动词：宝藏被毁。a loss for mankind 就是「人类的损失」。\n→ 这些宝藏被毁是人类的损失"
-     },
-     {
-      "t": "that no amount of money could make up",
-      "s": "that 指谁？放回去试：no amount of money could make up mankind，弥补人类？不通。换成 a loss：钱也弥补不了这个损失，通。make up 在这里是「弥补」，不是「组成」。could 前面是 was 的过去时，也没有 if 条件，不是虚拟，只是「能」的过去形式。\n→ 再多的钱也无法弥补的"
+      "s": "先抓主干 The destruction of these treasures was a loss for mankind——这些宝藏的毁灭对人类来说是一种损失。后面的 that 从句修饰 loss：no amount of money 表示「再多的钱也……」，make up 在这里不是化妆，而是「弥补」。整句落点就是再多钱也赔不起的损失。"
      }
-    ],
-    "order": "英文 that 引导的部分放在 loss 后面，中文可以拆成一个新小句：先说「是人类的损失」，再补「再多的钱也弥补不了」。",
-    "sum": "这些宝藏被毁，是人类的损失，再多的钱也弥补不了。",
-    "cmp": "和书上基本一样，书上也是拆成两小句，这样最顺。"
+    ]
    }
   },
   "Today, he is still one of the best-known and most beloved racehorses of all time.": {
@@ -75,20 +59,9 @@
    "an": {
     "talk": [
      {
-      "t": "one of",
-      "s": "把 **one of** 当作一个表达整体来理解，它常表示「……之一」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "beloved",
-      "s": "先看本句的关键词 **beloved**。词条中 **beloved** 的常见词性是 adj.，常见义项包括「钟爱的；亲爱的；深受喜爱的」。本句的参考译文是「今天，它仍然是有史以来最著名和最受欢迎的赛马之一。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "of all time",
-      "s": "把 **of all time** 当作一个表达整体来理解，它常表示「有史以来」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "形容词一多容易看花眼，这里用 one of 框住了最高级范围：best-known（最著名的）和 most beloved（最受喜爱的）一起修饰后面的 racehorses（赛马）。句尾的 of all time 是高频固定搭配，表示「有史以来、一直以来的」。"
      }
-    ],
-    "sum": "今天，它仍然是有史以来最著名和最受欢迎的赛马之一。",
-    "cmp": "参考译文「今天，它仍然是有史以来最著名和最受欢迎的赛马之一。」表达了句子的主要意思。阅读时重点留意 beloved 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "They are cherished by the rich.": {
@@ -96,13 +69,9 @@
    "an": {
     "talk": [
      {
-      "t": "They are cherished by the rich",
-      "s": "你多半会翻成「它们被富人珍爱」。能懂，但有点硬。are cherished 是被动，就是「它们被别人怎么样了」，by 后面才是做动作的人。the rich 是「the + 形容词」，指一类人，就是「富人」。中文少用「被」，把富人请出来当主语。\n→ 富人珍爱它们"
+      "s": "虽然只有六个词，但有两个小细节要留意：前面用了被动语态 are cherished，表示「被珍爱、受到钟爱」；后面的 the rich 是「定冠词加形容词」的用法，不指某一个富人，而是泛指「富人这一群体」。整句就是说它们很受有钱人喜欢。"
      }
-    ],
-    "order": "被动句里做动作的人在最后，中文把他提到前面当主语，原来的主语变成宾语。",
-    "sum": "它们深受富人喜爱。",
-    "cmp": "书上译成「它们受到富人的钟爱」，保留了「受到」的被动味道，也通顺，两种都行。"
+    ]
    }
   },
   "Let them know how much you appreciate their contribution.": {
@@ -110,16 +79,9 @@
    "an": {
     "talk": [
      {
-      "t": "Let them know",
-      "s": "这是祈使句，一开头就是动词 Let。let sb. do 是固定结构，「让某人做某事」，所以 Let them know 就是「让他们知道」。\n→ 让他们知道"
-     },
-     {
-      "t": "how much you appreciate their contribution",
-      "s": "know 后面又跟了一整句话，这是宾语从句，就是「知道的内容」。how much 你可能翻成「多少」。放回去试试：你感激他们的付出「多少」？不通。这里 how much 修饰 appreciate，是「多么、多深」。contribution 是「贡献、付出」。\n→ 你多么感激他们的付出"
+      "s": "这是一个祈使句，先让别人知道一件事，后面接 how much 引导的宾语从句。appreciate 在这里不是「欣赏艺术」，而是「感激、感谢」；contribution 是「贡献、付出」。整句听起来很真诚，意思是让他们知道你有多感激他们的付出。"
      }
-    ],
-    "sum": "让他们知道你有多感激他们的付出。",
-    "cmp": "和书上基本一样，「有多感激」比「多么感激」更口语一点。"
+    ]
    }
   },
   "They gave me many valuable comments as to how to improve my writing.": {
@@ -133,17 +95,9 @@
    "an": {
     "talk": [
      {
-      "t": "They gave me many valuable comments",
-      "s": "这块照字面翻就行：give sb. sth. 就是「给某人某物」。valuable 在这里是「有价值的」，也就是「有用的」。\n→ 他们给了我很多有用的意见"
-     },
-     {
-      "t": "as to how to improve my writing",
-      "s": "as to 你可能想翻成「作为……到」。其实 as to 是一个整体，就是「关于、对于」。后面的 how to improve 是「如何提高」，how to do 把「怎么做」打包成一个名词性的块。\n→ 关于如何提高我的写作"
+      "s": "主干是 They gave me many valuable comments，他们给了我很多宝贵的意见，其中 valuable 在这里偏重「很有用的」。后面的 as to 是介词短语，相当于「至于、关于」，引出具体话题 how to improve my writing（怎么提高写作水平）。"
      }
-    ],
-    "order": "英文先说「给了意见」再说「关于什么」，中文习惯先把话题「对于如何提高写作」放前面，再说「给了意见」。",
-    "sum": "对于怎样提高写作，他们给了我很多有用的意见。",
-    "cmp": "和书上基本一样，只是「怎样」比「如何」口语一点。"
+    ]
    }
   },
   "Buying new furniture may prove too costly.": {
@@ -151,16 +105,9 @@
    "an": {
     "talk": [
      {
-      "t": "Buying new furniture",
-      "s": "一开头是 Buying，别慌。-ing 开头当主语，就是「做某事」这件事。\n→ 购买新家具"
-     },
-     {
-      "t": "may prove too costly",
-      "s": "你多半会翻成「可能证明太昂贵」。念一遍，别扭吧？prove 后面直接跟形容词时，是「结果是、最后发现是」。may 是「可能」，costly 是「花钱多的」，too costly 就是「花得太多」。\n→ 可能会花钱太多"
+      "s": "Buying new furniture 是动名词短语做主语，表示「买新家具这件事」。重点看动词 prove，它在这里不是「证明给谁看」，而是做系动词用，意思是「结果证明是、最终会显得」，后面直接跟形容词 costly（花钱太多的、昂贵的）。"
      }
-    ],
-    "sum": "买新家具可能会花太多钱。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "They asked unbiased scholars to evaluate them.": {
@@ -168,16 +115,9 @@
    "an": {
     "talk": [
      {
-      "t": "They asked unbiased scholars",
-      "s": "ask sb. to do sth. 是固定结构，「请某人做某事」，所以眼睛先往后找 to——后面有 to evaluate。unbiased 你可能不认识，bias 是「偏见」，前面加 un- 就是「没有偏见的」，也就是「公正的」。\n→ 他们请公正的学者"
-     },
-     {
-      "t": "to evaluate them",
-      "s": "to evaluate 是 to do 短语，补充说明请他们去做什么。evaluate 是「评价、评估」。\n→ 对它们进行评估"
+      "s": "结构就是 ask somebody to do something，请某人去做某事。中间 unbiased 很关键，bias 是「偏见」，加上否定前缀 un- 就成了「公正的、不带偏见的」；scholar 是「学者」，evaluate 则是「评估、评价」。合起来就是请公正的学者来评估它们。"
      }
-    ],
-    "sum": "他们请了公正的学者来评估它们。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "Surveys estimate that 85% of women and 73% of men report feeling better after shedding tears.": {
@@ -191,16 +131,9 @@
    "an": {
     "talk": [
      {
-      "t": "Surveys estimate that",
-      "s": "你多半会翻成「调查估计」，听起来也能懂，但调查不会自己估计。英文爱让东西当主语，中文可以说「根据调查估计」或者直接保留「调查估计」。that 后面是估计的内容。\n→ 调查估计"
-     },
-     {
-      "t": "85% of women and 73% of men report feeling better after shedding tears",
-      "s": "report 你多半翻成「报告」。念一遍，「85% 的女性报告感觉更好」是不是有点怪？这里 report 是「称、表示」，说明他们自己讲的。feeling better 是 report 后面跟的内容，「感觉好些」。shedding tears 是「流泪」，after 管着它。\n→ 85% 的女性和 73% 的男性称流泪后感觉更好"
+      "s": "主干是 Surveys estimate that...，调查估计有某种现象。从句里的主语是两组数据，动词 report 后面直接跟动名词 feeling better，表示「据称感觉好多了」。句尾 shedding tears 很有画面感，shed 是「流下」，合起来就是掉眼泪之后。"
      }
-    ],
-    "sum": "调查估计，85% 的女性和 73% 的男性表示，哭过之后会感觉好一些。",
-    "cmp": "和书上基本一样，书上用「称」，我用「表示」，意思没变。"
+    ]
    }
   },
   "I reckon I'm going to pass the examination smoothly.": {
@@ -208,16 +141,9 @@
    "an": {
     "talk": [
      {
-      "t": "I reckon",
-      "s": "reckon 你可能不认识，口语里它就是「认为、觉得」。后面直接跟了 I'm going to……，中间藏了个 that，补回去是 I reckon (that) I'm going to……，这是宾语从句，就是「认为的内容」。\n→ 我认为"
-     },
-     {
-      "t": "I'm going to pass the examination smoothly",
-      "s": "这块照字面翻就行：be going to do 是「打算、将要」，pass the examination 是「通过考试」，smoothly 是「顺利地」。\n→ 我会顺利通过这次考试"
+      "s": "口语里老外很喜欢用 I reckon 来代替 I think，表示「我估计、我觉得」。后面跟着 I'm going to pass the examination smoothly，examination 就是正式版的 exam（考试），smoothly 表示「顺利地」。整句就是很有把握地说「我觉得这次考试能顺利通过」。"
      }
-    ],
-    "sum": "我觉得这次考试我能顺利通过。",
-    "cmp": "意思和书上一样，书上更直接。"
+    ]
    }
   },
   "They are the ultimate solution to droughts.": {
@@ -231,16 +157,9 @@
    "an": {
     "talk": [
      {
-      "t": "ultimate",
-      "s": "先看本句的关键词 **ultimate**。词条中 **ultimate** 的常见词性是 adj.，常见义项包括「最后的，最终的」。本句的参考译文是「它们是干旱的最终解决方案。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "solution to",
-      "s": "把 **solution to** 当作一个表达整体来理解，它常表示「……的解决办法」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "短小精悍的一句话，记住两个核心词就行：ultimate 是「最终的、终极的」，droughts 指「干旱」。中间还要特别注意介词搭配——「……的解决方案」英文固定用 solution to，不用 of。合起来就是它们是解决干旱的最终办法。"
      }
-    ],
-    "sum": "它们是干旱的最终解决方案。",
-    "cmp": "参考译文「它们是干旱的最终解决方案。」表达了句子的主要意思。阅读时重点留意 ultimate 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Using voice interaction feels far more intimate than surfing the net the old-fashioned way.": {
@@ -254,17 +173,9 @@
    "an": {
     "talk": [
      {
-      "t": "Using voice interaction feels far more intimate",
-      "s": "你多半会翻成「使用语音交互感觉更亲密」。念一遍，谁感觉？这里 Using 开头当主语，就是「用语音交互」这件事；feels 是「让人觉得」。far more 是「……得多」，不是「远远更多」。\n→ 用语音交互让人觉得亲密得多"
-     },
-     {
-      "t": "than surfing the net the old-fashioned way",
-      "s": "than 后面比的是和前面对应的东西：前面是 Using voice interaction，所以这里是 surfing the net，「上网」这件事，两个 -ing 在比。the old-fashioned way 你可能翻成「老式的方式」，其实它在说怎么上网，「用老办法」。\n→ 比用老办法上网"
+      "s": "这是个比较句，用 far more... than... 把两种上网方式拉在一起对比。前面 Using voice interaction 是「使用语音交互」，feels intimate 表示「感觉更亲切、更亲密」；后面 surfing the net 是「网上冲浪」，the old-fashioned way 指「老式的那种方法」。"
      }
-    ],
-    "order": "「比」要放在形容词前面：英文是「亲密得多，比……」，中文说成「比用老办法上网亲密得多」。",
-    "sum": "用语音交互，比用老办法上网要让人觉得亲密得多。",
-    "cmp": "意思相同。书上的「使用语音交互比老式的上网方式感觉亲密得多」把 the old-fashioned way 当成「老式的上网方式」，也对，只是我更想让两边的动作对应起来。"
+    ]
    }
   },
   "She took the wrong approach in her dealings with them.": {
@@ -278,16 +189,9 @@
    "an": {
     "talk": [
      {
-      "t": "approach",
-      "s": "先看本句的关键词 **approach**。词条中 **approach** 的常见词性是 v. / n.，常见义项包括「接近；着手处理；接近；方法；态度」。本句的参考译文是「她和他们打交道的方式错了。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "dealings with",
-      "s": "把 **dealings with** 当作一个表达整体来理解，它常表示「与……打交道」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "approach 平常当动词常记作「靠近」，但在 take the wrong approach 这个搭配里它是名词，意思是「方法、门道」。后面的 dealings with them 指「和他们打交道的过程」。连起来就是她跟他们打交道时用错了方法。"
      }
-    ],
-    "sum": "她和他们打交道的方式错了。",
-    "cmp": "参考译文「她和他们打交道的方式错了。」表达了句子的主要意思。阅读时重点留意 approach 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "She expended all her efforts on the care of home and children.": {
@@ -306,16 +210,9 @@
    "an": {
     "talk": [
      {
-      "t": "expended",
-      "s": "先看本句的关键词 **expend**。词条中 **expend** 的常见词性是 v.，常见义项包括「支出，花费；消耗」。本句的参考译文是「她把所有精力都花在照顾家庭和孩子上。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **expend** 在这里也要结合这个搭配理解：支出，花费；消耗。"
-     },
-     {
-      "t": "on",
-      "s": "把 **expend … on** 当作一个表达整体来理解，它常表示「把……花在」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "这句考的是 expend 的固定搭配：expend something on something，把精力或钱财「花在、消耗在」某事上。这里 all her efforts 是「全部心血」，the care of home and children 指「照顾家庭和孩子」。合起来就是她把所有精力都扑在了家里和孩子身上。"
      }
-    ],
-    "sum": "她把所有精力都花在照顾家庭和孩子上。",
-    "cmp": "参考译文「她把所有精力都花在照顾家庭和孩子上。」表达了句子的主要意思。阅读时重点留意 expended 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "They find consulting caloric-expenditure charts troublesome.": {
@@ -323,21 +220,9 @@
    "an": {
     "talk": [
      {
-      "t": "They find",
-      "s": "find 你多半当成「找到」，那就找不出后面的句子了。这里 find 是「发现、觉得」，find + 宾语 + 形容词，意思是「觉得……怎么样」，所以眼睛往后找形容词——后面有 troublesome。\n→ 他们觉得"
-     },
-     {
-      "t": "consulting caloric-expenditure charts",
-      "s": "consulting 是 -ing 短语，在这里是「做某事」这件事，当 find 的宾语。consult 在这里是「查阅」，caloric-expenditure 是「卡路里消耗」，chart 是「表」。\n→ 查阅卡路里消耗表"
-     },
-     {
-      "t": "troublesome",
-      "s": "trouble 是「麻烦」，troublesome 就是「麻烦的」，补充说明前面查表这件事怎么样。\n→ 很麻烦"
+      "s": "句型是 find + 宾语 + 形容词，觉得做某事怎么样。这里的宾语是动名词短语 consulting caloric-expenditure charts：consult 不仅是「咨询」，查图表、翻字典也用它；caloric-expenditure 指「卡路里消耗」。最后的 troublesome 是「麻烦的」，说大家觉得查这类热量表很费事。"
      }
-    ],
-    "order": "英文是「觉得 + 查表 + 麻烦」，中文可以说成「查……表很麻烦」，先把「查表」放到前面，再说「他们觉得很麻烦」。",
-    "sum": "他们觉得查卡路里消耗表很麻烦。",
-    "cmp": "书上说「他们发现查询卡路里消耗表很麻烦」，和这里几乎一样，「发现」和「觉得」都行。"
+    ]
    }
   },
   "It didn't need much capital to start with.": {
@@ -351,16 +236,9 @@
    "an": {
     "talk": [
      {
-      "t": "capital",
-      "s": "先看本句的关键词 **capital**。词条中 **capital** 的常见词性是 n.，常见义项包括「首都；资本；大写字母」。本句的参考译文是「它一开始不需要太多资金。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "to start with",
-      "s": "把 **to start with** 当作一个表达整体来理解，它常表示「一开始」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "看到 capital 别只想到「首都」，在商业或创业语境下它指的是「资金、本钱」。句尾的 to start with 也是口语常用短语，意思是「起初、在一开始」。整句说白了就是，这个项目刚起步时并不需要太多本钱。"
      }
-    ],
-    "sum": "它一开始不需要太多资金。",
-    "cmp": "参考译文「它一开始不需要太多资金。」表达了句子的主要意思。阅读时重点留意 capital 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "They have proved capable of doing almost anything.": {
@@ -374,16 +252,9 @@
    "an": {
     "talk": [
      {
-      "t": "They have proved capable",
-      "s": "你多半会翻成「它们已经证明了有能力」。念一遍，prove 后面直接跟形容词，是「证明是、结果是」。have proved 是现在完成时，说明到现在已经被证明了。capable 是「有能力的」。\n→ 事实证明它们有能力"
-     },
-     {
-      "t": "of doing almost anything",
-      "s": "capable 后面一定要有 of，be capable of 是固定搭配，of 后面跟名词或 -ing。of doing 就是「做……」。almost anything 是「几乎任何事」。\n→ 做几乎任何事"
+      "s": "主干用了完成时态 have proved，这里的 prove 同样表示「结果证明是」，后面省去了 to be 直接接形容词 capable。记住固定搭配 be capable of doing something，表示「有能力做某事」。整句说的是事实证明它们几乎什么都能干。"
      }
-    ],
-    "sum": "事实证明，它们几乎什么都能做。",
-    "cmp": "书上译成「几乎无所不能」，更简洁，也顺。"
+    ]
    }
   },
   "She has the capacity to take account of all the important factors.": {
@@ -402,16 +273,9 @@
    "an": {
     "talk": [
      {
-      "t": "She has the capacity",
-      "s": "你多半会翻成「她有这个容量」。capacity 是「容量」，但这里后面接 to do，是「能力」。\n→ 她有能力"
-     },
-     {
-      "t": "to take account of all the important factors",
-      "s": "这个 to take 是 to do 短语，放在名词 capacity 后面，补充说明是什么能力，就是「做某事的能力」。take account of 是固定搭配，「考虑到」。all the important factors 是「所有重要因素」。\n→ 考虑到所有重要因素"
+      "s": "capacity 平时常讲「容器的容量」，用到人身上就引申为「办事能力、理解力」。后面不定式说明是什么能力：take account of 是高频词组，意思是「把……考虑进去」，factors 指「因素」。连起来就是她有能力把所有重要因素都顾及到。"
      }
-    ],
-    "sum": "她有能力把所有重要因素都考虑进去。",
-    "cmp": "和书上一样，意思相同。"
+    ]
    }
   },
   "A wandering cow was captured by the police.": {
@@ -419,17 +283,9 @@
    "an": {
     "talk": [
      {
-      "t": "A wandering cow",
-      "s": "wandering 看起来像 -ing 动词，在这里是当形容词用，修饰 cow，就是「游荡的」。\n→ 一头游荡的牛"
-     },
-     {
-      "t": "was captured by the police",
-      "s": "你多半会翻成「被警察抓住」。was captured 是被动，就是「牛被别人怎么样了」。中文少用「被」，把 by 后面的人请出来当主语：谁抓？警察。\n→ 警察抓住了"
+      "s": "画面感很强的一条新闻短讯：wandering 来自动词 wander（游荡、闲逛），合起来就是「一头在外乱逛的牛」。后面用了被动语态 was captured by the police，capture 指「捕获、捉住」，就是警察把这头溜达的牛给抓回去了。"
      }
-    ],
-    "order": "被动句里做动作的人在最后，中文把警察提前当主语，牛变成宾语。",
-    "sum": "警察抓住了一头四处游荡的牛。",
-    "cmp": "书上保留了「被」，译成「被警察抓住了」，也通顺。"
+    ]
    }
   },
   "They are fond of sleeping in cabinets.": {
@@ -443,16 +299,9 @@
    "an": {
     "talk": [
      {
-      "t": "They are fond of",
-      "s": "be fond of 是固定搭配，「喜欢」。后面的 of 后面不能跟动词原形，要跟名词或 -ing。\n→ 它们喜欢"
-     },
-     {
-      "t": "sleeping in cabinets",
-      "s": "sleeping 是 -ing，在 of 后面，就是「做某事」这件事。cabinet 你可能只认识「内阁」，这里是「柜子」。\n→ 睡在柜子里"
+      "s": "写给养宠人士看的句子！be fond of 相当于 like，意思是「喜欢、偏爱」，后面接动名词 sleeping；cabinet 在家里指「储藏柜、柜子」。合起来就是，它们特别喜欢钻进柜子里睡觉。"
      }
-    ],
-    "sum": "它们喜欢睡在柜子里。",
-    "cmp": "书上译成「储藏柜」，是对 cabinets 更具体的说法，意思一样。"
+    ]
    }
   },
   "Raising cattle, pigs, and other land-based animals requires vast sums of grain and water.": {
@@ -466,16 +315,9 @@
    "an": {
     "talk": [
      {
-      "t": "Raising cattle, pigs, and other land-based animals",
-      "s": "一开头是 Raising，别慌。-ing 开头当主语，就是「做某事」这件事。raise 在这里是「饲养」，后面三种动物并列，都是饲养的对象，所以整件事当一个整体看。land-based 是「陆地上的」。\n→ 饲养牛、猪和其他陆生动物"
-     },
-     {
-      "t": "requires vast sums of grain and water",
-      "s": "你可能想翻成「需要巨大的数额的粮食」。vast sums of 是固定搭配，就是「大量的」。主语是 -ing 这件事，所以用单数的 requires。\n→ 需要大量的粮食和水"
+      "s": "主语是一长串动名词短语，从 Raising 一直到 animals，指「饲养牛、猪和其他陆生动物这件事」，所以后面的谓语动词 requires 用了单数。land-based 是合成词，意思是「陆生的」；vast sums of 表示「大量的」，说养这些牲畜很费粮食和水。"
      }
-    ],
-    "sum": "饲养牛、猪和其他陆生动物，需要消耗大量的粮食和水。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "There are lots of different dishes to try and every region has its own special food.": {
@@ -489,16 +331,9 @@
    "an": {
     "talk": [
      {
-      "t": "There are lots of different dishes to try",
-      "s": "There are 是「有」，lots of 是「许多」。to try 你可能翻成「有很多菜要尝试」。放回去试试：是菜在尝试，还是人在尝？是人。to try 是 to do 短语，放在名词 dishes 后面，补充说明是什么菜，就是「可以尝试的」。\n→ 有很多不同的菜肴可以尝试"
-     },
-     {
-      "t": "and every region has its own special food",
-      "s": "这里 and 连接的是两句完整的话，前后各有主谓。every region 是「每个地区」，its own 是「自己的」。\n→ 并且每个地区都有自己的特色食物"
+      "s": "这是由 and 连起来的两个并列小句，很像在推荐旅游美食。前半句 dish 在餐厅语境里不是「盘子」，而是「菜肴」，to try 修饰它表示「可以尝一尝的菜」。后半句里的 region 是「地区」，special food 就是「特色美食」，说明各地都有自己的招牌菜。"
      }
-    ],
-    "sum": "有很多不同的菜可以尝，而且每个地区都有自己的特色美食。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "There are a number of different versions about the origin of the lion dance.": {
@@ -512,16 +347,9 @@
    "an": {
     "talk": [
      {
-      "t": "a number of",
-      "s": "把 **a number of** 当作一个表达整体来理解，它常表示「许多」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "origin",
-      "s": "先看本句的关键词 **origin**。词条中 **origin** 的常见词性是 n.，常见义项包括「起源；源头；起因；出身」。本句的参考译文是「关于舞狮的起源有很多不同的说法。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "句子核心是 There be 句型。a number of 相当于 many，意思是「许多、好几种」，注意它和 the number of（……的数量）完全不同；version 这里指「说法、版本」；the origin of the lion dance 就是「舞狮的起源」。"
      }
-    ],
-    "sum": "关于舞狮的起源有很多不同的说法。",
-    "cmp": "参考译文「关于舞狮的起源有很多不同的说法。」表达了句子的主要意思。阅读时重点留意 origin 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "She doesn't really know where they originated.": {
@@ -529,16 +357,9 @@
    "an": {
     "talk": [
      {
-      "t": "She doesn't really know",
-      "s": "这块照字面翻就行：doesn't really know 是「并不真正知道」。后面跟的是宾语从句，就是「知道的内容」。\n→ 她真不知道"
-     },
-     {
-      "t": "where they originated",
-      "s": "where 你多半翻成「在哪里」。originate 是「起源」，所以 where they originated 就是「它们起源于哪里」，注意 where 在从句里是语序的一部分，这里是主语 they 在前、动词 originated 在后，不是疑问句的倒装。\n→ 它们起源于哪里"
+      "s": "结构很干脆，主句是 She doesn't really know，她其实并不太清楚；后面接了 where 引导的宾语从句，表示「它们是从哪儿起源的」。originate 是「起源、发源」，整句合起来就是她真不知道这些东西起源于哪里。"
      }
-    ],
-    "sum": "她并不真正清楚它们起源于哪里。",
-    "cmp": "书上译成「她真不知道它们的起源」，把从句换成名词，意思相近。"
+    ]
    }
   },
   "Kids and adults alike find in dogs a source of attachment.": {
@@ -552,17 +373,9 @@
    "an": {
     "talk": [
      {
-      "t": "Kids and adults alike find",
-      "s": "alike 放在 Kids and adults 后面，是「同样地、都」，就是「儿童和成人都」。find 在这里是「发现」。\n→ 儿童和成人都发现"
-     },
-     {
-      "t": "in dogs a source of attachment",
-      "s": "你多半翻成「在狗里一个依恋的来源」，读不通。这里宾语 a source of attachment 被挪到了后面，in dogs 提前了。把顺序调回来：find a source of attachment in dogs，「在狗身上找到依恋的来源」。a source of 是「……的来源」，attachment 是「依恋」。\n→ 在狗身上找到依恋的来源"
+      "s": "这里有个小倒装，正常语序其实是 find a source of attachment in dogs，因为宾语偏长才把 in dogs 提前了。开头的 alike 跟在名词后表示「同样地、都」；attachment 来自动词 attach，指情感上的「依恋、牵挂」。意思是不管孩子还是大人，都能从狗身上找到一份寄托。"
      }
-    ],
-    "order": "原句把 in dogs 提前了，所以要把顺序调回 find ... in dogs。",
-    "sum": "儿童和成人一样，都能从狗身上找到依恋的寄托。",
-    "cmp": "和书上基本一样，书上说「依恋的来源」，这里换成了「寄托」，更像中文。"
+    ]
    }
   },
   "Half of the world's water resources have been seriously polluted.": {
@@ -576,16 +389,9 @@
    "an": {
     "talk": [
      {
-      "t": "Half of the world's water resources",
-      "s": "half of 是「……的一半」。the world's water resources 是「世界上的水资源」。\n→ 世界上一半的水资源"
-     },
-     {
-      "t": "have been seriously polluted",
-      "s": "你多半会翻成「已经被严重污染了」。have been polluted 是被动，就是「水资源被别人怎么样了」。这里是现在完成时，说明到现在为止已经是这样了。seriously 是「严重地」。\n→ 已经被严重污染"
+      "s": "主语是 Half of...，谓语动词单复数跟着后面的名词走——这里 water resources 是复数，所以用了 have been polluted（已经被污染了）。resource 表示「资源」，加上副词 seriously（严重地），就是在说全球一半的水资源已经遭到严重污染。"
      }
-    ],
-    "sum": "世界上有一半的水资源已经受到严重污染。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "She always derives great pleasure from designing something new.": {
@@ -604,17 +410,9 @@
    "an": {
     "talk": [
      {
-      "t": "She always derives great pleasure",
-      "s": "derive 你可能不认识。derive A from B 是固定搭配，「从 B 中得到 A」，所以眼睛往后找 from——后面有 from designing。A 是 great pleasure。\n→ 她总是获得极大的乐趣"
-     },
-     {
-      "t": "from designing something new",
-      "s": "from 后面跟的 designing 是 -ing，就是「做某事」这件事。something new 是「新东西」。\n→ 从设计新东西中"
+      "s": "核心搭配是 derive... from...，表示「从……中获得（乐趣、灵感等）」。这里得到的是 great pleasure（极大的快乐），从哪里得来呢？from 后面接了动名词短语 designing something new（设计新东西）。"
      }
-    ],
-    "order": "英文先说「得到乐趣」再说「从哪里」，中文习惯先说「从……中」，再说「获得乐趣」。",
-    "sum": "她总是能从设计新东西中获得极大的乐趣。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "Online systems may deprive teachers of opportunities to make the best use of their expertise for their students.": {
@@ -638,17 +436,9 @@
    "an": {
     "talk": [
      {
-      "t": "Online systems may deprive teachers of opportunities",
-      "s": "你多半会翻成「在线系统可能剥夺教师的机会」，念一遍，意思虽然差不多，但 deprive 后面有个 of 被你落掉了。看到 deprive，眼睛往后找 of——找到了：deprive A of B，从 A 那里拿走 B。A 是 teachers，B 是 opportunities。\n→ 在线系统可能剥夺教师……的机会"
-     },
-     {
-      "t": "to make the best use of their expertise for their students",
-      "s": "to 跟在 opportunities 后面，说明是什么机会，「……的机会」。make the best use of 你可能翻成「做最好的使用」，太生硬，意思就是「充分利用」。their expertise 是「他们的专业知识」，for their students 是「为了学生」，放在动作前面更顺。\n→ 为学生充分利用其专业知识"
+      "s": "先抓固定框架 deprive somebody of something，「剥夺某人的某样东西」，这里是剥夺老师们的机会（opportunities）。什么样的机会？后面用不定式补充说明：make the best use of（充分利用）自己的 expertise（专业知识）去教学生。"
      }
-    ],
-    "order": "「机会」在英文里放前面、说明放后面；中文把说明提到「机会」前，写成「……的机会」。",
-    "sum": "在线系统可能让教师失去为学生充分发挥专业知识的机会。",
-    "cmp": "意思一样。书上用「剥夺」，我换成「让……失去」，口气软一点，两个都行。"
+    ]
    }
   },
   "The men were seized as they left the building.": {
@@ -656,17 +446,9 @@
    "an": {
     "talk": [
      {
-      "t": "The men were seized",
-      "s": "你多半会翻成「这些人被抓住」。were seized 是被动，就是「他们被别人怎么样了」。seize 是「抓住、逮捕」。\n→ 这些人被抓获"
-     },
-     {
-      "t": "as they left the building",
-      "s": "as 你可能只认识「因为」。放回去试试：因为他们离开房子，所以被抓？意思歪了。这里 as 带的是时间状语从句，就是「在……的时候」。left 是 leave 的过去式，不是「左边」。\n→ 他们离开大楼的时候"
+      "s": "句子用了被动语态 were seized，seize 在抓捕场景里意思是「抓住、逮捕」。后面的 as 引导时间状语从句，相当于 when，表示「当……的时候」。整句就像警匪片旁白：那几个人刚离开那栋楼就被抓住了。"
      }
-    ],
-    "order": "英文把「什么时候」放在后面，中文习惯先说时间，把「离开大楼时」提到前面。",
-    "sum": "这些人在离开大楼的时候被抓获了。",
-    "cmp": "书上把 building 译成「房子」，我这里译成「大楼」，其余一样。"
+    ]
    }
   },
   "Her father was shot by someone trying to rob his small retail shop.": {
@@ -674,16 +456,9 @@
    "an": {
     "talk": [
      {
-      "t": "Her father was shot by someone",
-      "s": "你多半会翻成「她的父亲被某个人射击」。was shot 是被动，就是「她父亲被别人怎么样了」。这里 shot 是「开枪打中」。\n→ 她父亲被某个人开枪打中"
-     },
-     {
-      "t": "trying to rob his small retail shop",
-      "s": "trying 是 -ing 短语，放在 someone 后面，补充说明这个人，就是「正在……的人」。trying to rob 就是「试图抢劫」。retail shop 是「零售商店」。\n→ 这个人试图抢劫他的小零售店"
+      "s": "主干是 Her father was shot by someone，她父亲被某人开枪打伤了，shot 是 shoot 的过去分词。后面 trying to rob... 是现在分词短语做定语，修饰前面的 someone，说明这人当时正想抢劫（rob）他那家小小的零售店（retail shop）。"
      }
-    ],
-    "sum": "她的父亲被一个想抢劫他小零售店的人开枪打中了。",
-    "cmp": "和书上基本一样，都是把「试图抢劫……」这一长段放在「人」前面，当前面的修饰语。"
+    ]
    }
   },
   "When the rats detect the smell, they stop and rub their legs.": {
@@ -691,16 +466,9 @@
    "an": {
     "talk": [
      {
-      "t": "When the rats detect the smell",
-      "s": "When 带的是时间状语从句，就是「在……的时候」。detect 你可能不认识，它是「察觉、闻到」。\n→ 当老鼠闻到这种气味时"
-     },
-     {
-      "t": "they stop and rub their legs",
-      "s": "你多半会翻成「它们停下来并且摩擦它们的腿」。意思对，但中文里 and 连接的两个动作可以直接连着说。stop 后面是 and rub，两个动作都是 they 做的。\n→ 它们会停下来，摩擦自己的腿"
+      "s": "像在做动物实验观察记录。When 从句里的 detect 是「察觉、闻到」，the smell 指「那种气味」。主句两个动作连贯发生：老鼠先停下来，然后 rub their legs——用词很形象，rub 就是「摩擦、揉搓」腿。"
      }
-    ],
-    "sum": "老鼠闻到这种气味时，会停下来摩擦自己的腿。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "We must continue to strive for greater efficiency.": {
@@ -714,16 +482,9 @@
    "an": {
     "talk": [
      {
-      "t": "We must continue to strive",
-      "s": "你多半会翻成「我们必须继续去努力」，那个「去」多余。continue to do 是「继续做某事」，to strive 是 to do 短语，所以 continue to strive 就是「继续努力」。strive 是「努力」，后面一般要跟 for。\n→ 我们必须继续努力"
-     },
-     {
-      "t": "for greater efficiency",
-      "s": "strive for 是固定搭配，「为……而努力」。greater efficiency 是「更高的效率」。\n→ 争取更高的效率"
+      "s": "重点盯住固定搭配 strive for，意思是「为……而努力奋斗」。后面接的目标是 greater efficiency（更高的效率），前面加上 must continue to，整句读起来很有鼓劲的语气：我们必须继续努力把效率提上去。"
      }
-    ],
-    "sum": "我们必须继续努力，争取更高的效率。",
-    "cmp": "书上译成「为提高效率而努力」，意思一样。"
+    ]
    }
   },
   "The local clubs are making every effort to interest more young people.": {
@@ -737,16 +498,9 @@
    "an": {
     "talk": [
      {
-      "t": "The local clubs are making every effort",
-      "s": "are making 是进行时，没什么难的。make every effort 是固定搭配，「尽一切努力」，不是「做每一个努力」。local 是「当地的」。\n→ 地方俱乐部正在尽一切努力"
-     },
-     {
-      "t": "to interest more young people",
-      "s": "你多半会想：interest 是「兴趣」，名词。这里 interest 是动词，意思是「使……感兴趣」，to interest 是 to do 短语，说明努力做什么。\n→ 来吸引更多的年轻人"
+      "s": "这里有两个词的用法值得划重点：make every effort to do something 是「尽一切努力去做某事」；后面那个 interest 不是名词「兴趣」，而是动词「吸引、使……感兴趣」。连起来就是当地俱乐部正在想尽办法吸引更多年轻人。"
      }
-    ],
-    "sum": "地方俱乐部正在想尽办法吸引更多的年轻人。",
-    "cmp": "书上说「尽一切努力来吸引」，和这里意思一样。"
+    ]
    }
   },
   "This action would not be in accord with our policy.": {
@@ -760,12 +514,9 @@
    "an": {
     "talk": [
      {
-      "t": "in accord with",
-      "s": "先看本句的关键词 **accord**。词条中 **accord** 的常见词性是 v. / n.，常见义项包括「（与……）一致，符合；协议；符合，一致」。本句的参考译文是「这一行动不会符合我们的方针。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **accord** 在这里也要结合这个搭配理解：（与……）一致，符合；协议；符合，一致。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "比较正式的表态，核心短语是 be in accord with，意思是「与……一致、符合」。主语 this action 是「这一举动」，policy 指「政策、方针」，中间加个 would not 表示语气委婉的否定：这么做恐怕不符合我们的方针。"
      }
-    ],
-    "sum": "这一行动不会符合我们的方针。",
-    "cmp": "参考译文「这一行动不会符合我们的方针。」表达了句子的主要意思。阅读时重点留意 in accord with 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Make sure to bring the audience into the conversation so that it is not one-sided.": {
@@ -784,16 +535,9 @@
    "an": {
     "talk": [
      {
-      "t": "Make sure to bring the audience into the conversation",
-      "s": "你可能想翻成「做确定去把听众带进对话」，读不通。这是祈使句，一开头就是动词，make sure to do 是固定搭配，「确保做某事」。bring A into B 是「把 A 带进 B」，audience 是「听众」。\n→ 确保让听众参与到对话中来"
-     },
-     {
-      "t": "so that it is not one-sided",
-      "s": "so that 带的是从句，就是「这样……」。it 指谁？放回去试：听众不一边倒？不通。对话不一边倒？通。所以 it 是 the conversation。one-sided 是「一边倒的」。\n→ 这样对话就不会一边倒"
+      "s": "这是演讲或主持人的实用技巧：Make sure to... 提醒你「务必做到」。bring the audience into the conversation 是让听众参与到对话里来；后面 so that 引出目的，让对话不至于变成 one-sided——字面「单边的」，也就是别变成你一个人的独角戏。"
      }
-    ],
-    "sum": "要确保让听众参与进对话，这样对话才不会变成一边倒。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "Some people regard professional change as an unpleasant experience that disturbs their stable careers.": {
@@ -812,16 +556,9 @@
    "an": {
     "talk": [
      {
-      "t": "regard",
-      "s": "先看本句的关键词 **regard**。词条中 **regard** 的常见词性是 v. / n.，常见义项包括「认为，把……看作；致意，问候」。本句的参考译文是「有些人认为转行是一种不愉快的经历，会扰乱他们稳定的职业生涯。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **regard** 在这里也要结合这个搭配理解：认为，把……看作；致意，问候。"
-     },
-     {
-      "t": "as",
-      "s": "把 **regard … as** 当作一个表达整体来理解，它常表示「把……看作」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**先判断 who、which 或 that 的作用：如果它后面补充说明前面的名词，就是定语从句；如果后面接完整意思，也可能是名词性从句，要看它和前面动词或名词的关系。"
+      "s": "主干记住经典搭配 regard A as B，「把 A 看作 B」。这里的 A 是 professional change（职业变动、转行），B 是 an unpleasant experience（一段不愉快的经历）。最后 that 从句解释为什么不愉快：它会 disturb（打乱、干扰）原本 stable（稳定的）职业生涯（careers）。"
      }
-    ],
-    "sum": "有些人认为转行是一种不愉快的经历，会扰乱他们稳定的职业生涯。",
-    "cmp": "参考译文「有些人认为转行是一种不愉快的经历，会扰乱他们稳定的职业生涯。」表达了句子的主要意思。阅读时重点留意 regard 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Skills are highly valued regardless of age.": {
@@ -835,17 +572,9 @@
    "an": {
     "talk": [
      {
-      "t": "Skills are highly valued",
-      "s": "你多半会翻成「技能被高度重视」。are valued 是被动，就是「技能被别人怎么样了」。highly 是「高度地」，所以就是「很受重视」。\n→ 技能很受重视"
-     },
-     {
-      "t": "regardless of age",
-      "s": "regardless of 是固定搭配，「不管、无论」。你可能想翻成「没有关于年龄」，不对。看到 regardless of，脑子里换成「无论」。\n→ 无论年龄大小"
+      "s": "短句里藏着一个高频考点词组 regardless of，意思是「不管、不顾」。前面的被动语态 are highly valued 表示「受到高度重视」，注意 value 在这里做动词用。合起来意思很提气：不管年龄大小，真本事总是吃香的。"
      }
-    ],
-    "order": "英文把「无论……」放在后面，中文习惯先说「无论……」，再说结果。",
-    "sum": "无论年龄大小，技能都很受重视。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "What distinguishes children from adults is their strong ability to derive joy from what they are doing.": {
@@ -874,17 +603,9 @@
    "an": {
     "talk": [
      {
-      "t": "What distinguishes children from adults",
-      "s": "What 开头，你多半会翻成「什么区分孩子和大人」，不成句。这里 What 引导的是整个主语，「……的东西」。distinguish A from B 是「把 A 和 B 区分开」，所以整块就是「使孩子不同于大人的东西」，更顺的说法是「孩子与大人的区别」。\n→ 孩子与大人的区别"
-     },
-     {
-      "t": "is their strong ability to derive joy from what they are doing",
-      "s": "is 后面是答案：their strong ability，「他们很强的能力」，to derive 说明是什么能力。derive A from B 是「从 B 中获得 A」，眼睛往后找 from。what they are doing 里的 what 是「所做的事」，不是「什么」。\n→ 在于他们很会从自己做的事情中获得快乐"
+      "s": "主语是一整个 what 引导的主语从句：What distinguishes children from adults，把孩子和大人区分开来的东西，这里用到固定搭配 distinguish A from B。后面表语说明这东西到底是什么——从自己正在做的事里获得快乐（derive joy）的强大能力。"
      }
-    ],
-    "order": "英文先说「区别」再说「是什么」，中文可以用「……的区别在于……」，顺序不用动，只是把 is 换成「在于」。",
-    "sum": "孩子与大人的区别在于，他们特别善于从自己所做的事情中获得快乐。",
-    "cmp": "意思一样。书上「能力很强」直译 strong ability，我换成「特别善于」，更像中文。"
+    ]
    }
   },
   "It all comes down to the difference between learning and practicing.": {
@@ -898,29 +619,9 @@
    "an": {
     "talk": [
      {
-      "t": "comes down to",
-      "s": "把 **come down to** 当作一个表达整体来理解，它常表示「归结为」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "difference",
-      "s": "先看本句的关键词 **difference**。词条中 **difference** 的常见词性是 n.，常见义项包括「差别，不同（之处）；变化（之处）」。本句的参考译文是「这一切都归结为学习和练习之间的区别。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "记住开头非常好用的短语 come down to，意思是「归结为、说到底就是」。归结到什么呢？the difference between A and B——「A 和 B 之间的区别」。这里把 learning（学习）和 practicing（练习）对比，点出光看和动手练的差别。"
      }
-    ],
-    "sum": "这一切都归结为学习和练习之间的区别。",
-    "cmp": "参考译文「这一切都归结为学习和练习之间的区别。」表达了句子的主要意思。阅读时重点留意 difference 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "Firefighters tried to extinguish the flames.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "Firefighters tried to extinguish the flames",
-      "s": "你多半会翻成「消防员尝试熄灭火焰」。意思对，但 try to do 是「努力去做」，不是「试一试」。to extinguish 是 to do 短语，说明努力做什么。extinguish 是「扑灭」。\n→ 消防员努力扑灭火焰"
-     }
-    ],
-    "sum": "消防员奋力扑灭火焰。",
-    "cmp": "书上译成「消防队员奋力灭火」，更简洁，意思一样。"
+    ]
    }
   },
   "Compared with other mammals, our numerical instincts are not as remarkable as many assume.": {
@@ -934,20 +635,9 @@
    "an": {
     "talk": [
      {
-      "t": "Compared with other mammals",
-      "s": "Compared 是过去分词，Compared with 是 -ed 短语，放在句首，就是「和……相比」。mammals 是「哺乳动物」。\n→ 与其他哺乳动物相比"
-     },
-     {
-      "t": "our numerical instincts are not as remarkable",
-      "s": "numerical instincts 你可能翻成「数字的本能」，也行，更通顺是「对数字的直觉」。not as remarkable as 是「不像……那样出色」，眼睛往后找第二个 as。\n→ 我们对数字的直觉并不像……那样出色"
-     },
-     {
-      "t": "as many assume",
-      "s": "as 带的是从句，就是「像……那样」。many 在这里省略了 people，就是「许多人」。assume 是「以为」，后面省略了 it，就是「许多人以为的那样」。\n→ 许多人以为的那样"
+      "s": "开头 Compared with other mammals 是过去分词短语做状语，「和其他哺乳动物相比」。主干里藏了个同级比较的否定 not as remarkable as（不像……那样卓越），中间的 numerical instincts 指「数字直觉」，结尾的 assume 是「认为、以为」。"
      }
-    ],
-    "sum": "和其他哺乳动物比起来，我们对数字的直觉并没有许多人以为的那么出色。",
-    "cmp": "书上说「并不像许多人认为的那样卓越」，意思一样，「出色」比「卓越」更口语。"
+    ]
    }
   },
   "She still remembers the sting of her first experience skipping an assignment due to the high prices.": {
@@ -961,17 +651,9 @@
    "an": {
     "talk": [
      {
-      "t": "She still remembers the sting of",
-      "s": "你多半会翻成「她仍然记得……的刺痛」。念一遍，「刺痛」像身体上的伤。sting 本来是「蜇、刺」，这里是比喻，指心里的难受、痛苦。\n→ 她仍然记得……的那种痛苦"
-     },
-     {
-      "t": "her first experience skipping an assignment due to the high prices",
-      "s": "这一块不要从头念到底。experience 后面的 skipping 是在说明这次「经历」是什么：跳过一份作业。skip an assignment 在这里就是「没做、没交作业」。due to 看到就换成「因为」，管着后面的 the high prices。你可能把 skipping 翻成「跳过」，作业又不能跳，说成「没交」更顺。\n→ 她第一次因为价格太高而没交作业的经历"
+      "s": "句子有点长，主干其实就是 She still remembers the sting（她还记得那种刺痛感）。sting 原意是昆虫的「蜇、刺」，这里比喻心里的痛；后面用 of 接出痛从哪来——第一次因为价格太高（due to the high prices）而没交作业（skipping an assignment）的经历。"
      }
-    ],
-    "order": "「痛苦」是中心词，前面一长串都是在说是哪一次的痛苦，所以先说「第一次因为价格太高而没交作业」，最后落到「那种痛苦」。",
-    "sum": "她仍然记得第一次因为价格太高而没交作业的那种痛苦。",
-    "cmp": "和书上基本一样，书上译成「所经历的那种痛苦」，把 experience 也译出来了。"
+    ]
    }
   },
   "She was pierced by a chicken bone.": {
@@ -979,12 +661,9 @@
    "an": {
     "talk": [
      {
-      "t": "She was pierced by a chicken bone",
-      "s": "你多半会翻成「她被一块鸡骨头刺穿」。was pierced 是被动，就是「她被别人怎么样了」。pierce 是「刺穿、刺破」。by 后面的东西是造成刺伤的东西，中文可以说成「被……刺到了」。\n→ 她被一块鸡骨头刺到了"
+      "s": "很接地气的生活小意外！句子用了被动语态 was pierced by，pierce 是「刺穿、扎到」，后面接的 chicken bone 就是「鸡骨头」。连起来就是她被一块鸡骨头给扎到了。"
      }
-    ],
-    "sum": "她被一根鸡骨头刺伤了。",
-    "cmp": "书上译成「刺到了」，我这里是「刺伤了」，意思差不多。"
+    ]
    }
   },
   "She thrust her way into the crowd.": {
@@ -998,12 +677,9 @@
    "an": {
     "talk": [
      {
-      "t": "thrust",
-      "s": "先看本句的关键词 **thrust**。词条中 **thrust** 的常见词性是 v. / n.，常见义项包括「猛推；冲；刺；要点；驱动力；刺」。本句的参考译文是「她一头扎进人群。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **thrust** 在这里也要结合这个搭配理解：猛推；冲；刺；要点；驱动力；刺。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "核心看固定动作画面 thrust one's way into，thrust 本意是「猛推、挤」，加在一起就非常形象地表示「硬生生挤进……、一头扎进……」。后面的 crowd 是「人群」，整句就是她一头挤进了人群里。"
      }
-    ],
-    "sum": "她一头扎进人群。",
-    "cmp": "参考译文「她一头扎进人群。」表达了句子的主要意思。阅读时重点留意 thrust 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "It keeps our most precious memories until life's end.": {
@@ -1011,12 +687,9 @@
    "an": {
     "talk": [
      {
-      "t": "precious",
-      "s": "先看本句的关键词 **precious**。词条中 **precious** 的常见词性是 adj.，常见义项包括「珍贵的，珍稀的」。本句的参考译文是「它保存着我们最珍贵的回忆，直到生命的尽头。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "句子不长，但几个词搭配起来很有画面感。precious 是「珍贵的」，memories 指「回忆」，合起来就是「最珍贵的回忆」；until life's end 直译是「直到生命的尽头」。整句语气很温柔，意思就是它会帮我们一直留住那些最宝贵的回忆。"
      }
-    ],
-    "sum": "它保存着我们最珍贵的回忆，直到生命的尽头。",
-    "cmp": "参考译文「它保存着我们最珍贵的回忆，直到生命的尽头。」表达了句子的主要意思。阅读时重点留意 precious 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The approximate materials are tomatoes, eggs, oil and salt.": {
@@ -1024,12 +697,9 @@
    "an": {
     "talk": [
      {
-      "t": "approximate",
-      "s": "先看本句的关键词 **approximate**。词条中 **approximate** 的常见词性是 adj. / v.，常见义项包括「大约的；接近的；近似，接近；估算」。本句的参考译文是「大概的材料是西红柿、鸡蛋、油和盐。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "想象在看一道西红柿炒蛋的菜谱开头：approximate 是「大约的、大概的」，materials 在做菜语境里就是「食材、用料」。整句话很接地气，意思就是大概需要用到的材料有西红柿、鸡蛋、油和盐。"
      }
-    ],
-    "sum": "大概的材料是西红柿、鸡蛋、油和盐。",
-    "cmp": "参考译文「大概的材料是西红柿、鸡蛋、油和盐。」表达了句子的主要意思。阅读时重点留意 approximate 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The captain welcomes you aboard.": {
@@ -1037,12 +707,9 @@
    "an": {
     "talk": [
      {
-      "t": "captain",
-      "s": "先看本句的关键词 **captain**。词条中 **captain** 的常见词性是 n. / v.，常见义项包括「船长；机长；首领；担任……的队长」。本句的参考译文是「船长欢迎你上船。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "想象刚登上邮轮或飞机时听到的广播。captain 是「船长」或「机长」，句尾的 aboard 做副词，意思是「上船、登机」。整句非常客气简练，就是船长欢迎您登船。"
      }
-    ],
-    "sum": "船长欢迎你上船。",
-    "cmp": "参考译文「船长欢迎你上船。」表达了句子的主要意思。阅读时重点留意 captain 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "He sat quietly in the first class cabin of the flight.": {
@@ -1050,12 +717,9 @@
    "an": {
     "talk": [
      {
-      "t": "cabin",
-      "s": "先看本句的关键词 **cabin**。词条中 **cabin** 的常见词性是 n.，常见义项包括「小木屋；机舱」。本句的参考译文是「他静静地坐在班机的头等舱内。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "在坐飞机场景里，cabin 不是树林里的小木屋，而是「机舱」。前面的 first class 顺着连起来就是大家常听到的「头等舱」，flight 指「航班」。整句描写出一个很安静的画面：他静静地坐在那趟航班的头等舱里。"
      }
-    ],
-    "sum": "他静静地坐在班机的头等舱内。",
-    "cmp": "参考译文「他静静地坐在班机的头等舱内。」表达了句子的主要意思。阅读时重点留意 cabin 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Repairs to the cable did not take too long.": {
@@ -1063,12 +727,9 @@
    "an": {
     "talk": [
      {
-      "t": "cable",
-      "s": "先看本句的关键词 **cable**。词条中 **cable** 的常见词性是 n.，常见义项包括「缆绳；电缆；电报；网线」。本句的参考译文是「维修电缆没花太长时间。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "主语是 Repairs to the cable，「对电缆的维修」，注意表示「对……的修理」常用介词 to。这里的 cable 是「电缆」，后面的 did not take too long 表示「没花太长时间」。整句就是修电缆没耽误太久。"
      }
-    ],
-    "sum": "维修电缆没花太长时间。",
-    "cmp": "参考译文「维修电缆没花太长时间。」表达了句子的主要意思。阅读时重点留意 cable 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "A high wire fence encircles the complex.": {
@@ -1076,38 +737,9 @@
    "an": {
     "talk": [
      {
-      "t": "wire",
-      "s": "先看本句的关键词 **wire**。词条中 **wire** 的常见词性是 n. / v.，常见义项包括「金属线；电线，导线；用导线给（建筑物、设备等）接通电源」。本句的参考译文是「一个高高的铁丝网围绕着这个建筑群。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "先看最后两个容易卡住的词：encircle 是由前缀 en- 加 circle（圆圈）变来的动词，意思是「环绕、包围」；complex 在这里不是形容词「复杂的」，而是名词，指「建筑群、综合楼」。前面的 wire fence 就是「铁丝网围栏」，一道高高的铁丝网把这片建筑群围了起来。"
      }
-    ],
-    "sum": "一个高高的铁丝网围绕着这个建筑群。",
-    "cmp": "参考译文「一个高高的铁丝网围绕着这个建筑群。」表达了句子的主要意思。阅读时重点留意 wire 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "New businesses thrive in this area.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "thrive",
-      "s": "先看本句的关键词 **thrive**。词条中 **thrive** 的常见词性是 v.，常见义项包括「兴旺，繁荣；茁壮成长」。本句的参考译文是「新企业在这一地区蓬勃兴起。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "新企业在这一地区蓬勃兴起。",
-    "cmp": "参考译文「新企业在这一地区蓬勃兴起。」表达了句子的主要意思。阅读时重点留意 thrive 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "It partly records his own experience.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "records",
-      "s": "先看本句的关键词 **record**。词条中 **record** 的常见词性是 n. / v.，常见义项包括「记录；记载；唱片；记录；标明；录音，录像」。本句的参考译文是「它部分地记录了他自己的经历。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "它部分地记录了他自己的经历。",
-    "cmp": "参考译文「它部分地记录了他自己的经历。」表达了句子的主要意思。阅读时重点留意 records 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "This digital audio player supports multiple formats.": {
@@ -1115,25 +747,9 @@
    "an": {
     "talk": [
      {
-      "t": "audio",
-      "s": "先看本句的关键词 **audio**。词条中 **audio** 的常见词性是 adj.，常见义项包括「声音的；录音的」。本句的参考译文是「这台数字音频播放器支持多种格式。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "很常见的一句数码产品介绍。前面的名词词组一层层修饰 player：audio 是「音频」，digital 是「数字的」，合起来就是「数字音频播放器」。后面的 multiple 表示「多种的」，formats 指文件「格式」，连起来就是支持多种格式。"
      }
-    ],
-    "sum": "这台数字音频播放器支持多种格式。",
-    "cmp": "参考译文「这台数字音频播放器支持多种格式。」表达了句子的主要意思。阅读时重点留意 audio 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "Her footsteps echoed in the empty room.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "echoed",
-      "s": "先看本句的关键词 **echo**。词条中 **echo** 的常见词性是 n. / v.，常见义项包括「回声；启示；发出回声；重复；附和」。本句的参考译文是「她的脚步声在空荡荡的屋子里回响着。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "她的脚步声在空荡荡的屋子里回响着。",
-    "cmp": "参考译文「她的脚步声在空荡荡的屋子里回响着。」表达了句子的主要意思。阅读时重点留意 echoed 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Start-up investors are a distinct type of rich people.": {
@@ -1141,12 +757,9 @@
    "an": {
     "talk": [
      {
-      "t": "distinct",
-      "s": "先看本句的关键词 **distinct**。词条中 **distinct** 的常见词性是 adj.，常见义项包括「有区别的；明确的；显著的」。本句的参考译文是「创业投资者是一类与众不同的富人。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "先看开头的合成词 Start-up，它和 investor（投资者）连在一起指「创业投资者」。后面的 distinct 是「截然不同的、有明显区别的」，type of 表示「一类」。整句的意思就是，创业投资人是富人里很独特的一类。"
      }
-    ],
-    "sum": "创业投资者是一类与众不同的富人。",
-    "cmp": "参考译文「创业投资者是一类与众不同的富人。」表达了句子的主要意思。阅读时重点留意 distinct 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   }
  }

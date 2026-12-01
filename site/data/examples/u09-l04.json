@@ -18,6 +18,38 @@
         ]
       }
     ],
+    "6": [
+      {
+        "en": "a common phrase",
+        "zh": "常用短语",
+        "key": [
+          "phrase"
+        ]
+      },
+      {
+        "en": "Learn useful phrases from daily talk.",
+        "zh": "从日常对话中学习实用短语。",
+        "key": [
+          "phrases"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "driver fatigue",
+        "zh": "疲劳驾驶",
+        "key": [
+          "fatigue"
+        ]
+      },
+      {
+        "en": "Long travel can cause deep fatigue.",
+        "zh": "长途旅行会让人深感疲惫。",
+        "key": [
+          "fatigue"
+        ]
+      }
+    ],
     "8": [
       {
         "en": "Running in the heat can exhaust you quickly.",
@@ -42,6 +74,22 @@
         "zh": "这款手机有个实用功能：可以扫描文件。",
         "key": [
           "feature"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "as light as a feather",
+        "zh": "轻如羽毛；非常轻",
+        "key": [
+          "feather"
+        ]
+      },
+      {
+        "en": "I found a white bird feather.",
+        "zh": "我找到了一根白色的鸟羽毛。",
+        "key": [
+          "feather"
         ]
       }
     ],
@@ -81,12 +129,124 @@
         ]
       }
     ],
+    "19": [
+      {
+        "en": "arrange a meeting",
+        "zh": "安排一次会议",
+        "key": [
+          "arrange"
+        ]
+      },
+      {
+        "en": "Let us arrange a time to meet.",
+        "zh": "我们安排个时间见面吧。",
+        "key": [
+          "arrange"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "en": "final exam",
+        "zh": "期末考试",
+        "key": [
+          "final"
+        ]
+      },
+      {
+        "en": "Our school won the football final.",
+        "zh": "我们学校赢了足球决赛。",
+        "key": [
+          "final"
+        ]
+      }
+    ],
     "23": [
       {
         "en": "A missed payment can have serious consequences.",
         "zh": "漏缴一次款可能会造成严重后果。",
         "key": [
           "consequences"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "in sequence",
+        "zh": "按顺序；依次",
+        "key": [
+          "sequence"
+        ]
+      },
+      {
+        "en": "Put the numbers in the right sequence.",
+        "zh": "把这些数字按正确顺序排列。",
+        "key": [
+          "sequence"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "subsequent events",
+        "zh": "随后发生的事",
+        "key": [
+          "subsequent"
+        ]
+      },
+      {
+        "en": "The plan changed in subsequent years.",
+        "zh": "这个计划在随后的几年里改变了。",
+        "key": [
+          "subsequent"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "try in vain",
+        "zh": "徒劳地尝试；白费力气",
+        "key": [
+          "vain"
+        ]
+      },
+      {
+        "en": "All our hard work was in vain.",
+        "zh": "我们所有的辛苦努力都白费了。",
+        "key": [
+          "vain"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "a TV series",
+        "zh": "一部电视剧",
+        "key": [
+          "series"
+        ]
+      },
+      {
+        "en": "We had a series of rainy days.",
+        "zh": "我们连续下了好几天雨。",
+        "key": [
+          "series"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "in addition to",
+        "zh": "除……之外（还）",
+        "key": [
+          "addition"
+        ]
+      },
+      {
+        "en": "The new park is a nice addition.",
+        "zh": "这座新公园是个很棒的新增去处。",
+        "key": [
+          "addition"
         ]
       }
     ],
@@ -99,12 +259,92 @@
         ]
       }
     ],
+    "32": [
+      {
+        "en": "for further information",
+        "zh": "欲了解更多信息",
+        "key": [
+          "further"
+        ]
+      },
+      {
+        "en": "Let us walk a little further.",
+        "zh": "我们再往前多走一点吧。",
+        "key": [
+          "further"
+        ]
+      }
+    ],
     "33": [
       {
         "en": "I am a frequent visitor to this website.",
         "zh": "我经常访问这个网站。",
         "key": [
           "frequent"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "a secondary role",
+        "zh": "次要角色",
+        "key": [
+          "secondary"
+        ]
+      },
+      {
+        "en": "Money is secondary to good health.",
+        "zh": "金钱比起健康是次要的。",
+        "key": [
+          "secondary"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "chief reason",
+        "zh": "主要原因",
+        "key": [
+          "chief"
+        ]
+      },
+      {
+        "en": "He is the chief cook here.",
+        "zh": "他是这里的主厨。",
+        "key": [
+          "chief"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "prime time",
+        "zh": "黄金时段",
+        "key": [
+          "prime"
+        ]
+      },
+      {
+        "en": "This is a prime example of hard work.",
+        "zh": "这是努力工作的一个绝佳例子。",
+        "key": [
+          "prime"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "a preliminary plan",
+        "zh": "初步计划",
+        "key": [
+          "preliminary"
+        ]
+      },
+      {
+        "en": "These are only the preliminary test results.",
+        "zh": "这些只是初步的测试结果。",
+        "key": [
+          "preliminary"
         ]
       }
     ],
@@ -117,12 +357,62 @@
         ]
       }
     ],
+    "43": [
+      {
+        "en": "Sorry, I did not mean to offend you.",
+        "zh": "抱歉，我不是故意冒犯你的。",
+        "key": [
+          "offend"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "defend our country",
+        "zh": "保卫我们的国家",
+        "key": [
+          "defend"
+        ]
+      },
+      {
+        "en": "Good players know how to defend well.",
+        "zh": "好球员懂得如何做好防守。",
+        "key": [
+          "defend"
+        ]
+      }
+    ],
+    "45": [
+      {
+        "en": "a wooden fence",
+        "zh": "一道木栅栏",
+        "key": [
+          "fence"
+        ]
+      },
+      {
+        "en": "The dog jumped over the garden fence.",
+        "zh": "那只狗跳过了花园的栅栏。",
+        "key": [
+          "fence"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "Jeans are not appropriate for this formal event.",
         "zh": "牛仔裤不适合出席这场正式活动。",
         "key": [
           "appropriate"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "He does not possess a car.",
+        "zh": "他并没有自己的车。",
+        "key": [
+          "possess"
         ]
       }
     ],
@@ -141,6 +431,54 @@
         "zh": "如果你带线缆来，我可以负责安装。",
         "key": [
           "handle"
+        ]
+      }
+    ],
+    "58": [
+      {
+        "en": "tackle a problem",
+        "zh": "解决一个难题",
+        "key": [
+          "tackle"
+        ]
+      },
+      {
+        "en": "We must work together to tackle this.",
+        "zh": "我们必须齐心协力解决这个问题。",
+        "key": [
+          "tackle"
+        ]
+      }
+    ],
+    "59": [
+      {
+        "en": "cope with stress",
+        "zh": "应对压力",
+        "key": [
+          "cope"
+        ]
+      },
+      {
+        "en": "She knows how to cope with trouble.",
+        "zh": "她知道如何应对麻烦。",
+        "key": [
+          "cope"
+        ]
+      }
+    ],
+    "60": [
+      {
+        "en": "solve a math problem",
+        "zh": "解一道数学题",
+        "key": [
+          "solve"
+        ]
+      },
+      {
+        "en": "Can you help me solve this problem?",
+        "zh": "你能帮我解决这个问题吗？",
+        "key": [
+          "solve"
         ]
       }
     ],

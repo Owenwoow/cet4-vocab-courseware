@@ -18,6 +18,63 @@
         ]
       }
     ],
+    "3": [
+      {
+        "en": "Bad weather can compound traffic problems.",
+        "zh": "坏天气会加重交通问题。",
+        "key": [
+          "compound"
+        ]
+      },
+      {
+        "en": "a compound word",
+        "zh": "复合词",
+        "key": [
+          "compound"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "Many white ducks swim in the pond.",
+        "zh": "许多白鸭在池塘里游泳。",
+        "key": [
+          "pond"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "The two signs often confuse new drivers.",
+        "zh": "这两个标志常常让新手司机糊涂。",
+        "key": [
+          "confuse"
+        ]
+      },
+      {
+        "en": "confuse left with right",
+        "zh": "分不清左右",
+        "key": [
+          "confuse"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "en": "Please send your request before Friday.",
+        "zh": "请在周五前提交你的请求。",
+        "key": [
+          "request"
+        ]
+      },
+      {
+        "en": "make a polite request",
+        "zh": "礼貌地提出请求",
+        "key": [
+          "request"
+        ]
+      }
+    ],
     "10": [
       {
         "en": "The app requires a six-digit code to unlock your account.",
@@ -33,6 +90,33 @@
         "zh": "每天练习就能学会新技能。",
         "key": [
           "acquire"
+        ]
+      }
+    ],
+    "14": [
+      {
+        "en": "I called to inquire about the train time.",
+        "zh": "我打电话询问火车时间。",
+        "key": [
+          "inquire"
+        ]
+      }
+    ],
+    "16": [
+      {
+        "en": "My parents always encourage me to try again.",
+        "zh": "我父母总是鼓励我再试一次。",
+        "key": [
+          "encourage"
+        ]
+      }
+    ],
+    "17": [
+      {
+        "en": "Do not let one mistake discourage you.",
+        "zh": "别让一次失误使你灰心。",
+        "key": [
+          "discourage"
         ]
       }
     ],
@@ -81,12 +165,37 @@
         ]
       }
     ],
+    "32": [
+      {
+        "en": "The heavy rain did not cease until morning.",
+        "zh": "这场大雨直到早上才停。",
+        "key": [
+          "cease"
+        ]
+      }
+    ],
     "33": [
       {
         "en": "The website will suspend your account after too many failed logins.",
         "zh": "登录失败次数过多后，网站会暂停你的账户。",
         "key": [
           "suspend"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "The train came to a sudden halt.",
+        "zh": "火车突然停了下来。",
+        "key": [
+          "halt"
+        ]
+      },
+      {
+        "en": "Bad weather can halt the outdoor game.",
+        "zh": "坏天气可能会叫停这场户外比赛。",
+        "key": [
+          "halt"
         ]
       }
     ],
@@ -108,12 +217,48 @@
         ]
       }
     ],
+    "44": [
+      {
+        "en": "Doctors can do a simple genetic test.",
+        "zh": "医生可以做一次简单的基因检测。",
+        "key": [
+          "genetic"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "A kind mechanic fixed our old car.",
+        "zh": "一位好心的机修工修好了我们的旧车。",
+        "key": [
+          "mechanic"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "A simple mechanism locks the door when you leave.",
         "zh": "你离开时，一个简单的机械装置会把门锁上。",
         "key": [
           "mechanism"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "Workers must stay away from heavy machinery.",
+        "zh": "工人必须远离重型机械。",
+        "key": [
+          "machinery"
+        ]
+      }
+    ],
+    "49": [
+      {
+        "en": "The ship uses radar in thick fog.",
+        "zh": "这艘船在浓雾中使用雷达。",
+        "key": [
+          "radar"
         ]
       }
     ],

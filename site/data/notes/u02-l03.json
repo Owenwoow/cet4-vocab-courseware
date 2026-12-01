@@ -12,21 +12,9 @@
    "an": {
     "talk": [
      {
-      "t": "Given this",
-      "s": "你多半会翻成「给定这个」。念一遍，是不是像在做数学题？这里的 Given 是介词，意思是「考虑到、鉴于」，后面跟的是理由。\n→ 鉴于此"
-     },
-     {
-      "t": "the future for the region's poor",
-      "s": "the region's poor 你可能翻成「该地区的穷」，缺了个名词。the 加形容词，指的是一类人，the poor 就是「穷人」。for 在这里别翻成「为了」，就是「穷人的未来」。\n→ 该地区穷人的未来"
-     },
-     {
-      "t": "doesn't look nearly as bright as it once did",
-      "s": "你多半会翻成「看起来几乎和以前一样光明」。放回去想想：整句是在说前景不好，「几乎一样」对不上。not nearly as … as 是一个整体，意思是「远不如……」，nearly 前面有 not，不是「几乎」。最后的 did 是替身，替的是 looked bright，不用重复。it 指谁？放回去试：the future once looked bright，说得通；the region's poor once looked bright（穷人看起来光明），说不通。所以 it 是 the future。\n→ 远不如以前光明"
+      "s": "句首的 Given this 很实用，意思就是「鉴于这种情况」。主语是 the future for the region's poor，the poor 指「穷人」这一类人；后面用 not nearly as bright as... 来做对比，表示远不如过去（as it once did）那样光明。bright 这里从「明亮」引申成了前景「光明、有希望」。"
      }
-    ],
-    "order": "英文是「未来……不如以前光明」，顺着翻就行；只要把「鉴于此」放在最前面，别漏掉 not nearly 的「远」。",
-    "sum": "鉴于此，该地区穷人的未来远不如过去光明。",
-    "cmp": "书上译成「不像以前那么光明」，意思对，但「远」没有译出来；not nearly 比 not 的程度重，所以我加了「远」。"
+    ]
    }
   },
   "For his part, Wang said that in his own experience, losing did light a motivating fire.": {
@@ -34,24 +22,9 @@
    "an": {
     "talk": [
      {
-      "t": "For his part, Wang said that",
-      "s": "你多半会翻成「为了他的部分，王说」。念一遍，不知所云吧？for one's part 是固定说法，意思是「就某人而言、至于某人」，放在句首，表示接下来是他自己的看法。\n→ 就他而言，王说"
-     },
-     {
-      "t": "in his own experience",
-      "s": "这块照字面翻就行。own 是加强语气的，「他自己的」。\n→ 根据他自己的经历"
-     },
-     {
-      "t": "losing did light",
-      "s": "你多半会翻成「失败做了点亮」。did 不是「做」，肯定句里 did 后面跟原形动词，是加强语气，翻成「确实」。losing 是 -ing 开头当主语，就是「失败」这件事。light 也要小心，这里是动词，「点燃」，不是名词「光」。\n→ 失败确实点燃了"
-     },
-     {
-      "t": "a motivating fire",
-      "s": "你可能翻成「一个激励的火」。motivating 是「起激励作用的」，修饰 fire。火在这里是比喻，指心里的斗志。\n→ 一团激励人心的火"
+      "s": "For his part 相当于「就他个人而言」，用来引出某人的看法。后面 that 从句里，did light 并不是写错了，而是用助动词 did 来加强语气，表示「确实点燃了」。motivating 来自 motivate，指「能激励人的」，和 fire 连在一起，就是「点燃了一束激励人心的火焰」。"
      }
-    ],
-    "sum": "就他而言，王说根据他自己的经历，失败确实会点燃一团激励人心的火。",
-    "cmp": "和书上基本一致，书上的「确实」就是 did 的意思；书上把 For his part 省掉了，没有译出来。"
+    ]
    }
   },
   "The picture was at a slight angle.": {
@@ -65,12 +38,9 @@
    "an": {
     "talk": [
      {
-      "t": "slight",
-      "s": "先看本句的关键词 **slight**。词条中 **slight** 的常见词性是 adj.，常见义项包括「轻微的，少量的」。本句的参考译文是「这幅画稍微有点歪。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **slight** 在这里也要结合这个搭配理解：轻微的，少量的。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "挂画挂歪了就可以这么形容。angle 是「角度」，介词短语 at an angle 表示「倾斜着、成一定角度」，前面加上 slight 修饰，就成了「稍微有点歪、有一点倾斜」。"
      }
-    ],
-    "sum": "这幅画稍微有点歪。",
-    "cmp": "参考译文「这幅画稍微有点歪。」表达了句子的主要意思。阅读时重点留意 slight 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "A few dedicated doctors have fought for years to enlighten the profession.": {
@@ -78,17 +48,9 @@
    "an": {
     "talk": [
      {
-      "t": "A few dedicated doctors have fought for years",
-      "s": "你可能想翻成「几位专注的医生已经战斗了好几年」。fight 在这里不是真打仗，是「努力争取」，所以 fought for years 说成「奋斗多年」。have fought 是现在完成时，意思是从过去一直奋斗到现在。dedicated 是「有献身精神的」。\n→ 几位富有献身精神的医生奋斗多年"
-     },
-     {
-      "t": "to enlighten the profession",
-      "s": "你多半会翻成「去启发这个职业」。念一遍，中文不这么说。to enlighten 是 to do 短语，这里表目的，就是「为了……」。profession 指整个行业的人，enlighten 是「使人开窍、明白」。\n→ 为了让这个行业的人开窍"
+      "s": "想象几名有责任感的医生多年奔走，想把整个医疗行业带出误区。dedicated 表示「全心投入的、有献身精神的」；fight to do 则是「为做某事而奋斗」。注意句尾的 the profession 不是普通工作，常特指「这一行业」或圈内同行，enlighten 放在这里就是「启蒙、启发」整个行业。"
      }
-    ],
-    "order": "英文把目的放在最后，中文常把「为了……」提到前面，再说「奋斗多年」。",
-    "sum": "几位有献身精神的医生多年来一直在努力，想让这个行业的人开窍。",
-    "cmp": "意思一样。书上把「为……」提前，说成「为启蒙这一行业奋斗多年」，更紧凑；「启蒙」比我的「开窍」书面一些。"
+    ]
    }
   },
   "He took shelter under a tree and was struck by lightning.": {
@@ -107,16 +69,9 @@
    "an": {
     "talk": [
      {
-      "t": "He took shelter under a tree",
-      "s": "你多半会翻成「他拿了庇护在树下」。念一遍，不通吧？take shelter 是一个整体，就是「躲避、避雨」。\n→ 他躲在一棵树下"
-     },
-     {
-      "t": "was struck by lightning",
-      "s": "你可能把 struck 当成「打」，翻成「被闪电打了」，不够准。was struck by 是被动，就是「他被闪电怎么样了」；strike 用在闪电上是「击中」。倒霉事中文本来就爱用「被」，保留就行。\n→ 被闪电击中了"
+      "s": "下雨天躲到树下其实很危险。take shelter 是固定搭配，表示「躲避风雨、找地方避难」；后面的 was struck by lightning 用了被动语态，strike 的过去分词是 struck，表示「被闪电击中」，下次遇到雷雨天可别随便站树下。"
      }
-    ],
-    "sum": "他躲在一棵树下，结果被闪电击中了。",
-    "cmp": "和书上基本一样，我多加了「结果」，把两件事的前后关系点明了。"
+    ]
    }
   },
   "He caught his thumb in the door.": {
@@ -124,13 +79,9 @@
    "an": {
     "talk": [
      {
-      "t": "He caught his thumb in the door",
-      "s": "你多半会翻成「他在门里抓住了他的拇指」。念一遍，谁会这么干？catch 在这里是「夹住、卡住」，意思是拇指不小心被门夹了。英文让人当主语，中文更习惯把受伤的部位提出来，让门去「夹」。\n→ 他的拇指被门夹住了"
+      "s": "日常生活里很疼的一个小意外。catch 平时常记成「抓住」，但说 catch a finger/thumb in the door 时，意思是「手被门夹住了」，主语用人，后面直接跟被夹到的部位，非常地道。"
      }
-    ],
-    "order": "英文主语是 He，中文把 his thumb 提到句首当主语，门放到后面。",
-    "sum": "他的拇指被门夹住了。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "He looked up at his father, his features overflowing with energy and delight.": {
@@ -149,16 +100,9 @@
    "an": {
     "talk": [
      {
-      "t": "He looked up at his father",
-      "s": "这块照字面翻就行：look up at 是「抬头看」，at 后面是看的对象。\n→ 他抬头看着父亲"
-     },
-     {
-      "t": "his features overflowing with energy and delight",
-      "s": "你多半会翻成「他的面部特征正在溢出精力和喜悦」。念一遍，怪。features 在这里是「脸、面容」。overflowing with 是 -ing 短语，跟在逗号后面，补充说明前面那个动作的同时发生了什么：他看父亲的同时，脸上怎么样。overflow with 是「洋溢着」。\n→ 脸上洋溢着活力和喜悦"
+      "s": "前半句主干很简单，就是他抬头看着父亲。逗号后面没有连词，是一个独立主格结构，用来补充描绘他当时的神情：features 在这里不是「特征」，而是指人的「五官、面容」；overflow with 像水满溢出来一样，形容脸上「洋溢着」活力和喜悦。"
      }
-    ],
-    "sum": "他抬头看着父亲，脸上洋溢着活力和喜悦。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "It may highlight your inability to delegate effectively.": {
@@ -172,16 +116,9 @@
    "an": {
     "talk": [
      {
-      "t": "It may highlight",
-      "s": "你多半会翻成「它可能高亮」。highlight 作动词，是「突出、让人注意到」。may 是「可能」。\n→ 它可能会突出"
-     },
-     {
-      "t": "your inability to delegate effectively",
-      "s": "你可能翻成「你的有效地委派的无能力」，太绕。to delegate 是 to do 短语，跟在名词 inability 后面补充说明它是什么，就是「没有能力做某事」。把名词换成动词说：「你无法……」。delegate 是把任务交给别人去做。\n→ 你无法有效地委派任务"
+      "s": "职场沟通里经常会遇到的问题。inability 是 ability 加上否定前缀 in-，表示「没有能力、无力」；后面的 delegate 不是「代表」，作动词时指把任务「委派、下放」给别人。整句说的是，这可能会凸显出你无法有效地分配工作。"
      }
-    ],
-    "sum": "这可能会让人注意到你不善于有效地分派工作。",
-    "cmp": "意思一样。书上的「突出」直接对应 highlight，有点生硬；我换成「让人注意到」更顺口。"
+    ]
    }
   },
   "The rest of the energy savings comes from the solar units.": {
@@ -200,20 +137,9 @@
    "an": {
     "talk": [
      {
-      "t": "The rest of",
-      "s": "把 **the rest of** 当作一个表达整体来理解，它常表示「其余的」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "comes from",
-      "s": "把 **come from** 当作一个表达整体来理解，它常表示「来自」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "solar",
-      "s": "先看本句的关键词 **solar**。词条中 **solar** 的常见词性是 adj.，常见义项包括「太阳的；日光的」。本句的参考译文是「其余的能源节约来自太阳能装置。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "讲环保或账单省钱时会用到这句。the rest of... 表示「其余的……」；energy savings 就是「省下来的能源」，这里虽然用了复数 savings，但前面 the rest of 指不可数概念，所以谓语用了三单 comes from。句尾的 solar units 指「太阳能装置」。"
      }
-    ],
-    "sum": "其余的能源节约来自太阳能装置。",
-    "cmp": "参考译文「其余的能源节约来自太阳能装置。」表达了句子的主要意思。阅读时重点留意 solar 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "One converts sunlight into energy and the other has to eat food to make its energy.": {
@@ -232,20 +158,9 @@
    "an": {
     "talk": [
      {
-      "t": "One converts sunlight into energy",
-      "s": "你多半会翻成「一个转换阳光进入能量」。念一遍，不通。看到 convert 眼睛往后找 into：convert A into B，把 A 变成 B。A 是 sunlight，B 是 energy。\n→ 一种把阳光转化为能量"
-     },
-     {
-      "t": "and the other has to eat food",
-      "s": "你可能把 the other 翻成「其他的」。one 和 the other 是一对，两个里的一个和另一个，所以是「另一种」。has to 是「必须」。\n→ 另一种必须吃食物"
-     },
-     {
-      "t": "to make its energy",
-      "s": "你多半会翻成「去制造它的能量」。to make 是 to do 短语，这里表目的，就是「为了……」。its energy 说白了就是「得到能量」。\n→ 来获得能量"
+      "s": "这是由 and 连接的并列句，拿两种生物作对比：one... and the other... 就是「一种……，另一种……」。前半句的 convert A into B 是高频搭配，意思是「把 A 转化成 B」；后半句则说另一种生物必须靠吃东西来获得能量。"
      }
-    ],
-    "sum": "一种把阳光转化为能量，另一种则必须靠吃东西来获得能量。",
-    "cmp": "意思和书上一样。书上「来产生能量」是照 make 直译，我换成「获得」更顺。"
+    ]
    }
   },
   "From sunrise to sunset, my father, my younger brother and I cut the weeds in the very large yards.": {
@@ -264,20 +179,9 @@
    "an": {
     "talk": [
      {
-      "t": "From",
-      "s": "把 **from … to …** 当作一个表达整体来理解，它常表示「从……到……」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "to",
-      "s": "把 **from … to …** 当作一个表达整体来理解，它常表示「从……到……」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "sunset",
-      "s": "先看本句的关键词 **sunset**。词条中 **sunset** 的常见词性是 n.，常见义项包括「日落」。本句的参考译文是「从日出到日落，我和我的父亲、弟弟在非常大的院子里除草。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "整句讲的是干了一整天农活的场景。开头 From sunrise to sunset 从日出到日落，点明时间跨度之长；主语是爸爸、弟弟和我三个人，谓语动作就一个 cut the weeds——weed 作名词指「杂草」，cut the weeds 就是「除草、割草」。"
      }
-    ],
-    "sum": "从日出到日落，我和我的父亲、弟弟在非常大的院子里除草。",
-    "cmp": "参考译文「从日出到日落，我和我的父亲、弟弟在非常大的院子里除草。」表达了句子的主要意思。阅读时重点留意 sunset 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "You should have made that clear right at the outset.": {
@@ -301,21 +205,9 @@
    "an": {
     "talk": [
      {
-      "t": "You should have made",
-      "s": "你可能会翻成「你应该做了」，然后就卡住了。should have done 是「本该做却没做」，带着一点责备的口气，所以整句是在说「你当时没做到」。make 先放一放，眼睛往后找 clear。\n→ 你本该……"
-     },
-     {
-      "t": "that clear",
-      "s": "找到了：make that clear，make 加宾语再加形容词，意思是「使那件事清楚」，也就是「把那件事说清楚」。你要是翻成「做那个清楚」就不通了。\n→ 把那件事说清楚"
-     },
-     {
-      "t": "right at the outset",
-      "s": "outset 你可能不认识，at the outset 就是「一开始」。right 放在前面是加强语气，「就在」、「一开始就」。\n→ 一开始就"
+      "s": "带着一点埋怨口气的句子。should have done 表示过去「本应该做而没做」，言下之意是当时没说清楚；make that clear 是「把那件事讲明白」；句尾 right at the outset 用 right 加强语气，表示「就在最一开始」。"
      }
-    ],
-    "order": "「一开始就」要挪到「说清楚」前面，中文才顺：先交代什么时候，再说做什么。",
-    "sum": "你本该一开始就把这件事说清楚。",
-    "cmp": "书上译成「你应该一开始就说清楚」，意思一样，书上省略了 that 指的那件事；我把「应该」译成「本该」，是为了带出「当时没做」的责备意味。"
+    ]
    }
   },
   "At dawn on July 16, 1945, the atomic bomb was set off.": {
@@ -334,17 +226,9 @@
    "an": {
     "talk": [
      {
-      "t": "At dawn on July 16, 1945",
-      "s": "你多半会照英文顺序翻成「在黎明，7 月 16 日，1945 年」。念一遍，中文不这么排。中文时间是从大到小：先年、月、日，最后才到时刻。at dawn 是「黎明时」。\n→ 1945 年 7 月 16 日黎明时分"
-     },
-     {
-      "t": "the atomic bomb was set off",
-      "s": "你可能翻成「原子弹被设置离开」。set off 是一个整体，意思是「引爆」。was set off 是被动，就是「原子弹被别人怎么样了」，被引爆。\n→ 原子弹被引爆了"
+      "s": "开头连用两个时间点，先说清晨（at dawn），再精确到 1945 年 7 月 16 日。主语 atomic bomb 是「原子弹」，后面的 set off 平时常见义是「出发」，但搭配炸弹、烟花或警报时，意思是「引爆、触发」，这里用了被动语态。"
      }
-    ],
-    "order": "英文是由小到大「时刻、日、月、年」，中文要倒过来，从年说到时刻。",
-    "sum": "1945 年 7 月 16 日黎明时分，原子弹被引爆。",
-    "cmp": "书上说「原子弹爆炸了」，把被动改成了主动，也对；我保留了「被引爆」，更贴原文。"
+    ]
    }
   },
   "The street lights go on at dusk.": {
@@ -363,16 +247,9 @@
    "an": {
     "talk": [
      {
-      "t": "go on",
-      "s": "把 **go on** 当作一个表达整体来理解，它常表示「亮起来」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "dusk",
-      "s": "先看本句的关键词 **dusk**。词条中 **dusk** 的常见词性是 n.，常见义项包括「黄昏；傍晚」。本句的参考译文是「街灯在黄昏时亮起来。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **dusk** 在这里也要结合这个搭配理解：黄昏；傍晚。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "傍晚天色暗下来时最常见的画面。动词短语 go on 在这里不是「继续」，而是形容灯「亮起来、开启」，反义是 go off（熄灭）；at dusk 则是「在黄昏时分」。"
      }
-    ],
-    "sum": "街灯在黄昏时亮起来。",
-    "cmp": "参考译文「街灯在黄昏时亮起来。」表达了句子的主要意思。阅读时重点留意 dusk 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Cultural differences often tear apart a family built on romantic love.": {
@@ -391,17 +268,9 @@
    "an": {
     "talk": [
      {
-      "t": "Cultural differences often tear apart",
-      "s": "你多半会翻成「文化差异经常撕开一个家庭」。念一遍，是不是有点怪？差异又不是人，怎么会撕东西？英文爱让东西当主语，中文更习惯说「东西让人怎么样」。tear apart 是「撕裂」，家庭被撕裂，就是「破裂」。\n→ 文化差异常常使……破裂"
-     },
-     {
-      "t": "a family built on romantic love",
-      "s": "built 你可能当成谓语动词。数一数，句子已经有 tear apart 了，所以 built 不是谓语，是过去分词，在后面修饰 family，意思是「被建立起来的」。built on 就是「建立在……之上」。\n→ 建立在浪漫爱情基础上的家庭"
+      "s": "句子主干是 Cultural differences often tear apart a family，意思是文化差异往往会撕裂一个家庭。tear apart 字面是「撕碎」，形容感情或家庭时就是「使破裂、拆散」；句尾 built on romantic love 是过去分词短语作定语，修饰前面那个建立在浪漫爱情上的家庭。"
      }
-    ],
-    "order": "英文是「家庭」在前、「建立在……上」在后，中文要把修饰成分提到「家庭」前面，再放在「破裂」前面：使建立在浪漫爱情基础上的家庭破裂。",
-    "sum": "文化差异常常使建立在浪漫爱情基础上的家庭破裂。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "Every table had been set with fine china and crystal.": {
@@ -415,16 +284,9 @@
    "an": {
     "talk": [
      {
-      "t": "Every table had been set",
-      "s": "你多半会翻成「每张桌子被设置了」。had been set 是被动，就是「桌子被人怎么样了」；加上 had，表示在那个时刻之前就已经做完了。set a table 是「摆好餐桌」，眼睛往后找 with：be set with，摆着……。\n→ 每张桌子上都已摆好了"
-     },
-     {
-      "t": "with fine china and crystal",
-      "s": "你可能看到 china 就想到「中国」。这里 china 是小写，意思是「瓷器」。crystal 是「水晶」，这里指水晶玻璃器皿。fine 是「精美的」。\n→ 精美的瓷器和水晶器皿"
+      "s": "描绘宴会摆台的句子。set the table 指「摆好餐具、布置餐桌」，这里用了过去完成时的被动语态 had been set with...，表示每张桌子当时都已经摆好了餐具。注意 china 小写时不是中国，而是「瓷器」，fine 在这里表示「精美的、上等的」，crystal 则是「水晶器皿」。"
      }
-    ],
-    "sum": "每张桌子上都已经摆好了精美的瓷器和水晶器皿。",
-    "cmp": "意思一样。书上的「摆放着」没有体现 had been 的「早已摆好」，我加了「已经」。"
+    ]
    }
   },
   "She keeps a supply of candles in the house in case of power failure.": {
@@ -443,20 +305,9 @@
    "an": {
     "talk": [
      {
-      "t": "a supply of",
-      "s": "把 **a supply of** 当作一个表达整体来理解，它常表示「一批储备」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "candles",
-      "s": "先看本句的关键词 **candle**。词条中 **candle** 的常见词性是 n.，常见义项包括「蜡烛；烛形物；烛光」。本句的参考译文是「她在家里预备了一些蜡烛以防停电。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "in case of",
-      "s": "把 **in case of** 当作一个表达整体来理解，它常表示「以防」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "居家应急的小习惯。a supply of... 指「一批储备、一定数量的……」；句尾的 in case of... 表示「万一发生……、以防……」，后面直接跟名词短语 power failure，就是「停电」的意思。"
      }
-    ],
-    "sum": "她在家里预备了一些蜡烛以防停电。",
-    "cmp": "参考译文「她在家里预备了一些蜡烛以防停电。」表达了句子的主要意思。阅读时重点留意 candles 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Schools, restaurants, and businesses closed, and more than 1,000 flights were canceled.": {
@@ -464,16 +315,9 @@
    "an": {
     "talk": [
      {
-      "t": "Schools, restaurants, and businesses closed",
-      "s": "你可能看到 closed 就想到「被关闭的」。这里 closed 前面没有 were，是动词过去式，主语是前面三个并列的名词，就是「关门了」。\n→ 学校、餐馆和企业都关门了"
-     },
-     {
-      "t": "more than 1,000 flights were canceled",
-      "s": "你多半会翻成「超过 1,000 个航班被取消了」，这样翻没问题。were canceled 是被动，就是「航班被别人取消了」，英文没说谁取消，中文也不用补，保留「被」或直接说「取消了」都行。more than 是「超过」。\n→ 一千多个航班被取消了"
+      "s": "一听就像恶劣天气袭来时的突发新闻。前半句并列了三个场所，注意 businesses 在这里不是抽象的「生意」，而是指各种「商店、公司、企业」；后半句 more than 1,000 flights were canceled 用了被动语态，表示超过一千个航班被取消。"
      }
-    ],
-    "sum": "学校、餐馆和企业都关了门，一千多个航班被取消。",
-    "cmp": "意思和书上一样。"
+    ]
    }
   },
   "There is a heated debate regarding whether the university's canteens should be open to the public.": {
@@ -487,21 +331,9 @@
    "an": {
     "talk": [
      {
-      "t": "There is a heated debate",
-      "s": "你多半会翻成「那里有一场激烈的辩论」。there is 引出的句型，不翻「那里」，就是「有」。heated 本义是「加热的」，说争论时是「激烈的」。\n→ 有一场激烈的争论"
-     },
-     {
-      "t": "regarding whether",
-      "s": "看到 regarding，你可能把它当成动词，翻成「正在看待」。这里它是介词，意思是「关于」，后面的 whether 从句就是争论的内容。whether 是「是否」。\n→ 关于是否"
-     },
-     {
-      "t": "the university's canteens should be open to the public",
-      "s": "be open to 你可能翻成「对……打开」，太硬。be open to the public 就是「向公众开放」。canteens 是食堂。\n→ 大学食堂应该向公众开放"
+      "s": "校园新闻里常见的话题。a heated debate 形容「一场激烈的争论」；介词 regarding 相当于 about，用来引出争论的主题「关于……」；后面的 whether 从句作它的宾语，讨论的是大学食堂（canteens）到底该不该对社会公众开放。"
      }
-    ],
-    "order": "英文把争论放在前面，把内容放在后面；中文习惯先交代「关于……」，所以把「关于是否……」提到前面，再接「人们展开激烈的争论」。",
-    "sum": "关于大学食堂是否应该向公众开放，目前争论得很激烈。",
-    "cmp": "书上译成「人们展开了激烈的争论」，加了「人们」做主语，比「有一场争论」更顺；我用「争论得很激烈」，意思相同。"
+    ]
    }
   },
   "She went to the doctor complaining of dizzy spells.": {
@@ -515,16 +347,9 @@
    "an": {
     "talk": [
      {
-      "t": "She went to the doctor",
-      "s": "你多半会翻成「她去了医生那里」。念一遍，中文不这么说。go to the doctor 就是「去看医生、去看病」。\n→ 她去看医生"
-     },
-     {
-      "t": "complaining of dizzy spells",
-      "s": "你可能翻成「抱怨头晕的咒语」，spell 在这里不是「咒语」，是「一阵、一段时间」，dizzy spells 就是「一阵一阵头晕」。complaining of 是 -ing 短语，说明她去的时候带着什么情况；complain of 在这里是「诉说（病痛）」。\n→ 说自己一阵一阵地头晕"
+      "s": "去医院看病时描述症状的句子。went to the doctor 是「去看医生」，后面的 complaining of... 作伴随状语，在就医语境里 complain of 不是日常抱怨，而是指「自述有……病痛」。spell 平时记「拼写」，和 dizzy 连用时指「一阵晕眩、短暂发作」。"
      }
-    ],
-    "sum": "她去看医生，说自己一阵阵头晕。",
-    "cmp": "和书上基本一样，只是书上说的是「一阵一阵地头晕」，我用了「一阵阵」。"
+    ]
    }
   },
   "The candidate was productive, or intelligent, or a solid scientist or something that's clearly solid praise.": {
@@ -532,20 +357,9 @@
    "an": {
     "talk": [
      {
-      "t": "The candidate was productive, or intelligent",
-      "s": "你可能把 productive 翻成「有生产力的」，说人太硬。这里是说人「成果多、多产」。or 把几种夸法并列起来，像在列举可以怎么夸他。\n→ 候选人多产，或者聪明"
-     },
-     {
-      "t": "or a solid scientist",
-      "s": "你多半会翻成「坚实的科学家」。念一遍，怪。solid 说人的时候是「扎实、靠得住」，a solid scientist 就是「一个扎实可靠的科学家」。\n→ 或者是一个扎实可靠的科学家"
-     },
-     {
-      "t": "or something that's clearly solid praise",
-      "s": "that's 就是 that is，that 指谁？放回去试：a solid scientist is clearly solid praise，科学家是赞扬？说不通；something is clearly solid praise，某样东西明摆着是实打实的夸奖——对了。所以 that 带的是定语从句，就是给 something 补一段说明。\n→ 或者别的明摆着是实实在在夸奖的话"
+      "s": "这句在拆解推荐信里的用词。candidate 指「候选人」；前面连用几个并列形容词，productive 是「多产的、出成果的」，intelligent 是「聪明的」。注意句中两次出现的 solid 都不是「固体的」，a solid scientist 指「扎实可靠的科学家」，solid praise 则是「实打实的好评」。"
      }
-    ],
-    "sum": "候选人要么多产，要么聪明，要么是个扎实可靠的科学家，或者是诸如此类明摆着是实在夸奖的评价。",
-    "cmp": "意思相近。书上的「有一些明显值得高度称赞的东西」太绕，我把 something 落在「评价、夸奖」上，更清楚。"
+    ]
    }
   },
   "Small schools consolidated into larger ones, meaning more students were farther away from home.": {
@@ -564,16 +378,9 @@
    "an": {
     "talk": [
      {
-      "t": "Small schools consolidated into larger ones",
-      "s": "你可能把 consolidated 翻成「巩固」。放回去试试：小学校巩固成更大的学校？说不通。这里是不及物的「合并」，眼睛往后找 into：合并成……。ones 代替前面的 schools，就是「更大的学校」。\n→ 小学校合并成了更大的学校"
-     },
-     {
-      "t": "meaning more students were farther away from home",
-      "s": "meaning 是 -ing 短语，跟在逗号后面，补充说明前面整件事带来的结果，就是「这意味着……」。后面 more students were… 是省略了 that 的宾语从句，补回去是 meaning (that) more students were…。你多半会翻成「更多的学生更远离家」。念一遍，别扭。farther away from home 是「离家更远」。\n→ 这意味着更多的学生离家更远了"
+      "s": "教育新闻里常提到的合校现象。consolidate into 表示「合并成……」，指几所小学校合并成更大的学校（ones 指代前面的 schools）。逗号后的 meaning... 是现在分词短语作结果状语，顺带引出合并带来的后果：更多学生离家更远了。"
      }
-    ],
-    "sum": "小学校合并成了更大的学校，这意味着更多学生离家更远了。",
-    "cmp": "和书上基本一样，意思相同。"
+    ]
    }
   },
   "A dry mouth may reduce taste sensitivity, but taste is restored by drinking fluids.": {
@@ -581,17 +388,9 @@
    "an": {
     "talk": [
      {
-      "t": "A dry mouth may reduce taste sensitivity",
-      "s": "你多半会翻成「一张干的嘴可能降低味觉敏感度」。念一遍，嘴还有干的？a dry mouth 是一个整体，就是「口干」。taste sensitivity 是两个名词连在一起，taste 修饰 sensitivity，「味觉的敏感度」。\n→ 口干可能会降低味觉的敏感度"
-     },
-     {
-      "t": "but taste is restored by drinking fluids",
-      "s": "你多半会翻成「味觉被通过喝液体而恢复」。被动加 by 又加 -ing，念着特别拗口。办法是：by 后面跟 -ing，翻成「通过做某事」，再把被动改主动，主语换成「喝液体」。fluids 是液体。\n→ 但喝些液体就能恢复味觉"
+      "s": "科普口干为什么会影响味觉。前半句 reduce taste sensitivity 指「降低味觉敏感度」；后半句用 but 转折，restore 表示「使恢复」，这里用被动语态 is restored by...，说明靠多喝液体（drinking fluids）就能把味觉找回来。"
      }
-    ],
-    "order": "英文是「味觉被恢复，通过喝液体」，中文把方式提到前面、改成主动：通过喝液体，味觉能恢复。",
-    "sum": "口干可能会降低味觉的敏感度，但多喝点液体，味觉就能恢复。",
-    "cmp": "书上译成「通过饮用液体可以恢复味觉」，意思一样，我把「通过……」改成了更口语的「多喝点……就能」。"
+    ]
    }
   },
   "The difference lies in what's in the globules and what's in the surrounding liquid.": {
@@ -605,20 +404,9 @@
    "an": {
     "talk": [
      {
-      "t": "The difference lies in",
-      "s": "lies 你多半会翻成「躺着」。lie in 是固定搭配，「在于」。不是说差别躺在某个地方，而是说差别就在后面这两样东西上。\n→ 区别在于"
-     },
-     {
-      "t": "what's in the globules",
-      "s": "你可能把 what 当疑问词，翻成「什么在液滴里」。放回去念念，这不是问句。what 在这里的意思是「……的东西」，what's 就是 what is。globules 是小液滴。\n→ 液滴里的东西"
-     },
-     {
-      "t": "and what's in the surrounding liquid",
-      "s": "and 连的是前后两个 what 开头的块，它们都是 in 后面的内容。surrounding 你可能翻成「正在环绕的」，说白了就是「周围的」。\n→ 和周围液体里的东西"
+      "s": "主干其实很清晰，就是 The difference lies in A and B，lie in 表示「在于……」。后面并列了两个 what 引导的宾语从句，分别说的是两种液体里的成分：globules 是小油滴或「液滴」，surrounding liquid 则是「周围的液体」。"
      }
-    ],
-    "sum": "区别在于液滴里的东西和周围液体里的东西。",
-    "cmp": "和书上的意思一样，书上译成「液滴中的物质和周围液体中的物质」，把 what 译成「物质」，更书面一点。"
+    ]
    }
   },
   "The song has been recorded at a low volume.": {
@@ -626,17 +414,9 @@
    "an": {
     "talk": [
      {
-      "t": "The song has been recorded",
-      "s": "你多半会翻成「这首歌已经被记录了」。record 对歌来说是「录制」。has been recorded 是被动，就是「这首歌被别人录好了」，中文说「是……录制的」更顺。\n→ 这首歌是录制的"
-     },
-     {
-      "t": "at a low volume",
-      "s": "你可能把 volume 翻成「体积」或「卷」。放回去试试：以低体积录制？不通。说歌的时候 volume 是「音量」，at a low volume 就是「以较低的音量」。\n→ 以低音量"
+      "s": "聊录音效果时会碰到这句。record 在这里读重音在后的动词「录制」，has been recorded 用了现在完成时的被动语态。at a low volume 是常用搭配，意思是「以低音量」，volume 在这里不表示书的「一卷」或物体的「体积」。"
      }
-    ],
-    "order": "把「以低音量」提到「录制」前面，合成「是以低音量录制的」。",
-    "sum": "这首歌是用较低的音量录制的。",
-    "cmp": "和书上基本一样，我多了个「较」。"
+    ]
    }
   },
   "The bulk of the world's languages use base-10, base-20 or base-5 number systems.": {
@@ -650,12 +430,9 @@
    "an": {
     "talk": [
      {
-      "t": "bulk",
-      "s": "先看本句的关键词 **bulk**。词条中 **bulk** 的常见词性是 n.，常见义项包括「体积；大块；大部分」。本句的参考译文是「世界上大部分语言使用以 10、20 或 5 为基数的数字系统。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **bulk** 在这里也要结合这个搭配理解：体积；大块；大部分。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "科普语言里数字系统的句子。句首 the bulk of... 是很常用的表达，表示「……的大部分、绝大多数」；后面的 base-10、base-20 指我们常说的「十进制、二十进制」，number systems 就是「数字系统、计数体系」。"
      }
-    ],
-    "sum": "世界上大部分语言使用以 10、20 或 5 为基数的数字系统。",
-    "cmp": "参考译文「世界上大部分语言使用以 10、20 或 5 为基数的数字系统。」表达了句子的主要意思。阅读时重点留意 bulk 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "A new batch of young women has been entering the workforce for the past decade.": {
@@ -674,21 +451,9 @@
    "an": {
     "talk": [
      {
-      "t": "A new batch of young women",
-      "s": "你可能会奇怪：young women 是复数，为什么后面是 has 不是 have？放回去试：谓语跟着 batch，不是 women。a batch of 是「一批」，主语是「一批」。\n→ 一批新的年轻女性"
-     },
-     {
-      "t": "has been entering the workforce",
-      "s": "你多半会翻成「已经进入了劳动大军」，像是一次就完成了。has been entering 是现在完成进行时，意思是从过去一直持续到现在，所以要翻出「一直在」。workforce 是「劳动大军、劳动力」。\n→ 一直在进入劳动大军"
-     },
-     {
-      "t": "for the past decade",
-      "s": "这块照字面翻就行。for 加一段时间，配现在完成的时态，the past decade 就是「过去十年」。\n→ 在过去十年里"
+      "s": "描述社会就业变化的句子。a batch of 原本指「一批货物或食物」，这里借用来指「新一批」年轻女性，因为主语中心词是单数的 batch，所以助动词用了 has；enter the workforce 表示「进入职场、加入劳动大军」。"
      }
-    ],
-    "order": "英文把时间放在最后，中文习惯把时间提到动作前面：「在过去十年里，一批……一直在进入……」。",
-    "sum": "在过去十年里，一批批新的年轻女性一直在进入劳动大军。",
-    "cmp": "书上译成「一批新的年轻女性加入了劳动大军」，把「一直在」译成了「加入了」，丢了持续的意思；我保留了 has been entering 的持续感。"
+    ]
    }
   },
   "People in both groups used nicotine patches before they quit.": {
@@ -696,17 +461,9 @@
    "an": {
     "talk": [
      {
-      "t": "People in both groups used nicotine patches",
-      "s": "你可能把 patches 翻成「补丁」。nicotine patches 是戒烟用的「尼古丁贴片」。used 在这里是过去式「使用」。in both groups 是跟在 People 后面的说明，「两组中的人」。\n→ 两组的人都使用了尼古丁贴片"
-     },
-     {
-      "t": "before they quit",
-      "s": "你多半会翻成「在他们退出之前」。before 带的是时间状语从句，就是「在……之前」。they 指前面的 People，quit 在这里不带宾语，是「戒烟」。\n→ 在戒烟之前"
+      "s": "谈戒烟研究时的一句话。主语是两组受试者，谓语动作就是使用了 nicotine patches——patch 平常记「补丁」，贴在皮肤上用来缓缓释放药物的就是「贴片」，nicotine patch 即「尼古丁戒烟贴片」。句末的 quit 单独用常指「戒烟」或「辞职」。"
      }
-    ],
-    "order": "中文习惯先说时间，把「在戒烟之前」提到「使用贴片」前面。",
-    "sum": "两组的人在戒烟之前都用了尼古丁贴片。",
-    "cmp": "和书上一样，书上把时间提到前面，说成「戒烟前」。"
+    ]
    }
   },
   "They have their weight reduced to minimum.": {
@@ -714,13 +471,9 @@
    "an": {
     "talk": [
      {
-      "t": "They have their weight reduced to minimum",
-      "s": "你多半会翻成「他们有他们的重量减少到最小」。念一遍，不通。这是 have + 名词 + 过去分词：reduced 是 -ed 短语（过去分词），放在 their weight 后面，表示重量「被」减少了。have 在这里是「使得」。minimum 是「最小」。\n→ 它们的重量被减到最小"
+      "s": "设计轻量产品时常说这句话。注意这里的 have sth. done 结构，不是「自己去减」，而是「使它们的重量被降到最低」。reduce A to minimum 表示「把 A 降到最低限度」，简洁又常见。"
      }
-    ],
-    "order": "英文是 have + 重量 + 被减，中文把「重量」提成主语，have 融进句子里。",
-    "sum": "它们的重量被降到了最低。",
-    "cmp": "意思和书上一样，书上也是把 have 融进句子，没有单独译出来。"
+    ]
    }
   },
   "What is the absolute maximum you can afford to pay?": {
@@ -734,17 +487,9 @@
    "an": {
     "talk": [
      {
-      "t": "What is the absolute maximum",
-      "s": "你多半会翻成「什么是绝对的最大值」。念一遍，像数学题。这里是在问数额：absolute 是加强语气，maximum 是「最高限度」，合起来就是「最多是多少」。\n→ 最高限度到底是多少"
-     },
-     {
-      "t": "you can afford to pay",
-      "s": "maximum 后面直接跟了 you，中间没有连词，这是省略了 that：the maximum (that) you can afford to pay，「你能付得起的最高额」。afford to do 是「负担得起做某事」，你要是翻成「给得起支付」就别扭了。\n→ 你能付得起的"
+      "s": "买东西或谈预算时很直接的一问。absolute 在这里不是「绝对的」，而是起强调作用，表示「最高的、封顶的」，the absolute maximum 就是「最高极限」。后面的 you can afford to pay 省去了关系代词 that，修饰前面的 maximum，afford to do 指「负担得起、拿得出」。"
      }
-    ],
-    "order": "「你能付得起的」是修饰 maximum 的，要挪到前面：你能付得起的最高限度是多少。",
-    "sum": "你能付得起的最高价是多少？",
-    "cmp": "书上译成「你最多能出多少钱？」，比我更口语，意思一样。"
+    ]
    }
   },
   "The Chinese doctor took my pulse and asked to see my tongue.": {
@@ -758,16 +503,9 @@
    "an": {
     "talk": [
      {
-      "t": "The Chinese doctor took my pulse",
-      "s": "你多半会翻成「中国医生拿了我的脉搏」。take one's pulse 是一个整体，就是「给某人把脉」。The Chinese doctor 指的是「中医」。\n→ 中医给我把了脉"
-     },
-     {
-      "t": "and asked to see my tongue",
-      "s": "你可能翻成「问去看我的舌头」。asked to see 里 to see 是 to do 短语，ask to do 就是「要求做某事」。看舌头的是医生自己。\n→ 又要求看我的舌头"
+      "s": "中医看病「把脉看舌苔」的经典画面。take one's pulse 是「给某人把脉」，记住动词要用 take；后面的 asked to see my tongue 就是「要求看看我的舌头」，整句用词非常贴近生活。"
      }
-    ],
-    "sum": "中医给我把了脉，又要求看看我的舌头。",
-    "cmp": "和书上基本一样，我加了一个「又」，把两个动作的先后接起来。"
+    ]
    }
   },
   "Many of them buy things on impulse.": {
@@ -781,12 +519,9 @@
    "an": {
     "talk": [
      {
-      "t": "on impulse",
-      "s": "先看本句的关键词 **impulse**。词条中 **impulse** 的常见词性是 n.，常见义项包括「冲动；心血来潮；推动力；刺激」。本句的参考译文是「他们中的许多人会冲动购物。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **impulse** 在这里也要结合这个搭配理解：冲动；心血来潮；推动力；刺激。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "形容「剁手党」一句话就够了。on impulse 是高频固定搭配，意思是「凭一时冲动、心血来潮地」，buy things on impulse 就是我们常说的「冲动消费」。"
      }
-    ],
-    "sum": "他们中的许多人会冲动购物。",
-    "cmp": "参考译文「他们中的许多人会冲动购物。」表达了句子的主要意思。阅读时重点留意 on impulse 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The heavy rain has caused floods in many parts of the country.": {
@@ -794,17 +529,9 @@
    "an": {
     "talk": [
      {
-      "t": "The heavy rain has caused floods",
-      "s": "你多半会翻成「大雨已经引起了洪水」。意思没错，has caused 是现在完成时，就是「已经造成了」。floods 是复数，可以说「洪灾」。\n→ 大雨造成了洪灾"
-     },
-     {
-      "t": "in many parts of the country",
-      "s": "你可能翻成「在这个国家的许多部分」。parts of the country 说成「全国各地」更自然。\n→ 在全国许多地方"
+      "s": "天气新闻里的常见句型。the heavy rain 作主语指「大雨、暴雨」，cause 作动词表示「引起、造成」；floods 用复数，强调全国多个地方都发生了「洪水、水灾」。"
      }
-    ],
-    "order": "中文习惯先说地点，把「在全国许多地方」提到「造成了洪灾」前面。",
-    "sum": "大雨在全国许多地方造成了洪灾。",
-    "cmp": "意思一样。书上把 cause floods 译成「使……洪水泛滥」，让地点当主语，是另一种转换，两种都通顺。"
+    ]
    }
   },
   "Prices fluctuate in response to harvests.": {
@@ -818,16 +545,9 @@
    "an": {
     "talk": [
      {
-      "t": "fluctuate",
-      "s": "先看本句的关键词 **fluctuate**。词条中 **fluctuate** 的常见词性是 v.，常见义项包括「（大小、数量、质量等）波动；（在……之间）起伏，不定」。本句的参考译文是「价格随收成的变化而波动。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "in response to",
-      "s": "把 **in response to** 当作一个表达整体来理解，它常表示「随着……而」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "农业与市场关系的一句大白话。fluctuate 表示像波浪一样「上下波动、起伏」；中间的 in response to... 很好用，意思是「响应……、随着……的变化而作出反应」，harvests 指「收成」，合起来就是价格随收成波动。"
      }
-    ],
-    "sum": "价格随收成的变化而波动。",
-    "cmp": "参考译文「价格随收成的变化而波动。」表达了句子的主要意思。阅读时重点留意 fluctuate 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "She was bleeding from her face and hands.": {
@@ -841,12 +561,9 @@
    "an": {
     "talk": [
      {
-      "t": "bleeding",
-      "s": "先看本句的关键词 **bleed**。词条中 **bleed** 的常见词性是 v.，常见义项包括「出血，流血」。本句的参考译文是「她的脸和手都在流血。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **bleed** 在这里也要结合这个搭配理解：出血，流血。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "描述受伤状态的短句。bleed 是动词「流血」，现在分词形式是 bleeding；注意表达「哪个部位在流血」时，英语习惯用 bleed from...，所以这里是脸和手都在往外流血。"
      }
-    ],
-    "sum": "她的脸和手都在流血。",
-    "cmp": "参考译文「她的脸和手都在流血。」表达了句子的主要意思。阅读时重点留意 bleeding 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Leave the dishes to drain.": {
@@ -865,12 +582,9 @@
    "an": {
     "talk": [
      {
-      "t": "Leave the dishes to drain",
-      "s": "你多半会翻成「离开碟子去排水」。念一遍，怪。leave 在这里不是「离开」，是「留着、放着不管」。leave sth. to do 就是「让某物自己去做某事」，to drain 是 to do 短语，眼睛往后找 to——drain 是「沥干水」。开头没主语，是祈使句，就是在叫人去做。\n→ 把碟子放着沥干水"
+      "s": "洗完碗之后很常用的一句指令。leave sth. to do 在这里是「把东西放着让它自行……」；drain 平时多见名词「下水道」，作动词时有「把水控干、沥干」的意思。"
      }
-    ],
-    "sum": "把碟子放着沥干水。",
-    "cmp": "意思和书上一样。书上说「控干」，没有译出 leave 的「放着」，我补上了。"
+    ]
    }
   },
   "When the bubble burst, demand collapsed.": {
@@ -878,16 +592,9 @@
    "an": {
     "talk": [
      {
-      "t": "When the bubble burst",
-      "s": "你多半会翻成「当气泡爆裂」。bubble 在这里是经济上的「泡沫」。when 带的是时间状语从句，就是「当……的时候」。burst 是过去式，「破裂」。\n→ 当泡沫破裂时"
-     },
-     {
-      "t": "demand collapsed",
-      "s": "你可能把 demand 当成动词「要求」。这里前面没有主语之外的动词，它是名词「需求」，collapsed 才是动词，「崩溃、骤降」。\n→ 需求就崩溃了"
+      "s": "财经新闻里常听到的画风。bubble 不只指水里的泡泡，在经济领域专指虚高的「泡沫」；burst 的过去式和原形一样，表示泡沫「破裂」；后面的 demand 是「市场需求」，collapse 则是「暴跌、崩溃」。"
      }
-    ],
-    "sum": "泡沫一破裂，需求就崩溃了。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "Leave the apricots to soak for 20 minutes.": {
@@ -906,12 +613,9 @@
    "an": {
     "talk": [
      {
-      "t": "Leave the apricots to soak for 20 minutes",
-      "s": "你多半会翻成「离开杏子去浸泡 20 分钟」。念一遍，不通。leave 在这里是「放着、留着」，leave sth. to do 是「让某物自己去做某事」，to soak 是 to do 短语，眼睛往后找 to——soak 是「浸泡」。没有主语，是祈使句，就是在叫人去做。for 20 minutes 是「持续 20 分钟」。\n→ 把杏子放着浸泡 20 分钟"
+      "s": "写菜谱或做果干时的步骤说明。apricots 是「杏子」，句型还是 leave sth. to do，表示「把某物放着让它……」，这里 soak 就是「浸泡」，整句意思是把杏子放进水里泡二十分钟。"
      }
-    ],
-    "sum": "把杏子放着泡 20 分钟。",
-    "cmp": "意思和书上一样。书上说「把杏子浸泡 20 分钟」，没有译出 leave 的「放着」。"
+    ]
    }
   },
   "The experience of using IT penetrates almost the entire work field.": {
@@ -919,16 +623,9 @@
    "an": {
     "talk": [
      {
-      "t": "The experience of using IT",
-      "s": "这块照字面翻就行：of 后面接 -ing，using IT 是「使用 IT 这件事」，整块说的是这件事的经验。\n→ 使用 IT 的经验"
-     },
-     {
-      "t": "penetrates almost the entire work field",
-      "s": "你可能把 penetrate 翻成「刺穿」，翻成「刺穿几乎整个工作领域」，太吓人。这里是说抽象的东西，就是「渗透到」。中文里 penetrate 后面要补一个「到」。almost the entire 是「几乎整个」。\n→ 渗透到几乎整个工作领域"
+      "s": "说的是信息技术的普及程度。主语中心词是 The experience（经验），of using IT 修饰它；penetrate 原本指液体或光线「穿透」，形容技术或观念时引申为「渗透、打入」，almost the entire work field 就是「几乎整个职场领域」。"
      }
-    ],
-    "sum": "使用 IT 的经验已经渗透到几乎整个工作领域。",
-    "cmp": "书上说「几乎可以渗透到整个工作领域」，多了「可以」，原句并没有 can，我按原文写成直接陈述。"
+    ]
    }
   },
   "The different shapes of the containers suggest they were used to brew, filter, and store beer.": {
@@ -942,16 +639,9 @@
    "an": {
     "talk": [
      {
-      "t": "The different shapes of the containers suggest",
-      "s": "你多半会翻成「容器的不同形状建议」。念一遍，怪，形状怎么会提建议？suggest 在这里是「表明、暗示」。\n→ 容器的不同形状表明"
-     },
-     {
-      "t": "they were used to brew, filter, and store beer",
-      "s": "suggest 后面省略了 that，补回去是 suggest (that) they were used…，后面是宾语从句。they 指谁？放回去试：shapes were used to brew？形状不能酿酒；containers were used to brew？容器可以——所以是容器。were used to 后面直接接动词原形 brew，是被动加 to do，就是「被用来做」，不是「习惯于」。brew、filter、store 三个并列，共用一个 to。\n→ 它们被用来酿造、过滤和储存啤酒"
+      "s": "考古研究里根据器皿推断用途的句子。主语是 containers（容器）的不同形状；suggest 在科研语境下常不翻译成「建议」，而是「表明、说明」；后面从句里并列了三个酿酒动作：brew（酿造）、filter（过滤）和 store（储存）。"
      }
-    ],
-    "sum": "容器的不同形状表明，它们被用来酿造、过滤和储存啤酒。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "To help prevent headaches, drink plenty of water, and avoid alcohol and coffee.": {
@@ -965,16 +655,9 @@
    "an": {
     "talk": [
      {
-      "t": "To help prevent headaches",
-      "s": "你多半会翻成「去帮助预防头疼」。句首的 To help 是 to do 短语，这里表目的，就是「为了……」。help prevent 连着，是「帮助预防」。\n→ 为了帮助预防头疼"
-     },
-     {
-      "t": "drink plenty of water, and avoid alcohol and coffee",
-      "s": "这两个动词都顶在句首，没有主语，是祈使句，就是在叫人去做。你可能把 avoid alcohol and coffee 翻成「避免酒精和咖啡」，意思对，但中文说「不要喝酒和咖啡」更自然。plenty of 是「大量的」。\n→ 要喝大量的水，不要喝酒和咖啡"
+      "s": "健康小贴士的经典写法。句首的不定式短语 To help prevent headaches 表目的，意思是「为了帮助预防头疼」；后面连用两个祈使句给出建议：多喝水，并且避开（avoid）酒精（alcohol）和咖啡。"
      }
-    ],
-    "sum": "为了预防头疼，要多喝水，别喝酒和咖啡。",
-    "cmp": "意思和书上一样，书上保留了 help 的「帮助」，我省略了。"
+    ]
    }
   },
   "The liquor is not for sale in many countries.": {
@@ -988,16 +671,9 @@
    "an": {
     "talk": [
      {
-      "t": "liquor",
-      "s": "先看本句的关键词 **liquor**。词条中 **liquor** 的常见词性是 n.，常见义项包括「烈性酒；含酒精饮料」。本句的参考译文是「很多国家是不销售烈性酒的。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "for sale",
-      "s": "把 **for sale** 当作一个表达整体来理解，它常表示「出售」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "商品法规里常见的表述。liquor 主要指酒精浓度较高的「烈性酒」；中间的 be not for sale 是固定短语，意思就是「不予出售、买不到」，整句是说这种烈性酒在很多国家都不卖。"
      }
-    ],
-    "sum": "很多国家是不销售烈性酒的。",
-    "cmp": "参考译文「很多国家是不销售烈性酒的。」表达了句子的主要意思。阅读时重点留意 liquor 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "People should pay more attention to the danger of drunk driving.": {
@@ -1011,16 +687,9 @@
    "an": {
     "talk": [
      {
-      "t": "pay more attention to",
-      "s": "把 **pay attention to** 当作一个表达整体来理解，它常表示「注意」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "drunk",
-      "s": "先看本句的关键词 **drunk**。词条中 **drunk** 的常见词性是 adj. / n.，常见义项包括「醉的；陶醉的；醉汉」。本句的参考译文是「人们应该更加注意酒驾的危险。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "交通宣传标语式的句子。pay attention to 是「注意、重视」；重点看末尾的 drunk driving，用过去分词修饰 driving，合起来就是我们常说的「酒后驾车、酒驾」。"
      }
-    ],
-    "sum": "人们应该更加注意酒驾的危险。",
-    "cmp": "参考译文「人们应该更加注意酒驾的危险。」表达了句子的主要意思。阅读时重点留意 drunk 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The method for making beer has changed over time.": {
@@ -1034,16 +703,9 @@
    "an": {
     "talk": [
      {
-      "t": "The method for making beer",
-      "s": "你多半会翻成「为了制作啤酒的方法」。念一遍，不通。for 后面接 -ing，for making beer 跟在 method 后面补充说明它是什么，就是「用来做啤酒的方法」。\n→ 酿造啤酒的方法"
-     },
-     {
-      "t": "has changed over time",
-      "s": "你可能把 over time 翻成「在时间之上」。over time 是一个整体，就是「随着时间的推移」。has changed 是现在完成时，意思是一路变到了现在。\n→ 随着时间的推移发生了变化"
+      "s": "主语中心词是 The method（方法），for making beer 说明是什么方法，因为是单数，后面的谓语用了 has changed。句尾的 over time 是很地道的时间状语，表示「随着时间的推移」。"
      }
-    ],
-    "sum": "酿造啤酒的方法随着时间的推移发生了变化。",
-    "cmp": "和书上基本一样，我把「改变」换成了「发生了变化」。"
+    ]
    }
   },
   "Most countries impose some sort of tax on alcohol and tobacco.": {
@@ -1067,24 +729,9 @@
    "an": {
     "talk": [
      {
-      "t": "impose",
-      "s": "把 **impose … on** 当作一个表达整体来理解，它常表示「对……征收」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "some sort of",
-      "s": "把 **some sort of** 当作一个表达整体来理解，它常表示「某种」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "on",
-      "s": "把 **impose … on** 当作一个表达整体来理解，它常表示「对……征收」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "tobacco",
-      "s": "先看本句的关键词 **tobacco**。词条中 **tobacco** 的常见词性是 n.，常见义项包括「烟草，烟叶」。本句的参考译文是「大多数国家对酒精和烟草征收某种税。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "聊税收政策时的常用句型。impose A on B 表示「把 A 强加于 B」，搭配税款或罚款时就是「对……征税」；some sort of 意思是「某种」，不特指具体哪一种；整句说多数国家都会对烟酒征某种税。"
      }
-    ],
-    "sum": "大多数国家对酒精和烟草征收某种税。",
-    "cmp": "参考译文「大多数国家对酒精和烟草征收某种税。」表达了句子的主要意思。阅读时重点留意 tobacco 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Alcoholic beverages are served in the hotel lounge.": {
@@ -1092,17 +739,9 @@
    "an": {
     "talk": [
      {
-      "t": "Alcoholic beverages are served",
-      "s": "你多半会翻成「含酒精的饮料被服务」。念一遍，不通。are served 是被动，就是「饮料被别人怎么样了」，serve 对饮料来说是「供应、端上」。中文少用「被」，把地点请出来当主语：酒店的休息室供应饮料。\n→ 供应含酒精的饮料"
-     },
-     {
-      "t": "in the hotel lounge",
-      "s": "这块照字面翻就行：lounge 是「休息室」。\n→ 酒店的休息室"
+      "s": "酒店服务介绍里常见的一句。beverage 是比 drink 更正式的「饮料」，alcoholic beverages 就是「含酒精饮料」；are served 用被动语态，表示「提供、供应」；lounge 指酒店或机场里的「公共休息室」。"
      }
-    ],
-    "order": "英文主语是饮料、地点在后；中文把地点提到句首当主语，被动变成「提供」。",
-    "sum": "酒店的休息室里供应含酒精的饮料。",
-    "cmp": "意思和书上一样，书上多了「公共」二字，把 lounge 说得更具体。"
+    ]
    }
   },
   "I definitely feel things more strongly than the average person.": {
@@ -1110,17 +749,9 @@
    "an": {
     "talk": [
      {
-      "t": "I definitely feel things",
-      "s": "你多半会翻成「我肯定感觉东西」。念一遍，怪。feel things 说的是对事物有感受，把动词换成名词：「我对事物的感受」。definitely 是「肯定」。\n→ 我对事物的感受肯定"
-     },
-     {
-      "t": "more strongly than the average person",
-      "s": "more strongly 是 strongly 的比较级，than 引出被比较的对象，就是「比……更强烈」。the average person 你可能翻成「平均人」，average 这里是形容词，「普通的」。\n→ 比普通人更强烈"
+      "s": "很适合用来聊性格敏感的句子。definitely 表示「肯定、确实」；feel things strongly 指「感受很强烈、心思细腻」；注意句尾的 the average person，average 这里不是「平均数」，而是指「普通人、一般人」。"
      }
-    ],
-    "order": "英文是「我感受事物，更强烈」，中文把 feel things 变成名词「我对事物的感受」，再接「比……更强烈」。",
-    "sum": "我对事物的感受肯定比普通人更强烈。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "They will find they have something in common.": {
@@ -1134,16 +765,9 @@
    "an": {
     "talk": [
      {
-      "t": "They will find they have",
-      "s": "你可能翻成「他们会找到他们有」。find 在这里是「发现」，不是「找到」；后面 they have… 是宾语从句，省略了 that，补回去是 find (that) they have…，就是「发现某个情况」。will 是「会」。\n→ 他们会发现他们有"
-     },
-     {
-      "t": "something in common",
-      "s": "你多半会翻成「一些东西在共同」。念一遍，怪。have sth. in common 是一个整体，就是「有共同之处」。\n→ 一些共同点"
+      "s": "说两个人接触后慢慢发现共同点。find 后面接了一个省去 that 的宾语从句，核心表达是 have something in common，意思就是「有共同之处、有共同点」。"
      }
-    ],
-    "sum": "他们会发现彼此有一些共同点。",
-    "cmp": "和书上基本一样，我加了「彼此」，把 in common 的意思点明了。"
+    ]
    }
   },
   "I'll put the kettle on and make some tea.": {
@@ -1162,16 +786,9 @@
    "an": {
     "talk": [
      {
-      "t": "I'll put the kettle on",
-      "s": "你多半会翻成「我会把水壶放在上面」。put on 被拆开了，眼睛往后找 on——put the kettle on 是整体，就是「把水壶放到炉子上烧」。I'll 是 I will，这里是临时决定要做某事。\n→ 我去把水壶烧上"
-     },
-     {
-      "t": "and make some tea",
-      "s": "这块照字面翻就行：make tea 是「沏茶」，and 把两个动作并列起来。\n→ 再沏点茶"
+      "s": "朋友来家里做客时随口就会说的一句。kettle 是「烧水壶」；put the kettle on 非常地道，不是把水壶放到什么上面，而是特指「把水壶架上火或插电烧水」，顺手再沏壶茶。"
      }
-    ],
-    "sum": "我去烧壶水，沏点茶。",
-    "cmp": "意思和书上一样，书上把 kettle 译成「烧壶水」，直接说成烧水这个动作，更自然。"
+    ]
    }
   },
   "A beam about ten feet long collapsed to the ground.": {
@@ -1179,25 +796,9 @@
    "an": {
     "talk": [
      {
-      "t": "beam",
-      "s": "先看本句的关键词 **beam**。词条中 **beam** 的常见词性是 n.，常见义项包括「光线；梁，横梁」。本句的参考译文是「一根约十英尺长的横梁倒塌在地。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "主干其实特别短，A beam collapsed to the ground 就是一根横梁倒在了地上。中间的 about ten feet long 放在名词后面作定语，说明这根横梁大约有十英尺长。collapse 指建筑物或物体突然倒塌，这里 beam 取的不是「光线」，而是承重的「梁、横梁」。"
      }
-    ],
-    "sum": "一根约十英尺长的横梁倒塌在地。",
-    "cmp": "参考译文「一根约十英尺长的横梁倒塌在地。」表达了句子的主要意思。阅读时重点留意 beam 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "It has never seen thunder and lightning.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "thunder",
-      "s": "先看本句的关键词 **thunder**。词条中 **thunder** 的常见词性是 n. / v.，常见义项包括「雷声，轰隆声；打雷」。本句的参考译文是「它从未见过电闪雷鸣。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
-     }
-    ],
-    "sum": "它从未见过电闪雷鸣。",
-    "cmp": "参考译文「它从未见过电闪雷鸣。」表达了句子的主要意思。阅读时重点留意 thunder 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "He put all his belongings in the shed.": {
@@ -1205,12 +806,9 @@
    "an": {
     "talk": [
      {
-      "t": "shed",
-      "s": "先看本句的关键词 **shed**。词条中 **shed** 的常见词性是 n. / v.，常见义项包括「简易房；棚；散发出光；流，洒」。本句的参考译文是「他把他所有的东西都放在棚里。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "很生活化的一句话，put A in B 就是把东西放进某处。注意 belongings 通常以复数形式出现，表示个人随身携带的「财物、所有物」；shed 在这里是名词「棚子、简易储物间」，不是动词「流、散发」。"
      }
-    ],
-    "sum": "他把他所有的东西都放在棚里。",
-    "cmp": "参考译文「他把他所有的东西都放在棚里。」表达了句子的主要意思。阅读时重点留意 shed 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "It carries faint noises from a patient's chest to a doctor's ear.": {
@@ -1218,12 +816,9 @@
    "an": {
     "talk": [
      {
-      "t": "faint",
-      "s": "先看本句的关键词 **faint**。词条中 **faint** 的常见词性是 adj. / v.，常见义项包括「（光、声、味）微弱的；昏厥的；昏厥」。本句的参考译文是「它将微弱的声音从病人的胸部传到医生的耳朵。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "一看描述就能猜出这里说的 it 是听诊器。carry... from A to B 把声音从病人胸口传到医生耳朵里，这里的 faint 不是「昏厥」，而是形容光线或声音「微弱的、模糊的」，刚好对应心跳呼吸那种很轻的声响。"
      }
-    ],
-    "sum": "它将微弱的声音从病人的胸部传到医生的耳朵。",
-    "cmp": "参考译文「它将微弱的声音从病人的胸部传到医生的耳朵。」表达了句子的主要意思。阅读时重点留意 faint 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The climax of his career was director.": {
@@ -1231,12 +826,9 @@
    "an": {
     "talk": [
      {
-      "t": "climax",
-      "s": "先看本句的关键词 **climax**。词条中 **climax** 的常见词性是 n. / v.，常见义项包括「高潮，顶点；达到极点」。本句的参考译文是「他职业生涯的顶点就是导演。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "概括一个人事业巅峰的短句。climax 指剧情或人生的「高潮、顶点」，the climax of his career 就是「他职业生涯的巅峰」。全句结构就是「某件事的顶点是成为导演」。"
      }
-    ],
-    "sum": "他职业生涯的顶点就是导演。",
-    "cmp": "参考译文「他职业生涯的顶点就是导演。」表达了句子的主要意思。阅读时重点留意 climax 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "A smaller vessel would have capsized.": {
@@ -1244,38 +836,9 @@
    "an": {
     "talk": [
      {
-      "t": "vessel",
-      "s": "先看本句的关键词 **vessel**。词条中 **vessel** 的常见词性是 n.，常见义项包括「船；容器；脉管；导管」。本句的参考译文是「小一点的船可能会倾覆。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "聊海上风浪时的一句感叹。vessel 在这里取「船只」的意思；capsize 专指船「倾覆、翻沉」。注意谓语用了 would have capsized，这是对过去情况的虚拟，意思是「如果换作小一点的船，当时早就翻了」。"
      }
-    ],
-    "sum": "小一点的船可能会倾覆。",
-    "cmp": "参考译文「小一点的船可能会倾覆。」表达了句子的主要意思。阅读时重点留意 vessel 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "Is my shirt dry yet?": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "dry",
-      "s": "先看本句的关键词 **dry**。词条中 **dry** 的常见词性是 adj. / v.，常见义项包括「干的；干燥的；（使）变干；（把……）弄干」。本句的参考译文是「我的衬衣干了吗？」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "我的衬衣干了吗？",
-    "cmp": "参考译文「我的衬衣干了吗？」表达了句子的主要意思。阅读时重点留意 dry 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "Don't we have a brighter bulb somewhere?": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "bulb",
-      "s": "先看本句的关键词 **bulb**。词条中 **bulb** 的常见词性是 n.，常见义项包括「电灯泡；球状物」。本句的参考译文是「我们不是有一个更亮的电灯泡放在某个地方吗？」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "我们不是有一个更亮的电灯泡放在某个地方吗？",
-    "cmp": "参考译文「我们不是有一个更亮的电灯泡放在某个地方吗？」表达了句子的主要意思。阅读时重点留意 bulb 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "It may influence the marketing strategies of the soda business.": {
@@ -1283,12 +846,9 @@
    "an": {
     "talk": [
      {
-      "t": "soda",
-      "s": "先看本句的关键词 **soda**。词条中 **soda** 的常见词性是 n.，常见义项包括「苏打汽水；苏打；纯碱」。本句的参考译文是「它可能会影响苏打水业务的营销策略。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**注意 -ing 形式的作用：它可能是进行时的一部分，也可能是动名词或现在分词作修饰，不能一律按进行时翻译。"
+      "s": "商业分析里很常见的一句话。influence 作动词表示「影响」；marketing strategies 是「营销策略」，后面的 of the soda business 补充说明是「苏打汽水行业」的营销策略。"
      }
-    ],
-    "sum": "它可能会影响苏打水业务的营销策略。",
-    "cmp": "参考译文「它可能会影响苏打水业务的营销策略。」表达了句子的主要意思。阅读时重点留意 soda 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "This technology is now commonplace in schools.": {
@@ -1296,25 +856,9 @@
    "an": {
     "talk": [
      {
-      "t": "commonplace",
-      "s": "先看本句的关键词 **commonplace**。词条中 **commonplace** 的常见词性是 adj. / n.，常见义项包括「平凡的，普通的；常见的事」。本句的参考译文是「这项技术现在在学校很常见。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "看着像由两个词拼起来的名词，其实 commonplace 在这里作形容词，意思是「司空见惯的、很普遍的」，在句子里直接放在 be 动词后面作表语，说明这项技术如今在校园里已经很常见了。"
      }
-    ],
-    "sum": "这项技术现在在学校很常见。",
-    "cmp": "参考译文「这项技术现在在学校很常见。」表达了句子的主要意思。阅读时重点留意 commonplace 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "He washed his hands in the basin.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "basin",
-      "s": "先看本句的关键词 **basin**。词条中 **basin** 的常见词性是 n.，常见义项包括「盆；盆地」。本句的参考译文是「他在盆里洗手。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "他在盆里洗手。",
-    "cmp": "参考译文「他在盆里洗手。」表达了句子的主要意思。阅读时重点留意 basin 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   }
  }

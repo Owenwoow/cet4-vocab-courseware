@@ -18,6 +18,22 @@
         ]
       }
     ],
+    "3": [
+      {
+        "en": "Pay attention to the warning on the bottle.",
+        "zh": "注意瓶子上的警示。",
+        "key": [
+          "warning"
+        ]
+      },
+      {
+        "en": "a storm warning",
+        "zh": "暴风雨预警",
+        "key": [
+          "warning"
+        ]
+      }
+    ],
     "4": [
       {
         "en": "Are you aware that the meeting starts at nine?",
@@ -45,6 +61,22 @@
         ]
       }
     ],
+    "7": [
+      {
+        "en": "She has a clear conscience about the choice.",
+        "zh": "对于这个选择，她问心无愧。",
+        "key": [
+          "conscience"
+        ]
+      },
+      {
+        "en": "a guilty conscience",
+        "zh": "内疚；做贼心虚",
+        "key": [
+          "conscience"
+        ]
+      }
+    ],
     "8": [
       {
         "en": "I did not perceive any difference in sound quality.",
@@ -60,6 +92,38 @@
         "zh": "把收据留好，以备退货时使用。",
         "key": [
           "receipt"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "en": "All the students assembled in the hall.",
+        "zh": "所有学生在大厅集合。",
+        "key": [
+          "assembled"
+        ]
+      },
+      {
+        "en": "assemble a new bike",
+        "zh": "组装一辆新自行车",
+        "key": [
+          "assemble"
+        ]
+      }
+    ],
+    "17": [
+      {
+        "en": "The king showed mercy to the poor man.",
+        "zh": "国王对那个穷人表现出了仁慈。",
+        "key": [
+          "mercy"
+        ]
+      },
+      {
+        "en": "beg for mercy",
+        "zh": "乞求宽恕",
+        "key": [
+          "mercy"
         ]
       }
     ],
@@ -81,12 +145,37 @@
         ]
       }
     ],
+    "23": [
+      {
+        "en": "The two brothers look very much alike.",
+        "zh": "这两兄弟长得很像。",
+        "key": [
+          "alike"
+        ]
+      }
+    ],
     "27": [
       {
         "en": "The store has a broad selection of cables.",
         "zh": "这家店有很多种线缆可选。",
         "key": [
           "broad"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "My uncle works in an overseas company.",
+        "zh": "我叔叔在一家海外公司工作。",
+        "key": [
+          "overseas"
+        ]
+      },
+      {
+        "en": "study overseas",
+        "zh": "在海外留学",
+        "key": [
+          "overseas"
         ]
       }
     ],
@@ -108,12 +197,78 @@
         ]
       }
     ],
+    "33": [
+      {
+        "en": "What is the depth of the river?",
+        "zh": "这条河有多深？",
+        "key": [
+          "depth"
+        ]
+      },
+      {
+        "en": "in depth",
+        "zh": "深入地",
+        "key": [
+          "depth"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "Measure the width of the window first.",
+        "zh": "先量一下窗户的宽度。",
+        "key": [
+          "width"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "Many wild animals live in the forest.",
+        "zh": "许多野生动物生活在森林里。",
+        "key": [
+          "wild"
+        ]
+      },
+      {
+        "en": "wild flowers",
+        "zh": "野花",
+        "key": [
+          "wild"
+        ]
+      }
+    ],
     "40": [
       {
         "en": "Measure the desk before you order a new one.",
         "zh": "订购新桌子前先量一下尺寸。",
         "key": [
           "Measure"
+        ]
+      }
+    ],
+    "43": [
+      {
+        "en": "The bridge cost two billion dollars.",
+        "zh": "这座桥花了二十亿美元。",
+        "key": [
+          "billion"
+        ]
+      },
+      {
+        "en": "billions of stars",
+        "zh": "数十亿颗星星",
+        "key": [
+          "billions"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "Dinner will be ready soon; in the meantime, sit down.",
+        "zh": "晚饭很快就好，这会儿先坐下吧。",
+        "key": [
+          "meantime"
         ]
       }
     ],
@@ -135,6 +290,40 @@
         ]
       }
     ],
+    "51": [
+      {
+        "en": "Would you like anything else to drink?",
+        "zh": "你还要喝点别的吗？",
+        "key": [
+          "else"
+        ]
+      },
+      {
+        "en": "someone else",
+        "zh": "其他人；别人",
+        "key": [
+          "else"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "The shop is closed, so let us eat elsewhere.",
+        "zh": "这家店关门了，我们去别处吃吧。",
+        "key": [
+          "elsewhere"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "Put on your coat, otherwise you will catch a cold.",
+        "zh": "穿上外套，不然你会感冒的。",
+        "key": [
+          "otherwise"
+        ]
+      }
+    ],
     "54": [
       {
         "en": "The file was too large; therefore, I sent a link instead.",
@@ -150,6 +339,15 @@
         "zh": "开启两步验证，从而提高账户安全性。",
         "key": [
           "thereby"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "It rained all day, and thus we stayed home.",
+        "zh": "雨下了一整天，因此我们待在家里。",
+        "key": [
+          "thus"
         ]
       }
     ],

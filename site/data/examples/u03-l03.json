@@ -1,5 +1,37 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "a harmful substance",
+        "zh": "一种有害物质",
+        "key": [
+          "substance"
+        ]
+      },
+      {
+        "en": "Ice and water are the same substance.",
+        "zh": "冰和水是同一种物质。",
+        "key": [
+          "substance"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "en": "for instance",
+        "zh": "例如，比如",
+        "key": [
+          "instance"
+        ]
+      },
+      {
+        "en": "This is a good instance of hard work.",
+        "zh": "这是努力工作的一个好例子。",
+        "key": [
+          "instance"
+        ]
+      }
+    ],
     "4": [
       {
         "en": "This fabric can withstand heat from the dryer.",
@@ -18,12 +50,76 @@
         ]
       }
     ],
+    "7": [
+      {
+        "en": "fetch a doctor",
+        "zh": "去请医生",
+        "key": [
+          "fetch"
+        ]
+      },
+      {
+        "en": "Please fetch me a glass of water.",
+        "zh": "请去给我拿一杯水来。",
+        "key": [
+          "fetch"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "a distant mountain",
+        "zh": "一座遥远的山",
+        "key": [
+          "distant"
+        ]
+      },
+      {
+        "en": "They live in a distant town.",
+        "zh": "他们住在一个遥远的小镇。",
+        "key": [
+          "distant"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "en": "constant noise",
+        "zh": "持续不断的噪音",
+        "key": [
+          "constant"
+        ]
+      },
+      {
+        "en": "The price stayed constant all year.",
+        "zh": "这个价格全年保持不变。",
+        "key": [
+          "constant"
+        ]
+      }
+    ],
     "10": [
       {
         "en": "Her actions are consistent with what she says.",
         "zh": "她的行为和她说的话一致。",
         "key": [
           "consistent"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "en": "instant coffee",
+        "zh": "速溶咖啡",
+        "key": [
+          "instant"
+        ]
+      },
+      {
+        "en": "She got an instant reply from him.",
+        "zh": "她立刻就收到了他的回复。",
+        "key": [
+          "instant"
         ]
       }
     ],
@@ -45,6 +141,22 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "the national constitution",
+        "zh": "国家宪法",
+        "key": [
+          "constitution"
+        ]
+      },
+      {
+        "en": "The constitution protects everyone in the country.",
+        "zh": "宪法保护国家里的每一个人。",
+        "key": [
+          "constitution"
+        ]
+      }
+    ],
     "17": [
       {
         "en": "You can substitute oat milk for dairy milk in this recipe.",
@@ -54,12 +166,126 @@
         ]
       }
     ],
+    "19": [
+      {
+        "en": "a research institute",
+        "zh": "研究所",
+        "key": [
+          "institute"
+        ]
+      },
+      {
+        "en": "My sister studies at an art institute.",
+        "zh": "我姐姐在一所艺术学院学习。",
+        "key": [
+          "institute"
+        ]
+      }
+    ],
     "20": [
       {
         "en": "A public library is an important community institution.",
         "zh": "公共图书馆是重要的社区机构。",
         "key": [
           "institution"
+        ]
+      }
+    ],
+    "21": [
+      {
+        "en": "separate rooms",
+        "zh": "分开的房间；各自的房间",
+        "key": [
+          "separate"
+        ]
+      },
+      {
+        "en": "Please separate the white clothes from dark ones.",
+        "zh": "请把白色衣服和深色衣服分开。",
+        "key": [
+          "separate"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "an orange segment",
+        "zh": "一瓣橘子",
+        "key": [
+          "segment"
+        ]
+      },
+      {
+        "en": "This segment of the road is very busy.",
+        "zh": "这段路非常繁忙。",
+        "key": [
+          "segment"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "stand far apart",
+        "zh": "站得很远；保持距离",
+        "key": [
+          "apart"
+        ]
+      },
+      {
+        "en": "Our two houses are five miles apart.",
+        "zh": "我们两家的房子相隔五英里。",
+        "key": [
+          "apart"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "She works in the sales department.",
+        "zh": "她在销售部工作。",
+        "key": [
+          "department"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "a small particle of dust",
+        "zh": "一粒微小的灰尘",
+        "key": [
+          "particle"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "depart from the station",
+        "zh": "从车站出发",
+        "key": [
+          "depart"
+        ]
+      },
+      {
+        "en": "The train will depart at nine.",
+        "zh": "火车将在九点发车。",
+        "key": [
+          "depart"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "a partial answer",
+        "zh": "不完整的回答；部分答案",
+        "key": [
+          "partial"
+        ]
+      },
+      {
+        "en": "This list gives only a partial view.",
+        "zh": "这份清单只展示了局部情况。",
+        "key": [
+          "partial"
         ]
       }
     ],
@@ -90,6 +316,31 @@
         ]
       }
     ],
+    "37": [
+      {
+        "en": "acute pain",
+        "zh": "剧痛；急性疼痛",
+        "key": [
+          "acute"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "severe weather",
+        "zh": "恶劣天气",
+        "key": [
+          "severe"
+        ]
+      },
+      {
+        "en": "He had a severe headache last night.",
+        "zh": "他昨晚头疼得厉害。",
+        "key": [
+          "severe"
+        ]
+      }
+    ],
     "40": [
       {
         "en": "Please explain the gravity of the problem to the team.",
@@ -108,12 +359,206 @@
         ]
       }
     ],
+    "43": [
+      {
+        "en": "a strong belief",
+        "zh": "坚定的信念",
+        "key": [
+          "belief"
+        ]
+      },
+      {
+        "en": "Nothing could shake her belief in him.",
+        "zh": "没有什么能动摇她对他的信任。",
+        "key": [
+          "belief"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "a study grant",
+        "zh": "助学金；研究资助",
+        "key": [
+          "grant"
+        ]
+      },
+      {
+        "en": "The school will grant him a free pass.",
+        "zh": "学校将准予他免费通行。",
+        "key": [
+          "grant"
+        ]
+      }
+    ],
+    "47": [
+      {
+        "en": "grind coffee beans",
+        "zh": "磨咖啡豆",
+        "key": [
+          "grind"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "a heavy blow",
+        "zh": "沉重的打击",
+        "key": [
+          "blow"
+        ]
+      },
+      {
+        "en": "The wind began to blow hard.",
+        "zh": "风开始猛烈地吹起来。",
+        "key": [
+          "blow"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "The old gas pipe could explode.",
+        "zh": "那根旧煤气管道可能会爆炸。",
+        "key": [
+          "explode"
+        ]
+      },
+      {
+        "en": "Online shopping has exploded in recent years.",
+        "zh": "近年来网购数量激增。",
+        "key": [
+          "exploded"
+        ]
+      }
+    ],
     "54": [
       {
         "en": "The city plans to exploit wind power to produce clean energy.",
         "zh": "这座城市计划利用风能生产清洁能源。",
         "key": [
           "exploit"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "I bumped my head on the door.",
+        "zh": "我的头撞到了门上。",
+        "key": [
+          "bumped"
+        ]
+      }
+    ],
+    "58": [
+      {
+        "en": "pump water from a well",
+        "zh": "从井里抽水",
+        "key": [
+          "pump"
+        ]
+      },
+      {
+        "en": "Our heart pumps blood around the body.",
+        "zh": "我们的心脏向全身输送血液。",
+        "key": [
+          "pumps"
+        ]
+      }
+    ],
+    "59": [
+      {
+        "en": "a lump of sugar",
+        "zh": "一块方糖",
+        "key": [
+          "lump"
+        ]
+      },
+      {
+        "en": "She felt a small lump on her arm.",
+        "zh": "她摸到手臂上有个小肿块。",
+        "key": [
+          "lump"
+        ]
+      }
+    ],
+    "61": [
+      {
+        "en": "make a fire",
+        "zh": "生火",
+        "key": [
+          "fire"
+        ]
+      },
+      {
+        "en": "The boss decided to fire three lazy workers.",
+        "zh": "老板决定解雇三名懒惰的员工。",
+        "key": [
+          "fire"
+        ]
+      }
+    ],
+    "62": [
+      {
+        "en": "hire a bike",
+        "zh": "租一辆自行车",
+        "key": [
+          "hire"
+        ]
+      },
+      {
+        "en": "The shop needs to hire two more workers.",
+        "zh": "这家店需要再雇两名工人。",
+        "key": [
+          "hire"
+        ]
+      }
+    ],
+    "63": [
+      {
+        "en": "retire at sixty",
+        "zh": "六十岁退休",
+        "key": [
+          "retire"
+        ]
+      },
+      {
+        "en": "My grandfather will retire from work next year.",
+        "zh": "我爷爷明年就要退休了。",
+        "key": [
+          "retire"
+        ]
+      }
+    ],
+    "64": [
+      {
+        "en": "employ a new method",
+        "zh": "采用一种新方法",
+        "key": [
+          "employ"
+        ]
+      },
+      {
+        "en": "The factory employs about two hundred workers.",
+        "zh": "这家工厂雇用了大约两百名工人。",
+        "key": [
+          "employs"
+        ]
+      }
+    ],
+    "65": [
+      {
+        "en": "find full-time employment",
+        "zh": "找到全职工作",
+        "key": [
+          "employment"
+        ]
+      },
+      {
+        "en": "Many young people are looking for employment.",
+        "zh": "许多年轻人正在找工作。",
+        "key": [
+          "employment"
         ]
       }
     ]

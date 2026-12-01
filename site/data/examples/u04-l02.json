@@ -1,11 +1,43 @@
 {
   "entries": {
+    "6": [
+      {
+        "en": "Every human needs clean water and rest.",
+        "zh": "每个人都需要干净的水和休息。",
+        "key": [
+          "human"
+        ]
+      },
+      {
+        "en": "human body",
+        "zh": "人体",
+        "key": [
+          "human"
+        ]
+      }
+    ],
     "7": [
       {
         "en": "She gave a humble answer when the team praised her work.",
         "zh": "团队称赞她的工作时，她谦虚地回应了。",
         "key": [
           "humble"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "His warm humour made everyone smile.",
+        "zh": "他温暖的幽默感让每个人都笑了。",
+        "key": [
+          "humour"
+        ]
+      },
+      {
+        "en": "a sense of humour",
+        "zh": "幽默感",
+        "key": [
+          "humour"
         ]
       }
     ],
@@ -36,6 +68,63 @@
         ]
       }
     ],
+    "17": [
+      {
+        "en": "We can divide the work into two parts.",
+        "zh": "我们可以把这项工作分成两部分。",
+        "key": [
+          "divide"
+        ]
+      },
+      {
+        "en": "divide into groups",
+        "zh": "分成小组",
+        "key": [
+          "divide"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "She keeps her notes in a private box.",
+        "zh": "她把笔记放在一个私人的盒子里。",
+        "key": [
+          "private"
+        ]
+      },
+      {
+        "en": "a private room",
+        "zh": "私人房间",
+        "key": [
+          "private"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "Please write your name and gender here.",
+        "zh": "请在这里写下你的姓名和性别。",
+        "key": [
+          "gender"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "Only three apples remain in the basket.",
+        "zh": "篮子里只剩下三个苹果了。",
+        "key": [
+          "remain"
+        ]
+      },
+      {
+        "en": "remain calm",
+        "zh": "保持冷静",
+        "key": [
+          "remain"
+        ]
+      }
+    ],
     "25": [
       {
         "en": "Children often inherit traits from both parents.",
@@ -45,12 +134,117 @@
         ]
       }
     ],
+    "27": [
+      {
+        "en": "Sleep is a major need for kids.",
+        "zh": "睡眠是孩子们的一项重要需求。",
+        "key": [
+          "major"
+        ]
+      },
+      {
+        "en": "a major problem",
+        "zh": "主要问题",
+        "key": [
+          "major"
+        ]
+      }
+    ],
     "28": [
       {
         "en": "Online banking has become mainstream in many countries.",
         "zh": "网上银行在许多国家已经成为主流。",
         "key": [
           "mainstream"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "Milk and cheese are common dairy foods.",
+        "zh": "牛奶和奶酪是常见的乳制品。",
+        "key": [
+          "dairy"
+        ]
+      },
+      {
+        "en": "dairy products",
+        "zh": "乳制品",
+        "key": [
+          "dairy"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "Put a little butter on the bread.",
+        "zh": "在面包上涂一点黄油。",
+        "key": [
+          "butter"
+        ]
+      },
+      {
+        "en": "bread and butter",
+        "zh": "涂黄油的面包",
+        "key": [
+          "butter"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "Hot steam came out of the pot.",
+        "zh": "热蒸汽从锅里冒了出来。",
+        "key": [
+          "steam"
+        ]
+      },
+      {
+        "en": "steam fish",
+        "zh": "蒸鱼",
+        "key": [
+          "steam"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "Warm air can hold more water vapour.",
+        "zh": "温暖的空气能容纳更多水蒸气。",
+        "key": [
+          "vapour"
+        ]
+      },
+      {
+        "en": "water vapour",
+        "zh": "水蒸气",
+        "key": [
+          "vapour"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "A bright moon appeared behind the clouds.",
+        "zh": "一轮明月从云层后露了出来。",
+        "key": [
+          "appeared"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "Do not judge people by their appearance.",
+        "zh": "不要以貌取人。",
+        "key": [
+          "appearance"
+        ]
+      },
+      {
+        "en": "a neat appearance",
+        "zh": "整洁的外表",
+        "key": [
+          "appearance"
         ]
       }
     ],
@@ -72,12 +266,69 @@
         ]
       }
     ],
+    "41": [
+      {
+        "en": "Call this number right away in an emergency.",
+        "zh": "遇到紧急情况请立刻拨打这个号码。",
+        "key": [
+          "emergency"
+        ]
+      },
+      {
+        "en": "emergency exit",
+        "zh": "紧急出口",
+        "key": [
+          "emergency"
+        ]
+      }
+    ],
+    "45": [
+      {
+        "en": "Wash your hands often to stop the virus.",
+        "zh": "勤洗手以阻断病毒传播。",
+        "key": [
+          "virus"
+        ]
+      },
+      {
+        "en": "a flu virus",
+        "zh": "流感病毒",
+        "key": [
+          "virus"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "Soap helps wash tiny germs off your hands.",
+        "zh": "肥皂有助于洗掉手上的微小病菌。",
+        "key": [
+          "germs"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "Most people are not immune to the flu.",
         "zh": "大多数人都无法对流感免疫。",
         "key": [
           "immune"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "Try to keep a balance between work and rest.",
+        "zh": "试着在工作和休息之间保持平衡。",
+        "key": [
+          "balance"
+        ]
+      },
+      {
+        "en": "keep your balance",
+        "zh": "保持平衡",
+        "key": [
+          "balance"
         ]
       }
     ],
@@ -105,6 +356,22 @@
         "zh": "最新的软件更新修复了登录页面的一个故障。",
         "key": [
           "bug"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "We sat around an old wooden table.",
+        "zh": "我们围坐在一张旧木桌旁。",
+        "key": [
+          "wooden"
+        ]
+      },
+      {
+        "en": "a wooden chair",
+        "zh": "一把木椅",
+        "key": [
+          "wooden"
         ]
       }
     ],

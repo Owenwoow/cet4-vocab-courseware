@@ -1,11 +1,75 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "We made a democratic decision by voting.",
+        "zh": "我们通过投票做了一个民主的决定。",
+        "key": [
+          "democratic"
+        ]
+      },
+      {
+        "en": "a democratic country",
+        "zh": "民主国家",
+        "key": [
+          "democratic"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "Three generations live in the same house.",
+        "zh": "三代人住在同一栋房子里。",
+        "key": [
+          "generations"
+        ]
+      },
+      {
+        "en": "from generation to generation",
+        "zh": "世世代代",
+        "key": [
+          "generation"
+        ]
+      }
+    ],
     "5": [
       {
         "en": "Our strategy is to save a little money each week.",
         "zh": "我们的策略是每周存一点钱。",
         "key": [
           "strategy"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "The little boy pinched my arm.",
+        "zh": "小男孩掐了我的胳膊。",
+        "key": [
+          "pinched"
+        ]
+      },
+      {
+        "en": "pinch one's nose",
+        "zh": "捏住鼻子",
+        "key": [
+          "pinch"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "en": "A cat uses its sharp claws to climb trees.",
+        "zh": "猫用锋利的爪子爬树。",
+        "key": [
+          "claws"
+        ]
+      },
+      {
+        "en": "sharp claws",
+        "zh": "锋利的爪子",
+        "key": [
+          "claws"
         ]
       }
     ],
@@ -27,12 +91,44 @@
         ]
       }
     ],
+    "13": [
+      {
+        "en": "Please feed the dog before you leave home.",
+        "zh": "出门前请喂一下狗。",
+        "key": [
+          "feed"
+        ]
+      },
+      {
+        "en": "feed the baby",
+        "zh": "喂宝宝",
+        "key": [
+          "feed"
+        ]
+      }
+    ],
     "14": [
       {
         "en": "The doctor recommended a low-salt diet for his blood pressure.",
         "zh": "医生建议他为控制血压采用低盐饮食。",
         "key": [
           "diet"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "en": "Look through the book catalogue to pick one.",
+        "zh": "翻翻书目挑一本吧。",
+        "key": [
+          "catalogue"
+        ]
+      },
+      {
+        "en": "a product catalogue",
+        "zh": "产品目录",
+        "key": [
+          "catalogue"
         ]
       }
     ],
@@ -54,12 +150,60 @@
         ]
       }
     ],
+    "23": [
+      {
+        "en": "We can exchange phone numbers after class.",
+        "zh": "下课后我们可以交换一下电话号码。",
+        "key": [
+          "exchange"
+        ]
+      },
+      {
+        "en": "an exchange student",
+        "zh": "交换生",
+        "key": [
+          "exchange"
+        ]
+      }
+    ],
     "24": [
       {
         "en": "The student was expelled for repeatedly breaking the rules.",
         "zh": "这名学生因屡次违反规定而被开除。",
         "key": [
           "expelled"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "Heavy rain compelled us to stay at home.",
+        "zh": "大雨迫使我们待在家里。",
+        "key": [
+          "compelled"
+        ]
+      },
+      {
+        "en": "feel compelled to help",
+        "zh": "觉得不得不帮忙",
+        "key": [
+          "compelled"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "Do not force a child to eat too much.",
+        "zh": "别强迫孩子吃太多。",
+        "key": [
+          "force"
+        ]
+      },
+      {
+        "en": "the force of the wind",
+        "zh": "风的力量",
+        "key": [
+          "force"
         ]
       }
     ],
@@ -81,6 +225,38 @@
         ]
       }
     ],
+    "32": [
+      {
+        "en": "He did not have the strength to stand up.",
+        "zh": "他没有力气站起来。",
+        "key": [
+          "strength"
+        ]
+      },
+      {
+        "en": "build up physical strength",
+        "zh": "增强体力",
+        "key": [
+          "strength"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "It takes strong willpower to quit a bad habit.",
+        "zh": "戒掉坏习惯需要很强的意志力。",
+        "key": [
+          "willpower"
+        ]
+      },
+      {
+        "en": "strong willpower",
+        "zh": "坚强的意志力",
+        "key": [
+          "willpower"
+        ]
+      }
+    ],
     "37": [
       {
         "en": "He was reluctant to speak in front of the class.",
@@ -99,12 +275,124 @@
         ]
       }
     ],
+    "40": [
+      {
+        "en": "Cut the paper into a thin strip.",
+        "zh": "把这张纸剪成一条细长条。",
+        "key": [
+          "strip"
+        ]
+      },
+      {
+        "en": "strip off old paint",
+        "zh": "剥掉旧油漆",
+        "key": [
+          "strip"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "She used a needle and white thread to fix the shirt.",
+        "zh": "她用一根针和白线把衬衫补好了。",
+        "key": [
+          "thread"
+        ]
+      },
+      {
+        "en": "a piece of red thread",
+        "zh": "一根红线",
+        "key": [
+          "thread"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "Do not click a link if it looks like a trap.",
         "zh": "如果链接看起来像个圈套，就不要点击。",
         "key": [
           "trap"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "We put some cheese on the hook as bait.",
+        "zh": "我们在钩子上放了点奶酪当诱饵。",
+        "key": [
+          "bait"
+        ]
+      },
+      {
+        "en": "take the bait",
+        "zh": "上钩；中圈套",
+        "key": [
+          "bait"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "The math test today was fairly easy.",
+        "zh": "今天的数学考试相当简单。",
+        "key": [
+          "fairly"
+        ]
+      },
+      {
+        "en": "treat every student fairly",
+        "zh": "公平对待每位学生",
+        "key": [
+          "fairly"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "That is a private affair between us.",
+        "zh": "那是我们之间的私事。",
+        "key": [
+          "affair"
+        ]
+      },
+      {
+        "en": "current affairs",
+        "zh": "时事",
+        "key": [
+          "affairs"
+        ]
+      }
+    ],
+    "55": [
+      {
+        "en": "Drivers must pay a toll to cross this bridge.",
+        "zh": "司机过这座桥必须缴过路费。",
+        "key": [
+          "toll"
+        ]
+      },
+      {
+        "en": "a highway toll",
+        "zh": "高速公路过路费",
+        "key": [
+          "toll"
+        ]
+      }
+    ],
+    "58": [
+      {
+        "en": "The continuous rain lasted for three days.",
+        "zh": "连绵不断的雨持续了三天。",
+        "key": [
+          "continuous"
+        ]
+      },
+      {
+        "en": "continuous improvement",
+        "zh": "持续改进",
+        "key": [
+          "continuous"
         ]
       }
     ],

@@ -1,5 +1,14 @@
 {
   "entries": {
+    "2": [
+      {
+        "en": "an outbreak of flu",
+        "zh": "一次流感的爆发",
+        "key": [
+          "outbreak"
+        ]
+      }
+    ],
     "3": [
       {
         "en": "Scientists made a breakthrough in battery design.",
@@ -18,12 +27,44 @@
         ]
       }
     ],
+    "6": [
+      {
+        "en": "daily factory output",
+        "zh": "工厂的日产量",
+        "key": [
+          "output"
+        ]
+      },
+      {
+        "en": "The team has a high output every week.",
+        "zh": "这个团队每周都有很高的产出。",
+        "key": [
+          "output"
+        ]
+      }
+    ],
     "7": [
       {
         "en": "She overcame her fear of swimming by taking lessons.",
         "zh": "她通过上课克服了对游泳的恐惧。",
         "key": [
           "overcame"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "en": "work overtime",
+        "zh": "加班",
+        "key": [
+          "overtime"
+        ]
+      },
+      {
+        "en": "My dad has to work overtime tonight.",
+        "zh": "我爸爸今晚得加班。",
+        "key": [
+          "overtime"
         ]
       }
     ],
@@ -54,12 +95,60 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "overall quality",
+        "zh": "整体质量",
+        "key": [
+          "overall"
+        ]
+      },
+      {
+        "en": "We should look at the overall plan first.",
+        "zh": "我们应该先看一下整体计划。",
+        "key": [
+          "overall"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "a quarter of an hour",
+        "zh": "一刻钟；十五分钟",
+        "key": [
+          "quarter"
+        ]
+      },
+      {
+        "en": "She cut the apple into four quarters.",
+        "zh": "她把苹果切成了四份。",
+        "key": [
+          "quarters"
+        ]
+      }
+    ],
     "21": [
       {
         "en": "Please tell me beforehand if you need a ride.",
         "zh": "如果需要搭车，请提前告诉我。",
         "key": [
           "beforehand"
+        ]
+      }
+    ],
+    "23": [
+      {
+        "en": "so-called friends",
+        "zh": "所谓的朋友",
+        "key": [
+          "so-called"
+        ]
+      },
+      {
+        "en": "His so-called plan did not work at all.",
+        "zh": "他所谓的计划根本行不通。",
+        "key": [
+          "so-called"
         ]
       }
     ],
@@ -90,6 +179,47 @@
         ]
       }
     ],
+    "30": [
+      {
+        "en": "Many animals cannot live in a dry desert.",
+        "zh": "许多动物无法在干旱的沙漠中生存。",
+        "key": [
+          "desert"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "ice cream for dessert",
+        "zh": "把冰淇淋当甜点",
+        "key": [
+          "dessert"
+        ]
+      },
+      {
+        "en": "What would you like for dessert tonight?",
+        "zh": "你今晚想吃什么甜点？",
+        "key": [
+          "dessert"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "discard old clothes",
+        "zh": "丢弃旧衣服",
+        "key": [
+          "discard"
+        ]
+      },
+      {
+        "en": "Please discard the old tickets in the bin.",
+        "zh": "请把旧票扔进垃圾桶。",
+        "key": [
+          "discard"
+        ]
+      }
+    ],
     "37": [
       {
         "en": "The city voted to abolish the old parking fee.",
@@ -105,6 +235,22 @@
         "zh": "滥用个人数据是对信任的辜负。",
         "key": [
           "abuse"
+        ]
+      }
+    ],
+    "39": [
+      {
+        "en": "a clash of ideas",
+        "zh": "观念上的冲突",
+        "key": [
+          "clash"
+        ]
+      },
+      {
+        "en": "Our meeting times clash on Friday afternoon.",
+        "zh": "我们周五下午的开会时间冲突了。",
+        "key": [
+          "clash"
         ]
       }
     ],

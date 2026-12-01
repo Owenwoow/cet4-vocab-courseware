@@ -12,17 +12,9 @@
    "an": {
     "talk": [
      {
-      "t": "It is a code of conduct",
-      "s": "你多半会翻成「它是一个行为的密码」。code 在这里不是「密码」，是「准则、规范」，conduct 是「行为」。\n→ 它是行为准则"
-     },
-     {
-      "t": "based on laws and ethics",
-      "s": "你可能想翻成「被基于法律和道德」。based on 是 -ed 短语（过去分词），跟在 code of conduct 后面补一段说明，就是「以……为基础的」。中文少用「被」，直接说「以……为基础」。ethics 是「道德」。\n→ 以法律和道德为基础的"
+      "s": "谈行业规矩或行为准则时常说 a code of conduct，这里的 conduct 不是动词「指挥」，而是名词「行为、举止」。后面的 based on laws and ethics 整个用来修饰前面，说明这套准则以法律和道德（ethics）为根基。"
      }
-    ],
-    "order": "「以法律和道德为基础的」说明的是 code，放到「行为准则」前面。",
-    "sum": "它是以法律和道德为基础的行为准则。",
-    "cmp": "和书上基本一样，书上是「基于……的行为准则」，意思相同。"
+    ]
    }
   },
   "The food industry has, in general, been firmly opposed to such direct government action.": {
@@ -41,16 +33,9 @@
    "an": {
     "talk": [
      {
-      "t": "The food industry has, in general, been firmly opposed to",
-      "s": "你多半会翻成「食品行业已经，总的来说，被坚决反对」。念一遍就乱了。两个逗号夹着的 in general 是插入语，就是中途插一句嘴，先拿掉它读：has been firmly opposed to。be opposed to 整体就是「反对」，后面跟反对的对象，别当成被动。in general 是「总的来说」。\n→ 总的来说，食品行业一直坚决反对"
-     },
-     {
-      "t": "such direct government action",
-      "s": "你可能想翻成「这样的直接的政府行动」。名词堆在一起，从后往前翻：government action 是「政府的行动」，direct 是「直接的」，such 是「这种」。\n→ 这种政府的直接行动"
+      "s": "句子中间插入了个 in general（总的来说），先把主干拎出来：食品行业一直坚决反对政府的这种直接干预。be opposed to 表示「反对」，firmly 把态度拉满成「坚决」，direct 在这儿形容政府直接出手采取行动。"
      }
-    ],
-    "sum": "总的来说，食品行业一直坚决反对政府的这类直接行动。",
-    "cmp": "书上的「这种直接行动」漏掉了 government，原句说的是政府出手，补上「政府」更准确。"
+    ]
    }
   },
   "You will be instructed where to go when the plane is ready.": {
@@ -64,17 +49,9 @@
    "an": {
     "talk": [
      {
-      "t": "You will be instructed where to go",
-      "s": "你多半会翻成「你将被指示去哪里」。will be instructed 是被动，就是「你被别人怎么样了」，中文少用「被」，把人请出来：有人会通知你。instruct 在这里是「通知、指示」。where to go 是「疑问词 + to do」，就是「去哪里」，是通知的内容。\n→ 会有人通知你去哪里"
-     },
-     {
-      "t": "when the plane is ready",
-      "s": "你可能想翻成「当飞机准备好」。when 带的是时间状语从句，就是「……的时候」。注意主句是 will，从句却用 is ready：英文说将来的时间，从句习惯用现在时，翻成中文不用管。\n→ 飞机准备好的时候"
+      "s": "乘机登机或紧急疏散时就会听到这种广播。instruct 在这儿不是「教书」，而是「指示、通知」，被动语态 you will be instructed 就是「届时会有人通知你」。后面接 where to go，整体意思是飞机准备就绪后会通知大家去哪里。"
      }
-    ],
-    "order": "英文把「什么时候」放在后面，中文习惯先说时间，所以把「飞机准备好时」提到前面。",
-    "sum": "飞机准备好时，会有人通知你去哪里。",
-    "cmp": "几乎一样，书上的「何处」比「哪里」书面一点。"
+    ]
    }
   },
   "He commanded his men to retreat.": {
@@ -88,12 +65,9 @@
    "an": {
     "talk": [
      {
-      "t": "He commanded his men to retreat",
-      "s": "你多半会翻成「他命令了他的人去撤退」。意思对，但要认出结构：眼睛盯住 to，command sb. to do 就是「命令某人做某事」，to retreat 是 to do 短语，说的是被命令的内容。his men 直接说「手下」就行。\n→ 他命令手下撤退"
+      "s": "战场电影里经常出现这一幕。his men 在军事语境里不是「他的男人们」，而是「他的手下、士兵」。command sb. to do sth. 表示「命令某人做某事」，retreat 则是「撤退」，整句就是他下令让手下撤退。"
      }
-    ],
-    "sum": "他命令手下撤退。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "They told him the military exercise was over.": {
@@ -107,16 +81,9 @@
    "an": {
     "talk": [
      {
-      "t": "They told him",
-      "s": "你多半会翻成「他们告诉了他」，没错。但要看出 told him 后面直接跟了一整句话，中间省掉了 that：told him (that) the military exercise was over。这是省略了 that 的宾语从句，就是「告诉的内容」。\n→ 他们告诉他"
-     },
-     {
-      "t": "the military exercise was over",
-      "s": "你可能想翻成「军事练习是结束的」。exercise 在 military exercise 里是「演习」，不是「练习」。be over 整体是「结束」。was 用过去时，是因为前面的 told 是过去，跟着用过去（时态呼应）。\n→ 军事演习结束了"
+      "s": "看到 military exercise 别直译成「军事锻炼」，exercise 在部队语境里专指「演习、操练」，military 是「军事的」。told him 后面省了 that，整句告诉他这场军事演习已经结束了。"
      }
-    ],
-    "sum": "他们告诉他，军事演习已经结束了。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "Closing post offices is one of several proposals the Postal Service has put forth recently to cut costs.": {
@@ -140,21 +107,9 @@
    "an": {
     "talk": [
      {
-      "t": "Closing post offices is one of several proposals",
-      "s": "这块照字面翻就行。Closing 开头当主语，就是「关闭邮局」这件事，所以谓语是单数 is。one of several proposals 是「几个建议之一」。\n→ 关闭邮局是几个建议之一"
-     },
-     {
-      "t": "the Postal Service has put forth recently",
-      "s": "proposals 后面直接跟了 the Postal Service，两个名词挨在一起，你多半会卡住，甚至想翻成「建议邮政服务」。这里藏了个 that，补回去：proposals (that) the Postal Service has put forth。把 proposals 放回 put forth 后面当宾语：提出建议，对。所以整块修饰 proposals，是「邮政服务最近提出的」。forth 是「向前」，put forth 就是「提出」。\n→ 邮政服务最近提出的"
-     },
-     {
-      "t": "to cut costs",
-      "s": "你可能顺着 recently 往下翻成「最近要降低成本」，念一遍，不对头。to do 在这里说目的，眼睛往回找它说明的是哪个动作：put forth，提出建议是为了什么？为了降低成本。\n→ 为了降低成本"
+      "s": "主语 Closing post offices 是「关闭邮局」，主干说它是几个提案（proposals）之一。紧接着的 the Postal Service has put forth recently 修饰提案，put forth 就是「提出」，最后 to cut costs 点明目的：为了削减成本。"
      }
-    ],
-    "order": "英文把「为了降低成本」放在句尾，中文习惯先说目的，再说动作，所以把它提到「提出」前面，「最近」放在它前面。",
-    "sum": "关闭邮局是邮政服务最近为了降低成本而提出的几个建议之一。",
-    "cmp": "和书上基本一样，都把「为了降低成本」提到了「提出」前面。我多了个「而」，读起来更顺。"
+    ]
    }
   },
   "Keep an eye on the noticeboards for forthcoming events.": {
@@ -168,16 +123,9 @@
    "an": {
     "talk": [
      {
-      "t": "Keep an eye on",
-      "s": "把 **keep an eye on** 当作一个表达整体来理解，它常表示「留意，注意」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "forthcoming",
-      "s": "先看本句的关键词 **forthcoming**。词条中 **forthcoming** 的常见词性是 adj.，常见义项包括「即将到来的；现成；随要随有」。本句的参考译文是「注意布告牌上的活动预告。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**注意 -ing 形式的作用：它可能是进行时的一部分，也可能是动名词或现在分词作修饰，不能一律按进行时翻译。"
+      "s": "校园里想不错过讲座或社团活动，就可以这么提醒朋友。keep an eye on 字面是「留只眼睛看着」，其实就是「留意、关注」。noticeboards 是布告栏，forthcoming 指「即将到来的」，所以这句是让你多留意布告栏上的活动预告。"
      }
-    ],
-    "sum": "注意布告牌上的活动预告。",
-    "cmp": "参考译文「注意布告牌上的活动预告。」表达了句子的主要意思。阅读时重点留意 forthcoming 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "It is the force that pushes human society forward.": {
@@ -196,17 +144,9 @@
    "an": {
     "talk": [
      {
-      "t": "It is the force",
-      "s": "这块照字面翻就行：the force 是「那种力量」。\n→ 它是那种力量"
-     },
-     {
-      "t": "that pushes human society forward",
-      "s": "你多半会翻成「那推动人类社会向前」。that 带的是定语从句，就是给前面的名词补一段说明。that 指谁？往前找最近的名词：the force。放回去试：the force pushes human society forward，力量推动社会前进，说得通。push … forward 要眼睛往后找 forward：推动……前进。\n→ 推动人类社会前进的"
+      "s": "这句主干是 It is the force（它就是那股力量），后面的 that pushes human society forward 用来具体说明是什么样的力量。push ... forward 是「把……向前推」，把人类社会（human society）往前推进，整句语气很有力量感。"
      }
-    ],
-    "order": "英文把说明放在 force 后面，中文把「推动人类社会前进的」放到「力量」前面。",
-    "sum": "它是推动人类社会前进的力量。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "Just keep telling yourself that it won't last forever.": {
@@ -220,16 +160,9 @@
    "an": {
     "talk": [
      {
-      "t": "Just keep telling yourself",
-      "s": "你多半会翻成「只是继续告诉你自己」。念一遍，怪吧？keep telling 是 keep + -ing，就是「一直做某事」；Just 在这里是「只管」的语气。整句没有主语，是命令、劝告的口气。\n→ 只管一直告诉自己"
-     },
-     {
-      "t": "that it won't last forever",
-      "s": "你可能想翻成「那它不会永远持续」。that 后面是一整句话，是 tell sb. that… 里「告诉的内容」，叫宾语从句。last 在这里是动词「持续」，不是「最后」。won't 是 will not，说的是将来。\n→ 这不会永远持续下去"
+      "s": "遇到低谷或烦心事时，这句话特别适合用来宽慰人。keep doing 是「不停地做」，telling yourself 就是「反复告诉自己」。last 在这里作动词，不是「最后的」，而是「持续」，won't last forever 也就是「不会永远持续下去」。"
      }
-    ],
-    "sum": "只管一直告诉自己：这不会永远持续下去。",
-    "cmp": "书上译成「不会一直都是这样的」，意思一样，更口语。"
+    ]
    }
   },
   "I'd like to introduce you to the world's foremost authority on the subject.": {
@@ -248,17 +181,9 @@
    "an": {
     "talk": [
      {
-      "t": "I'd like to introduce you to",
-      "s": "你多半会翻成「我会喜欢介绍你」。念一遍，怪吧？I'd 是 I would，would like to do 是客气地说「我想……」，这里没有 if 条件，不是虚拟，只是礼貌的口气。introduce you to 要眼睛往后找 to：把你介绍给谁。\n→ 我想把你介绍给"
-     },
-     {
-      "t": "the world's foremost authority on the subject",
-      "s": "你可能想翻成「世界的最前面的权威在这个主题上」。authority 在这里不是「权力」，而是「权威、专家」；authority on 是「……方面的权威」；foremost 是「最重要的、首屈一指」。\n→ 该学科全世界首屈一指的专家"
+      "s": "学术会议或正式场合引荐大咖时常这么开场。I'd like to introduce A to B 是「把 A 介绍给 B」，authority 这里不是「权力」，而是指某个领域的「权威专家」，搭配介词 on 引出学科。foremost 相当于「最顶尖、首屈一指的」。"
      }
-    ],
-    "order": "英文把「哪方面」放在最后，中文把「该学科」提到「专家」前面。",
-    "sum": "我想把你介绍给该领域全世界首屈一指的专家。",
-    "cmp": "几乎一样，书上用「学科」，我用了「领域」，两个都行。"
+    ]
    }
   },
   "It is impossible to foresee how life will work out.": {
@@ -272,17 +197,9 @@
    "an": {
     "talk": [
      {
-      "t": "It is impossible to foresee",
-      "s": "你多半会翻成「它是不可能的去预见」。念一遍，别扭吧？句首 It 后面跟 to do，先想形式主语：It 只是占位，真正的主语是 to foresee…，也就是「预见……这件事」。foresee 拆开是 fore（前）+ see（看），就是「预见」。\n→ 预见……是不可能的"
-     },
-     {
-      "t": "how life will work out",
-      "s": "你可能想翻成「生活将如何工作出来」。work out 在这里不是「工作」，是「发展、进展」。how 带的是宾语从句，就是 foresee 的内容：生活将怎样发展。\n→ 生活将如何发展"
+      "s": "句首的 It 是形式主语，真正想说的是「预知……是不可能的」。foresee 由 fore-（提前）和 see（看）拼成，自然就是「预见」。后面的 work out 不是「锻炼」，在形容人生或事情时常指「发展、演变成什么结果」。"
      }
-    ],
-    "order": "先说「预见……」，把它放在句首，再补「是不可能的」，这样中文读起来最顺。",
-    "sum": "预知人生将如何发展是不可能的。",
-    "cmp": "意思一样，书上把 life 译成「生命」，放在「如何发展」前面，用「人生」更顺口。"
+    ]
    }
   },
   "The forecast assumes continued improvements in yields.": {
@@ -296,16 +213,9 @@
    "an": {
     "talk": [
      {
-      "t": "forecast",
-      "s": "先看本句的关键词 **forecast**。词条中 **forecast** 的常见词性是 v. & n.，常见义项包括「预测；预报」。本句的参考译文是「这一预测假设收益会持续提高。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "improvements in",
-      "s": "把 **improvement in** 当作一个表达整体来理解，它常表示「……的提高」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "这句多见于农业或经济分析报告。forecast 是「预测」，assume 是「假定、预设」——也就是这份预测是建立在一个前提上的。yield 作名词时在农业和金融里很常用，指「产量、收益」，continued improvements 就是「持续提升」。"
      }
-    ],
-    "sum": "这一预测假设收益会持续提高。",
-    "cmp": "参考译文「这一预测假设收益会持续提高。」表达了句子的主要意思。阅读时重点留意 forecast 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Someone was standing in the dark shadow cast by the light.": {
@@ -319,17 +229,9 @@
    "an": {
     "talk": [
      {
-      "t": "Someone was standing in the dark shadow",
-      "s": "这块照字面翻就行。was standing 是进行时，就是「正站着」，不是被动。\n→ 有人站在昏暗的阴影里"
-     },
-     {
-      "t": "cast by the light",
-      "s": "你多半会翻成「被灯光投掷」。念一遍，怪吧？cast 在这里是过去分词（cast 的三种形式长得一样），cast by the light 是 -ed 短语，跟在 shadow 后面补一段说明，就是「被灯光投下的」。cast a shadow 是「投下阴影」。中文少用「被」，说成「灯光投下的」。\n→ 灯光投下的"
+      "s": "读起来很有悬疑片画面感的一句。主干其实很短：Someone was standing in the dark shadow（有个人站在黑影里）。后面的 cast by the light 是过去分词短语，修饰前面的 shadow，cast 在这儿表示「投下（影子）」，即「灯光投下的阴影」。"
      }
-    ],
-    "order": "英文把说明放在 shadow 后面，中文把「灯光投下的」提到「阴影」前面。",
-    "sum": "有人站在灯光投下的昏暗阴影里。",
-    "cmp": "意思一样，书上没有译出 dark，我多了一个「昏暗」。"
+    ]
    }
   },
   "How can you predict where the ball you tossed will land?": {
@@ -337,20 +239,9 @@
    "an": {
     "talk": [
      {
-      "t": "How can you predict where",
-      "s": "你多半会翻成「你怎么能预测哪里」，念一遍，不成话。where 在这里不是问句，是个悬着的词，意思要等到句尾才有着落。办法：眼睛直接跳到最后找动词 land，where 就是它的「在哪里」。How can you 是反问，「你怎么能……」，言下之意是做不到。\n→ 你怎么能预测……（where 先空着）"
-     },
-     {
-      "t": "the ball you tossed",
-      "s": "ball 后面直接跟 you tossed，两个词挨着，中间藏了个 that：the ball (that) you tossed。放回去试：you tossed the ball，你扔了球，对。所以是「你扔出的球」。\n→ 你扔出的球"
-     },
-     {
-      "t": "will land",
-      "s": "现在回头补 where：球会落在哪里。注意 where 后面是陈述语序，ball 在 land 前面，不是 where will the ball land。\n→ 会落在哪里"
+      "s": "抛硬币或扔球时都可以这么发问。predict 是「预测」，它后面的宾语从句里套了一层修饰：the ball (that) you tossed 是「你抛出去的那个球」，land 作动词指「落地」。整句问的是：你怎么猜得到你抛出的球会落到哪儿呢？"
      }
-    ],
-    "sum": "你怎么能预测自己扔出的球会落在哪里？",
-    "cmp": "和书上基本一样，我多了「自己」，只是让「你扔出的」更明确。"
+    ]
    }
   },
   "Chase Carey used to serve as a top advisor for a major broadcasting company.": {
@@ -369,20 +260,9 @@
    "an": {
     "talk": [
      {
-      "t": "used to",
-      "s": "把 **used to do** 当作一个表达整体来理解，它常表示「曾经」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "serve as",
-      "s": "把 **serve as** 当作一个表达整体来理解，它常表示「担任」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "broadcasting",
-      "s": "先看本句的关键词 **broadcast**。词条中 **broadcast** 的常见词性是 v. / n.，常见义项包括「播送（电视或无线电节目）；广播；散布，传播（信息等）；广播节目；电视节目」。本句的参考译文是「蔡斯·凯里曾是一家大型广播公司的首席顾问。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "人物履历里经常这么介绍某人的过往经历。used to do 是「过去常常、曾经」，serve as 表示「担任……职位」，top advisor 就是「首席顾问」。最后的 broadcasting company 指「广播电视公司」，major 在这里表示「大型的、主要的」。"
      }
-    ],
-    "sum": "蔡斯·凯里曾是一家大型广播公司的首席顾问。",
-    "cmp": "参考译文「蔡斯·凯里曾是一家大型广播公司的首席顾问。」表达了句子的主要意思。阅读时重点留意 broadcasting 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "People's earnings are closely related to people's social status.": {
@@ -396,16 +276,9 @@
    "an": {
     "talk": [
      {
-      "t": "related to",
-      "s": "把 **be related to** 当作一个表达整体来理解，它常表示「与……有关」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "status",
-      "s": "先看本句的关键词 **status**。词条中 **status** 的常见词性是 n.，常见义项包括「法律地位（或身份）；地位；职位」。本句的参考译文是「人们的收入与其社会地位密切相关。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**句中的 to do 是不定式，要结合位置判断它是在表示目的，还是补充说明前面的名词、动词或形容词。"
+      "s": "讨论收入和阶层关系时常用这句表达。earnings 用复数表示「收入、薪水」，be closely related to 是很地道的搭配，意为「与……密切相关」。social status 合起来就是「社会地位」，整句直白地指出收入和社会地位紧密挂钩。"
      }
-    ],
-    "sum": "人们的收入与其社会地位密切相关。",
-    "cmp": "参考译文「人们的收入与其社会地位密切相关。」表达了句子的主要意思。阅读时重点留意 status 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The prisoner was deprived of his civil liberty for three years.": {
@@ -419,16 +292,9 @@
    "an": {
     "talk": [
      {
-      "t": "The prisoner was deprived of his civil liberty",
-      "s": "你多半会翻成「囚犯被剥夺了他的公民自由」。was deprived 是被动，就是「他被别人怎么样了」。deprive A of B 眼睛往后找 of：剥夺 A 的 B，A 是 the prisoner，B 是 civil liberty。\n→ 这名囚犯被剥夺了公民自由"
-     },
-     {
-      "t": "for three years",
-      "s": "这块照字面翻就行：for 加一段时间，就是「持续多久」。\n→ 长达三年"
+      "s": "法律新闻里常看到 deprive sb. of sth. 这个搭配，意思是「剥夺某人的某项权利或自由」，这里用了被动语态。prisoner 是「囚犯」，civil liberty 指「公民自由」。整句说明这名囚犯被剥夺公民自由长达三年。"
      }
-    ],
-    "sum": "这名囚犯被剥夺公民自由长达三年。",
-    "cmp": "和书上基本一样，「长达三年」把时间长度说得很紧凑。"
+    ]
    }
   },
   "Writing poetry liberated her from the routine of everyday life.": {
@@ -442,16 +308,9 @@
    "an": {
     "talk": [
      {
-      "t": "Writing poetry liberated her",
-      "s": "你多半会翻成「写诗解放了她」。意思对，但要认出 Writing 开头：-ing 开头当主语，就是「做某事」这件事，所以是「写诗这件事」让她怎么样。英文爱让事情当主语，中文可以说「写诗让她……」。\n→ 写诗使她解放出来"
-     },
-     {
-      "t": "from the routine of everyday life",
-      "s": "liberate sb. from sth. 眼睛往后找 from：使某人从某事中解放。你可能想翻成「日常生活的常规」，太硬了。routine 在这里是名词，指一成不变的例行公事，说白了就是「日复一日的老样子」。\n→ 从日常生活的例行公事中"
+      "s": "主语是 Writing poetry（写诗这件事）。动词搭配 liberate sb. from sth. 表示「把某人从……的束缚中解放出来」。routine 指日复一日、一成不变的「日常琐事」，所以整句说的是写诗让她跳出了平淡重复的日常生活。"
      }
-    ],
-    "sum": "写诗让她摆脱了日常生活的千篇一律。",
-    "cmp": "意思一样，书上的「从……中解放出来」更贴近原文结构，我改成「摆脱」，更口语。"
+    ]
    }
   },
   "See if there was a deliberate cover-up of the problem.": {
@@ -465,16 +324,9 @@
    "an": {
     "talk": [
      {
-      "t": "See if",
-      "s": "你多半会翻成「看，如果」。念一遍，怪吧？if 在 see 后面不是「如果」，是「是否」，带的是宾语从句，就是「看的内容」。整句没有主语，是祈使句。\n→ 看看是否"
-     },
-     {
-      "t": "there was a deliberate cover-up of the problem",
-      "s": "你可能想翻成「有一个故意的问题的掩盖」。there was 就是「有」。deliberate 在这里是形容词「故意的」。cover-up 是名词「掩盖」，中文更爱用动词：把名词换成动词，说成「有人故意掩盖了问题」。of the problem 说的是掩盖的对象。\n→ 有人故意掩盖了问题"
+      "s": "调查事故或丑闻时常会听到这句。句首的 See if ... 相当于「去查查看是否……」。deliberate 是「故意的、蓄意的」，后面的 cover-up 顾名思义就是把事情盖起来，作名词表示「掩盖、隐瞒真相的行为」。"
      }
-    ],
-    "sum": "看看是不是有人故意掩盖了这个问题。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "Oh, and they'd give me two months of paid vacation with a very generous salary.": {
@@ -488,16 +340,9 @@
    "an": {
     "talk": [
      {
-      "t": "paid vacation",
-      "s": "把 **paid vacation** 当作一个表达整体来理解，它常表示「带薪假期」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "generous",
-      "s": "先看本句的关键词 **generous**。词条中 **generous** 的常见词性是 adj.，常见义项包括「慷慨的，大方的；丰富的」。本句的参考译文是「哦，他们还会给我两个月的带薪假期，薪水很丰厚。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "这听起来像是拿到神仙 offer 后在跟朋友炫耀。they'd 是 they would 的缩写，paid vacation 是「带薪休假」。generous 平时常用来夸人「慷慨大方」，用来形容 salary（薪水）时就是「丰厚的、优渥的」。"
      }
-    ],
-    "sum": "哦，他们还会给我两个月的带薪假期，薪水很丰厚。",
-    "cmp": "参考译文「哦，他们还会给我两个月的带薪假期，薪水很丰厚。」表达了句子的主要意思。阅读时重点留意 generous 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "It doesn't mean it's all good news for future food.": {
@@ -505,16 +350,9 @@
    "an": {
     "talk": [
      {
-      "t": "It doesn't mean it's all good news",
-      "s": "你多半会翻成「它不意味着它是全部好消息」。念一遍，两个「它」堆在一起很怪。mean 后面省略了 that，补回来是 mean (that) it's all good news，这是宾语从句，就是「意味着的内容」。两个 it 都不用硬翻，说成「这并不意味着都是好消息」就顺了。\n→ 这并不意味着都是好消息"
-     },
-     {
-      "t": "for future food",
-      "s": "你可能想翻成「为了未来的食物」。for 在这里是「对……来说」。\n→ 对未来的食品来说"
+      "s": "报道完某个看似利好的进展后，文章常会用这句泼点冷水。这里的 mean 是动词「意味着」，后面接了一个省略 that 的从句。all good news 不是「所有好消息」，而是「全都是好消息」，整句提示这件事对未来食品而言未必全是好事。"
      }
-    ],
-    "sum": "这并不意味着对未来的食品来说全是好消息。",
-    "cmp": "意思一样，书上多了个「这对」，我省掉了。"
+    ]
    }
   },
   "There are various means the consumers may use to gain satisfaction.": {
@@ -528,21 +366,9 @@
    "an": {
     "talk": [
      {
-      "t": "There are various means",
-      "s": "你多半会翻成「有各种意思」。放回去不通：means 在这里是名词「方式、手段」，单复数同形，various means 是复数，所以前面用 are。There are 就是「有」。\n→ 有各种方式"
-     },
-     {
-      "t": "the consumers may use",
-      "s": "你可能想翻成「消费者可能使用」，然后和前面断开了。注意 means 后面省略了 that / which，补回来是 means (that) the consumers may use，这是定语从句，就是给 means 补一段说明。放回去试：消费者使用 means，对。may 在这里是「可以」。\n→ 消费者可以使用的"
-     },
-     {
-      "t": "to gain satisfaction",
-      "s": "你多半会翻成「去获得满足」。to gain 是 to do 短语，表示目的，就是「为了……」。gain satisfaction 是「获得满足」。\n→ 来获得满足"
+      "s": "看到 means 别当成「意思」的复数，它本身就是单复数同形的名词，表示「方法、途径」。后面 the consumers may use 修饰前面的 means，说明是「消费者可以采用的各种途径」。gain satisfaction 就是「获得满足感」。"
      }
-    ],
-    "order": "「消费者可以使用的」是补充说明 means 的，中文要放到「方式」前面。",
-    "sum": "消费者可以用各种方式来获得满足。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "The criticism the author received from his readers changed him.": {
@@ -550,21 +376,9 @@
    "an": {
     "talk": [
      {
-      "t": "The criticism the author received",
-      "s": "criticism 后面直接跟 the author，两个名词挨着，你多半会读不下去，甚至翻成「批评作者收到」。中间藏了个 that：the criticism (that) the author received。把 criticism 放回 received 后面试试：作者收到批评，对。把 author 放回去：批评收到作者？不通。所以是「作者受到的批评」。\n→ 作者受到的批评"
-     },
-     {
-      "t": "from his readers",
-      "s": "你可能翻成「来自他的读者」，放在名词后面不太顺。received from 是一起的：从读者那里受到。中文可以说「读者给他的批评」，也可以保持「从读者那里」。\n→ 从读者那里"
-     },
-     {
-      "t": "changed him",
-      "s": "这块照字面翻就行。批评当主语，中文也完全可以说「批评改变了他」。\n→ 改变了他"
+      "s": "读这种句子得先把定语找出来：the author received from his readers 是修饰主语 The criticism 的，意思是「作者从读者那里收到的批评」。真正的主干只有三个词：The criticism changed him（那次批评改变了他）。"
      }
-    ],
-    "order": "「从读者那里」放在「受到」前面：作者从读者那里受到的批评。",
-    "sum": "作者从读者那里受到的批评改变了他。",
-    "cmp": "和书上基本一样，书上写「作者从读者那里受到的批评改变了他」，意思没有变化。"
+    ]
    }
   },
   "Decentralisation of authority was also found to be more effective in military operations.": {
@@ -583,20 +397,9 @@
    "an": {
     "talk": [
      {
-      "t": "Decentralisation of authority",
-      "s": "你多半会翻成「权力的去中心化」，太拗口。decentralisation 拆开：de（去掉）+ central（中心）+ -isation（名词后缀），就是「把权力从中心分出去」。authority 在这里是「权力」。\n→ 权力下放"
-     },
-     {
-      "t": "was also found to be more effective",
-      "s": "你可能想翻成「也被发现是更有效的」。was found to be 是被动，就是「被人发现是……」，书上就保留了「被发现」。想更口语，把人请出来：「人们发现」。more effective 是「更有效」。\n→ 也被发现更为有效"
-     },
-     {
-      "t": "in military operations",
-      "s": "这块照字面翻就行：in 在这里是「在……方面、在……中」。\n→ 在军事行动中"
+      "s": "看起来像篇管理或军事论文里的句子。decentralisation 是把权力从中心分散出去，即「权力下放」，authority 在这里指「权力、职权」。military operations 指「军事行动」，整句说权力下放在军事行动中被证明更有效。"
      }
-    ],
-    "sum": "人们还发现，在军事行动中，权力下放更有效。",
-    "cmp": "意思一样。书上保留了被动，更贴近英文；我改成「人们发现」，更像平时说话。"
+    ]
    }
   },
   "But sharing our experiences in an authentic way to connect with other people is what makes us interesting.": {
@@ -615,25 +418,9 @@
    "an": {
     "talk": [
      {
-      "t": "But sharing our experiences in an authentic way",
-      "s": "sharing 开头，就是「分享」这件事当主语。in an authentic way 你多半翻成「在一个真实的方式里」，太硬了。authentic 是「真实的、不做作的」，in a ... way 换成「以……的方式」，或者直接说「真诚地」。\n→ 但是真诚地分享我们的经历"
-     },
-     {
-      "t": "to connect with other people",
-      "s": "你可能翻成「为了连接其他人」。connect with 是一个整体，「与……建立联系」。to 在这里说目的，接在分享后面：分享是为了和别人建立联系。\n→ 以便与他人建立联系"
-     },
-     {
-      "t": "is what makes",
-      "s": "你多半会翻成「是什么使」，把 what 当成问句。这不是问句，what makes 是「使……的东西」，前面 is 连接的是「这件事」和「那个东西」。\n→ 才是让……的东西"
-     },
-     {
-      "t": "us interesting",
-      "s": "make 后面接 us 再接形容词 interesting，意思是「让我们变得有趣」。记住：make + 人 + 形容词，就是「让某人变得怎样」。\n→ 我们变得有趣"
+      "s": "句首一大段 sharing our experiences ... to connect with other people 整个都是主语，核心是「以真实（authentic）的方式分享经历、与人建立联结这件事」。谓语是 is，后面接 what 引导的表语从句，点明这正是让我们变得有趣的原因。"
      }
-    ],
-    "order": "把 what makes us interesting 提到前面说，「真正让我们变得有趣的，是……」，再说分享经历这件事，中文读起来更顺。",
-    "sum": "真正让我们变得有趣的，是以真实的方式分享自己的经历，进而与他人建立联系。",
-    "cmp": "意思一样，书上是「……可以让我们变得有趣」，把 is what makes 当成了普通的「让」，我用「真正让……的，是……」把强调保留了下来。"
+    ]
    }
   },
   "He wanted to make a sincere apology to Jimmy.": {
@@ -647,12 +434,9 @@
    "an": {
     "talk": [
      {
-      "t": "He wanted to make a sincere apology to Jimmy",
-      "s": "你多半会翻成「他想做一个真诚的道歉给吉米」。念一遍，中文不说「做道歉」。wanted to make 是 to do 短语，「想要做」。make an apology to sb. 整体就是「向某人道歉」，名词 apology 换回动词；sincere 修饰名词，换成副词「真诚地」。\n→ 他想向吉米真诚地道歉"
+      "s": "惹朋友生气后想要好好赔个礼，就可以用这个表达。apology 是名词「道歉」，make an apology to sb. 是「向某人道歉」的标准搭配，中间加个 sincere 就成了「真诚地道歉」，语气一下子恳切很多。"
      }
-    ],
-    "sum": "他想向吉米真诚地道歉。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "It may prevent people from developing a genuine sense of community.": {
@@ -676,16 +460,9 @@
    "an": {
     "talk": [
      {
-      "t": "It may prevent people from developing",
-      "s": "你多半会翻成「它可能防止人们从发展」。念一遍，乱了吧？prevent sb. from doing，眼睛往后找 from：阻止某人做某事，developing 是 from 后面的 -ing，就是「阻止人们去……」。may 是「可能」。\n→ 它可能会阻碍人们形成"
-     },
-     {
-      "t": "a genuine sense of community",
-      "s": "你可能想翻成「一种真正的社区的感觉」。a sense of 是「……意识、……感」，community 是「社区、群体」，genuine 是「真正的」。\n→ 真正的社区意识"
+      "s": "分析社交网络或快节奏生活的弊端时常遇到这类句子。prevent sb. from doing sth. 是高频搭配，意思是「阻止或妨碍某人做某事」。a sense of community 是「社区归属感」，genuine 修饰它，强调「发自内心、实打实的」归属感。"
      }
-    ],
-    "sum": "它可能会阻碍人们形成真正的社区意识。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "I had heard that genius could show itself at an early age.": {
@@ -699,24 +476,9 @@
    "an": {
     "talk": [
      {
-      "t": "I had heard that",
-      "s": "这块照字面翻就行。had heard 只表示「听说」发生在更早，中文不用特别翻出「曾经」，直接说「我听说」。that 引出听说的内容。\n→ 我听说"
-     },
-     {
-      "t": "genius",
-      "s": "你多半会翻成「天才」，指一个人。但前面没有 a，是不可数名词，指的是一种「天赋」。放回去试试：天才可以表现自己？意思通，但说的是人。天赋可以显露出来，更合适。\n→ 天赋"
-     },
-     {
-      "t": "could show itself",
-      "s": "could 怎么理解？前面 had heard 是过去时，这里是跟着往过去靠，是时态呼应，can 变成了 could，不是虚拟，也没有 if。show itself 是「显露自己」，中文说「显现出来」就顺了。\n→ 能够显现出来"
-     },
-     {
-      "t": "at an early age",
-      "s": "你可能翻成「在早的年龄」，不太像话。at an early age 是固定搭配，「在很小的时候」。\n→ 在很小的时候"
+      "s": "I had heard 是「我以前听说过」，后面接具体的传闻。genius 在这儿不指具体的「天才人物」，而是抽象的「天赋、才华」。show itself 是「显现出来」，at an early age 就是「在很小的时候」，整体指天赋往往很小就会冒头。"
      }
-    ],
-    "sum": "我听说天赋在很小的时候就能显现出来。",
-    "cmp": "和书上基本一样，书上是「表现出来」，我用的是「显现出来」，意思一样。"
+    ]
    }
   },
   "Students in elite school districts have gained attention in recent years.": {
@@ -735,20 +497,9 @@
    "an": {
     "talk": [
      {
-      "t": "elite",
-      "s": "先看本句的关键词 **elite**。词条中 **elite** 的常见词性是 n. / adj.，常见义项包括「精英；上层人士；杰出的；精英的」。本句的参考译文是「近年来，精英学区的学生受到了关注。」，可以结合整句语境确认这里采用的是哪一层意思。"
-     },
-     {
-      "t": "gained attention",
-      "s": "把 **gain attention** 当作一个表达整体来理解，它常表示「受到关注」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。"
-     },
-     {
-      "t": "in recent years",
-      "s": "把 **in recent years** 当作一个表达整体来理解，它常表示「近年来」。本句中先认出这个搭配，再把它和前后成分连起来，不要把其中的介词或小词拆开硬译。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "教育新闻里常聊到这种现象。elite 在这儿作形容词，形容「精英的、顶尖的」，school districts 指「学区」。主干就是「这些学生赢得了关注」，gain attention 固定搭配「获得关注」，in recent years 交代时间是「近年来」。"
      }
-    ],
-    "sum": "近年来，精英学区的学生受到了关注。",
-    "cmp": "参考译文「近年来，精英学区的学生受到了关注。」表达了句子的主要意思。阅读时重点留意 elite 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The majority of previous research has focused on how we learn and remember new information.": {
@@ -767,16 +518,9 @@
    "an": {
     "talk": [
      {
-      "t": "The majority of previous research",
-      "s": "你多半会翻成「大多数的先前的研究」。the majority of 是「大部分」，previous 是「之前的」。research 是不可数名词，所以后面用单数 has。\n→ 之前的研究大部分"
-     },
-     {
-      "t": "has focused on how we learn and remember new information",
-      "s": "你可能想翻成「专注于如何我们学习」，语序乱了。has focused 是现在完成时，就是「一直在侧重」。focus on 眼睛往后找 on：侧重于……。how 带的是宾语从句，就是 on 后面的内容：我们如何学习和记忆新信息。learn 和 remember 并列，共用 we。\n→ 一直侧重于我们如何学习和记忆新信息"
+      "s": "论文综述开头常这么概括前人成果。the majority of 表示「绝大多数」，previous research 就是「以往的研究」。focus on 是「聚焦于、侧重于」，后面接 how 引导的从句，说明过去大多数研究都盯着人脑如何学习和记忆新信息。"
      }
-    ],
-    "sum": "之前的研究大多侧重于我们如何学习和记忆新信息。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "Absorbing new information is helpful in making better decisions prior to action.": {
@@ -795,17 +539,9 @@
    "an": {
     "talk": [
      {
-      "t": "Absorbing new information is helpful",
-      "s": "你多半会翻成「吸收新信息是有帮助的」，意思对。关键是认出 Absorbing new information 是整个主语：-ing 开头当主语，就是「做某事」这件事。\n→ 吸收新信息有帮助"
-     },
-     {
-      "t": "in making better decisions prior to action",
-      "s": "helpful in doing 是「在做某事方面有帮助」，in making 就是 in + -ing。prior to 你可能当成「优先于」，其实 prior to 就是 before，这里的 to 是介词，后面跟名词 action。decisions 是「决定」。\n→ 有助于在行动前做出更好的决定"
+      "s": "句首的动名词短语 Absorbing new information（吸收新信息）作主语，is helpful in 表示「对……有帮助」。句尾的 prior to 是很实用的高频短语，意思就相当于 before，所以 prior to action 就是「在采取行动之前」。"
      }
-    ],
-    "order": "把「在行动前」提到「做出更好的决定」前面，中文更顺。",
-    "sum": "吸收新信息有助于在行动前做出更好的决定。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "After mail service stops due to weather, the agency's top priority is ensuring that employees are safe.": {
@@ -824,21 +560,9 @@
    "an": {
     "talk": [
      {
-      "t": "After mail service stops due to weather",
-      "s": "After 后面带一整句话，就是「……以后」。你可能把 due 当成「到期」，往下就卡了。due to 是一个整体，「由于、因为」。stops 在这里是「暂停」。\n→ 因天气原因邮政服务暂停后"
-     },
-     {
-      "t": "the agency's top priority is",
-      "s": "你多半会翻成「机构的最高优先权是」，太生硬。priority 在这里是「首要的事」，top priority 就是「首要任务」。is 后面要接内容。\n→ 该机构的首要任务是"
-     },
-     {
-      "t": "ensuring that employees are safe",
-      "s": "ensuring 在 is 后面，-ing 是「做某事」这件事，ensure 是「确保」。that 引出确保的内容。你可能翻成「确保员工是安全的」，中文直接说「员工安全」就行。\n→ 确保员工的安全"
+      "s": "遇到暴雪等恶劣天气，邮政部门通常会发这类公告。due to 是「因为、由于」，agency 指该机构。top priority 是「头等大事、首要任务」，后面的 ensuring that employees are safe 具体说明这项任务就是确保员工安全。"
      }
-    ],
-    "order": "「由于天气」先说原因，「暂停」后说，中文读起来才自然，所以 due to weather 放在 stops 前面。",
-    "sum": "因天气原因暂停邮政服务后，该机构的首要任务是确保员工的安全。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "Modern music is often considered inferior to that of the past.": {
@@ -857,20 +581,9 @@
    "an": {
     "talk": [
      {
-      "t": "Modern music is often considered",
-      "s": "你多半会翻成「现代音乐经常被考虑」。念一遍，是不是怪？consider 后面跟形容词，是「认为」，不是「考虑」。is considered 是「被认为」，中文也可以改成「人们常认为」。\n→ 现代音乐常被认为"
-     },
-     {
-      "t": "inferior to",
-      "s": "你可能想找一个 than 来配比较，找不到。inferior 本身就带着比较的意思，后面接 to，不接 than。inferior to 是一个整体，「不如、比……差」。\n→ 不如"
-     },
-     {
-      "t": "that of the past",
-      "s": "that 指谁？放回去试：候选一是 the past，「不如过去」？拿音乐去比时间，比不起来。候选二是 music，that of the past 就是 the music of the past，「过去的音乐」，前后比的都是音乐，说得通。that 是在避免重复 music。\n→ 过去的音乐"
+      "s": "这句对比现代音乐和过去的经典。be considered 表示「被认为」，inferior to 是固定搭配，意为「不如……、比……差」。注意后面的 that 是代词，用来指代前面提过的 music，避免重复，整句意思是现代音乐常被认为不如过去的好。"
      }
-    ],
-    "sum": "现代音乐常被认为不如过去的音乐。",
-    "cmp": "和书上基本一样，书上把 that 直接译成「的」，我补出了「音乐」。"
+    ]
    }
   },
   "The enemy forces were reduced to absolute inferiority.": {
@@ -884,16 +597,9 @@
    "an": {
     "talk": [
      {
-      "t": "The enemy forces",
-      "s": "你多半会翻成「敌人的力量」。forces 用复数，指「军队、部队」，不是「力量」。\n→ 敌军"
-     },
-     {
-      "t": "were reduced to absolute inferiority",
-      "s": "你可能想翻成「被减少到绝对的劣势」，念着怪：减少说的是数量，劣势是状态。were reduced 是被动，就是「被别人弄成了……」；be reduced to 整体是「沦为、落到……的地步」。inferiority 是「劣势」。\n→ 沦为绝对劣势"
+      "s": "战报里形容一方彻底丧失优势就可以这么写。forces 在军事语境里用复数指「部队、兵力」。be reduced to 意思是「沦落到、陷入某种境地」，absolute inferiority 则是「绝对劣势」，整句说敌军已经完全落入下风。"
      }
-    ],
-    "sum": "敌军已处于绝对劣势。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "They tend to have a sense of superiority over their peers.": {
@@ -917,16 +623,9 @@
    "an": {
     "talk": [
      {
-      "t": "They tend to have",
-      "s": "你多半会翻成「他们倾向于有」。意思没错，但有点书面。tend to do 就是「往往会做」，眼睛盯住 to 后面的动词。\n→ 他们往往会有"
-     },
-     {
-      "t": "a sense of superiority over their peers",
-      "s": "你可能想翻成「对他们的同龄人的一种优越的感觉」，太长。a sense of superiority 就是「优越感」；眼睛盯住 over：superiority over 是「胜过、高于」，peers 是「同龄人」。\n→ 比同龄人更有优越感"
+      "s": "tend to do 是「往往会、倾向于做某事」。中间的 a sense of superiority 打包记作「优越感」，和介词 over 搭配使用，表示「凌驾于某人之上的优越感」。句尾的 peers 是四级高频词，指「同龄人、同辈」。"
      }
-    ],
-    "sum": "他们往往会觉得自己比同龄人更优越。",
-    "cmp": "意思一样，书上的「更有优越感」更贴近原文。"
+    ]
    }
   },
   "This is a family who can't communicate with each other.": {
@@ -940,17 +639,9 @@
    "an": {
     "talk": [
      {
-      "t": "This is a family",
-      "s": "这块照字面翻就行。\n→ 这是一个家庭"
-     },
-     {
-      "t": "who can't communicate with each other",
-      "s": "你多半会把 who 翻成「谁」，成了「这是一个谁不能互相沟通的家庭」，不通。who 带的是定语从句，就是给前面的名词补一段说明。who 指谁？往前找：This 不行（this can't communicate 说不通），a family 可以，家庭里的人无法沟通。communicate with 是「与……沟通」，each other 是「彼此」。\n→ 成员间彼此无法沟通的"
+      "s": "家庭剧里最常见的矛盾莫过于此。family 在这里侧重指「家庭里的成员」，所以后面用指人的关系词 who 来引导从句。communicate with each other 就是「彼此沟通交流」，整句说这是一个家人之间无法沟通的家庭。"
      }
-    ],
-    "order": "把「成员间彼此无法沟通的」放到「家庭」前面。",
-    "sum": "这是一个成员之间无法沟通的家庭。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "Mobile telecommunications capacity is expected to double in Shanghai this year.": {
@@ -958,21 +649,9 @@
    "an": {
     "talk": [
      {
-      "t": "Mobile telecommunications capacity",
-      "s": "你多半会翻成「移动的电信能力」。三个名词堆在一起，从后往前翻：capacity 是「容量」，telecommunications 是「通信」，mobile 是「移动的」。\n→ 移动通信容量"
-     },
-     {
-      "t": "is expected to double",
-      "s": "你可能想翻成「被期望成双」。is expected 是被动，expected to do 就是「预计会做」。double 在这里是动词，「翻一番」。\n→ 预计将翻一番"
-     },
-     {
-      "t": "in Shanghai this year",
-      "s": "这块照字面翻就行：地点加时间。\n→ 今年在上海"
+      "s": "城市基建新闻常会报这类增长数据。主语是 Mobile telecommunications capacity，意思是「移动通信容量」。be expected to 表示「预计将会」，double 这里作动词，指「翻一番」，整句预测今年上海的移动通信容量要翻倍。"
      }
-    ],
-    "order": "地点和时间提到句首，中文更顺：先说今年、上海，再说什么东西怎么样。",
-    "sum": "今年，上海的移动通信容量预计将翻一番。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "He called the woman and left her a message.": {
@@ -986,12 +665,9 @@
    "an": {
     "talk": [
      {
-      "t": "message",
-      "s": "先看本句的关键词 **message**。词条中 **message** 的常见词性是 n. / v.，常见义项包括「（书面或口头的）信息，消息；向（某人）传送（电子信息）」。本句的参考译文是「他打电话给那个女人，给她留了个信息。」，可以结合整句语境确认这里采用的是哪一层意思。另外，关键词 **message** 在这里也要结合这个搭配理解：（书面或口头的）信息，消息；向（某人）传送（电子信息）。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "打电话没人接时常做这件事。called sb. 是给某人打电话，leave sb. a message 则是「给某人留言或留口信」的地道说法，整句就是他给那位女士打了电话并留了言。"
      }
-    ],
-    "sum": "他打电话给那个女人，给她留了个信息。",
-    "cmp": "参考译文「他打电话给那个女人，给她留了个信息。」表达了句子的主要意思。阅读时重点留意 message 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Japan says fear of disease is its main reason to block fresh imports.": {
@@ -1005,21 +681,9 @@
    "an": {
     "talk": [
      {
-      "t": "Japan says",
-      "s": "你多半会翻成「日本说」，没错。但要看出 says 后面省略了 that，后面一整句话是宾语从句，就是「说的内容」。\n→ 日本表示"
-     },
-     {
-      "t": "fear of disease is its main reason",
-      "s": "你可能想翻成「疾病的恐惧」，不通顺。fear of 是「对……的恐惧」，of 在这里是「对」。its 是「它的」，指日本。\n→ 对疾病的恐惧是其主要原因"
-     },
-     {
-      "t": "to block fresh imports",
-      "s": "to block 是 to do 短语，跟在名词 reason 后面补充说明，就是「……的原因」。你多半会翻成「去阻止新鲜进口」，放回 reason 后面：阻止生鲜进口的原因，说得通。\n→ 阻止生鲜进口的"
+      "s": "国际贸易新闻里常见这种表态。Japan says 后面跟着完整的宾语从句，主干是「对疾病的担忧是主要原因」。后面的不定式 to block fresh imports 修饰 reason，block 作动词表示「阻止、封锁」，fresh imports 指「生鲜进口产品」。"
      }
-    ],
-    "order": "to block 说明的是 reason，中文要把「阻止生鲜进口的」放到「主要原因」前面。",
-    "sum": "日本表示，对疾病的恐惧是它阻止生鲜进口的主要原因。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "Blue is associated with the positive qualities of trust, quietness and calm.": {
@@ -1033,16 +697,9 @@
    "an": {
     "talk": [
      {
-      "t": "Blue is associated with",
-      "s": "你多半会翻成「蓝色被联系于」。念一遍，别扭吧？is associated 是被动，就是「被别人怎么样了」。associate A with B，眼睛往后找 with：把 A 和 B 联系起来，be associated with 整体是「与……有关」。\n→ 蓝色与……有关"
-     },
-     {
-      "t": "the positive qualities of trust, quietness and calm",
-      "s": "你可能想翻成「信任、安静和冷静的积极品质」。quality 在这里是「品质、特质」。trust、quietness、calm 三个并列，说明是哪些品质。\n→ 信任、安静和冷静这些积极的品质"
+      "s": "讲色彩心理学时经常会举蓝色当例子。be associated with 是非常实用的搭配，意思是「与……联系在一起、让人联想到……」。positive qualities 指「积极正面的特质」，后面的 trust、quietness 和 calm 并列，点出信任、安静与沉稳这几种感受。"
      }
-    ],
-    "sum": "蓝色与信任、安静和冷静这些积极的品质有关。",
-    "cmp": "和书上基本一样。"
+    ]
    }
   },
   "Being sociable looks like a good way to add years to your life.": {
@@ -1050,21 +707,9 @@
    "an": {
     "talk": [
      {
-      "t": "Being sociable",
-      "s": "你多半会翻成「是善于交际」。-ing 开头当主语，就是「做某事」这件事，Being sociable 是「善于交际这件事」。\n→ 善于交际"
-     },
-     {
-      "t": "looks like a good way",
-      "s": "你可能想翻成「看起来像一个好的路」。way 在这里是「方法」。look like 是「看起来像」，说成「似乎是」更顺。\n→ 似乎是个好办法"
-     },
-     {
-      "t": "to add years to your life",
-      "s": "to add 是 to do 短语，跟在 way 后面补充说明，就是「……的方法」。add A to B 眼睛往后找 to：把 years 加到 life 上。你多半会翻成「增加年份到你的生活」，说白了就是「延长寿命」。\n→ 延长你的寿命的"
+      "s": "句首的动名词短语 Being sociable（性格外向、善于交际）作主语。looks like 是「看起来像是」，后面的 add years to your life 非常形象——给你的生命多添几年，也就是「延年益寿」。"
      }
-    ],
-    "order": "「延长寿命的」说明的是 way，放到「好办法」前面。",
-    "sum": "善于交际似乎是延长寿命的好办法。",
-    "cmp": "和书上一样。"
+    ]
    }
   },
   "Frankly, Mary is not what I'd call \"easy-going\".": {
@@ -1072,16 +717,9 @@
    "an": {
     "talk": [
      {
-      "t": "Frankly, Mary is not",
-      "s": "这块照字面翻就行。Frankly 放在句首，用逗号隔开，是说话人的态度，「坦率地说」。\n→ 坦率地说，玛丽不是"
-     },
-     {
-      "t": "what I'd call \"easy-going\"",
-      "s": "你多半会翻成「我会称呼为随和的」，念一遍，怪吧？what I'd call 是固定说法，就是「我所说的……」。I'd 是 I would，这里没有 if 条件，也不和事实相反，不是虚拟，只是说话人委婉地给出自己的说法。what 带的是名词性从句，整块当 is not 后面的表语，就是「她不是那种……的人」。\n→ 我所说的「随和」的人"
+      "s": "评价一个人的脾气、说话又想委婉一点时就会用这种句型。句首的 Frankly 表示「坦白说」。what I'd call 相当于「我所认为的、我嘴里说的那种……」，easy-going 指人「随和、好相处」，整句其实是委婉吐槽玛丽脾气不算太随和。"
      }
-    ],
-    "sum": "坦率地说，玛丽算不上那种「随和」的人。",
-    "cmp": "意思一样，书上用「我所称的」，更贴近 what I'd call。"
+    ]
    }
   },
   "He had no choice but to ally himself with the new movement.": {
@@ -1100,16 +738,9 @@
    "an": {
     "talk": [
      {
-      "t": "He had no choice but to",
-      "s": "你多半会翻成「他没有选择但是去结盟」。念一遍，怪吧？but 在这里是「除了」，have no choice but to do 是固定搭配，就是「除了做某事别无选择」，看到就整体换。\n→ 他别无选择，只能"
-     },
-     {
-      "t": "ally himself with the new movement",
-      "s": "ally oneself with 眼睛往后找 with：与……结盟。himself 是反身代词，ally himself 就是「使自己与……结盟」，中文不用再说「自己」。\n→ 与新运动结盟"
+      "s": "遇到进退两难的局势时常会套用 have no choice but to do 这个句型，意思是「别无选择，只好……」。ally 在这里作动词，ally oneself with ... 表示「与某一方结盟或联合」，movement 指「运动、思潮」。"
      }
-    ],
-    "sum": "他别无选择，只能与这场新运动结盟。",
-    "cmp": "意思一样，书上是「除了与新运动结盟别无选择」，我把 but 翻成「只能」。"
+    ]
    }
   },
   "But having a large network and some promotional skills may be more crucial.": {
@@ -1117,16 +748,9 @@
    "an": {
     "talk": [
      {
-      "t": "But having a large network and some promotional skills",
-      "s": "你多半会翻成「但有一个大网络和一些促销技巧」。But 放在句首是「但是」。having 开头也是 -ing 当主语，就是「拥有……这件事」；a large network 和 some promotional skills 用 and 并列，都是 having 的宾语。promotional 是「促销的、推广的」。\n→ 但拥有庞大的网络和一些促销技巧"
-     },
-     {
-      "t": "may be more crucial",
-      "s": "这块照字面翻就行。may 是「可能」，crucial 是「关键的」，more crucial 是「更关键」。\n→ 可能更为关键"
+      "s": "讨论职场或创业成功因素时常见这种分析。主语是动名词短语「拥有庞大的关系网和一些推广技巧」，network 在这儿不是指电脑网络，而是指「人脉关系网」。promotional 是「促销的、推广的」，crucial 相当于「至关重要的」。"
      }
-    ],
-    "sum": "但拥有庞大的网络和一些促销技巧，可能更为关键。",
-    "cmp": "意思一样，书上用「更为重要」，crucial 比「重要」语气更强，所以我用「关键」。"
+    ]
    }
   },
   "The order asks them to hack their own devices.": {
@@ -1134,12 +758,9 @@
    "an": {
     "talk": [
      {
-      "t": "The order asks them to hack their own devices",
-      "s": "你多半会翻成「命令问他们去黑他们自己的设备」。ask sb. to do 是「要求某人做某事」，to hack 是 to do 短语，说的是被要求做的事。hack 在这里是「入侵」。their own devices 里的 own 是加强语气的，「他们自己的设备」。\n→ 该命令要求他们入侵自己的设备"
+      "s": "网络安全测试或演练里会出现这种要求。order 这里作名词指「命令、指令」，ask sb. to do 是「要求某人做某事」。hack 在电脑语境里就是「入侵、黑进（系统）」，这里是让他们主动测试入侵自己的设备找漏洞。"
      }
-    ],
-    "sum": "该命令要求他们入侵自己的设备。",
-    "cmp": "和书上完全一样。"
+    ]
    }
   },
   "This research provides a useful direction for organisations.": {
@@ -1147,12 +768,9 @@
    "an": {
     "talk": [
      {
-      "t": "direction",
-      "s": "先看本句的关键词 **direction**。词条中 **direction** 的常见词性是 n.，常见义项包括「方向，方位；指示」。本句的参考译文是「本研究为组织提供有益的指示。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "学术报告结尾常套这句话来点明研究价值。provide sth. for sb. 是「为某方提供某物」，organisations 指各类机构或组织。direction 在这里不指东南西北，而是「指引、方向感」，整句说这项研究给各机构指明了实用方向。"
      }
-    ],
-    "sum": "本研究为组织提供有益的指示。",
-    "cmp": "参考译文「本研究为组织提供有益的指示。」表达了句子的主要意思。阅读时重点留意 direction 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Boredom is the enemy of learning.": {
@@ -1160,12 +778,9 @@
    "an": {
     "talk": [
      {
-      "t": "enemy",
-      "s": "先看本句的关键词 **enemy**。词条中 **enemy** 的常见词性是 n.，常见义项包括「敌人；敌军；危害物」。本句的参考译文是「厌学是学习的大敌。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**注意 -ing 形式的作用：它可能是进行时的一部分，也可能是动名词或现在分词作修饰，不能一律按进行时翻译。"
+      "s": "这句用了一个很形象的比喻，把「无聊、枯燥」（boredom，由形容词 bored 变来的名词）说成学习的「敌人」（enemy）。意思也很直白：一旦觉得枯燥厌倦，学什么都很难学进去，枯燥才是学习的大敌。"
      }
-    ],
-    "sum": "厌学是学习的大敌。",
-    "cmp": "参考译文「厌学是学习的大敌。」表达了句子的主要意思。阅读时重点留意 enemy 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "United Nations observers oversaw the elections.": {
@@ -1173,12 +788,9 @@
    "an": {
     "talk": [
      {
-      "t": "oversaw",
-      "s": "先看本句的关键词 **oversee**。词条中 **oversee** 的常见词性是 v.，常见义项包括「监督；监视」。本句的参考译文是「联合国观察员监督了选举。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "新闻报道国际选举时常出现这句。United Nations 是「联合国」，observers 是「观察员」。动词 oversaw 是 oversee 的过去式，字面是「从上往下看」，引申为「监督、督察」，整句就是联合国观察员监督了这次选举。"
      }
-    ],
-    "sum": "联合国观察员监督了选举。",
-    "cmp": "参考译文「联合国观察员监督了选举。」表达了句子的主要意思。阅读时重点留意 oversaw 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Planes flew overhead constantly.": {
@@ -1186,12 +798,9 @@
    "an": {
     "talk": [
      {
-      "t": "overhead",
-      "s": "先看本句的关键词 **overhead**。词条中 **overhead** 的常见词性是 adv. / adj. / n.，常见义项包括「在头顶上；头上方的；地面上的；经常性开支」。本句的参考译文是「飞机不断从头顶上飞过。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "住在机场附近大概就是这种体验。这里的 overhead 是副词，修饰前面的 flew，表示「在头顶上方」，而不是形容词「高架的」。句尾的 constantly 意思是「接连不断地」，合起来就是飞机一直在头顶飞来飞去。"
      }
-    ],
-    "sum": "飞机不断从头顶上飞过。",
-    "cmp": "参考译文「飞机不断从头顶上飞过。」表达了句子的主要意思。阅读时重点留意 overhead 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The Statue of Liberty stands above the harbour of New York.": {
@@ -1199,38 +808,9 @@
    "an": {
     "talk": [
      {
-      "t": "Statue",
-      "s": "先看本句的关键词 **statue**。词条中 **statue** 的常见词性是 n.，常见义项包括「雕像，雕塑」。本句的参考译文是「自由女神像耸立在纽约港的上空。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "说到纽约地标一定会提到这一句。The Statue of Liberty 专指「自由女神像」，statue 是「雕像」，liberty 是「自由」。动词 stands 形容高大建筑或雕像「矗立在那里」，harbour 是「海港」，整句描绘她矗立在纽约港上方的样子。"
      }
-    ],
-    "sum": "自由女神像耸立在纽约港的上空。",
-    "cmp": "参考译文「自由女神像耸立在纽约港的上空。」表达了句子的主要意思。阅读时重点留意 Statue 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "I had quite liberal parents.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "liberal",
-      "s": "先看本句的关键词 **liberal**。词条中 **liberal** 的常见词性是 adj. / n.，常见义项包括「自由的，开明的；慷慨的；丰富的；开明人士」。本句的参考译文是「我的父母思想很开明。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "我的父母思想很开明。",
-    "cmp": "参考译文「我的父母思想很开明。」表达了句子的主要意思。阅读时重点留意 liberal 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "We had a super time in Italy.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "super",
-      "s": "先看本句的关键词 **super**。词条中 **super** 的常见词性是 adj. / adv.，常见义项包括「极好的，超级的；特别」。本句的参考译文是「我们在意大利过得十分惬意。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "我们在意大利过得十分惬意。",
-    "cmp": "参考译文「我们在意大利过得十分惬意。」表达了句子的主要意思。阅读时重点留意 super 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "They feel superior in science and technology.": {
@@ -1238,12 +818,9 @@
    "an": {
     "talk": [
      {
-      "t": "superior",
-      "s": "先看本句的关键词 **superior**。词条中 **superior** 的常见词性是 n. / adj.，常见义项包括「级别（或地位、职位）更高的人，上级；更高级的；更好的」。本句的参考译文是「他们觉得自己在科学技术上更胜一筹。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "讨论科技实力或自我评价时可以用上这句。feel superior 是「觉得高人一等、更胜一筹」，后面接介词 in 引出在哪个方面占有优势——这里就是 science and technology（科学技术）。"
      }
-    ],
-    "sum": "他们觉得自己在科学技术上更胜一筹。",
-    "cmp": "参考译文「他们觉得自己在科学技术上更胜一筹。」表达了句子的主要意思。阅读时重点留意 superior 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "His artistic taste is superb.": {
@@ -1251,12 +828,9 @@
    "an": {
     "talk": [
      {
-      "t": "superb",
-      "s": "先看本句的关键词 **superb**。词条中 **superb** 的常见词性是 adj.，常见义项包括「极佳的，卓越的；质量极高的」。本句的参考译文是「他的艺术品位极好。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "夸朋友审美在线就可以用这句。注意 taste 在这儿不是舌头尝到的「味道」，而是指人的「品位、审美眼光」，artistic taste 就是「艺术品位」。句尾的 superb 比 good 程度深得多，表示「极佳的、出类拔萃的」。"
      }
-    ],
-    "sum": "他的艺术品位极好。",
-    "cmp": "参考译文「他的艺术品位极好。」表达了句子的主要意思。阅读时重点留意 superb 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "The Supreme Court has delivered its opinion in a controversial case.": {
@@ -1264,12 +838,9 @@
    "an": {
     "talk": [
      {
-      "t": "Supreme",
-      "s": "先看本句的关键词 **supreme**。词条中 **supreme** 的常见词性是 adj.，常见义项包括「最高的，至高无上的；最大的」。本句的参考译文是「最高法院对一个有争议的案件发表了意见。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "美媒时政新闻的高频句式。The Supreme Court 专指「最高法院」，supreme 意为「最高的、至高无上的」。deliver an opinion 是法律术语，表示法院「发表裁决意见」，controversial 则是「有争议的」，case 指「案件」。"
      }
-    ],
-    "sum": "最高法院对一个有争议的案件发表了意见。",
-    "cmp": "参考译文「最高法院对一个有争议的案件发表了意见。」表达了句子的主要意思。阅读时重点留意 Supreme 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "They shared mutual friends in school.": {
@@ -1277,12 +848,9 @@
    "an": {
     "talk": [
      {
-      "t": "mutual",
-      "s": "先看本句的关键词 **mutual**。词条中 **mutual** 的常见词性是 adj.，常见义项包括「相互的，彼此的；共有的，共同的」。本句的参考译文是「他们在学校有共同的朋友。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "聊起当年在学校的人际圈就会说到这句话。share 在这儿不是「把东西分给你」，而是「共同拥有」。mutual 表示「共同的、相互的」，mutual friends 就是「共同的朋友」，也就是咱们平时说的「共同好友」。"
      }
-    ],
-    "sum": "他们在学校有共同的朋友。",
-    "cmp": "参考译文「他们在学校有共同的朋友。」表达了句子的主要意思。阅读时重点留意 mutual 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Since then, she has formed a new community of people.": {
@@ -1290,38 +858,9 @@
    "an": {
     "talk": [
      {
-      "t": "community",
-      "s": "先看本句的关键词 **community**。词条中 **community** 的常见词性是 n.，常见义项包括「社区；社会；群体；界」。本句的参考译文是「从那以后，她建立了一个新的社群。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "Since then 放在句首交代时间起点，意思是「从那以后」，所以后面顺理成章用了现在完成时 has formed（已经建立起）。form 在这儿是动词「组建、形成」，community 则指一群有共同点的人聚成的「社群」。"
      }
-    ],
-    "sum": "从那以后，她建立了一个新的社群。",
-    "cmp": "参考译文「从那以后，她建立了一个新的社群。」表达了句子的主要意思。阅读时重点留意 community 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "Mack lived in a commune.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "commune",
-      "s": "先看本句的关键词 **commune**。词条中 **commune** 的常见词性是 n. / v.，常见义项包括「群体；公社；亲密交谈」。本句的参考译文是「麦克生活在一个群体里。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "麦克生活在一个群体里。",
-    "cmp": "参考译文「麦克生活在一个群体里。」表达了句子的主要意思。阅读时重点留意 commune 的语境用法，以及上面标出的搭配和句子结构。"
-   }
-  },
-  "He commutes by subway.": {
-   "ph": [],
-   "an": {
-    "talk": [
-     {
-      "t": "commutes",
-      "s": "先看本句的关键词 **commute**。词条中 **commute** 的常见词性是 v. / n.，常见义项包括「通勤，上下班往返；上下班路程」。本句的参考译文是「他乘地铁上下班。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
-     }
-    ],
-    "sum": "他乘地铁上下班。",
-    "cmp": "参考译文「他乘地铁上下班。」表达了句子的主要意思。阅读时重点留意 commutes 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "You can walk in parks or in your neighbourhood.": {
@@ -1329,12 +868,9 @@
    "an": {
     "talk": [
      {
-      "t": "neighbourhood",
-      "s": "先看本句的关键词 **neighbourhood**。词条中 **neighbourhood** 的常见词性是 n.，常见义项包括「街坊，四邻；街道；附近地区，邻近」。本句的参考译文是「你可以在公园里或附近地区散步。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**and、but 或 or 连接并列成分，阅读时要把两边对应起来，不要只看连接词前半句。"
+      "s": "聊日常散步去处时就可以这么说。neighbourhood（英式拼法带 u，美式作 neighborhood）既可以指「街坊四邻」，这里放在地点状语里是指你住的那一片「街区、周边社区」。"
      }
-    ],
-    "sum": "你可以在公园里或附近地区散步。",
-    "cmp": "参考译文「你可以在公园里或附近地区散步。」表达了句子的主要意思。阅读时重点留意 neighbourhood 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "He will join the team at the rally next week.": {
@@ -1342,12 +878,9 @@
    "an": {
     "talk": [
      {
-      "t": "rally",
-      "s": "先看本句的关键词 **rally**。词条中 **rally** 的常见词性是 v. / n.，常见义项包括「集合，重新振作；集会；公路汽车赛」。本句的参考译文是「他将在下周的集会上加入该队。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**先找句子的主语和谓语，再看介词短语、修饰语分别补充了什么信息；不要从第一个单词开始逐词硬译。"
+      "s": "这句既可以指体育赛事，也可以指活动聚会。rally 在这里作名词，表示大型的「集会」或「集合大会」（有时也指汽车拉力赛）。join the team at the rally 就是下周去集会现场跟团队会合。"
      }
-    ],
-    "sum": "他将在下周的集会上加入该队。",
-    "cmp": "参考译文「他将在下周的集会上加入该队。」表达了句子的主要意思。阅读时重点留意 rally 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   },
   "Students are discovering the endless amount of information in cyberspace.": {
@@ -1355,12 +888,9 @@
    "an": {
     "talk": [
      {
-      "t": "cyberspace",
-      "s": "先看本句的关键词 **cyberspace**。词条中 **cyberspace** 的常见词性是 n.，常见义项包括「网络空间」。本句的参考译文是「学生正在网络空间里探索无穷尽的信息。」，可以结合整句语境确认这里采用的是哪一层意思。\n\n**句子结构：**注意 -ing 形式的作用：它可能是进行时的一部分，也可能是动名词或现在分词作修饰，不能一律按进行时翻译。"
+      "s": "句中用了现在进行时 are discovering，体现学生们正在不断探索的过程。endless 是「无穷无尽的」，an amount of information 指「大量信息」。cyberspace 由 cyber-（网络、计算机的）和 space 拼合而成，就是「网络空间」。"
      }
-    ],
-    "sum": "学生正在网络空间里探索无穷尽的信息。",
-    "cmp": "参考译文「学生正在网络空间里探索无穷尽的信息。」表达了句子的主要意思。阅读时重点留意 cyberspace 的语境用法，以及上面标出的搭配和句子结构。"
+    ]
    }
   }
  }

@@ -78,18 +78,21 @@ test("anBlock / anHTML：没有对话带练的解析不画，旧格式不再显�
   assert.equal(Sent.anHTML(null, "书译"), "");
 });
 
-test("对话带练：开场白、英文块、→ 行、排顺序、合起来与书译对照，文字都转义", () => {
-  const an = {talk: [{t: "The letter is in fairly good condition", s: "你多半会翻成「这封信在<相当>好的状况里」。\n→ 这封信状况相当好。"},
+test("对话带练：英文块、→ 行、排顺序、合起来与书译对照，文字都转义", () => {
+  const an = {talk: [{t: "The letter is in fairly good condition", s: "这里把 condition 理解成<状况>。\n→ 这封信状况相当好。"},
     {s: "这块照字面翻就行。\n→ 虽然……"}], order: "先说「虽然」，再说「但」。", sum: "这封信……状况相当好。", cmp: "几乎一样。"};
   const h = Sent.anHTML(an, "书上的译文");
   assert.match(h, /class="an talk" hidden/);
-  assert.match(h, /先别看译文，你自己来。/);
+  assert.doesNotMatch(h, /先别看译文/);
   assert.match(h, /<div class="anen">The letter is in fairly good condition<\/div>/);
-  assert.match(h, /&lt;相当&gt;/);                                    // 转义
+  assert.match(h, /&lt;状况&gt;/);                                    // 转义
   assert.equal((h.match(/class="anto"/g) || []).length, 2);
   assert.equal((h.match(/class="anen"/g) || []).length, 1);          // 没有 t 的块不画英文
   assert.match(h, /<b>排顺序<\/b>/); assert.match(h, /<b>合起来<\/b>/); assert.match(h, /书上的译文/); assert.match(h, /几乎一样/); assert.match(h, /补充/);
   assert.doesNotMatch(Sent.anHTML({talk: [{t: "x", s: "y"}], sum: "s", cmp: "c"}, ""), /排顺序/);   // 没有 order 不显示
+  const plain = Sent.anHTML({talk: [{s: "一段自然口语讲解。"}]}, "书译");
+  assert.match(plain, /class="anblk plain"/);
+  assert.doesNotMatch(plain, /合起来/);
 });
 
 test("词组朗读文本：和 build_audio.py 的 phrase_spoken 一致", () => {

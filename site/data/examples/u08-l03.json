@@ -1,5 +1,23 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "The black coffee had a bitter taste.",
+        "zh": "这杯黑咖啡尝起来有点苦。",
+        "key": [
+          "bitter"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "The family faced great hardship after the storm.",
+        "zh": "暴风雨过后，这家人面临着巨大的困难。",
+        "key": [
+          "hardship"
+        ]
+      }
+    ],
     "5": [
       {
         "en": "The family sought help after the flood caused severe distress.",
@@ -27,12 +45,62 @@
         ]
       }
     ],
+    "11": [
+      {
+        "en": "This math test was really tough for me.",
+        "zh": "这次数学考试对我来说真的很难。",
+        "key": [
+          "tough"
+        ]
+      },
+      {
+        "en": "a tough choice",
+        "zh": "一个艰难的选择",
+        "key": [
+          "tough"
+        ]
+      }
+    ],
     "12": [
       {
         "en": "I only need a rough estimate of the cost.",
         "zh": "我只需要一个大致的费用估算。",
         "key": [
           "rough"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "en": "Winters in the north can be very harsh.",
+        "zh": "北方的冬天可能非常严寒。",
+        "key": [
+          "harsh"
+        ]
+      },
+      {
+        "en": "harsh words",
+        "zh": "严厉的话",
+        "key": [
+          "harsh"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "en": "The winter cold in that village was brutal.",
+        "zh": "那个村子冬天的寒冷十分严酷。",
+        "key": [
+          "brutal"
+        ]
+      }
+    ],
+    "17": [
+      {
+        "en": "He felt clumsy when dancing for the first time.",
+        "zh": "他第一次跳舞时觉得自己笨手笨脚的。",
+        "key": [
+          "clumsy"
         ]
       }
     ],
@@ -63,12 +131,39 @@
         ]
       }
     ],
+    "21": [
+      {
+        "en": "She spoke to the child in a tender voice.",
+        "zh": "她用温柔的声音对孩子说话。",
+        "key": [
+          "tender"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "The little house began to quake in the wind.",
+        "zh": "小房子在风中开始摇晃起来。",
+        "key": [
+          "quake"
+        ]
+      }
+    ],
     "26": [
       {
         "en": "If the first solution fails, do not despair.",
         "zh": "如果第一个办法不奏效，也别绝望。",
         "key": [
           "despair"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "You can compare the prices at both shops.",
+        "zh": "你可以比较这两家店的价格。",
+        "key": [
+          "compare"
         ]
       }
     ],
@@ -90,6 +185,15 @@
         ]
       }
     ],
+    "34": [
+      {
+        "en": "They were in desperate need of some water.",
+        "zh": "他们当时急需一些水。",
+        "key": [
+          "desperate"
+        ]
+      }
+    ],
     "38": [
       {
         "en": "Regular exercise can weaken the effects of stress.",
@@ -105,6 +209,22 @@
         "zh": "这个计划的一个缺点是成本太高。",
         "key": [
           "shortcoming"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "It was my fault that we missed the bus.",
+        "zh": "我们错过公交车是我的错。",
+        "key": [
+          "fault"
+        ]
+      },
+      {
+        "en": "find fault with",
+        "zh": "挑……的毛病",
+        "key": [
+          "fault"
         ]
       }
     ],
@@ -126,12 +246,55 @@
         ]
       }
     ],
+    "45": [
+      {
+        "en": "Heavy rain may hinder our trip to the park.",
+        "zh": "大雨可能会妨碍我们去公园的行程。",
+        "key": [
+          "hinder"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "The free version restricts how many files you can save.",
         "zh": "免费版限制了你能保存的文件数量。",
         "key": [
           "restricts"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "Love and kindness are stronger than hatred.",
+        "zh": "爱与善意比仇恨更强大。",
+        "key": [
+          "hatred"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "This old movie is a true classic.",
+        "zh": "这部老电影是一部真正的经典之作。",
+        "key": [
+          "classic"
+        ]
+      },
+      {
+        "en": "a classic song",
+        "zh": "一首经典老歌",
+        "key": [
+          "classic"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "We can classify these books by their size.",
+        "zh": "我们可以按大小把这些书分类。",
+        "key": [
+          "classify"
         ]
       }
     ],
@@ -150,6 +313,15 @@
         "zh": "噪声降到了让人舒服的程度。",
         "key": [
           "degree"
+        ]
+      }
+    ],
+    "60": [
+      {
+        "en": "The school held a party on a large scale.",
+        "zh": "学校举办了一场大规模的聚会。",
+        "key": [
+          "scale"
         ]
       }
     ]

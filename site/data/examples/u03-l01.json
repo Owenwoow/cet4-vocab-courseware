@@ -1,5 +1,53 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "Please count the books on the desk.",
+        "zh": "请数一下桌子上的书。",
+        "key": [
+          "count"
+        ]
+      },
+      {
+        "en": "count from one to ten",
+        "zh": "从一数到十",
+        "key": [
+          "count"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "en": "She put the keys on the shop counter.",
+        "zh": "她把钥匙放在了商店柜台上。",
+        "key": [
+          "counter"
+        ]
+      },
+      {
+        "en": "wait at the front counter",
+        "zh": "在前台等候",
+        "key": [
+          "counter"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "I need to open a new bank account.",
+        "zh": "我需要开一个新的银行账户。",
+        "key": [
+          "account"
+        ]
+      },
+      {
+        "en": "a bank account",
+        "zh": "银行账户",
+        "key": [
+          "account"
+        ]
+      }
+    ],
     "4": [
       {
         "en": "The two products are counterparts, but one is made for children.",
@@ -15,6 +63,22 @@
         "zh": "出示学生证即可享受票价折扣。",
         "key": [
           "discount"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "en": "You can make a payment with your phone.",
+        "zh": "你可以用手机付款。",
+        "key": [
+          "payment"
+        ]
+      },
+      {
+        "en": "online payment",
+        "zh": "在线支付",
+        "key": [
+          "payment"
         ]
       }
     ],
@@ -36,12 +100,92 @@
         ]
       }
     ],
+    "15": [
+      {
+        "en": "Don't forget to brush your teeth before bed.",
+        "zh": "睡前别忘了刷牙。",
+        "key": [
+          "brush"
+        ]
+      },
+      {
+        "en": "clean with a brush",
+        "zh": "用刷子清理",
+        "key": [
+          "brush"
+        ]
+      }
+    ],
+    "21": [
+      {
+        "en": "Some cows are eating grass in the green field.",
+        "zh": "几头奶牛正在绿油油的田野里吃草。",
+        "key": [
+          "field"
+        ]
+      },
+      {
+        "en": "in the medical field",
+        "zh": "在医学领域",
+        "key": [
+          "field"
+        ]
+      }
+    ],
     "22": [
       {
         "en": "She grasped the main idea after the teacher gave an example.",
         "zh": "老师举例后，她理解了主要意思。",
         "key": [
           "grasped"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "Sign your name at the bottom of the page.",
+        "zh": "在页面底部签上你的名字。",
+        "key": [
+          "bottom"
+        ]
+      },
+      {
+        "en": "at the bottom of",
+        "zh": "在……的底部",
+        "key": [
+          "bottom"
+        ]
+      }
+    ],
+    "26": [
+      {
+        "en": "Press the red button to start the machine.",
+        "zh": "按下红色按钮来启动机器。",
+        "key": [
+          "button"
+        ]
+      },
+      {
+        "en": "lose a coat button",
+        "zh": "掉了一颗外套纽扣",
+        "key": [
+          "button"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "A small boat passed beneath the old bridge.",
+        "zh": "一艘小船从老桥下面驶过。",
+        "key": [
+          "beneath"
+        ]
+      },
+      {
+        "en": "hidden beneath the snow",
+        "zh": "埋藏在白雪之下",
+        "key": [
+          "beneath"
         ]
       }
     ],
@@ -72,6 +216,38 @@
         ]
       }
     ],
+    "34": [
+      {
+        "en": "Each morning session lasts about forty minutes.",
+        "zh": "每天早上的课程大约持续四十分钟。",
+        "key": [
+          "session"
+        ]
+      },
+      {
+        "en": "a training session",
+        "zh": "一次培训课程",
+        "key": [
+          "session"
+        ]
+      }
+    ],
+    "36": [
+      {
+        "en": "Many old people suffer from back pain.",
+        "zh": "许多老人受背痛折磨。",
+        "key": [
+          "suffer"
+        ]
+      },
+      {
+        "en": "suffer from a cold",
+        "zh": "患了感冒",
+        "key": [
+          "suffer"
+        ]
+      }
+    ],
     "38": [
       {
         "en": "From the empty seats, we can infer that few people came.",
@@ -90,12 +266,76 @@
         ]
       }
     ],
+    "41": [
+      {
+        "en": "We will have a school conference next Monday.",
+        "zh": "我们下周一有一场学校大会。",
+        "key": [
+          "conference"
+        ]
+      },
+      {
+        "en": "attend a conference",
+        "zh": "参加会议",
+        "key": [
+          "conference"
+        ]
+      }
+    ],
     "44": [
       {
         "en": "He stayed indifferent to the rude comments online.",
         "zh": "他对网上的无礼评论不为所动。",
         "key": [
           "indifferent"
+        ]
+      }
+    ],
+    "45": [
+      {
+        "en": "The city skyline looks bright at night.",
+        "zh": "夜晚的城市天际线看起来十分明亮。",
+        "key": [
+          "skyline"
+        ]
+      },
+      {
+        "en": "the city skyline",
+        "zh": "城市天际线",
+        "key": [
+          "skyline"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "Please underline the new words in this text.",
+        "zh": "请在这篇课文里把生词画出来。",
+        "key": [
+          "underline"
+        ]
+      },
+      {
+        "en": "underline the key points",
+        "zh": "在要点下画线",
+        "key": [
+          "underline"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "I like the clean layout of this new room.",
+        "zh": "我喜欢这间新房简洁的布局。",
+        "key": [
+          "layout"
+        ]
+      },
+      {
+        "en": "page layout",
+        "zh": "页面布局",
+        "key": [
+          "layout"
         ]
       }
     ],
@@ -108,12 +348,76 @@
         ]
       }
     ],
+    "53": [
+      {
+        "en": "These test results will determine our next step.",
+        "zh": "这些测试结果将决定我们的下一步。",
+        "key": [
+          "determine"
+        ]
+      },
+      {
+        "en": "determine the cause",
+        "zh": "查明原因",
+        "key": [
+          "determine"
+        ]
+      }
+    ],
     "54": [
       {
         "en": "The paint began to deteriorate after years in the sun.",
         "zh": "经过多年日晒，油漆开始老化。",
         "key": [
           "deteriorate"
+        ]
+      }
+    ],
+    "56": [
+      {
+        "en": "Please boil some water for our tea.",
+        "zh": "请烧点水来泡茶。",
+        "key": [
+          "boil"
+        ]
+      },
+      {
+        "en": "boil an egg",
+        "zh": "煮一个鸡蛋",
+        "key": [
+          "boil"
+        ]
+      }
+    ],
+    "58": [
+      {
+        "en": "A big fire can destroy a whole forest.",
+        "zh": "一场大火能毁掉整片森林。",
+        "key": [
+          "destroy"
+        ]
+      },
+      {
+        "en": "destroy the old bridge",
+        "zh": "毁掉这座旧桥",
+        "key": [
+          "destroy"
+        ]
+      }
+    ],
+    "60": [
+      {
+        "en": "The city has changed a lot in the past decade.",
+        "zh": "这座城市在过去十年里变化很大。",
+        "key": [
+          "decade"
+        ]
+      },
+      {
+        "en": "over the last decade",
+        "zh": "在过去十年间",
+        "key": [
+          "decade"
         ]
       }
     ]

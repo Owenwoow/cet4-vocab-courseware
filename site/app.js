@@ -349,13 +349,27 @@ const allEntries = () => L.groups.flatMap(g => g.entries);
 const entryOf = card => WORDMAP.get(card.dataset.word).entry;
 const flames = n => "🔥".repeat(n) + `<i>${"🔥".repeat(3 - n)}</i>`;
 
-function lessonExampleHTML(ex, label, added = false) {
-  const note = added ? null : noteOf(NOTES, ex.en);
-  return `<div class="ex${added ? "" : " book-ex"}${ex.type === "真" ? " zt" : ""}">
+function lessonExampleHTML(ex, label, suppCount = 0) {
+  const note = noteOf(NOTES, ex.en);
+  const suppBtn = suppCount ? `<button class="suppBtn" data-count="${suppCount}" aria-expanded="false">▸ 助记${suppCount > 1 ? ` · ${suppCount}` : ""}</button>` : "";
+  return `<div class="ex book-ex${ex.type === "真" ? " zt" : ""}">
       ${label ? `<div class="exlab">${label}</div>` : ""}
-      <div class="sent" lang="en"${added ? " data-example" : ""}>${sentenceHTML(ex.en, ex.key, note)}</div>
+      <div class="sent" lang="en">${sentenceHTML(ex.en, ex.key, note)}</div>
       <div class="zh">${esc(ex.zh)}</div>${Sent.anBlock(note, ex.zh, ex.en, ex.key)}
-      <div class="ops"><button class="play">▶ 播放例句</button><button class="play" data-slow="1">🐢 慢速</button></div>
+      <div class="ops"><button class="play">▶ 播放例句</button><button class="play" data-slow="1">🐢 慢速</button>${suppBtn}</div>
+    </div>`;
+}
+
+function suppItemHTML(ex) {
+  const isPhrase = !/[.?!]$/.test(String(ex.en || "").trim());
+  const tag = `<span class="tag supp-tag${isPhrase ? " ph-tag" : ""}">${isPhrase ? "词组" : "句"}</span>`;
+  const sent = `<span class="sent" lang="en" data-example>${sentenceHTML(ex.en, ex.key, null)}</span>`;
+  const body = isPhrase
+    ? `<div class="supp-line">${tag}${sent}<span class="zh">${esc(ex.zh)}</span></div>`
+    : `<div class="supp-line">${tag}${sent}</div><div class="zh">${esc(ex.zh)}</div>`;
+  return `<div class="ex supp-item${isPhrase ? " is-phrase" : ""}">
+      <div class="supp-main">${body}</div>
+      <div class="supp-ops"><button class="spk sm play" title="播放" aria-label="播放">🔊</button></div>
     </div>`;
 }
 
@@ -364,8 +378,8 @@ function cardHTML(e) {
   const senses = e.prons.map(p => p.senses.map((s, i) =>
     `<div class="sense">${multi && i === 0 ? `<span class="ipa">${esc(p.ipa)}</span>` : ""}<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}</div>`).join("")).join("");
   const added = EXAMPLES[e.no] || [];
-  const bookEx = e.ex ? lessonExampleHTML(e.ex, e.ex.type === "真" ? `真题 ${e.ex.year}` : "例句") : "";
-  const supplementalEx = added.length ? `<details class="example-details"><summary>补充例句</summary>${added.map(x => lessonExampleHTML(x, "", true)).join("")}</details>` : "";
+  const bookEx = e.ex ? lessonExampleHTML(e.ex, e.ex.type === "真" ? `真题 ${e.ex.year}` : "例句", added.length) : "";
+  const supplementalEx = added.length ? `<div class="supp-box" hidden><div class="supp-head"><span>助记用法</span><span class="src add">补充</span></div>${added.map(suppItemHTML).join("")}</div>` : "";
   const exts = e.ext && e.ext.length ? `<div class="exts">${e.ext.map(x => `<div class="extrow" data-ext="${esc(x.word)}">
       <span class="tag">扩</span><b>${esc(x.word)}</b>${x.alt ? `<span class="ipa">/${esc(x.alt)}</span>` : ""}
       <span class="ipa">${esc(x.ipa)}</span><button class="spk sm" data-say="${esc(x.word)}" title="读">🔊</button>
@@ -752,6 +766,18 @@ document.addEventListener("click", e => {
   if (t.classList.contains("play")) {
     const ex = t.closest(".ex"), en = ex.querySelector(".sent").textContent;
     readSent(ex, en, null, t.dataset.slow ? 0.75 : rate()); return;
+  }
+  const suppBtn = t.closest(".suppBtn");
+  if (suppBtn) {
+    const box = suppBtn.closest(".card")?.querySelector(".supp-box");
+    if (box) {
+      box.hidden = !box.hidden;
+      const open = !box.hidden, n = Number(suppBtn.dataset.count || 0);
+      suppBtn.classList.toggle("on", open);
+      suppBtn.setAttribute("aria-expanded", String(open));
+      suppBtn.textContent = `${open ? "▾" : "▸"} 助记${n > 1 ? ` · ${n}` : ""}`;
+    }
+    return;
   }
   if (t.dataset.goto) { gotoWord(t.dataset.goto); return; }
   if (t.dataset.pages) { const [a, b] = t.dataset.pages.split("-").map(Number); openPages(a, b); return; }

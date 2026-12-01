@@ -1,5 +1,30 @@
 {
   "entries": {
+    "1": [
+      {
+        "en": "pose for a photo",
+        "zh": "摆姿势拍照",
+        "key": [
+          "pose"
+        ]
+      },
+      {
+        "en": "She held a funny pose in the picture.",
+        "zh": "她在照片里摆了个搞笑的姿势。",
+        "key": [
+          "pose"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "Do not expose your skin to strong sun.",
+        "zh": "不要把皮肤暴露在烈日下。",
+        "key": [
+          "expose"
+        ]
+      }
+    ],
     "4": [
       {
         "en": "Please dispose of batteries at a recycling center.",
@@ -9,12 +34,44 @@
         ]
       }
     ],
+    "7": [
+      {
+        "en": "stay positive",
+        "zh": "保持乐观",
+        "key": [
+          "positive"
+        ]
+      },
+      {
+        "en": "Try to stay positive even on rainy days.",
+        "zh": "哪怕在下雨天也要尽量保持乐观。",
+        "key": [
+          "positive"
+        ]
+      }
+    ],
     "8": [
       {
         "en": "She deposited the cheque at the bank before work.",
         "zh": "上班前，她把支票存进了银行。",
         "key": [
           "deposited"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "write a short composition",
+        "zh": "写一篇短作文",
+        "key": [
+          "composition"
+        ]
+      },
+      {
+        "en": "I finished my English composition before dinner.",
+        "zh": "我在晚饭前写完了英语作文。",
+        "key": [
+          "composition"
         ]
       }
     ],
@@ -36,12 +93,44 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "sit in a comfortable position",
+        "zh": "用舒服的姿势坐着",
+        "key": [
+          "position"
+        ]
+      },
+      {
+        "en": "Check your position on the map first.",
+        "zh": "先看看你在地图上的位置。",
+        "key": [
+          "position"
+        ]
+      }
+    ],
     "19": [
       {
         "en": "The purpose of this survey is to improve bus service.",
         "zh": "这项调查的目的是改善公交服务。",
         "key": [
           "purpose"
+        ]
+      }
+    ],
+    "20": [
+      {
+        "en": "rural life",
+        "zh": "乡村生活",
+        "key": [
+          "rural"
+        ]
+      },
+      {
+        "en": "My grandparents live in a quiet rural village.",
+        "zh": "我的祖父母住在一个安静的乡村。",
+        "key": [
+          "rural"
         ]
       }
     ],
@@ -54,12 +143,101 @@
         ]
       }
     ],
+    "22": [
+      {
+        "en": "urban areas",
+        "zh": "城市地区",
+        "key": [
+          "urban"
+        ]
+      },
+      {
+        "en": "Buses are busy in urban areas every morning.",
+        "zh": "每天早上城区的公交车都很繁忙。",
+        "key": [
+          "urban"
+        ]
+      }
+    ],
+    "27": [
+      {
+        "en": "cultural differences",
+        "zh": "文化差异",
+        "key": [
+          "cultural"
+        ]
+      },
+      {
+        "en": "We visited a cultural museum in the city.",
+        "zh": "我们参观了城里的一家文化博物馆。",
+        "key": [
+          "cultural"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "en": "Many civilians left the town before the storm.",
+        "zh": "暴风雨来临前，许多平民离开了小镇。",
+        "key": [
+          "civilians"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "all over the country",
+        "zh": "全国各地",
+        "key": [
+          "country"
+        ]
+      },
+      {
+        "en": "She plans to travel across the country.",
+        "zh": "她计划去全国各地旅行。",
+        "key": [
+          "country"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "famous worldwide",
+        "zh": "闻名全球",
+        "key": [
+          "worldwide"
+        ]
+      },
+      {
+        "en": "That song became popular worldwide very quickly.",
+        "zh": "那首歌很快就红遍了全世界。",
+        "key": [
+          "worldwide"
+        ]
+      }
+    ],
     "33": [
       {
         "en": "The new policy received widespread support.",
         "zh": "这项新政策得到了广泛支持。",
         "key": [
           "widespread"
+        ]
+      }
+    ],
+    "34": [
+      {
+        "en": "throughout the year",
+        "zh": "全年",
+        "key": [
+          "throughout"
+        ]
+      },
+      {
+        "en": "It rained hard throughout the whole night.",
+        "zh": "大雨下了一整夜。",
+        "key": [
+          "throughout"
         ]
       }
     ],
@@ -72,6 +250,54 @@
         ]
       }
     ],
+    "38": [
+      {
+        "en": "on the water surface",
+        "zh": "在水面上",
+        "key": [
+          "surface"
+        ]
+      },
+      {
+        "en": "The lake has a very calm surface.",
+        "zh": "湖面非常平静。",
+        "key": [
+          "surface"
+        ]
+      }
+    ],
+    "40": [
+      {
+        "en": "a warm climate",
+        "zh": "温暖的气候",
+        "key": [
+          "climate"
+        ]
+      },
+      {
+        "en": "The island has a warm and wet climate.",
+        "zh": "这座岛气候温暖湿润。",
+        "key": [
+          "climate"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "the Earth's atmosphere",
+        "zh": "地球大气层",
+        "key": [
+          "atmosphere"
+        ]
+      },
+      {
+        "en": "Plants help keep our atmosphere clean and fresh.",
+        "zh": "植物有助于保持大气清新。",
+        "key": [
+          "atmosphere"
+        ]
+      }
+    ],
     "43": [
       {
         "en": "Schools can influence children outside the sphere of family life.",
@@ -81,12 +307,76 @@
         ]
       }
     ],
+    "44": [
+      {
+        "en": "the scope of the plan",
+        "zh": "计划的范围",
+        "key": [
+          "scope"
+        ]
+      },
+      {
+        "en": "That question is outside the scope of this class.",
+        "zh": "那个问题超出了本节课的范围。",
+        "key": [
+          "scope"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "cycle to school",
+        "zh": "骑自行车上学",
+        "key": [
+          "cycle"
+        ]
+      },
+      {
+        "en": "She likes to cycle along the river.",
+        "zh": "她喜欢沿着河边骑车。",
+        "key": [
+          "cycle"
+        ]
+      }
+    ],
     "49": [
       {
         "en": "Please recycle glass bottles instead of throwing them away.",
         "zh": "请回收玻璃瓶，不要把它们扔掉。",
         "key": [
           "recycle"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "sit in a circle",
+        "zh": "围坐成一圈",
+        "key": [
+          "circle"
+        ]
+      },
+      {
+        "en": "Please circle the right answer on your paper.",
+        "zh": "请在试卷上圈出正确答案。",
+        "key": [
+          "circle"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "an oval mirror",
+        "zh": "一面椭圆形镜子",
+        "key": [
+          "oval"
+        ]
+      },
+      {
+        "en": "She drew a small oval on the card.",
+        "zh": "她在卡片上画了一个小椭圆。",
+        "key": [
+          "oval"
         ]
       }
     ],

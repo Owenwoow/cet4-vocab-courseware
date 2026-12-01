@@ -1,11 +1,47 @@
 {
   "entries": {
+    "2": [
+      {
+        "en": "A gigantic wave hit the small boat.",
+        "zh": "一个巨浪击中了那艘小船。",
+        "key": [
+          "gigantic"
+        ]
+      }
+    ],
     "3": [
       {
         "en": "The new phone has immense storage space.",
         "zh": "这款新手机有极大的存储空间。",
         "key": [
           "immense"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "en": "The team made a tremendous effort to win.",
+        "zh": "全队付出了巨大的努力去争取胜利。",
+        "key": [
+          "tremendous"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "en": "They spent an enormous amount of time reading.",
+        "zh": "他们花了大量时间读书。",
+        "key": [
+          "enormous"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "The plan succeeded largely thanks to your help.",
+        "zh": "计划能成功，很大程度上多亏了你的帮助。",
+        "key": [
+          "largely"
         ]
       }
     ],
@@ -18,12 +54,69 @@
         ]
       }
     ],
+    "9": [
+      {
+        "en": "We should set high standards for our work.",
+        "zh": "我们应该为自己的工作定下高标准。",
+        "key": [
+          "standards"
+        ]
+      },
+      {
+        "en": "living standards",
+        "zh": "生活水平",
+        "key": [
+          "standards"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "Wearing uniforms is the norm at this school.",
+        "zh": "在这所学校穿校服是常规做法。",
+        "key": [
+          "norm"
+        ]
+      },
+      {
+        "en": "social norms",
+        "zh": "社会规范",
+        "key": [
+          "norms"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "en": "It is normal to feel nervous before tests.",
+        "zh": "考前感到紧张是正常的。",
+        "key": [
+          "normal"
+        ]
+      }
+    ],
     "12": [
       {
         "en": "Please give me a precise time, not an approximate one.",
         "zh": "请给我一个确切时间，不要用大概的时间。",
         "key": [
           "precise"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "en": "We had a brief talk after the meeting.",
+        "zh": "会后我们简短地聊了几句。",
+        "key": [
+          "brief"
+        ]
+      },
+      {
+        "en": "in brief",
+        "zh": "简而言之",
+        "key": [
+          "brief"
         ]
       }
     ],
@@ -36,6 +129,47 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "We will do our utmost to help you.",
+        "zh": "我们会尽最大努力来帮你。",
+        "key": [
+          "utmost"
+        ]
+      },
+      {
+        "en": "with the utmost care",
+        "zh": "极其小心地",
+        "key": [
+          "utmost"
+        ]
+      }
+    ],
+    "17": [
+      {
+        "en": "The hall fell into utter silence at once.",
+        "zh": "大厅立刻陷入一片死寂。",
+        "key": [
+          "utter"
+        ]
+      }
+    ],
+    "18": [
+      {
+        "en": "Finding my lost keys was sheer luck.",
+        "zh": "找回我丢的钥匙纯属运气。",
+        "key": [
+          "sheer"
+        ]
+      },
+      {
+        "en": "sheer luck",
+        "zh": "纯粹的运气",
+        "key": [
+          "sheer"
+        ]
+      }
+    ],
     "20": [
       {
         "en": "There is a possibility of rain this afternoon.",
@@ -45,12 +179,48 @@
         ]
       }
     ],
+    "21": [
+      {
+        "en": "Nothing is impossible if you try hard.",
+        "zh": "只要努力，没有什么是不可能的。",
+        "key": [
+          "impossible"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "en": "Rain looks probable later this afternoon.",
+        "zh": "今天下午晚些时候很可能会下雨。",
+        "key": [
+          "probable"
+        ]
+      }
+    ],
     "23": [
       {
         "en": "The idea sounds abstract until you see an example.",
         "zh": "在看到例子之前，这个想法听起来很抽象。",
         "key": [
           "abstract"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "The farmer drove a green tractor across the field.",
+        "zh": "农夫开着一辆绿色拖拉机穿过田地。",
+        "key": [
+          "tractor"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "Subtract five from ten to get five.",
+        "zh": "十减去五等于五。",
+        "key": [
+          "Subtract"
         ]
       }
     ],
@@ -72,6 +242,24 @@
         ]
       }
     ],
+    "28": [
+      {
+        "en": "Bright flowers attract many bees in spring.",
+        "zh": "春天鲜艳的花朵会吸引很多蜜蜂。",
+        "key": [
+          "attract"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "Warm milk can help induce sleep at night.",
+        "zh": "温牛奶有助于在夜间诱发睡意。",
+        "key": [
+          "induce"
+        ]
+      }
+    ],
     "31": [
       {
         "en": "Turn off notifications so they do not distract you.",
@@ -87,6 +275,24 @@
         "zh": "明亮的屏幕营造出白昼的错觉。",
         "key": [
           "illusion"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "Please put the plastic bag in the bin.",
+        "zh": "请把塑料袋放进垃圾桶里。",
+        "key": [
+          "plastic"
+        ]
+      }
+    ],
+    "38": [
+      {
+        "en": "She is looking for a permanent job here.",
+        "zh": "她正在这里找一份长期工作。",
+        "key": [
+          "permanent"
         ]
       }
     ],
@@ -108,6 +314,24 @@
         ]
       }
     ],
+    "43": [
+      {
+        "en": "He is the sole owner of this shop.",
+        "zh": "他是这家店的唯一老板。",
+        "key": [
+          "sole"
+        ]
+      }
+    ],
+    "46": [
+      {
+        "en": "The incidence of flu rises in cold winters.",
+        "zh": "寒冷的冬天里，流感的发病率会上升。",
+        "key": [
+          "incidence"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "We use this app on special occasions.",
@@ -117,12 +341,53 @@
         ]
       }
     ],
+    "48": [
+      {
+        "en": "We wear casual clothes on the weekend.",
+        "zh": "我们周末穿便装。",
+        "key": [
+          "casual"
+        ]
+      },
+      {
+        "en": "a casual talk",
+        "zh": "闲聊",
+        "key": [
+          "casual"
+        ]
+      }
+    ],
+    "50": [
+      {
+        "en": "This is your last chance to catch the train.",
+        "zh": "这是你赶上这班火车的最后机会。",
+        "key": [
+          "chance"
+        ]
+      }
+    ],
     "52": [
       {
         "en": "A password manager can help curb unsafe habits.",
         "zh": "密码管理器有助于改掉不安全的习惯。",
         "key": [
           "curb"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "We found a quiet spot under the tree.",
+        "zh": "我们在树下找了个安静的地方。",
+        "key": [
+          "spot"
+        ]
+      },
+      {
+        "en": "a bright spot",
+        "zh": "亮点",
+        "key": [
+          "spot"
         ]
       }
     ],

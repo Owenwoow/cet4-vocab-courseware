@@ -27,12 +27,57 @@
         ]
       }
     ],
+    "6": [
+      {
+        "en": "Our school team beat them in the final game.",
+        "zh": "我们校队在决赛中打败了他们。",
+        "key": [
+          "beat"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "en": "The wild beast ran back into the dark forest.",
+        "zh": "那只野兽跑回了幽暗的森林。",
+        "key": [
+          "beast"
+        ]
+      }
+    ],
     "8": [
       {
         "en": "Neighbors joined the battle against food waste.",
         "zh": "邻居们加入了减少食物浪费的行动。",
         "key": [
           "battle"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "en": "The two brothers never fight over small things.",
+        "zh": "这兄弟俩从不为小事打架。",
+        "key": [
+          "fight"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "en": "Many students struggle with math at first.",
+        "zh": "许多学生一开始学数学很吃力。",
+        "key": [
+          "struggle"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "en": "The rider held a long whip in his hand.",
+        "zh": "骑手手里拿着一根长鞭。",
+        "key": [
+          "whip"
         ]
       }
     ],
@@ -54,6 +99,33 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "Big waves strike the rocks along the coast.",
+        "zh": "大浪拍打着海岸边的岩石。",
+        "key": [
+          "strike"
+        ]
+      }
+    ],
+    "18": [
+      {
+        "en": "She likes to stroke the little cat softly.",
+        "zh": "她喜欢轻轻地抚摸这只小猫。",
+        "key": [
+          "stroke"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "He used a hammer to fix the broken chair.",
+        "zh": "他用锤子修好了那把坏椅子。",
+        "key": [
+          "hammer"
+        ]
+      }
+    ],
     "22": [
       {
         "en": "The two candidates had a public debate online.",
@@ -63,12 +135,57 @@
         ]
       }
     ],
+    "23": [
+      {
+        "en": "The two neighbors had a dispute over a tree.",
+        "zh": "这两位邻居为一棵树起了争执。",
+        "key": [
+          "dispute"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "They had a short argument about where to eat.",
+        "zh": "他们就去哪儿吃饭争论了一会儿。",
+        "key": [
+          "argument"
+        ]
+      }
+    ],
     "25": [
       {
         "en": "Her message gave me a hint about the surprise.",
         "zh": "她的消息让我对这个惊喜有了一点提示。",
         "key": [
           "hint"
+        ]
+      }
+    ],
+    "29": [
+      {
+        "en": "This picture can illustrate how the machine works.",
+        "zh": "这张图可以说明这台机器是怎么运转的。",
+        "key": [
+          "illustrate"
+        ]
+      }
+    ],
+    "30": [
+      {
+        "en": "Your silence may imply that you agree with him.",
+        "zh": "你的沉默可能暗示你同意他的看法。",
+        "key": [
+          "imply"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "They reached an implicit agreement without saying a word.",
+        "zh": "他们一言不发就达成了默契。",
+        "key": [
+          "implicit"
         ]
       }
     ],
@@ -87,6 +204,15 @@
         "zh": "请填写这份关于新网站的简短调查问卷。",
         "key": [
           "survey"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "She plans to invest some money in a bookshop.",
+        "zh": "她打算投一笔钱开一家书店。",
+        "key": [
+          "invest"
         ]
       }
     ],
@@ -117,12 +243,30 @@
         ]
       }
     ],
+    "39": [
+      {
+        "en": "The new finding surprised everyone in our class.",
+        "zh": "这个新发现让我们班每个人都很惊讶。",
+        "key": [
+          "finding"
+        ]
+      }
+    ],
     "40": [
       {
         "en": "The site asks for your consent before using your camera.",
         "zh": "这个网站在使用摄像头前会征求你的同意。",
         "key": [
           "consent"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "She spoke on behalf of the whole team.",
+        "zh": "她代表整个团队发了言。",
+        "key": [
+          "behalf"
         ]
       }
     ],
@@ -144,12 +288,73 @@
         ]
       }
     ],
+    "50": [
+      {
+        "en": "How much is the postage for this small box?",
+        "zh": "寄这个小盒子的邮费是多少？",
+        "key": [
+          "postage"
+        ]
+      }
+    ],
+    "51": [
+      {
+        "en": "I sent a postcard to my parents from Beijing.",
+        "zh": "我从北京给父母寄了一张明信片。",
+        "key": [
+          "postcard"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "Heavy snow may delay the morning train.",
+        "zh": "大雪可能会延误早班火车。",
+        "key": [
+          "delay"
+        ]
+      },
+      {
+        "en": "a long flight delay",
+        "zh": "长时间的航班延误",
+        "key": [
+          "delay"
+        ]
+      }
+    ],
+    "53": [
+      {
+        "en": "Every student got a certificate after the camp.",
+        "zh": "夏令营结束后，每位学生都拿到了证书。",
+        "key": [
+          "certificate"
+        ]
+      }
+    ],
+    "54": [
+      {
+        "en": "Are you certain that the library is open today?",
+        "zh": "你确定图书馆今天开门吗？",
+        "key": [
+          "certain"
+        ]
+      }
+    ],
     "55": [
       {
         "en": "You need a licence to drive a car.",
         "zh": "开车需要驾照。",
         "key": [
           "licence"
+        ]
+      }
+    ],
+    "57": [
+      {
+        "en": "Her uncle works as a diplomat in France.",
+        "zh": "她的叔叔在法国担任外交官。",
+        "key": [
+          "diplomat"
         ]
       }
     ]

@@ -84,7 +84,7 @@ const Sent = (() => {
   }
 
   /* 「析」：zh 是书上的译文（课程文件 ex.zh）。
-     对话带练（an.talk）：开场白 → 一块块英文 + 带练文字（→ 开头的行是这块的中文）→ 排顺序 → 合起来与书译对照 */
+     老师讲解 / 对话带练（an.talk）：一段或多段自然讲解（→ 开头的行高亮为译文）→ 可选排顺序 / 合起来与书译对照 */
   const ADD = `<span class="src add">补充</span>`;
   /* s = {en, keys, note, hi}：这句例句本身。英文块按位置画成可点的 .snip（和例句一样点词查义、标词组），找不到就画纯文字 */
   function talkHTML(an, zh, s) {
@@ -97,11 +97,11 @@ const Sent = (() => {
       pos = j + t.length;
       return `<div class="anen snip">${html(s.en, s.keys, s.note, s.hi, {s: j, e: pos})}</div>`;
     };
-    const blocks = an.talk.map(b => `<div class="anblk">${b.t ? enHTML(b.t) : ""}<div class="ans">${lines(b.s || "")}</div></div>`).join("");
-    return `<div class="an talk" hidden><div class="anh">带你译${ADD}</div>
-      <p class="anopen">先别看译文，你自己来。</p>${blocks}
-      ${an.order ? `<div class="anord"><b>排顺序</b>${lines(an.order)}</div>` : ""}
-      <div class="antr">${an.sum ? `<div><b>合起来</b><span>${esc(an.sum)}</span></div>` : ""}${zh ? `<div><b>书译</b><span>${esc(zh)}</span></div>` : ""}</div>
+    const plain = an.talk.length === 1 && !an.talk[0].t;
+    const blocks = an.talk.map(b => `<div class="anblk${plain ? " plain" : ""}">${b.t ? enHTML(b.t) : ""}<div class="ans">${lines(b.s || "")}</div></div>`).join("");
+    const tr = an.sum ? `<div class="antr"><div><b>合起来</b><span>${esc(an.sum)}</span></div>${zh ? `<div><b>书译</b><span>${esc(zh)}</span></div>` : ""}</div>` : "";
+    return `<div class="an talk" hidden><div class="anh">例句讲解${ADD}</div>${blocks}
+      ${an.order ? `<div class="anord"><b>排顺序</b>${lines(an.order)}</div>` : ""}${tr}
       ${an.cmp ? `<p class="ancmp">${esc(an.cmp)}</p>` : ""}</div>`;
   }
   function anHTML(an, zh, s) {
@@ -109,7 +109,7 @@ const Sent = (() => {
   }
   /* 有解析的例句：右上角「析」按钮 + 默认收起的解析块（都放在 .sent 外面；英文块是 .snip 不是 .sent，朗读高亮只数 .sent 里的 .w）。
      en、keys、hi 和这句例句的 sentenceHTML 传的一样 */
-  const anBlock = (note, zh, en, keys, hi) => (note && note.an ? `<button class="anBtn" title="带你译这句（补充）">析</button>${anHTML(note.an, zh, {en, keys, note, hi})}` : "");
+  const anBlock = (note, zh, en, keys, hi) => (note && note.an ? `<button class="anBtn" title="例句讲解（补充）">析</button>${anHTML(note.an, zh, {en, keys, note, hi})}` : "");
 
   /* 词组原形 → 朗读文本（和 pipeline/build_audio.py 的 phrase_spoken 一致，音频按这个文本生成）：
      括号里可省的去掉，a/b 二选一读前一个，… 和 sth. 读 something，sb. 读 somebody，adj. 读 adjective */

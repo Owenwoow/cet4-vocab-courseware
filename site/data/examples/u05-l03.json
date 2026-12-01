@@ -1,5 +1,37 @@
 {
   "entries": {
+    "2": [
+      {
+        "en": "the central part of town",
+        "zh": "市中心地带",
+        "key": [
+          "central"
+        ]
+      },
+      {
+        "en": "Time is a central issue in this plan.",
+        "zh": "时间是这个计划的核心问题。",
+        "key": [
+          "central"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "en": "Please focus on your own work.",
+        "zh": "请专心做你自己的工作。",
+        "key": [
+          "focus"
+        ]
+      },
+      {
+        "en": "the main focus of the talk",
+        "zh": "这次谈话的焦点",
+        "key": [
+          "focus"
+        ]
+      }
+    ],
     "5": [
       {
         "en": "The manager dictated a short message for her assistant to type.",
@@ -18,6 +50,15 @@
         ]
       }
     ],
+    "8": [
+      {
+        "en": "He did not deny the mistake.",
+        "zh": "他没有否认这个错误。",
+        "key": [
+          "deny"
+        ]
+      }
+    ],
     "9": [
       {
         "en": "We cannot predict exactly when the rain will stop.",
@@ -33,6 +74,15 @@
         "zh": "红灯表示电池电量不足。",
         "key": [
           "indicates"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "en": "The new school has great sports facilities.",
+        "zh": "这所新学校有很好的体育设施。",
+        "key": [
+          "facilities"
         ]
       }
     ],
@@ -63,12 +113,39 @@
         ]
       }
     ],
+    "16": [
+      {
+        "en": "Wash your hands so you do not infect others.",
+        "zh": "洗洗手，免得传染给别人。",
+        "key": [
+          "infect"
+        ]
+      }
+    ],
     "21": [
       {
         "en": "It was thoughtful of you to bring me some soup.",
         "zh": "你真体贴，还给我带了汤。",
         "key": [
           "thoughtful"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "en": "We gave the room a thorough clean.",
+        "zh": "我们把房间彻底打扫了一遍。",
+        "key": [
+          "thorough"
+        ]
+      }
+    ],
+    "24": [
+      {
+        "en": "He ate the whole cake by himself.",
+        "zh": "他一个人吃掉了整块蛋糕。",
+        "key": [
+          "whole"
         ]
       }
     ],
@@ -81,6 +158,69 @@
         ]
       }
     ],
+    "29": [
+      {
+        "en": "We did a fun test in the laboratory.",
+        "zh": "我们在实验室里做了一个有趣的测试。",
+        "key": [
+          "laboratory"
+        ]
+      }
+    ],
+    "31": [
+      {
+        "en": "do the laundry",
+        "zh": "洗衣服",
+        "key": [
+          "laundry"
+        ]
+      }
+    ],
+    "32": [
+      {
+        "en": "We saw old paintings at the art gallery.",
+        "zh": "我们在艺术画廊看了古老的画作。",
+        "key": [
+          "gallery"
+        ]
+      }
+    ],
+    "35": [
+      {
+        "en": "They walked down a quiet country lane.",
+        "zh": "他们沿着一条安静的乡间小路走去。",
+        "key": [
+          "lane"
+        ]
+      }
+    ],
+    "37": [
+      {
+        "en": "Workers will pave the dirt road next week.",
+        "zh": "工人们下周会铺好这条土路。",
+        "key": [
+          "pave"
+        ]
+      }
+    ],
+    "41": [
+      {
+        "en": "The sunset over the lake was a lovely scene.",
+        "zh": "湖上的日落是一幅美丽的景象。",
+        "key": [
+          "scene"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "She likes to paint the mountain landscape.",
+        "zh": "她喜欢画山间的风景。",
+        "key": [
+          "landscape"
+        ]
+      }
+    ],
     "44": [
       {
         "en": "Those cameras invade our privacy.",
@@ -90,12 +230,55 @@
         ]
       }
     ],
+    "46": [
+      {
+        "en": "A big dog tried to attack the cat.",
+        "zh": "一只大狗试图攻击那只猫。",
+        "key": [
+          "attack"
+        ]
+      },
+      {
+        "en": "a sudden heart attack",
+        "zh": "突发心脏病",
+        "key": [
+          "attack"
+        ]
+      }
+    ],
     "47": [
       {
         "en": "She conquered her fear of flying by taking a short trip.",
         "zh": "她通过一次短途旅行克服了对飞行的恐惧。",
         "key": [
           "conquered"
+        ]
+      }
+    ],
+    "48": [
+      {
+        "en": "The island was once a small colony.",
+        "zh": "这座岛曾经是一个小殖民地。",
+        "key": [
+          "colony"
+        ]
+      }
+    ],
+    "49": [
+      {
+        "en": "The army had to retreat from the city.",
+        "zh": "军队不得不从城里撤退。",
+        "key": [
+          "retreat"
+        ]
+      }
+    ],
+    "52": [
+      {
+        "en": "Winning the race was a great triumph for her.",
+        "zh": "赢得这场比赛对她来说是巨大的胜利。",
+        "key": [
+          "triumph"
         ]
       }
     ],
@@ -117,12 +300,30 @@
         ]
       }
     ],
+    "60": [
+      {
+        "en": "Please print this page for me.",
+        "zh": "请帮我打印这一页。",
+        "key": [
+          "print"
+        ]
+      }
+    ],
     "62": [
       {
         "en": "The architect shared the blueprint with the building team.",
         "zh": "建筑师把蓝图交给了施工团队。",
         "key": [
           "blueprint"
+        ]
+      }
+    ],
+    "68": [
+      {
+        "en": "Please download the latest version of this app.",
+        "zh": "请下载这个应用的最新版本。",
+        "key": [
+          "version"
         ]
       }
     ]

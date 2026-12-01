@@ -45,12 +45,44 @@
         ]
       }
     ],
+    "11": [
+      {
+        "en": "The commission meets once a month.",
+        "zh": "这个委员会每个月开一次会。",
+        "key": [
+          "commission"
+        ]
+      },
+      {
+        "en": "They plan to commission a new report.",
+        "zh": "他们计划委托写一份新报告。",
+        "key": [
+          "commission"
+        ]
+      }
+    ],
     "13": [
       {
         "en": "The athlete committed to training before work each day.",
         "zh": "这名运动员承诺每天上班前训练。",
         "key": [
           "committed"
+        ]
+      }
+    ],
+    "14": [
+      {
+        "en": "They reached the mountain summit before noon.",
+        "zh": "他们在中午前到达了山顶。",
+        "key": [
+          "summit"
+        ]
+      },
+      {
+        "en": "reach the summit",
+        "zh": "到达顶峰",
+        "key": [
+          "summit"
         ]
       }
     ],
@@ -63,12 +95,60 @@
         ]
       }
     ],
+    "17": [
+      {
+        "en": "The plane flies at a high altitude.",
+        "zh": "飞机在高空飞行。",
+        "key": [
+          "altitude"
+        ]
+      },
+      {
+        "en": "at high altitude",
+        "zh": "在高海拔处",
+        "key": [
+          "altitude"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "en": "She has a great aptitude for music.",
+        "zh": "她在音乐方面很有天赋。",
+        "key": [
+          "aptitude"
+        ]
+      },
+      {
+        "en": "an aptitude for art",
+        "zh": "艺术方面的天赋",
+        "key": [
+          "aptitude"
+        ]
+      }
+    ],
     "20": [
       {
         "en": "Use a different password for each account.",
         "zh": "每个账户都使用不同的密码。",
         "key": [
           "password"
+        ]
+      }
+    ],
+    "21": [
+      {
+        "en": "Look both ways before you cross the street.",
+        "zh": "过马路前要向两边看。",
+        "key": [
+          "cross"
+        ]
+      },
+      {
+        "en": "cross the river",
+        "zh": "过河",
+        "key": [
+          "cross"
         ]
       }
     ],
@@ -90,6 +170,38 @@
         ]
       }
     ],
+    "24": [
+      {
+        "en": "He takes regular exercise every morning.",
+        "zh": "他每天早上进行规律锻炼。",
+        "key": [
+          "regular"
+        ]
+      },
+      {
+        "en": "take regular breaks",
+        "zh": "定时休息",
+        "key": [
+          "regular"
+        ]
+      }
+    ],
+    "25": [
+      {
+        "en": "The two stories relate to each other.",
+        "zh": "这两个故事彼此相关。",
+        "key": [
+          "relate"
+        ]
+      },
+      {
+        "en": "relate to daily life",
+        "zh": "与日常生活有关",
+        "key": [
+          "relate"
+        ]
+      }
+    ],
     "27": [
       {
         "en": "Please include only relevant details in your report.",
@@ -108,12 +220,44 @@
         ]
       }
     ],
+    "30": [
+      {
+        "en": "Nothing can compensate for the lost time.",
+        "zh": "没有什么能弥补失去的时间。",
+        "key": [
+          "compensate"
+        ]
+      },
+      {
+        "en": "compensate for a loss",
+        "zh": "弥补损失",
+        "key": [
+          "compensate"
+        ]
+      }
+    ],
     "32": [
       {
         "en": "We negotiated a lower price for the repair.",
         "zh": "我们协商到了更低的维修价格。",
         "key": [
           "negotiated"
+        ]
+      }
+    ],
+    "33": [
+      {
+        "en": "The school will initiate a reading club.",
+        "zh": "学校将发起一个读书俱乐部。",
+        "key": [
+          "initiate"
+        ]
+      },
+      {
+        "en": "initiate a new plan",
+        "zh": "发起一项新计划",
+        "key": [
+          "initiate"
         ]
       }
     ],
@@ -126,12 +270,92 @@
         ]
       }
     ],
+    "38": [
+      {
+        "en": "This book tells an old myth about the sun.",
+        "zh": "这本书讲述了一个关于太阳的古老神话。",
+        "key": [
+          "myth"
+        ]
+      },
+      {
+        "en": "an old Greek myth",
+        "zh": "一个古老的希腊神话",
+        "key": [
+          "myth"
+        ]
+      }
+    ],
+    "40": [
+      {
+        "en": "She wrote a short novel last year.",
+        "zh": "她去年写了一部短篇小说。",
+        "key": [
+          "novel"
+        ]
+      },
+      {
+        "en": "read a good novel",
+        "zh": "读一本好小说",
+        "key": [
+          "novel"
+        ]
+      }
+    ],
     "41": [
       {
         "en": "Write a short essay about your favourite app.",
         "zh": "写一篇关于你最喜欢的应用的短文。",
         "key": [
           "essay"
+        ]
+      }
+    ],
+    "42": [
+      {
+        "en": "She wrote a short article about space.",
+        "zh": "她写了一篇关于太空的短文。",
+        "key": [
+          "article"
+        ]
+      },
+      {
+        "en": "a newspaper article",
+        "zh": "一篇报纸文章",
+        "key": [
+          "article"
+        ]
+      }
+    ],
+    "44": [
+      {
+        "en": "The movie tells a sweet winter romance.",
+        "zh": "这部电影讲述了一段甜蜜的冬日恋情。",
+        "key": [
+          "romance"
+        ]
+      },
+      {
+        "en": "a summer romance",
+        "zh": "一段夏日恋情",
+        "key": [
+          "romance"
+        ]
+      }
+    ],
+    "45": [
+      {
+        "en": "She likes to read short fiction at night.",
+        "zh": "她喜欢在晚上读短篇小说。",
+        "key": [
+          "fiction"
+        ]
+      },
+      {
+        "en": "a work of fiction",
+        "zh": "一部虚构作品",
+        "key": [
+          "fiction"
         ]
       }
     ],
