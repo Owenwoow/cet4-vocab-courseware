@@ -1254,8 +1254,10 @@ const Study = (() => {
           el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", label);
         }
       };
-      if (!q.revealed) cover(".recall .dsense,.recall .dext-mean,.recall .dnote,.recall .tip", "reveal", "点击显示单词意思和记忆法");
-      if (!q.zhRevealed) cover(".recall .dzh", "translation", "点击显示例句译文");
+      if (!q.revealed) {
+        cover(".recall .dsense,.recall .dext-mean,.recall .dnote,.recall .tip", "reveal", "点击显示单词意思和记忆法");
+        if (!q.zhRevealed) cover(".recall .dzh", "translation", "点击显示例句译文");
+      }
     }
     focusMemoInput(); hydrateMemoMeans();
   }
