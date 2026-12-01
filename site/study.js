@@ -1133,7 +1133,8 @@ const Study = (() => {
     return `<div class="dmemo editing"><div class="dmemo-hd"><span>✎ 我的记法</span><small class="dmemo-cnt">${len}/${Memo.MAX_LEN}</small></div>
       <textarea id="${tid}" class="dmemo-ta" rows="3" maxlength="${Memo.MAX_LEN}" placeholder="写一句自己的记法或易混区分…">${esc(ed.t || "")}</textarea>
       <div class="dmemo-ln-row"><label for="${lid}">相关词</label><input id="${lid}" class="dmemo-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="逗号分隔，如 dentist（最多 5 个）" value="${esc(ed.ln || "")}"></div>
-      <div class="dmemo-ops"><wa-button variant="brand" ${saveAttr}>保存 <kbd>Ctrl+Enter</kbd></wa-button><wa-button appearance="outlined" ${cancelAttr}>取消 <kbd>Esc</kbd></wa-button></div></div>`;
+      <div class="dmemo-ops"><button type="button" class="dmemo-act ghost" ${cancelAttr}>取消</button><button type="button" class="dmemo-act primary" ${saveAttr}>保存</button></div>
+      <div class="dmemo-hint">Ctrl+Enter 保存 · Esc 取消</div></div>`;
   }
   function memoChipsHTML(links, {showRel = true, skip = null} = {}) {
     const list = (links || []).filter(lw => !skip || !skip.has(lw));
@@ -1151,13 +1152,14 @@ const Study = (() => {
   }
   function memoHTML(x, opt = {}) {
     if (opt.hideMemo) return "";
-    const word = x.word, past = !!opt.past, m = Memo.get(word);
-    if (!past && D?.memoEdit?.word === word) return memoEditorHTML(D.memoEdit, "drill");
+    const word = x.word, past = !!opt.past, covered = !!opt.covered, m = Memo.get(word);
+    if (!past && !covered && D?.memoEdit?.word === word) return memoEditorHTML(D.memoEdit, "drill");
     if (m) {
-      return `<div class="dmemo"><div class="dmemo-hd"><span>✎ 我的记法</span>${past ? "" : `<button type="button" class="dmemo-btn" data-memo-open="${esc(word)}">编辑</button>`}</div>
+      const covAttrs = covered ? ` data-recall-cover="reveal" role="button" tabindex="0" aria-label="点击显示我的记法"` : "";
+      return `<div class="dmemo${covered ? " recall-cover" : ""}"${covAttrs}><div class="dmemo-hd"><span>✎ 我的记法</span>${past || covered ? "" : `<button type="button" class="dmemo-btn" data-memo-open="${esc(word)}">编辑</button>`}</div>
         ${m.t ? `<div class="dmemo-body">${memoTextHTML(m.t)}</div>` : ""}${memoChipsHTML(m.ln)}</div>`;
     }
-    if (past) return "";
+    if (past || covered) return "";
     return `<div class="dmemo dmemo-empty"><button type="button" class="dmemo-add" data-memo-open="${esc(word)}">✎ 写一句自己的记法 <kbd>N</kbd></button></div>`;
   }
   function openMemoEdit(x, {link = "", src = "back"} = {}) {
@@ -1189,13 +1191,13 @@ const Study = (() => {
     else showCard();
   }
 
-  /* 卡片背面：释义、记忆法、词根、我的笔记、例句、扩展词、生词出处（翻卡和答错后都用） */
+  /* 卡片背面：释义、记忆法、词根、例句、我的笔记、扩展词、生词出处（翻卡和答错后都用） */
   const backHTML = (x, opt = {}) => `<div class="dback">${senseHTML(x.e)}${x.e.gloss ? `<div class="dnote">${x.e.prons[0].senses.length ? "" : "没有现成释义，看例句 · "}<span class="src add">补充</span> ${x.e.ph ? "例句词组释义" : "例句逐词释义"}</div>` : ""}
     ${x.e.extOf ? `<div class="dnote">书上 #${x.e.extOf.no} ${esc(x.e.extOf.word)} 的扩展词</div>` : ""}
     ${x.e.tip ? `<div class="tip"><span class="tag ${esc(x.e.tip.type)}">${esc(x.e.tip.type)}</span>${esc(x.e.tip.text)}</div>` : ""}
     ${x.e.root ? `<div class="tip root"><span class="tag 构词">词根</span>${esc(x.e.root)}<span class="src add">补充</span></div>` : ""}
-    ${memoHTML(x, opt)}
     ${cardExamples(x.e, {examples: x.examples || [], notes: x.notes, lid: x.lid, zhClass: "dzh", prefix: "study-example", study: true, active: D?.q?.x === x ? D.q.exTab : ""})}
+    ${memoHTML(x, opt)}
     ${x.e.ext && x.e.ext.length ? `<div class="dext">${x.e.ext.map(y => `<div class="dextrow"><span class="tag">扩</span><b data-sayx="${esc(y.word)}">${esc(y.word)}</b>
       <span class="ipa">${esc(y.ipa)}</span><button class="spk sm" data-sayx="${esc(y.word)}" title="读">🔊</button>
       <span class="dext-mean">${y.senses.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</span></div>`).join("")}</div>` : ""}
@@ -1237,7 +1239,7 @@ const Study = (() => {
   function showRecall() {
     const q = D.rc.current, x = D.q.x, s = Recall.summary(D.rc);
     // 沿用原词卡，不重排或删掉卡片内容；用原背诵模式的模糊方式遮住答案，点击遮挡处展开。
-    const head = `${wordHead(x, true)}${backHTML(x, {hideMemo: !q.revealed})}`;
+    const head = `${wordHead(x, true)}${backHTML(x, {covered: !q.revealed})}`;
     const hints = q.hints.length ? `<p class="hint-used">已使用提示${q.hints.includes("video") ? " · 视频" : ""}，本次不能计为独立想起</p>` : "";
     const kind = D.daily ? D.plan.items.find(ref => ref.word === x.word)?.kind : "";
     const rate = (r, label, variant) => `<wa-button variant="${variant}" data-recall-rate="${r}">${label}</wa-button>`;
@@ -1900,7 +1902,7 @@ const Study = (() => {
   function onClick(e) {
     const t = e.target, v = view();
     const msay = t.closest("[data-msay]");
-    if (msay) { speakAnyWord(msay.dataset.msay); return; }
+    if (msay && !t.closest(".recall-cover")) { speakAnyWord(msay.dataset.msay); return; }
     if (t.closest("[data-recap-copy]")) {
       const text = (v._recapWords || []).map(word => word + ",").join("");
       if (text) Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(() => toast("已复制单词"), () => toast("复制失败，请检查剪贴板权限"));

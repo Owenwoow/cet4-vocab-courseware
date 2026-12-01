@@ -4,7 +4,7 @@
   --hl:#fde68a;--pop:#fff;--ok:#15803d;--ok-soft:#dcfce7;
   --t-lx:#15803d;--t-gc:#c2410c;--t-xy:#0e7490;--t-dz:#1d4ed8;
   --lv0:var(--line2);--lv1:#d6336c;--lv2:#e07b1f;--lv3:#1d6fd1;--lv4:#15803d;--lv5:var(--sub);   /* 熟练度 0～5，已用 dataviz 校验 */
-  --memo-bg:#fef9e7;--memo-border:#d97706;
+  --memo-bg:#fef9e7;--memo-border:#d97706;--memo-btn:#b45309;--memo-btn-ink:#fff;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#17181b;--card:#212226;--ink:#e8e6e1;--sub:#9a9ea5;--line:#34363b;--line2:#4a4d54;
@@ -12,7 +12,7 @@
   --hl:#78591a;--pop:#2a2c31;--ok:#4ade80;--ok-soft:#173222;
   --t-lx:#4ade80;--t-gc:#fb923c;--t-xy:#38bdf8;--t-dz:#93b4ff;
   --lv0:var(--line2);--lv1:#e85a8a;--lv2:#d27a22;--lv3:#4f8fe0;--lv4:#2eaa5e;--lv5:var(--sub);
-  --memo-bg:#2c2618;--memo-border:#f59e0b;
+  --memo-bg:#2c2618;--memo-border:#f59e0b;--memo-btn:#e09a2b;--memo-btn-ink:#181612;
 }}
 :root[data-theme="dark"]{
   --bg:#17181b;--card:#212226;--ink:#e8e6e1;--sub:#9a9ea5;--line:#34363b;--line2:#4a4d54;
@@ -20,7 +20,7 @@
   --hl:#78591a;--pop:#2a2c31;--ok:#4ade80;--ok-soft:#173222;
   --t-lx:#4ade80;--t-gc:#fb923c;--t-xy:#38bdf8;--t-dz:#93b4ff;
   --lv0:var(--line2);--lv1:#e85a8a;--lv2:#d27a22;--lv3:#4f8fe0;--lv4:#2eaa5e;--lv5:var(--sub);
-  --memo-bg:#2c2618;--memo-border:#f59e0b;
+  --memo-bg:#2c2618;--memo-border:#f59e0b;--memo-btn:#e09a2b;--memo-btn-ink:#181612;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
@@ -951,12 +951,18 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .dmemo-ln-row{display:flex;align-items:center;gap:8px;margin-top:8px}
 .dmemo-ln-row label{flex:none;font-size:13px;color:var(--sub);white-space:nowrap}
 .dmemo-ln-row .dmemo-in{flex:1;min-width:0}
-.dmemo-ops{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-.dmemo-ops wa-button{flex:0 1 156px;width:156px;min-width:0;max-width:100%;height:44px;margin:0}
-.dmemo-ops wa-button::part(base),.nfoot wa-button::part(base){box-sizing:border-box;width:100%;height:44px;min-height:44px;padding:0 12px;font-family:inherit;font-size:16px;line-height:1.2;white-space:normal;box-shadow:none}
-.dmemo-ops wa-button::part(label),.nfoot wa-button::part(label){min-width:0;white-space:nowrap}
-.dmemo-ops wa-button[appearance~="outlined"]::part(base){background:var(--card)}
-.dmemo-ops kbd{font:inherit;font-size:11px;opacity:.7;margin-left:3px;white-space:nowrap}
+.dmemo-ops{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dmemo-act{display:inline-flex;align-items:center;justify-content:center;flex:0 0 96px;width:96px;height:34px;padding:0 12px;border-radius:8px;font:inherit;font-size:14px;font-weight:500;line-height:1;transition:background .15s,border-color .15s,color .15s,filter .15s}
+.dmemo-act.primary{background:var(--memo-btn);border:1px solid var(--memo-btn);color:var(--memo-btn-ink);font-weight:600}
+.dmemo-act.ghost{background:transparent;border:1px solid var(--line2);color:var(--sub)}
+@media (hover:hover){
+  .dmemo-act.primary:hover{filter:brightness(1.08);border-color:var(--memo-btn)}
+  .dmemo-act.ghost:hover{color:var(--ink);border-color:var(--sub);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+}
+.dmemo-act:focus-visible{outline:2px solid var(--memo-border);outline-offset:2px}
+.dmemo-hint{margin-top:6px;text-align:center;font-size:11px;color:var(--sub);opacity:.8}
+.nfoot wa-button::part(base){box-sizing:border-box;width:100%;height:44px;min-height:44px;padding:0 12px;font-family:inherit;font-size:16px;line-height:1.2;white-space:normal;box-shadow:none}
+.nfoot wa-button::part(label){min-width:0;white-space:nowrap}
 
 /* 我的笔记页 */
 .notesv .vh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -992,7 +998,6 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .nfoot{display:flex;justify-content:center;margin:18px 0 6px}
 .nfoot wa-button{display:inline-flex;flex:none;width:220px;min-width:0;max-width:100%;height:44px}
 @media (max-width:600px){
-  .dmemo-ops kbd,.dmemo-add kbd{display:none}
-  .dmemo-ops wa-button{flex:0 1 132px;width:132px}
+  .dmemo-hint,.dmemo-add kbd{display:none}
   .dmemo-ln-row{flex-direction:column;align-items:stretch;gap:4px}
 }

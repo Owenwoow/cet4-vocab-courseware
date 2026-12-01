@@ -778,15 +778,23 @@ test('学习新词和复习卡统一使用 example-set，含助记补充切换�
   assert.equal(typeof ctx.exampleGloss, 'object');
 });
 
-test('我的笔记：回忆卡正面不露出笔记，揭晓后显示，我的笔记页路由可渲染', async () => {
+test('我的笔记：回忆卡正面模糊遮挡，揭晓后在例句下方显示，我的笔记页路由可渲染', async () => {
   const h = await harness('#/drill/due', {
     'memo:specific': {w: 'specific', t: '谐音记法：特别具体的', ln: ['dose'], k: 'u07-l01', src: 'back', at: day, u: 1000},
   }).render();
-  assert.doesNotMatch(h.html, /谐音记法：特别具体的|dmemo/);
+  if (h.word() === 'specific') {
+    assert.match(h.html, /class="dmemo recall-cover"/);
+    assert.doesNotMatch(h.html, /data-memo-open/);
+  } else {
+    assert.doesNotMatch(h.html, /dmemo/);
+  }
   h.click({recallReveal: '1'});
   if (h.word() === 'specific') {
+    assert.match(h.html, /class="dmemo"/);
+    assert.doesNotMatch(h.html, /class="dmemo recall-cover"/);
     assert.match(h.html, /谐音记法：特别具体的/);
     assert.match(h.html, /data-msay="dose"/);
+    assert.ok(h.html.indexOf('class="example-set') < h.html.indexOf('class="dmemo"'));
   } else {
     assert.match(h.html, /写一句自己的记法/);
   }
