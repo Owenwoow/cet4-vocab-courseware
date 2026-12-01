@@ -561,7 +561,7 @@ const Study = (() => {
       <p class="note">熟练度随回忆表现更新，点标签查看对应单词。</p></wa-card>`;
   }
   const MODULES = [modHero, modToday, modFree, modMastery, modWeek, modLinks, modUnits];
-  const FOOT = `<p class="foot">内容取自《英语四级 · 你还在背单词吗》，仅供个人学习，非官方。· <a href="https://github.com/Owenwoow/cet4-vocab-courseware" target="_blank" rel="noopener">GitHub 项目</a></p>`;
+  const FOOT = `<p class="foot">课件以刘晓艳《英语四级 · 你还在背单词吗》的词汇和词群编排为基础，加入了大量自行整理、改写和补充的学习内容。非官方课件，仅供个人学习，不可商用。 <a href="https://github.com/Owenwoow/cet4-vocab-courseware" target="_blank" rel="noopener">GitHub 项目</a></p>`;
 
   function renderHome() {
     setHead("首页");
