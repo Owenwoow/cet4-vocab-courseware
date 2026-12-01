@@ -26,7 +26,7 @@ test("部署兼容本地样式版本号，旧链接和已带版本链接都替�
       assert.equal(result.status, 0, result.error?.message || result.stderr);
       const built = fs.readFileSync(file, "utf8");
       assert.equal((built.match(/href="style\.css\?v=feedfac"/g) || []).length, 1);
-      for (const name of ["srs", "recall", "sync", "vocab", "video", "sent", "backup", "app", "study"]) assert.ok(built.includes(`src="${name}.js?v=feedfac"`));
+      for (const name of ["srs", "recall", "sync", "vocab", "video", "sent", "backup", "memo", "app", "study"]) assert.ok(built.includes(`src="${name}.js?v=feedfac"`));
     }
   } finally {
     const resolved = fs.realpathSync(fixture);

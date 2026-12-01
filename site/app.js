@@ -395,12 +395,14 @@ function cardHTML(e) {
       <span class="tag">扩</span><b>${esc(x.word)}</b>${x.alt ? `<span class="ipa">/${esc(x.alt)}</span>` : ""}
       <span class="ipa">${esc(x.ipa)}</span><button class="spk sm" data-say="${esc(x.word)}" title="读">🔊</button>
       <span class="xm">${x.senses.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</span></div>`).join("")}</div>` : "";
+  const mm = typeof Memo !== "undefined" ? Memo.get(e.word) : null;
   return `<article class="card${known.has(e.word) ? " known" : ""}" id="w-${esc(e.word)}" data-word="${esc(e.word)}">
     <div class="head">
       <span class="no">${String(e.no).padStart(2, "0")}</span><span class="word">${esc(e.word)}</span>
       ${e.prons.length === 1 ? `<span class="ipa">${esc(e.prons[0].ipa)}</span>` : ""}
       <button class="spk" data-say="${esc(e.word)}" title="读单词">🔊</button>${videoHTML(VIDEO, e.no, false, e.word)}
       <span class="freq" title="考频 ${e.freq}/3">${flames(e.freq)}</span>
+      ${mm ? `<a class="memo-mark" href="#/notes?q=${encodeURIComponent(e.word)}" title="${esc((mm.t || "有笔记").slice(0, 40))}">✎</a>` : ""}
       <button class="knowBtn">${known.has(e.word) ? "✓ 已会" : "标为已会"}</button>
     </div>
     <div class="senses">${senses}</div>
@@ -498,7 +500,7 @@ async function route() {
   if (!isSettings) prevHash = pageHash;
   $("#lessonView").hidden = isSettings || isStudy; $("#fabs").hidden = isSettings || isStudy;
   $("#settingsView").hidden = !isSettings; $("#studyView").hidden = !isStudy;
-  $("#homeBtn").classList.toggle("on", isStudy && !/^#\/(drill|list|week|log)/.test(h));
+  $("#homeBtn").classList.toggle("on", isStudy && !/^#\/(drill|list|week|log|notes)/.test(h));
   $("#setBtn").classList.toggle("on", isSettings); $("#setBtn").title = $("#setBtn").ariaLabel = isSettings ? "返回" : "设置";
   if (!inHome() && onboarding.open) onboarding.close();
   if (isStudy) {
@@ -835,7 +837,7 @@ function renderSettings() {
     ? `今日词单已锁定（${time.minutes} 分钟、${time.words} 词），修改时长次日生效。`
     : `今日预计 ${time.words} 词（${time.minutes} 分钟）${time.allAvailable ? "，已包含所有可推荐词" : ""}。`;
   $("#settingsView").innerHTML = `
-    <a class="back" href="${back}">← 返回${bm ? ` Unit ${+bm[1]} · Lesson ${+bm[2]}` : Study.isStudy(back) && !/^#\/(drill|list|week|log)/.test(back) ? "首页" : ""}</a>
+    <a class="back" href="${back}">← 返回${bm ? ` Unit ${+bm[1]} · Lesson ${+bm[2]}` : Study.isStudy(back) && !/^#\/(drill|list|week|log|notes)/.test(back) ? "首页" : ""}</a>
     <h1>设置</h1>
     <section class="panel"><h2>发音</h2>
       <div class="voices">${Object.keys(VOICE_NAMES).map(v => `

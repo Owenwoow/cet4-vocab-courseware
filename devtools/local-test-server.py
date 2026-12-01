@@ -1,5 +1,6 @@
 """仅供本机验收：独立端口、独立演示记录，并阻止云同步连接。"""
 import json
+import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
@@ -33,11 +34,20 @@ MODES = {
     'quick-transition': ('快速过书：旧词过渡与切换', '#/'),
     'quick-gap': ('快速过书：连续漏学自动补排', '#/'),
     'quick-finish': ('快速过书：全书过完后维护', '#/'),
+    'memo': ('我的笔记：有现成笔记', '#/notes'),
+    'memo-confuse': ('我的笔记：混淆后写记法', '#/drill/all?practice=recognition'),
+    'memo-back': ('我的笔记：卡片背面显示', '#/drill/all?practice=meaning'),
 }
 
-def entries(many=False):
+def entries(many=False, mode=''):
     found = []
-    for lid, words in [('u07-l01', ['specific']), ('u08-l01', ['dose']), ('u08-l02', ['coherent', 'integrate'])]:
+    if mode in ('memo-confuse', 'memo-back'):
+        spec = [('u08-l01', ['dental', 'dentist'])]
+    elif mode == 'memo':
+        spec = [('u08-l01', ['dental', 'dentist']), ('u02-l02', ['adapt', 'adopt']), ('u07-l01', ['specific'])]
+    else:
+        spec = [('u07-l01', ['specific']), ('u08-l01', ['dose']), ('u08-l02', ['coherent', 'integrate'])]
+    for lid, words in spec:
         lesson = json.loads((SITE / 'data' / 'lessons' / (lid + '.json')).read_text(encoding='utf-8'))
         for group in lesson['groups']:
             for entry in group['entries']:
@@ -87,7 +97,7 @@ class Handler(SimpleHTTPRequestHandler):
             if mode not in MODES:
                 self.send_error(404)
                 return
-            seed = json.dumps(entries(mode in ('budget', 'backlog', 'complete')), ensure_ascii=False).replace('<', '\\u003c')
+            seed = json.dumps(entries(mode in ('budget', 'backlog', 'complete'), mode), ensure_ascii=False).replace('<', '\\u003c')
             if mode in ('quick', 'onboarding'):
                 seed = '[]'
             destination = json.dumps(MODES[mode][1])
@@ -133,6 +143,21 @@ class Handler(SimpleHTTPRequestHandler):
                 doc[SRS.taskKey(day,c.life)]=[{d:day,word:ref.word,life:c.life,first:{result,at:now}},now];
               }
             }
+            if (mode === 'memo') {
+              doc['memo:dental'] = [{w:'dental', t:'dent=牙；-al 形容词“……的”，-ist 人 → dentist 牙医', ln:['dentist'], k:'u08-l01', src:'confuse', at:day, u:now}, now];
+              doc['memo:dentist'] = [{w:'dentist', t:'dent（牙）+ -ist（从事某职业的人）= 牙医', ln:[], k:'u08-l01', src:'back', at:day, u:now - 1000}, now - 1000];
+              doc['memo:adapt'] = [{w:'adapt', t:'中间是 a（adjust 调整）→ 适应；adopt 中间是 o（option 选择）→ 采纳、收养', ln:['adopt'], k:'u02-l02', src:'confuse', at:previous, u:now - 2000}, now - 2000];
+              doc['memo:specific'] = [{w:'specific', t:'谐音“死背死背的”→ 特别具体的、明确的', ln:[], k:'u07-l01', src:'back', at:previous, u:now - 3000}, now - 3000];
+            }
+            if (mode === 'memo-confuse') {
+              doc['set:drillOrder'] = ['alpha', now];
+              if (doc['srs:dental']) doc['srs:dental'][0].cf = ['dentist'];
+              if (doc['srs:dentist']) doc['srs:dentist'][0].cf = ['dental'];
+            }
+            if (mode === 'memo-back') {
+              doc['set:drillOrder'] = ['alpha', now];
+              doc['memo:dental'] = [{w:'dental', t:'dent=牙；-al 形容词“……的”，区别于 dentist（牙医）', ln:['dentist'], k:'u08-l01', src:'confuse', at:day, u:now}, now];
+            }
             if (mode !== 'onboarding') {
               for (const [k,v] of Object.entries({autoSay:false,autoEx:false,voice:'ava'})) doc['set:'+k]=[v,now];
             }
@@ -146,4 +171,5 @@ class Handler(SimpleHTTPRequestHandler):
         super().do_GET()
 
 if __name__ == '__main__':
-    ThreadingHTTPServer(('127.0.0.1', 18775), Handler).serve_forever()
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 18775
+    ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()

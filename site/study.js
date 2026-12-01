@@ -16,7 +16,8 @@
      （学习新词页的词群速览 = 右下角「群」打开课文页同款浮层，见 lpSrc；速览本身不存学习数据）
      vocab:<原形> = 生词本：{w 原形, x 点到的写法, m 释义, p 音标, k 出处课id, e 出处词条（空 = 没有例句，如扩展词）,
                 at 加入日期, o 加入时刻, bk 书中位置 [课id, 词条序号, 是否扩展词], ph 1 = 例句里标出的词组（w 是词组原形，x 是句中写法、拆开的用「 … 」连）} + 复习卡字段 a s d l r n t（移出记 0）。
-                加入当天算学习日，复习规则和书上的词一样（原形含空格的按词组卡出题，见 srs.js isPhrase）；这个词所在的词群记为学过时，它从生词本「毕业」（记 0），以书上的卡为准 */
+                加入当天算学习日，复习规则和书上的词一样（原形含空格的按词组卡出题，见 srs.js isPhrase）；这个词所在的词群记为学过时，它从生词本「毕业」（记 0），以书上的卡为准
+     memo:<原形> = 我的笔记：{w 原形, t 记法正文(<=300字), ln 相关词数组(<=5个), k 首次记录课id, src 来源(confuse/back/list), at 首次学习日, u 修改时间戳}（删除记 0） */
 "use strict";
 const Study = (() => {
   const T = () => SRS.today();
@@ -217,6 +218,7 @@ const Study = (() => {
     if (sc === "hard") return {title: "难词本", items: () => liveCards().filter(x => SRS.isHard(x.card))};
     if (sc === "all") return {title: "全部已学", items: () => liveCards()};
     if (sc === "vocab") return {title: "生词本", items: () => vocabCards()};
+    if (sc === "notes") return {title: "有笔记的词", notes: true, items: () => []};
     if ((m = sc.match(/^lv:([0-5])$/))) return {title: "熟练度 · " + LV_NAME[+m[1]], items: () => liveCards().filter(x => SRS.level(x.card, lvOpt()) === +m[1])};
     if ((m = sc.match(/^w(2?):(\d{4}-\d\d-\d\d)$/))) {
       const a = m[1] ? SRS.add(m[2], -7) : m[2];
@@ -227,7 +229,7 @@ const Study = (() => {
   }
 
   /* ---------- 课文缓存：巩固、浏览要用别的课的释义和音频 ---------- */
-  const cache = new Map();
+  const cache = new Map(), lessonData = new Map();
   function getLesson(id) {
     if (!cache.has(id)) cache.set(id, Promise.all([
       fetchJSON(`data/lessons/${id}.json`),
@@ -245,7 +247,9 @@ const Study = (() => {
         map.set(e.word, {word: e.word, senses: e.prons.flatMap(p => p.senses), ipa: e.prons.map(p => p.ipa).join(" "), no: e.no, entry: e, ext: false});
         for (const x of e.ext || []) if (!map.has(x.word)) map.set(x.word, {word: x.word, senses: x.senses, ipa: x.ipa, no: e.no, entry: e, ext: true});
       }
-      return {les, aud, by, ext, map, gloss: gl.words || {}, exampleGloss: gl.examples || {}, notes: {sents: nt.sents || {}}, video: vd, examples: ex?.entries || {}};   // notes：例句词组与语法解析（书外补充）
+      const data = {les, aud, by, ext, map, gloss: gl.words || {}, exampleGloss: gl.examples || {}, notes: {sents: nt.sents || {}}, video: vd, examples: ex?.entries || {}};   // notes：例句词组与语法解析（书外补充）
+      lessonData.set(id, data);
+      return data;
     }).catch(err => { cache.delete(id); throw err; }));   // 失败的不缓存，下次重试
     return cache.get(id);
   }
@@ -290,7 +294,28 @@ const Study = (() => {
     }
     return out;
   }
-  const itemsOf = sc => { const info = scopeInfo(sc); return info.book ? bookItems(info.book) : resolve(info.items()); };
+  async function noteItems() {
+    const memos = Memo.all(), cards = [], extra = [];
+    for (const m of memos) {
+      const w = m.w, c = Sync.get("srs:" + w, 0), v = !c && vocabGet(w);
+      if (c) cards.push({word: w, card: c, freq: c.f, order: ord(c)});
+      else if (v) cards.push({word: w, card: v, freq: 0, order: 1e13 + (v.o || 0), vocab: true});
+      else if (Object.hasOwn(BOOK.search, w)) extra.push([w, BOOK.search[w]]);
+    }
+    const out = cards.length ? await resolve(cards) : [];
+    if (extra.length) {
+      const ids = [...new Set(extra.map(([, ref]) => ref[0]))];
+      const ls = Object.fromEntries(await Promise.all(ids.map(async id => [id, await getLesson(id)])));
+      for (const [w, ref] of extra) {
+        const L2 = ls[ref[0]]; if (!L2) continue;
+        const hit = !ref[2] ? L2.by.get(w) : null, ext = ref[2] ? L2.ext.get(w) : null;
+        if (hit) out.push({word: w, card: null, freq: hit.e.freq, order: (+ref[0].slice(1, 3)) * 1e6 + L2.les.lesson * 1e4 + hit.g.no * 100 + hit.e.no, lid: ref[0], e: hit.e, grp: hit.g, aud: L2.aud, notes: L2.notes, video: L2.video, examples: L2.examples?.[hit.e.no] || []});
+        else if (ext) out.push({word: w, card: null, freq: 0, order: 1e12, lid: ref[0], e: {word: w, prons: [{ipa: ext.x.ipa, senses: ext.x.senses}], freq: 0, extOf: ext.e}, grp: ext.g, aud: L2.aud, notes: L2.notes, video: L2.video, examples: []});
+      }
+    }
+    return out;
+  }
+  const itemsOf = sc => { const info = scopeInfo(sc); return info.notes ? noteItems() : info.book ? bookItems(info.book) : resolve(info.items()); };
   /* 学习新词：按设置一次学 1 群 / 2 群 / 至少 15 词（learnSize；不够 15 就按书顺序接下一群，最后一群整群带上），
      取下一个没勾的词群（手动勾过的跳过）；今天做到一半、还没勾完的那几群优先接着做（这时不按新的 learnSize 重取）。
      已会的、别的词群里已经有复习卡的词不出；几群里重复的词只出一次（算在前一群）。
@@ -502,11 +527,12 @@ const Study = (() => {
       <div class="weekstrip">${days.map(cell).join("")}</div><p class="note">新学词数含生词 · 复＝复习次数 · 速＝快速检查次数</p></wa-card>`;
   }
   function modLinks() {
-    const hard = liveCards().filter(x => SRS.isHard(x.card)).length, nv = vocabCards().length;
+    const hard = liveCards().filter(x => SRS.isHard(x.card)).length, nv = vocabCards().length, nm = Memo.all().length;
     return `<div class="mod links">
       <a href="#/week" class="lk"><b>📅 周总结</b><small>本周学了什么、状态如何</small></a>
       <a href="#/list/hard" class="lk"><b>📕 难词本 ${hard ? `<wa-badge pill variant="danger">${hard}</wa-badge>` : ""}</b><small>忘过的词和没分清的易混词</small></a>
       <a href="#/list/vocab" class="lk"><b>📒 生词本 ${nv ? `<wa-badge pill variant="neutral">${nv}</wa-badge>` : ""}</b><small>例句里点生词加进来的</small></a>
+      <a href="#/notes" class="lk"><b>✎ 我的笔记 ${nm ? `<wa-badge pill variant="neutral">${nm}</wa-badge>` : ""}</b><small>自创记法与易混词区分</small></a>
       <a href="#/drill" class="lk"><b>🎲 自由抽查</b><small>选范围和顺序随便抽</small></a></div>`;
   }
   function modUnits() {
@@ -659,9 +685,9 @@ const Study = (() => {
         ${bk ? `${x.src ? " · " : ""}书中 <a href="#/${bk[0]}/w/${w}">${lesTitle(bk[0])} #${bk[1]}${bk[2] ? " 扩展词" : ""}</a>` : ""}
         ${vpage ? `<button class="vdel" data-vdel="${esc(x.word)}">移出</button>` : ""}</div>` : "";
       const ms = x.e.prons.flatMap(p => p.senses);
-      const lv = lvOf(x);
+      const lv = lvOf(x), mm = Memo.get(x.word);
       return `${head}<div class="lrow${lv >= 0 ? " lv" + lv : ""}" data-w="${esc(x.word)}">${lv >= 0 ? lvDot(lv) : ""}<span class="lw" data-say="1">${esc(x.word)}</span><span class="ipa">${esc(ipaOf(x.e))}</span>${fl(x.nb ? x.e.freq || 0 : x.freq)}
-        ${x.vocab && !vpage ? `<span class="vt">生词</span>` : ""}${x.card && x.card.l ? `<span class="lapse" title="忘过 ${x.card.l} 次">✗${x.card.l}</span>` : ""}${videoOf(x, true)}
+        ${x.vocab && !vpage ? `<span class="vt">生词</span>` : ""}${x.card && x.card.l ? `<span class="lapse" title="忘过 ${x.card.l} 次">✗${x.card.l}</span>` : ""}${mm ? `<a class="memo-mark" href="#/notes?q=${w}" title="${esc((mm.t || "有笔记").slice(0, 40))}">✎</a>` : ""}${videoOf(x, true)}
         <div class="lm">${ms.length ? ms.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　") : "（没有现成释义，看例句）"}${x.e.gloss ? `<span class="src add">补充</span>` : ""}</div>${from}</div>`;
     }).join("");
     view().innerHTML = `<div class="listv${hide ? " hide" : ""}${fold ? " fold" : ""}">
@@ -776,6 +802,7 @@ const Study = (() => {
       D.q = null; Sync.set("drill:quick", 0);
       view().innerHTML = `<div class="drill end"><h1>今日计划已完成</h1><p>全书已过 ${quickCoverage().size} / ${D.plan.total} 个词条</p><p class="note">陌生词和剩余内容会自动安排。</p><div class="ops">${btn("#/", "回首页", 'variant="brand"', "medium")}</div></div>`; return;
     }
+    D.memoEdit = null;
     D.q = makeQ(entry.x, entry.kind); D.clock = Date.now(); showQuick();
   }
   function showQuick() {
@@ -786,6 +813,7 @@ const Study = (() => {
     const material = study || done ? backHTML(x) : "";
     const ops = study || done ? `<wa-button variant="brand" data-quick-next="1">继续 <kbd>空格</kbd></wa-button>` : `<wa-button appearance="outlined" data-quick-opt="-1">不认识 <kbd>0</kbd></wa-button>`;
     view().innerHTML = `<div class="drill quiz quick-drill${study || done ? " flipped" : ""}"><div class="dbar"><span>快速过书 · ${study ? "先看词卡" : x.quickKind === "new" ? "简短检查" : "轻量复习"}</span><wa-progress-bar value="${status.total ? Math.round(status.completed / status.total * 100) : 0}"></wa-progress-bar><span>${status.completed}/${status.total}</span><a href="#/" class="dx" title="退出并保存">✕</a></div><div class="dcard${study || done ? "" : " locked"}"><div class="dmeta">${meta}</div>${wordHead(x, study || done)}${opts}${done ? `<p class="qverdict ${q.r === "g" ? "ok" : "bad"}">${q.r === "g" ? "✓ 认得主要意思" : "再看一遍，后面会安排复习"}</p>` : ""}${material}</div><div class="dops">${ops}</div></div>`;
+    focusMemoInput(); hydrateMemoMeans();
     if (!q.said && S.autoSay) { q.said = true; sayWord(x); }
   }
   function answerQuick(i) {
@@ -1030,7 +1058,7 @@ const Study = (() => {
     const pq = D.q;
     if (pq && pq.auto) { clearTimeout(pq.auto); pq.auto = null; }
     if (pq && (pq.state === "done" || pq.r || pq.chopped)) { D.hist.push(pq); if (D.hist.length > HIST) D.hist.shift(); }
-    D.back = 0;
+    D.back = 0; D.memoEdit = null;
     if (!D.queue.length) { D.q = null; endDrill(); return; }
     const x = D.queue[0], kind = kindFor(x);
     if (!D.learn) D.kind.set(x.word, kind);
@@ -1039,12 +1067,137 @@ const Study = (() => {
     showCard();
   }
 
-  /* 卡片背面：释义、记忆法、词根、例句、扩展词、生词出处（翻卡和答错后都用） */
-  const backHTML = x => `<div class="dback">${senseHTML(x.e)}${x.e.gloss ? `<div class="dnote">${x.e.prons[0].senses.length ? "" : "没有现成释义，看例句 · "}<span class="src add">补充</span> ${x.e.ph ? "例句词组释义" : "例句逐词释义"}</div>` : ""}
+  /* ---------- 我的笔记（卡片背面与查询） ---------- */
+  const memoTextHTML = t => esc(t || "").replace(/\n/g, "<br>");
+  function lookupWordInfo(w) {
+    const lw = Memo.normWord(w);
+    if (!lw) return null;
+    const ref = BOOK?.search && Object.hasOwn(BOOK.search, lw) ? BOOK.search[lw] : null;
+    if (ref && lessonData.has(ref[0])) {
+      const L2 = lessonData.get(ref[0]), hit = L2.map.get(lw);
+      if (hit) return {word: hit.word, ipa: hit.ipa || "", senses: hit.senses || [], aud: L2.aud, lid: ref[0]};
+    }
+    if (D) {
+      const it = D.items?.find(x => x.word === lw);
+      if (it) return {word: it.word, ipa: ipaOf(it.e), senses: sensesOf(it.e), aud: it.aud, lid: it.lid};
+      const po = D.pool?.find(p => p.e?.word === lw);
+      if (po) return {word: po.e.word, ipa: ipaOf(po.e), senses: sensesOf(po.e), aud: null, lid: ""};
+    }
+    const v = vocabGet(lw);
+    if (v) return {word: lw, ipa: v.p || "", senses: Vocab.senses(v.m), aud: null, lid: v.bk?.[0] || v.k || ""};
+    return null;
+  }
+  function lookupMeanSync(w) {
+    const info = lookupWordInfo(w);
+    if (!info || !info.senses.length) return "";
+    return info.senses.slice(0, 2).map(s => `${s.pos} ${plainMean(s.mean)}`.trim()).join("；");
+  }
+  function speakAnyWord(w) {
+    const info = lookupWordInfo(w);
+    if (info?.aud) { sayWord({word: w, aud: info.aud}, w); return; }
+    const ref = BOOK?.search && Object.hasOwn(BOOK.search, w) ? BOOK.search[w] : null;
+    if (ref && !lessonData.has(ref[0])) {
+      getLesson(ref[0]).then(L2 => sayWord({word: w, aud: L2.aud}, w)).catch(() => speakTTS(w, "en"));
+      return;
+    }
+    speakTTS(w, "en");
+  }
+  function hydrateMemoMeans() {
+    const els = [...(view().querySelectorAll?.("[data-memo-mean]") || [])];
+    if (!els.length) return;
+    const lids = new Set();
+    for (const el of els) {
+      const w = el.dataset.memoMean, ref = BOOK?.search && Object.hasOwn(BOOK.search, w) ? BOOK.search[w] : null;
+      if (ref && !lessonData.has(ref[0])) lids.add(ref[0]);
+    }
+    if (!lids.size) return;
+    Promise.all([...lids].map(id => getLesson(id).catch(() => null))).then(() => {
+      for (const el of view().querySelectorAll?.("[data-memo-mean]") || []) {
+        const m = lookupMeanSync(el.dataset.memoMean);
+        if (m) el.textContent = " " + m;
+      }
+    });
+  }
+  function focusMemoInput() {
+    if (!D?.memoEdit) return;
+    setTimeout(() => {
+      if (!D?.memoEdit) return;
+      const ta = view().querySelector?.("#memoText");
+      if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch {} }
+    }, 0);
+  }
+  function memoEditorHTML(ed, mode = "drill") {
+    const len = (ed.t || "").length, tid = mode === "drill" ? "memoText" : "noteEditText", lid = mode === "drill" ? "memoLinks" : "noteEditLinks";
+    const saveAttr = mode === "drill" ? 'data-memo-save="1"' : `data-nsave="${esc(ed.word)}"`;
+    const cancelAttr = mode === "drill" ? 'data-memo-cancel="1"' : 'data-ncancel="1"';
+    return `<div class="dmemo editing"><div class="dmemo-hd"><span>✎ 我的记法</span><small class="dmemo-cnt">${len}/${Memo.MAX_LEN}</small></div>
+      <textarea id="${tid}" class="dmemo-ta" rows="3" maxlength="${Memo.MAX_LEN}" placeholder="写一句自己的记法或易混区分…">${esc(ed.t || "")}</textarea>
+      <div class="dmemo-ln-row"><label for="${lid}">相关词</label><input id="${lid}" class="dmemo-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="逗号分隔，如 dentist（最多 5 个）" value="${esc(ed.ln || "")}"></div>
+      <div class="dmemo-ops"><button type="button" class="dmemo-act ghost" ${cancelAttr}>取消</button><button type="button" class="dmemo-act primary" ${saveAttr}>保存</button></div>
+      <div class="dmemo-hint">Ctrl+Enter 保存 · Esc 取消</div></div>`;
+  }
+  function memoChipsHTML(links, {showRel = true, skip = null} = {}) {
+    const list = (links || []).filter(lw => !skip || !skip.has(lw));
+    if (!list.length) return "";
+    const chips = list.map(lw => {
+      const m = lookupMeanSync(lw);
+      return `<span class="dmemo-chip" data-msay="${esc(lw)}" title="点读音"><b>${esc(lw)}</b>${m ? `<span class="dmemo-cm"> ${esc(m)}</span>` : `<span class="dmemo-cm" data-memo-mean="${esc(lw)}"></span>`}</span>`;
+    }).join("");
+    const rels = showRel ? list.map(lw => {
+      const lm = Memo.get(lw);
+      if (!lm || !lm.t) return "";
+      return `<details class="dmemo-rel"><summary>展开 ${esc(lw)} 的记法</summary><div class="dmemo-rel-body">${memoTextHTML(lm.t)}</div></details>`;
+    }).join("") : "";
+    return `<div class="dmemo-chips">${chips}</div>${rels}`;
+  }
+  function memoHTML(x, opt = {}) {
+    if (opt.hideMemo) return "";
+    const word = x.word, past = !!opt.past, covered = !!opt.covered, m = Memo.get(word);
+    if (!past && !covered && D?.memoEdit?.word === word) return memoEditorHTML(D.memoEdit, "drill");
+    if (m) {
+      const covAttrs = covered ? ` data-recall-cover="reveal" role="button" tabindex="0" aria-label="点击显示我的记法"` : "";
+      return `<div class="dmemo${covered ? " recall-cover" : ""}"${covAttrs}><div class="dmemo-hd"><span>✎ 我的记法</span>${past || covered ? "" : `<button type="button" class="dmemo-btn" data-memo-open="${esc(word)}">编辑</button>`}</div>
+        ${m.t ? `<div class="dmemo-body">${memoTextHTML(m.t)}</div>` : ""}${memoChipsHTML(m.ln)}</div>`;
+    }
+    if (past || covered) return "";
+    return `<div class="dmemo dmemo-empty"><button type="button" class="dmemo-add" data-memo-open="${esc(word)}">✎ 写一句自己的记法 <kbd>N</kbd></button></div>`;
+  }
+  function openMemoEdit(x, {link = "", src = "back"} = {}) {
+    if (!D || !x) return;
+    stopAuto();
+    const m = Memo.get(x.word);
+    const mergedLinks = Memo.normLinks([...(m?.ln || []), ...(link ? [link] : [])], x.word);
+    D.memoEdit = {word: x.word, t: m?.t || "", ln: mergedLinks.join(", "), src: m?.src || src, k: x.lid || x.card?.k || ""};
+    rerenderDrill();
+  }
+  function saveMemoEdit() {
+    if (!D?.memoEdit) return;
+    const ed = D.memoEdit, ta = view().querySelector?.("#memoText"), inp = view().querySelector?.("#memoLinks");
+    const t = ta ? ta.value : ed.t, ln = inp ? inp.value : ed.ln;
+    const saved = Memo.save(ed.word, {t, ln}, {k: ed.k, src: ed.src, at: T()});
+    D.memoEdit = null;
+    toast(saved ? "已保存记法" : "已清空记法");
+    rerenderDrill();
+  }
+  function cancelMemoEdit() {
+    if (!D?.memoEdit) return;
+    D.memoEdit = null;
+    rerenderDrill();
+  }
+  function rerenderDrill() {
+    if (!D) return;
+    if (D.quick) showQuick();
+    else if (D.rc) showRecall();
+    else showCard();
+  }
+
+  /* 卡片背面：释义、记忆法、词根、例句、我的笔记、扩展词、生词出处（翻卡和答错后都用） */
+  const backHTML = (x, opt = {}) => `<div class="dback">${senseHTML(x.e)}${x.e.gloss ? `<div class="dnote">${x.e.prons[0].senses.length ? "" : "没有现成释义，看例句 · "}<span class="src add">补充</span> ${x.e.ph ? "例句词组释义" : "例句逐词释义"}</div>` : ""}
     ${x.e.extOf ? `<div class="dnote">书上 #${x.e.extOf.no} ${esc(x.e.extOf.word)} 的扩展词</div>` : ""}
     ${x.e.tip ? `<div class="tip"><span class="tag ${esc(x.e.tip.type)}">${esc(x.e.tip.type)}</span>${esc(x.e.tip.text)}</div>` : ""}
     ${x.e.root ? `<div class="tip root"><span class="tag 构词">词根</span>${esc(x.e.root)}<span class="src add">补充</span></div>` : ""}
     ${cardExamples(x.e, {examples: x.examples || [], notes: x.notes, lid: x.lid, zhClass: "dzh", prefix: "study-example", study: true, active: D?.q?.x === x ? D.q.exTab : ""})}
+    ${memoHTML(x, opt)}
     ${x.e.ext && x.e.ext.length ? `<div class="dext">${x.e.ext.map(y => `<div class="dextrow"><span class="tag">扩</span><b data-sayx="${esc(y.word)}">${esc(y.word)}</b>
       <span class="ipa">${esc(y.ipa)}</span><button class="spk sm" data-sayx="${esc(y.word)}" title="读">🔊</button>
       <span class="dext-mean">${y.senses.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</span></div>`).join("")}</div>` : ""}
@@ -1079,13 +1232,14 @@ const Study = (() => {
       startDrill("due"); return;
     }
     if (!c.answered) c.hints = c.hints.filter(h => h !== "audio");
+    D.memoEdit = null;
     D.q = {x, kind: "recall", state: c.answered ? "done" : "ask"}; showRecall();
     sayWord(x);
   }
   function showRecall() {
     const q = D.rc.current, x = D.q.x, s = Recall.summary(D.rc);
     // 沿用原词卡，不重排或删掉卡片内容；用原背诵模式的模糊方式遮住答案，点击遮挡处展开。
-    const head = `${wordHead(x, true)}${backHTML(x)}`;
+    const head = `${wordHead(x, true)}${backHTML(x, {covered: !q.revealed})}`;
     const hints = q.hints.length ? `<p class="hint-used">已使用提示${q.hints.includes("video") ? " · 视频" : ""}，本次不能计为独立想起</p>` : "";
     const kind = D.daily ? D.plan.items.find(ref => ref.word === x.word)?.kind : "";
     const rate = (r, label, variant) => `<wa-button variant="${variant}" data-recall-rate="${r}">${label}</wa-button>`;
@@ -1103,6 +1257,7 @@ const Study = (() => {
       if (!q.revealed) cover(".recall .dsense,.recall .dext-mean,.recall .dnote,.recall .tip", "reveal", "点击显示单词意思和记忆法");
       if (!q.zhRevealed) cover(".recall .dzh", "translation", "点击显示例句译文");
     }
+    focusMemoInput(); hydrateMemoMeans();
   }
   function revealRecall() {
     if (!D.rc.current || D.rc.current.answered) return;
@@ -1260,18 +1415,20 @@ const Study = (() => {
     const prevBtn = D.back < D.hist.length ? `<wa-button appearance="outlined" data-prev="1" title="回看上一个词">← 上一个</wa-button>` : "";
     const pastOps = `${prevBtn}<wa-button variant="brand" data-fwd="1">${D.back > 1 ? "下一个 →" : "回到当前 →"} <kbd>空格</kbd></wa-button>`;
     if (q.kind === "study") {                        // 学习新词的词卡：全部摊开，看完再考
-      put(`<div class="drill flipped${past ? " past" : ""}">${bar}<div class="dcard">${meta}${wordHead(x, true)}${backHTML(x)}</div>
+      put(`<div class="drill flipped${past ? " past" : ""}">${bar}<div class="dcard">${meta}${wordHead(x, true)}${backHTML(x, {past})}</div>
         <div class="dops">${past ? pastOps : `${prevBtn}<wa-button variant="brand" data-studied="1">继续 <kbd>空格</kbd></wa-button>`}</div></div>`);
+      focusMemoInput(); hydrateMemoMeans();
       if (!past && !q.said) { q.said = true; studySay(q); }
       return;
     }
     if (q.kind === "flip" || (past && q.state !== "done")) {   // 翻卡；回看时没作答就斩掉的题也按翻卡样子展示
       const open = q.flipped || past;
-      put(`<div class="drill${open ? " flipped" : ""}${past ? " past" : ""}">${bar}<div class="dcard${open ? "" : " locked"}">${meta}${wordHead(x, open)}${open ? backHTML(x) : ""}</div>
+      put(`<div class="drill${open ? " flipped" : ""}${past ? " past" : ""}">${bar}<div class="dcard${open ? "" : " locked"}">${meta}${wordHead(x, open)}${open ? backHTML(x, {past}) : ""}</div>
         <div class="dops">${past ? pastOps : q.flipped
           ? `${prevBtn}<wa-button variant="danger" data-rate="f">忘了 <kbd>1</kbd></wa-button><wa-button variant="warning" data-rate="m">模糊 <kbd>2</kbd></wa-button>
              <wa-button variant="success" data-rate="g">记得 <kbd>3</kbd></wa-button>${chopBtn(x)}${RUBRIC}`
           : `${prevBtn}<wa-button variant="brand" class="flip" data-flip="1">翻开 <kbd>空格</kbd></wa-button>${chopBtn(x)}`}</div></div>`);
+      if (open) { focusMemoInput(); hydrateMemoMeans(); }
       if (!past && !q.flipped && !q.said) { q.said = true; if (S.autoSay) sayWord(x); }
       return;
     }
@@ -1290,7 +1447,10 @@ const Study = (() => {
       ? `${prevBtn}<wa-button variant="brand" data-next="1">继续 <kbd>空格</kbd></wa-button>`
       : q.kind === "spell" ? `${prevBtn}<wa-button appearance="outlined" data-opt="-1">不会 <kbd>Esc</kbd></wa-button><wa-button variant="brand" data-spell="1">提交 <kbd>Enter</kbd></wa-button>${chopBtn(x)}`
       : `${prevBtn}<wa-button appearance="outlined" data-opt="-1">不认识 <kbd>0</kbd></wa-button>${chopBtn(x)}`;
-    put(`<div class="drill quiz${done ? (ok ? " right" : " wrong") : ""}${past ? " past" : ""}">${bar}<div class="dcard${done || past || q.contextStudy ? "" : " locked"}">${meta}${body}${opts}${verdict}${done && q.conf ? cmpHTML(q.conf.e) : ""}${done || q.contextStudy ? backHTML(x) : ""}</div><div class="dops">${ops}</div></div>`);
+    const confPrompt = done && q.conf && !past && D.memoEdit?.word !== x.word
+      ? `<div class="dmemo-conf"><span>记一下怎么区分 <b>${esc(x.word)}</b> 和 <b>${esc(q.conf.e.word)}</b>？</span><button type="button" class="dmemo-btn" data-memo-open="${esc(x.word)}" data-memo-link="${esc(q.conf.e.word)}" data-memo-src="confuse">✎ 写区分记法</button></div>` : "";
+    put(`<div class="drill quiz${done ? (ok ? " right" : " wrong") : ""}${past ? " past" : ""}">${bar}<div class="dcard${done || past || q.contextStudy ? "" : " locked"}">${meta}${body}${opts}${verdict}${done && q.conf ? cmpHTML(q.conf.e) : ""}${confPrompt}${done || q.contextStudy ? backHTML(x, {past}) : ""}</div><div class="dops">${ops}</div></div>`);
+    if (done || q.contextStudy) { focusMemoInput(); hydrateMemoMeans(); }
     if (!done) {
       q.t0 = Date.now();                               // 从回看回来重新计时
       if (!q.said) { q.said = true; if (q.kind === "listen" || q.kind === "spell" || (q.kind === "mean" && S.autoSay)) sayQ(q); }
@@ -1308,8 +1468,8 @@ const Study = (() => {
     sayWord(q.x, q.x.word, () => { if (q.heard) return; q.heard = true; if (q.state === "ask") q.t0 = Date.now(); });
   }
   /* 上一个 / 往回翻到头再往前：只看不改 */
-  function goBack() { if (D.back < D.hist.length) { stopAll(); D.back++; showCard(); } }
-  function goFwd() { if (D.back > 0) { stopAll(); D.back--; showCard(); } }
+  function goBack() { if (D.back < D.hist.length) { stopAll(); D.memoEdit = null; D.back++; showCard(); } }
+  function goFwd() { if (D.back > 0) { stopAll(); D.memoEdit = null; D.back--; showCard(); } }
 
   /* 作答：i 是选项序号（-1 = 不认识 / 不会）；拼写传 input */
   function answer(i, input) {
@@ -1545,15 +1705,124 @@ const Study = (() => {
         <p class="note">明天那一格包括之前拖下来没做的；所有复习和旧词校准共用每日预算；积压会分批安排，新词始终自选</p></section>` : ""}</div>`;
   }
 
-  /* ---------- 路由入口：#/、#/drill[/范围]、#/list/范围、#/week[/周一]、#/log[/课id] ---------- */
-  function isStudy(h) { return h === "" || h === "#" || h === "#/" || /^#\/(drill|list|week|log)(\/|$)/.test(h); }
+  /* ---------- 我的笔记页（#/notes） ---------- */
+  let N = null;
+  const MEMO_SRC = {confuse: "来自混淆", back: "来自卡片", list: "来自词表"};
+  const memoDate = d => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${+d.slice(5, 7)} 月 ${+d.slice(8)} 日写` : "");
+  function notesFilter(all) {
+    const fullGroups = Memo.group(all);
+    const confuseWords = new Set();
+    for (const g of fullGroups) if (g.length > 1 || g.some(m => (m.ln || []).length > 0)) for (const m of g) confuseWords.add(m.w);
+    const filtered = all.filter(m => {
+      if (N.kind === "confuse" && !confuseWords.has(m.w)) return false;
+      if (N.kind === "own" && confuseWords.has(m.w)) return false;
+      if (N.unit && !(m.k || "").startsWith(N.unit)) return false;
+      return Memo.match(m, N.q, lookupMeanSync);
+    });
+    return {groups: Memo.group(filtered), total: all.length, shown: filtered.length, confuseWords};
+  }
+  function noteItemHTML(m, groupWords) {
+    if (N?.edit?.word === m.w) return `<div class="nitem editing">${memoEditorHTML(N.edit, "notes")}</div>`;
+    const info = lookupWordInfo(m.w);
+    const senses = info?.senses?.length
+      ? `<div class="nm">${info.senses.slice(0, 3).map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</div>` : "";
+    const meta = [];
+    if (m.k) meta.push(`<a href="#/${esc(m.k)}/w/${encodeURIComponent(m.w)}">${esc(m.k)}</a>`);
+    const dt = memoDate(m.at); if (dt) meta.push(dt);
+    if (MEMO_SRC[m.src]) meta.push(MEMO_SRC[m.src]);
+    const extraLinks = memoChipsHTML(m.ln, {showRel: false, skip: groupWords});
+    return `<div class="nitem" data-nw="${esc(m.w)}">
+      <div class="nhead"><b class="nw" data-msay="${esc(m.w)}">${esc(m.w)}</b>${info?.ipa ? `<span class="ipa">${esc(info.ipa)}</span>` : ""}
+        <button type="button" class="spk sm" data-msay="${esc(m.w)}" title="读">🔊</button>
+        <div class="nacts"><button type="button" class="dmemo-btn" data-nedit="${esc(m.w)}">编辑</button><button type="button" class="dmemo-btn danger" data-ndel="${esc(m.w)}">删除</button></div></div>
+      ${senses}
+      ${m.t ? `<div class="nt">${memoTextHTML(m.t)}</div>` : ""}
+      ${extraLinks}
+      ${meta.length ? `<div class="nmeta">${meta.join(" · ")}</div>` : ""}</div>`;
+  }
+  function paintNotesList() {
+    if (!N) return;
+    const all = Memo.all(), {groups, total, shown} = notesFilter(all);
+    const countEl = view().querySelector?.("#notesCount"), listEl = view().querySelector?.("#notesList"), footEl = view().querySelector?.("#notesFoot");
+    if (countEl) countEl.textContent = total ? (shown === total ? `${total} 条` : `${shown} / ${total} 条`) : "0 条";
+    if (!listEl) return;
+    if (!total) {
+      listEl.innerHTML = `<div class="nempty"><p>还没有写过记法笔记。</p><p class="note">背词翻开卡片，或答错混淆时，点「✎ 写一句自己的记法」（快捷键 <kbd>N</kbd>）就能记下来，之后复习到这个词会自动显示。</p></div>`;
+    } else if (!groups.length) {
+      listEl.innerHTML = `<p class="empty">没有匹配的笔记，换个关键词或筛选试试。</p>`;
+    } else {
+      listEl.innerHTML = groups.map(g => {
+        const gSet = new Set(g.map(m => m.w));
+        const pairWords = [...new Set([...g.map(m => m.w), ...g.flatMap(m => m.ln || [])])];
+        const isPair = pairWords.length > 1;
+        return `<section class="ncard${isPair ? " ncard-pair" : ""}">
+          ${isPair ? `<div class="ncard-hd"><span class="tag 联想">易混词组</span><span class="ncard-pair-w">${pairWords.map(esc).join(" ↔ ")}</span></div>` : ""}
+          ${g.map(m => noteItemHTML(m, gSet)).join("")}</section>`;
+      }).join("");
+    }
+    if (footEl) footEl.innerHTML = total ? btn("#/drill/notes", "只练有笔记的词", 'variant="brand"', "medium") : "";
+    for (const b of view().querySelectorAll?.("[data-nkind]") || []) b.classList.toggle("on", b.dataset.nkind === N.kind);
+    if (N.edit) {
+      const ta = view().querySelector?.("#noteEditText");
+      if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch {} }
+    }
+  }
+  async function renderNotes(initialQ = "") {
+    setHead("我的笔记");
+    const params = new URLSearchParams(location.hash.split("?")[1] || "");
+    const q = params.get("q") || initialQ || "";
+    N = {q, kind: "all", unit: "", edit: null};
+    const all = Memo.all();
+    const lids = new Set();
+    const readyLids = new Set(BOOK.parts.flatMap(p => p.units.flatMap(u => u.lessons)).filter(l => l.ready).map(l => l.id));
+    for (const m of all) {
+      for (const w of [m.w, ...(m.ln || [])]) {
+        const ref = BOOK.search && Object.hasOwn(BOOK.search, w) ? BOOK.search[w] : null;
+        if (ref && readyLids.has(ref[0]) && !lessonData.has(ref[0])) lids.add(ref[0]);
+      }
+      if (m.k && readyLids.has(m.k) && !lessonData.has(m.k)) lids.add(m.k);
+    }
+    if (lids.size) {
+      view().innerHTML = `<p class="empty">加载中…</p>`;
+      await Promise.all([...lids].map(id => getLesson(id).catch(() => null)));
+      if (!/^#\/notes/.test(location.hash)) return;
+    }
+    const units = BOOK.parts.flatMap(p => p.units);
+    const kinds = [["all", "全部"], ["confuse", "易混词组"], ["own", "自己的记法"]];
+    view().innerHTML = `<div class="notesv">
+      <div class="vh"><h1>✎ 我的笔记 <small id="notesCount"></small></h1><a class="back-home" href="#/">← 回首页</a></div>
+      <div class="ntools">
+        <input id="notesQ" class="nsearch" type="search" autocomplete="off" spellcheck="false" placeholder="搜单词、释义或笔记内容…" value="${esc(N.q)}">
+        <div class="nfilters">
+          <div class="nchips" role="group" aria-label="按类型筛选">${kinds.map(([k, label]) => `<button type="button" data-nkind="${k}" class="${N.kind === k ? "on" : ""}">${label}</button>`).join("")}</div>
+          <select id="notesUnit" aria-label="按单元筛选"><option value="">全部单元</option>${units.map(u => `<option value="u${pad2(u.no)}">Unit ${u.no}</option>`).join("")}</select>
+        </div>
+      </div>
+      <div id="notesList"></div>
+      <div id="notesFoot" class="nfoot"></div></div>`;
+    paintNotesList();
+  }
+  function saveNotePageEdit(w) {
+    if (!N?.edit) return;
+    const ta = view().querySelector?.("#noteEditText"), inp = view().querySelector?.("#noteEditLinks");
+    const t = ta ? ta.value : N.edit.t, ln = inp ? inp.value : N.edit.ln;
+    const saved = Memo.save(w, {t, ln}, {k: N.edit.k, src: N.edit.src, at: T()});
+    N.edit = null;
+    toast(saved ? "已保存记法" : "已删除记法");
+    paintNotesList();
+  }
+
+  /* ---------- 路由入口：#/、#/drill[/范围]、#/list/范围、#/week[/周一]、#/log[/课id]、#/notes ---------- */
+  function isStudy(h) { return h === "" || h === "#" || h === "#/" || /^#\/(drill|list|week|log|notes)(\/|$|\?)/.test(h); }
   /* y：回到这个页面时接着上次滚到的位置（app.js 按地址记），新打开为 0 */
   async function render(h, y = 0) {
-    const m = h.match(/^#\/(drill|list|week|log)(?:\/(.+))?$/);
+    const m = h.match(/^#\/(drill|list|week|log|notes)(?:\/([^?]+))?(?:\?.*)?$/);
     if (!m || m[1] !== "log") W = null;   // 离开记录页，没保存的勾选作废
+    if (!m || m[1] !== "notes") N = null;
     if (!m) { D = null; renderHome(); scrollBack(y, h); return; }
-    const arg = m[2] && decodeURIComponent(m[2].split("?")[0]);
+    const arg = m[2] && decodeURIComponent(m[2]);
     if (m[1] === "log") { D = null; renderLog(arg); if (!arg || y) scrollBack(y, h); return; }
+    if (m[1] === "notes") { D = null; await renderNotes(arg); scrollBack(y, h); return; }
     if (m[1] === "drill") { if (!arg) { D = null; renderPicker(); } else { y = 0; if (!D || D.hash !== h || D.quick && D.plan.d !== T()) await startDrill(arg); else if (D.quick) { if (D.q) showQuick(); else nextQuick(); } else if (D.q) showCard(); else endDrill(); } }
     else if (m[1] === "list") { D = null; await renderList(arg); }
     else { D = null; await renderWeek(arg); }
@@ -1563,17 +1832,29 @@ const Study = (() => {
   function refresh() {
     const h = location.hash;
     if (/^#\/drill\/./.test(h)) return;
-    if (/^#\/(list|log)/.test(h)) return;              // 浏览、记录页不重画，免得滚动位置和没保存的勾选丢掉
+    if (/^#\/(list|log|notes)/.test(h)) return;         // 浏览、记录、笔记页不重画，免得滚动位置和未保存编辑丢掉
     render(h, scrollY);
   }
 
   /* ---------- 交互 ---------- */
   function drillKey(e) {
+    const tid = e.target?.id;
+    if (tid === "memoText" || tid === "memoLinks") {
+      if (e.key === "Escape") { e.preventDefault(); cancelMemoEdit(); }
+      else if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); saveMemoEdit(); }
+      return;
+    }
+    if (tid === "noteEditText" || tid === "noteEditLinks") {
+      if (e.key === "Escape" && N?.edit) { e.preventDefault(); N.edit = null; paintNotesList(); }
+      else if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && N?.edit) { e.preventDefault(); saveNotePageEdit(N.edit.word); }
+      return;
+    }
     if (!D || !D.q || !/^#\/drill\/./.test(location.hash) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (stopAuto()) { e.preventDefault(); return; }  // 答对后正等着自动下一题：按任意键只是停在这张卡
     const q = D.q;
     if (D.quick) {
       if (e.target.closest?.("input,select,textarea,button,wa-button,a,summary")) return;
+      if ((e.key === "n" || e.key === "N") && (q.kind === "study" || q.state === "done")) { e.preventDefault(); openMemoEdit(q.x); return; }
       if (e.key === "r" || e.key === "R") sayWord(q.x);
       else if (e.key === " " || e.key === "Enter") { e.preventDefault(); quickNext(); }
       else if (/^[0-4]$/.test(e.key)) answerQuick(+e.key - 1);
@@ -1584,6 +1865,7 @@ const Study = (() => {
       if (e.target.closest?.("input,select,textarea")) return;
       const covered = e.target.closest?.("[data-recall-cover]");
       if (covered && (e.key === " " || e.key === "Enter")) { e.preventDefault(); covered.dataset.recallCover === "reveal" ? revealRecall() : expandRecall(covered.dataset.recallCover); return; }
+      if ((e.key === "n" || e.key === "N") && (c.revealed || c.answered)) { e.preventDefault(); openMemoEdit(q.x); return; }
       if (e.key === "r" || e.key === "R") { sayWord(q.x); }
       else if (e.key === "s" || e.key === "S") chopRecall();
       else if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (c.answered) next(); else if (!c.revealed) revealRecall(); }
@@ -1603,6 +1885,8 @@ const Study = (() => {
       else if (e.key === "r" || e.key === "R") sayWord(curQ().x);
       return;
     }
+    const backShown = q.kind === "study" || q.state === "done" || q.contextStudy || (q.kind === "flip" && q.flipped);
+    if ((e.key === "n" || e.key === "N") && backShown) { e.preventDefault(); openMemoEdit(q.x, q.conf ? {link: q.conf.e.word, src: "confuse"} : {}); return; }
     if (e.key === "r" || e.key === "R") { sayQ(q); return; }
     if (e.key === "s" || e.key === "S") { chopCur(); return; }
     if (q.kind === "study") { if (e.key === " " || e.key === "Enter") { e.preventDefault(); studied(); } return; }
@@ -1617,6 +1901,8 @@ const Study = (() => {
   }
   function onClick(e) {
     const t = e.target, v = view();
+    const msay = t.closest("[data-msay]");
+    if (msay && !t.closest(".recall-cover")) { speakAnyWord(msay.dataset.msay); return; }
     if (t.closest("[data-recap-copy]")) {
       const text = (v._recapWords || []).map(word => word + ",").join("");
       if (text) Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(() => toast("已复制单词"), () => toast("复制失败，请检查剪贴板权限"));
@@ -1624,6 +1910,9 @@ const Study = (() => {
     }
     if (D?.quick && /^#\/drill\/./.test(location.hash)) {
       const q = D.q, x = q?.x;
+      const mo = t.closest("[data-memo-open]"); if (mo && x) { openMemoEdit(x, {link: mo.dataset.memoLink || "", src: mo.dataset.memoSrc || "back"}); return; }
+      if (t.closest("[data-memo-save]")) { saveMemoEdit(); return; }
+      if (t.closest("[data-memo-cancel]")) { cancelMemoEdit(); return; }
       if (t.closest("[data-quick-next]")) { quickNext(); return; }
       const choice = t.closest("[data-quick-opt]"); if (choice) { answerQuick(+choice.dataset.quickOpt); return; }
       if (x) {
@@ -1657,6 +1946,9 @@ const Study = (() => {
       if (t.closest("#nextGroup")) { scrollTo(0, 0); startDrill("learn"); return; }
       if (D.learn && q && t.closest("#lpFab")) { lpToggle(); return; }
       if (!q) return;
+      const mo = t.closest("[data-memo-open]"); if (mo && x && !D.back) { openMemoEdit(x, {link: mo.dataset.memoLink || "", src: mo.dataset.memoSrc || "back"}); return; }
+      if (t.closest("[data-memo-save]")) { saveMemoEdit(); return; }
+      if (t.closest("[data-memo-cancel]")) { cancelMemoEdit(); return; }
       if (D.rc) { recallClick(t); return; }
       if (t.closest("[data-context-study]")) { q.contextStudy = true; showCard(); return; }
       if (t.closest("[data-restart]")) {
@@ -1680,6 +1972,24 @@ const Study = (() => {
       const op = t.closest("[data-opt]"); if (op && q.state === "ask") { answer(+op.dataset.opt, ""); return; }
       if (t.closest("[data-spell]")) { answer(0, ($("#spell") || {}).value); return; }
       if (t.closest("[data-next]")) { next(); return; }
+    }
+    if (N) {
+      const nk = t.closest("[data-nkind]"); if (nk) { N.kind = nk.dataset.nkind; paintNotesList(); return; }
+      const ne = t.closest("[data-nedit]");
+      if (ne) {
+        const m = Memo.get(ne.dataset.nedit);
+        if (m) { N.edit = {word: m.w, t: m.t || "", ln: (m.ln || []).join(", "), k: m.k || "", src: m.src || "back"}; paintNotesList(); }
+        return;
+      }
+      const ns = t.closest("[data-nsave]"); if (ns) { saveNotePageEdit(ns.dataset.nsave); return; }
+      if (t.closest("[data-ncancel]")) { N.edit = null; paintNotesList(); return; }
+      const nd = t.closest("[data-ndel]");
+      if (nd) {
+        const w = nd.dataset.ndel;
+        if (!confirm(`删除「${w}」的记法笔记？`)) return;
+        Memo.remove(w); if (N.edit?.word === w) N.edit = null;
+        toast(`已删除 ${w} 的记法`); paintNotesList(); return;
+      }
     }
     const ld = t.closest("[data-lday]"); if (ld && W) { W.day = ld.dataset.lday; $$("[data-lday]", v).forEach(b => b.classList.toggle("on", b === ld)); return; }
     if (t.closest("#logSave") && W) {
@@ -1718,8 +2028,17 @@ const Study = (() => {
       if (n > 0 && n < 60) { Sync.setMany([...allCards(), ...vocabMarks().map(([word, card]) => ({word, card, vocab: true}))].map(x => [cardKey(x), SRS.shift(x.card, n)])); toast(`已整体顺延 ${n} 天`); renderHome(); }
     }
   }
+  function onInput(e) {
+    const t = e.target;
+    if (t.id === "notesQ" && N) { N.q = t.value; paintNotesList(); return; }
+    if (t.id === "memoText" || t.id === "noteEditText") {
+      const cnt = t.closest?.(".dmemo")?.querySelector?.(".dmemo-cnt");
+      if (cnt) cnt.textContent = `${t.value.length}/${Memo.MAX_LEN}`;
+    }
+  }
   function onChange(e) {
     const t = e.target;
+    if (t.id === "notesUnit" && N) { N.unit = t.value; paintNotesList(); return; }
     if (t.matches && t.matches(".example-sources input")) {
       stopAll();
       showExampleSource(t);
@@ -1747,7 +2066,7 @@ const Study = (() => {
       hintRecall("video"); showRecall();
     }
   }, true);
-  const bind = () => { view().addEventListener("click", onClick); view().addEventListener("change", onChange); view().addEventListener("toggle", onToggle, true); };
+  const bind = () => { view().addEventListener("click", onClick); view().addEventListener("input", onInput); view().addEventListener("change", onChange); view().addEventListener("toggle", onToggle, true); };
   bind();
 
   return {isStudy, render, refresh, timeSummary, lookupCtx, markGroups, unmarkGroups, learnDate, nextGroups, vocabGet, addVocab, removeVocab, forgetBook};
