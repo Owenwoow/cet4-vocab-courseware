@@ -38,7 +38,7 @@
 ## 目录
 
 - `pipeline/`：流水线脚本和提示词（`prompts/`），`toc.json` 是手录的书目录
-- `site/`：静态站点，直接托管这个目录；`site/data/lessons/*.json` 是唯一数据源。`app.js` 课文与设置，`study.js` 首页 / 记录 / 巩固 / 浏览 / 周总结，`srs.js` 复习规则（纯函数），`vocab.js` 生词本的取原形 / 拆释义（纯函数），`sync.js` 存储与云同步，`backup.js` 导出 / 导入备份的分类与合并 / 覆盖规则（纯函数）
+- `site/`：静态站点，直接托管这个目录；`site/data/lessons/*.json` 是唯一数据源。`app.js` 课文与设置，`study.js` 首页 / 记录 / 巩固 / 浏览 / 我的笔记 / 周总结，`srs.js` 复习规则（纯函数），`vocab.js` 生词本的取原形 / 拆释义（纯函数），`memo.js` 我的笔记存取、搜索与易混分组（纯函数），`sync.js` 存储与云同步，`backup.js` 导出 / 导入备份的分类与合并 / 覆盖规则（纯函数）
 - `site/data/roots/*.json`：词根词缀记忆法补充（书外、AI 生成），只给书上用联想/谐音法且能拆出公认词根的词条补，页面标「补充」；`validate.py` 会核对
 - `site/data/notes/*.json`：例句词组标注与语法解析（书外、AI 生成，子代理 `note-writer` 按 `pipeline/prompts/notes.md` 写），按例句英文原文索引；词组片段的定位规则在 `site/sent.js` 开头，和 `validate.py` 的 `check_notes` 必须一致；页面标「补充」
 - `site/data/audio/*.json`：每课音频清单（进 git）；音频文件本身在单独的仓库 `cet4-vocab-audio`，本地克隆在 `audio-store/`（主仓库忽略）
@@ -55,7 +55,7 @@
 - 每个 Lesson 的词条序号从 01 重新开始；词群编号在整个 Unit 内连续
 - B 站 cookie 只在本机读，不打印、不进仓库、不进 Actions；字幕原文只缓存在 `work/bili/`，仓库里只放时间点
 - 学习进度（已会、设置、上次的课、每课阅读位置）统一走 `site/sync.js` 存取，不要直接写 localStorage；新增要跨设备同步的状态也走它。云端是用户自己的私密 Gist（`cet4-progress.json`），token 只存本机，绝不写进仓库
-- 背词数据也走 `sync.js`：`learn:<课id>:g<词群号>` = 学的日期，`srs:<词>` = 复习卡，`log:<日期>` = 当天评分计数，`drill:<范围>` = 巩固做到一半的进度（当天有效、做完记 0），`vocab:<原形>` = 生词本（释义快照 + 复习卡，和 `srs:` 分开存，所在词群记为学过时记 0「毕业」）；取消记 0（墓碑），不要删键
+- 背词数据也走 `sync.js`：`learn:<课id>:g<词群号>` = 学的日期，`srs:<词>` = 复习卡，`log:<日期>` = 当天评分计数，`drill:<范围>` = 巩固做到一半的进度（当天有效、做完记 0），`vocab:<原形>` = 生词本（释义快照 + 复习卡，和 `srs:` 分开存，所在词群记为学过时记 0「毕业」），`memo:<原形>` = 我的笔记（自创记法与相关易混词，独立于复习卡、不影响排期）；取消/删除记 0（墓碑），不要删键
 - 回忆升级保留旧卡等级和到期日期，旧选择成绩不追认为独立回忆；`recall`、`skills`、`life`、`attempts` 嵌入原卡，毕业转卡时保留。`evening:<日期>` 独立记录晚间任务，`browse:<日期>` 只记浏览；专项不推进词义排期。备份只恢复同一学习日的有效断点，详见本次计划；不要用迁移时间覆盖旧卡的同步时间。
 - 复习规则只在 `site/srs.js` 改，改了同步改 `tests/srs.test.js`；规则说明写在文件开头和 `docs/plans/2026-10-01-vocab-portal.md`
 - 组件库 Web Awesome 只引主题变量 `themes/default.css` 和组件加载器，不引 `native.css`、不用 `wa-page`（会改动课文页）；版本号写死在 `index.html`。新增脚本要加进部署工作流的版本号 sed
