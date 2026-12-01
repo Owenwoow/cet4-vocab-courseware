@@ -236,7 +236,8 @@ const Study = (() => {
       fetchJSON(`data/gloss/${id}.json`).catch(() => ({words: {}})),
       fetchJSON(`data/notes/${id}.json`).catch(() => ({sents: {}})),
       fetchJSON(`data/video/${id}.json`).catch(() => null),   // 讲解视频跳转（规则见 video.js），没有这一课的数据就是 null
-    ]).then(([les, aud, rt, gl, nt, vd]) => {
+      fetchJSON(`data/examples/${id}.json`).catch(() => null),
+    ]).then(([les, aud, rt, gl, nt, vd, ex]) => {
       const by = new Map(), ext = new Map(), map = new Map();   // map：查词用，和 app.js 的 WORDMAP 一样
       for (const g of les.groups) for (const e of g.entries) {
         e.root = rt.words?.[e.word]; if (!by.has(e.word)) by.set(e.word, {e, g});
@@ -244,12 +245,12 @@ const Study = (() => {
         map.set(e.word, {word: e.word, senses: e.prons.flatMap(p => p.senses), ipa: e.prons.map(p => p.ipa).join(" "), no: e.no, entry: e, ext: false});
         for (const x of e.ext || []) if (!map.has(x.word)) map.set(x.word, {word: x.word, senses: x.senses, ipa: x.ipa, no: e.no, entry: e, ext: true});
       }
-      return {les, aud, by, ext, map, gloss: gl.words || {}, notes: {sents: nt.sents || {}}, video: vd};   // notes：例句词组与语法解析（书外补充）
+      return {les, aud, by, ext, map, gloss: gl.words || {}, exampleGloss: gl.examples || {}, notes: {sents: nt.sents || {}}, video: vd, examples: ex?.entries || {}};   // notes：例句词组与语法解析（书外补充）
     }).catch(err => { cache.delete(id); throw err; }));   // 失败的不缓存，下次重试
     return cache.get(id);
   }
   /* 例句点词查义用的那课数据（app.js 的 lookup） */
-  const lookupCtx = lid => getLesson(lid).then(x => ({lid, gloss: x.gloss, map: x.map, aud: x.aud, notes: x.notes}));
+  const lookupCtx = lid => getLesson(lid).then(x => ({lid, gloss: x.gloss, exampleGloss: x.exampleGloss, map: x.map, aud: x.aud, notes: x.notes}));
   /* 卡片列表 → 带上书上的词条内容 */
   async function resolve(items) {
     const ids = new Set();
@@ -258,7 +259,7 @@ const Study = (() => {
     return items.map(x => {
       if (x.vocab) return resolveVocab(x, ls);
       const L2 = ls[x.card.k], hit = L2.by.get(x.word);
-      return hit && {...x, lid: x.card.k, e: hit.e, grp: hit.g, aud: L2.aud, notes: L2.notes, video: L2.video};
+      return hit && {...x, lid: x.card.k, e: hit.e, grp: hit.g, aud: L2.aud, notes: L2.notes, video: L2.video, examples: L2.examples?.[hit.e.no] || []};
     }).filter(Boolean);
   }
   /* 生词：书上有这个词条就用书上的完整内容，是扩展词就用扩展词的释义，都不是就用逐词释义；
@@ -267,12 +268,12 @@ const Study = (() => {
     const c = x.card, S2 = ls[c.k], B = c.bk && ls[c.bk[0]];
     const hit = c.e && S2 && S2.by.get(c.e);
     const src = hit && hit.e.ex ? {ex: hit.e.ex, lid: c.k, entry: c.e, x: c.x, aud: S2.aud, notes: S2.notes} : null;
-    let e, grp = null, aud = S2 ? S2.aud : {w: {}, s: {}}, notes = S2 ? S2.notes : null;
+    let e, grp = null, aud = S2 ? S2.aud : {w: {}, s: {}}, notes = S2 ? S2.notes : null, examples = [];
     const main = B && !c.bk[2] && B.by.get(c.w), ext = B && c.bk[2] && B.ext.get(c.w);
-    if (main) { e = main.e; grp = main.g; aud = B.aud; notes = B.notes; }
+    if (main) { e = main.e; grp = main.g; aud = B.aud; notes = B.notes; examples = B.examples?.[main.e.no] || []; }
     else if (ext) { e = {word: c.w, prons: [{ipa: ext.x.ipa, senses: ext.x.senses}], freq: 0, extOf: ext.e}; grp = ext.g; aud = B.aud; }
     else e = {word: c.w, prons: [{ipa: c.p || "", senses: Vocab.senses(c.m)}], freq: 0, gloss: true, ph: !!c.ph};   // ph：释义来自例句词组（notes）
-    return {...x, lid: c.bk ? c.bk[0] : c.k, e, grp, aud, notes, src, nb: true, video: main || ext ? B.video : null};   // nb：按生词显示（书上范围里的生词仍按词群显示）；video：书上有这个词才有视频
+    return {...x, lid: c.bk ? c.bk[0] : c.k, e, grp, aud, notes, examples, src, nb: true, video: main || ext ? B.video : null};   // nb：按生词显示（书上范围里的生词仍按词群显示）；video：书上有这个词才有视频
   }
   /* 按书上的课 / 单元取词（包括还没记为学过的；没记过的只能看，不排复习） */
   async function bookItems(sc) {
@@ -284,7 +285,7 @@ const Study = (() => {
       for (const g of L2.les.groups) for (const e of g.entries) {
         if (known.has(e.word)) continue;
         const c = Sync.get("srs:" + e.word, 0), v = !c && vocabGet(e.word);   // 还没学、但在生词本里的，评分算进生词卡
-        out.push({word: e.word, card: c || v || null, vocab: !!v, freq: e.freq, order: (+u) * 1e6 + L2.les.lesson * 1e4 + g.no * 100 + e.no, lid: id, e, grp: g, aud: L2.aud, notes: L2.notes, video: L2.video});
+        out.push({word: e.word, card: c || v || null, vocab: !!v, freq: e.freq, order: (+u) * 1e6 + L2.les.lesson * 1e4 + g.no * 100 + e.no, lid: id, e, grp: g, aud: L2.aud, notes: L2.notes, video: L2.video, examples: L2.examples?.[e.no] || []});
       }
     }
     return out;
@@ -322,7 +323,7 @@ const Study = (() => {
       if (!resumed.length && n > 2 && items.length >= n) break;
       const L2 = await getLesson(g.lid), grp = L2.les.groups.find(x => x.no === g.no);
       const its = grp.entries.filter(e => !known.has(e.word) && !Sync.get("srs:" + e.word, 0) && !seen.has(e.word))
-        .map(e => ({word: e.word, card: null, freq: e.freq, order: parts.length * 1e4 + e.no, lid: g.lid, e, grp, aud: L2.aud, notes: L2.notes, video: L2.video, map: L2.map}));   // map：词群速览的导图查表
+        .map(e => ({word: e.word, card: null, freq: e.freq, order: parts.length * 1e4 + e.no, lid: g.lid, e, grp, aud: L2.aud, notes: L2.notes, video: L2.video, map: L2.map, examples: L2.examples?.[e.no] || []}));   // map：词群速览的导图查表
       for (const x of its) seen.add(x.word);
       parts.push({g, les: L2.les, words: its.map(x => x.word)});
       items.push(...its);
@@ -362,10 +363,19 @@ const Study = (() => {
     const key = pickVoice(x.aud.w[w] || x.aud.w[w.toLowerCase()]);
     key ? playFile(key, onEnd, rate(), x.aud) : speakTTS(w, "en", onEnd);
   }
-  /* src：读生词遇见的那句（在出处那课的音频里），否则读词条自己的例句；和课文页一样逐词高亮（卡片上这两句各在一个 .ex 里） */
-  function saySent(x, src) {
-    const {ex, aud} = src ? {ex: x.src.ex, aud: x.src.aud} : {ex: x.e.ex, aud: x.aud};
-    readSent(view().querySelector(src ? ".ex.meet" : ".ex:not(.meet)"), ex.en, null, rate(), aud);
+  /* source：book 书上例句 / added:i 助记补充第 i 条 / src 生词遇见的那句；和课文页一样逐词高亮 */
+  function saySent(x, source = "book", btn) {
+    if (source === "src" && x.src) {
+      readSent(btn?.closest?.(".ex") || view().querySelector(".ex.meet"), x.src.ex.en, null, rate(), x.src.aud);
+      return;
+    }
+    if (source.startsWith("added:")) {
+      const idx = +source.slice(6), ex = x.examples?.[idx];
+      if (ex) readSent(btn?.closest?.(".ex") || view().querySelector(`.ex.supp-item[data-ex-idx="${idx}"]`), ex.en, null, rate(), x.aud);
+      return;
+    }
+    if (!x.e.ex) return;
+    readSent(btn?.closest?.(".ex") || view().querySelector(".ex.book-ex") || view().querySelector(".ex:not(.meet)"), x.e.ex.en, null, rate(), x.aud);
   }
 
   /* ---------- 公共片段 ---------- */
@@ -376,9 +386,8 @@ const Study = (() => {
   /* 讲解视频按钮（app.js 的 videoHTML）：x.video 是词条所在那课的视频数据；扩展词用主词条的号，逐词释义的生词不在书里，没有 */
   const videoOf = (x, mini) => videoHTML(x.video, Video.noOf(x.e), mini, x.word);
   /* 生词：遇见它的那句例句，生词高亮，可朗读 */
-  const meetHTML = x => x.src ? `<div class="ex meet"><div class="exlab">遇见 · ${lesTitle(x.src.lid)} ${esc(x.src.entry)} 的例句</div>
-    ${sentenceSpeaker(x.src.ex.en, "src")}<div class="sent" data-lid="${x.src.lid}" data-src="${esc(x.src.entry)}">${sentenceHTML(x.src.ex.en, x.card.ph ? [] : [x.src.x], noteOf(x.src.notes, x.src.ex.en), x.card.ph ? x.card.w : "")}</div><div class="dzh">${esc(x.src.ex.zh)}</div>${Sent.anBlock(noteOf(x.src.notes, x.src.ex.en), x.src.ex.zh, x.src.ex.en, x.card.ph ? [] : [x.src.x], x.card.ph ? x.card.w : "")}
-    </div>` : "";
+  const meetHTML = x => x.src ? `<div class="example-set meet-source"><div class="example-sources"><span class="source-name">遇见 · ${lesTitle(x.src.lid)} ${esc(x.src.entry)} 的例句</span></div>
+    <div class="ex meet">${sentenceSpeaker(x.src.ex.en, "src")}<div><span class="sent" lang="en" data-lid="${x.src.lid}" data-src="${esc(x.src.entry)}">${sentenceHTML(x.src.ex.en, x.card.ph ? [] : [x.src.x], noteOf(x.src.notes, x.src.ex.en), x.card.ph ? x.card.w : "")}</span></div><div class="dzh">${esc(x.src.ex.zh)}</div>${Sent.anBlock(noteOf(x.src.notes, x.src.ex.en), x.src.ex.zh, x.src.ex.en, x.card.ph ? [] : [x.src.x], x.card.ph ? x.card.w : "")}</div></div>` : "";
   /* 生词的来历：哪天加的、书上有没有 */
   const vocabMeta = x => `生词 · ${md(x.card.at)} 加入${x.card.bk ? ` · 书中 ${lesTitle(x.card.bk[0])} #${x.card.bk[1]}${x.card.bk[2] ? " 的扩展词" : ""}` : ""}`;
   const fl = n => `<span class="fl" title="考频 ${n}/3">${"🔥".repeat(n)}</span>`;
@@ -1035,9 +1044,7 @@ const Study = (() => {
     ${x.e.extOf ? `<div class="dnote">书上 #${x.e.extOf.no} ${esc(x.e.extOf.word)} 的扩展词</div>` : ""}
     ${x.e.tip ? `<div class="tip"><span class="tag ${esc(x.e.tip.type)}">${esc(x.e.tip.type)}</span>${esc(x.e.tip.text)}</div>` : ""}
     ${x.e.root ? `<div class="tip root"><span class="tag 构词">词根</span>${esc(x.e.root)}<span class="src add">补充</span></div>` : ""}
-    ${x.e.ex ? `<div class="ex${x.e.ex.type === "真" ? " zt" : ""}"><div class="exlab">${x.e.ex.type === "真" ? `真题 ${x.e.ex.year}` : "例句"}</div>
-      ${sentenceSpeaker(x.e.ex.en, "book")}<div class="sent" data-lid="${x.lid}" data-src="${esc(x.e.word)}">${sentenceHTML(x.e.ex.en, x.e.ex.key, noteOf(x.notes, x.e.ex.en))}</div><div class="dzh">${esc(x.e.ex.zh)}</div>${Sent.anBlock(noteOf(x.notes, x.e.ex.en), x.e.ex.zh, x.e.ex.en, x.e.ex.key)}
-      </div>` : ""}
+    ${cardExamples(x.e, {examples: x.examples || [], notes: x.notes, lid: x.lid, zhClass: "dzh", prefix: "study-example", study: true, active: D?.q?.x === x ? D.q.exTab : ""})}
     ${x.e.ext && x.e.ext.length ? `<div class="dext">${x.e.ext.map(y => `<div class="dextrow"><span class="tag">扩</span><b data-sayx="${esc(y.word)}">${esc(y.word)}</b>
       <span class="ipa">${esc(y.ipa)}</span><button class="spk sm" data-sayx="${esc(y.word)}" title="读">🔊</button>
       <span class="dext-mean">${y.senses.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</span></div>`).join("")}</div>` : ""}
@@ -1129,7 +1136,7 @@ const Study = (() => {
     if (sx) { sayWord(D.q.x, sx.dataset.sayx); return; }
     if (q.revealed) {
       const sent = t.closest("[data-sent]");
-      if (sent) { saySent(D.q.x, sent.dataset.sent === "src"); return; }
+      if (sent) { saySent(D.q.x, sent.dataset.sent, sent); return; }
       if (t.closest("[data-say]")) { sayWord(D.q.x); return; }
     }
     if (q.answered) return;
@@ -1140,7 +1147,7 @@ const Study = (() => {
     const rating = t.closest("[data-recall-rate]"); if (rating) { answerRecall(rating.dataset.recallRate); return; }
     if (t.closest("[data-chop]")) { chopRecall(); return; }
     const sentence = t.closest("[data-sent]");
-    if (sentence) { saySent(D.q.x, sentence.dataset.sent === "src"); return; }
+    if (sentence) { saySent(D.q.x, sentence.dataset.sent, sentence); return; }
   }
   function answerRecall(result) {
     if (D.rc.d !== T()) { nextRecall(); return; }
@@ -1622,7 +1629,7 @@ const Study = (() => {
       if (x) {
         const sx = t.closest("[data-sayx]"), sent = t.closest("[data-sent]");
         if (sx) sayWord(x, sx.dataset.sayx);
-        else if (sent) saySent(x, sent.dataset.sent === "src");
+        else if (sent) saySent(x, sent.dataset.sent, sent);
         else if (t.closest("[data-say]")) sayWord(x);
       }
       return;
@@ -1660,12 +1667,12 @@ const Study = (() => {
       if (t.closest("[data-fwd]")) { goFwd(); return; }
       if (D.back) {                                  // 回看中：只响应读音和例句
         const px = curQ().x, sx = t.closest("[data-sayx]"), s = t.closest("[data-sent]");
-        if (sx) sayWord(px, sx.dataset.sayx); else if (s) saySent(px, s.dataset.sent === "src"); else if (t.closest("[data-say]")) sayWord(px);
+        if (sx) sayWord(px, sx.dataset.sayx); else if (s) saySent(px, s.dataset.sent, s); else if (t.closest("[data-say]")) sayWord(px);
         return;
       }
       if (q.kind === "flip" && (t.closest("[data-flip]") || (!q.flipped && t.closest(".dcard") && !t.closest("[data-say]")))) { q.flipped = true; showCard(); return; }
       const sx = t.closest("[data-sayx]"); if (sx) { sayWord(x, sx.dataset.sayx); return; }
-      const s = t.closest("[data-sent]"); if (s) { saySent(x, s.dataset.sent === "src"); return; }
+      const s = t.closest("[data-sent]"); if (s) { saySent(x, s.dataset.sent, s); return; }
       if (t.closest("[data-say]")) { sayQ(q); return; }
       const r = t.closest("[data-rate]"); if (r) { rateFlip(r.dataset.rate); return; }
       if (t.closest("[data-chop]")) { chopCur(); return; }
@@ -1713,6 +1720,12 @@ const Study = (() => {
   }
   function onChange(e) {
     const t = e.target;
+    if (t.matches && t.matches(".example-sources input")) {
+      stopAll();
+      showExampleSource(t);
+      if (D?.q) D.q.exTab = t.value;
+      return;
+    }
     if (t.id === "bookScope" && t.value) location.hash = "#/drill/" + t.value + "?practice=" + (S.practiceType || "meaning");
     if (t.dataset.g && W) {
       const learned = !!Sync.get("learn:" + t.dataset.g, 0);

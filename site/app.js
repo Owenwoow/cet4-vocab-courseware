@@ -355,31 +355,35 @@ function sentenceSpeaker(en, studySource) {
   return `<button type="button" class="example-audio play"${action} title="朗读" aria-label="朗读 ${esc(en)}">${SPEAKER_SVG}</button>`;
 }
 
-function lessonExampleHTML(ex, source) {
+function exampleItemHTML(ex, source, opt = {}) {
   const added = source === "added";
-  const note = added ? null : noteOf(NOTES, ex.en);
+  const note = added ? null : noteOf(opt.notes ?? NOTES, ex.en);
   const phrase = added && !/[.?!]$/.test(ex.en.trim());
-  return `<div class="ex ${added ? "supp-item" : "book-ex"}${ex.type === "真" ? " zt" : ""}">
-      ${sentenceSpeaker(ex.en)}
-      <div>${phrase ? '<span class="supp-kind">词组</span>' : ""}<span class="sent" lang="en"${added ? " data-example" : ""}>${sentenceHTML(ex.en, ex.key, note)}</span></div>
-      <div class="zh">${esc(ex.zh)}</div>${Sent.anBlock(note, ex.zh, ex.en, ex.key)}
+  const studySent = opt.study ? (added ? `added:${opt.idx}` : "book") : "";
+  const sentAttrs = opt.lid ? ` data-lid="${esc(opt.lid)}" data-src="${esc(opt.word || "")}"` : "";
+  const zhClass = opt.zhClass || "zh";
+  return `<div class="ex ${added ? "supp-item" : "book-ex"}${ex.type === "真" ? " zt" : ""}"${added && opt.study ? ` data-ex-idx="${opt.idx}"` : ""}>
+      ${sentenceSpeaker(ex.en, studySent)}
+      <div>${phrase ? '<span class="supp-kind">词组</span>' : ""}<span class="sent" lang="en"${sentAttrs}${added ? " data-example" : ""}>${sentenceHTML(ex.en, ex.key, note)}</span></div>
+      <div class="${zhClass}">${esc(ex.zh)}</div>${Sent.anBlock(note, ex.zh, ex.en, ex.key)}
     </div>`;
 }
 
-function cardExamples(e) {
-  const added = EXAMPLES[e.no] || [];
+function cardExamples(e, opt = {}) {
+  const added = opt.examples ?? (EXAMPLES[e.no] || []);
   const sources = [];
   if (e.ex) sources.push({id: "book", label: e.ex.type === "真" ? `真题例句 ${esc(e.ex.year)}` : "教材例句", items: [e.ex]});
   if (added.length) sources.push({id: "added", label: "助记补充", items: added});
   if (!sources.length) return "";
-  const name = `example-${e.no}`;
+  const activeId = sources.some(s => s.id === opt.active) ? opt.active : sources[0].id;
+  const name = `${opt.prefix || "example"}-${e.no ?? esc(e.word)}`;
   const header = sources.length === 1
     ? `<div class="example-sources"><span class="source-name">${sources[0].label}</span></div>`
     : `<div class="example-sources" role="radiogroup" aria-label="${esc(e.word)} 的例句来源">
-        ${sources.map((s, i) => `<label><input type="radio" name="${name}" value="${s.id}" aria-controls="${name}-${s.id}"${i === 0 ? " checked" : ""}><span>${s.label}</span></label>`).join("")}
+        ${sources.map(s => `<label><input type="radio" name="${name}" value="${s.id}" aria-controls="${name}-${s.id}"${s.id === activeId ? " checked" : ""}><span>${s.label}</span></label>`).join("")}
       </div>`;
-  const panels = sources.map((s, i) => `<div id="${name}-${s.id}"${i === 0 ? "" : " hidden"}>
-    ${s.items.map(ex => lessonExampleHTML(ex, s.id)).join("")}</div>`).join("");
+  const panels = sources.map(s => `<div id="${name}-${s.id}"${s.id === activeId ? "" : " hidden"}>
+    ${s.items.map((ex, idx) => exampleItemHTML(ex, s.id, {...opt, idx, word: e.word})).join("")}</div>`).join("");
   return `<div class="example-set${e.ex?.type === "真" ? " exam-source" : ""}">${header}${panels}</div>`;
 }
 
@@ -762,10 +766,13 @@ document.addEventListener("touchend", e => {
 
 /* ---------- 其他点击 ---------- */
 function showExampleSource(input) {
+  const set = input.closest(".example-set");
   for (const source of $$("input", input.closest(".example-sources"))) {
     const active = source === input;
     source.checked = active;
-    document.getElementById(source.getAttribute("aria-controls")).hidden = !active;
+    const id = source.getAttribute("aria-controls");
+    const panel = (set && set.querySelector(`#${CSS.escape(id)}`)) || document.getElementById(id);
+    if (panel) panel.hidden = !active;
   }
 }
 $("#groups").addEventListener("change", e => {

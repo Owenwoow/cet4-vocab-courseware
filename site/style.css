@@ -343,7 +343,7 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .ex.zt .exlab{color:var(--pink)}
 .example-set{--example-color:var(--blue);position:relative;margin:12px 0 6px;padding:6px 14px 11px;border-inline-start:3px solid var(--example-color);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--example-color) 5%,var(--card))}
 .example-set.exam-source{--example-color:var(--pink)}
-.example-set:has([value="added"]:checked),.example-set:has(.supp-item):not(:has(.book-ex)){--example-color:var(--ok)}
+.example-set.meet-source,.example-set:has([value="added"]:checked),.example-set:has(.supp-item):not(:has(.book-ex)){--example-color:var(--ok)}
 .example-sources{display:flex;flex-wrap:wrap;padding-right:36px;column-gap:14px}
 .example-sources :is(label,.source-name){position:relative;display:grid;align-items:center;min-height:30px;font-size:13px;line-height:1.4;color:var(--sub)}
 .example-sources label{cursor:pointer}
@@ -356,7 +356,7 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .example-set .anBtn{top:10px;right:14px}
 .example-set .supp-item + .supp-item{margin-top:8px;padding-top:9px;border-top:1px solid var(--line)}
 .supp-item .sent .key{color:var(--ok)}
-.example-set .zh{margin-top:2px}
+.example-set .zh,.example-set .dzh{margin-top:2px}
 .example-audio{float:right;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;margin:-3px -10px 0 6px;border:none;border-radius:50%;background:transparent;color:var(--sub);transition:color .15s,background-color .15s}
 .example-audio svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 @media (hover:hover){.example-audio:hover{color:var(--example-color,var(--accent));background:color-mix(in srgb,var(--example-color,var(--accent)) 12%,transparent)}}
@@ -730,10 +730,7 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .dextrow .tag{color:var(--accent)}
 .dextrow b{color:var(--ink);font-size:15px;cursor:pointer}
 /* 生词：遇见它的那句例句 */
-.dback .ex{--example-color:var(--blue)}
-.dback .ex.zt{--example-color:var(--pink)}
-.dback .ex .example-audio{margin:2px -6px 0 6px}
-.ex.meet{--example-color:var(--ok);border-left-color:var(--ok)}
+.ex.meet{border-left-color:var(--ok)}
 .ex.meet .exlab{color:var(--ok)}
 .ex.meet .sent .key,.ex.meet .snip .key{color:var(--ok)}
 .drill{--drill-button-width:180px;--drill-button-height:44px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}

@@ -10,7 +10,8 @@ const studySource = read("study.js");
 // 加载真正的课文点击处理器，与学习页监听器一起测试同一次冒泡；不复制处理逻辑。
 const app = read("app.js");
 const courseClicks = app.slice(app.indexOf('document.addEventListener("click", e => {', app.indexOf("/* ---------- 其他点击")), app.indexOf("/* ---------- 设置页"));
-const speakerHelper = app.slice(app.indexOf("const SPEAKER_SVG ="), app.indexOf("function lessonExampleHTML"));
+const exampleHelpers = app.slice(app.indexOf("const SPEAKER_SVG ="), app.indexOf("function cardHTML")) + "\n"
+  + app.slice(app.indexOf("function showExampleSource("), app.indexOf('$("#groups").addEventListener("change"'));
 
 function harness(hash = "#/drill/due", saved = {}) {
   const data = new Map(Object.entries(copy(saved))), plays = [], speech = [], readRates = [], copied = [], messages = [], listeners = new Map();
@@ -59,8 +60,9 @@ function harness(hash = "#/drill/due", saved = {}) {
     playFile: key => plays.push(key), speakTTS: word => speech.push(word), speak: word => speech.push(word),
     readSent: (root, en, onEnd, r) => { speech.push(en); readRates.push(r); }, stopAll: () => {}, stopMarathon: () => {},
     peekOpen: () => false, closePeek: () => {}, scrollBack: () => {}, toast: message => messages.push(message),
+    EXAMPLES: {}, NOTES: {sents: {}}, CSS: {escape: s => s},
   });
-  vm.runInContext(speakerHelper, context);
+  vm.runInContext(exampleHelpers, context);
   vm.runInContext(studySource + "\nglobalThis.Study = Study;", context);
   vm.runInContext(courseClicks, context);
   const h = {
@@ -750,10 +752,26 @@ test('例句只保留单个无边框朗读按钮，并按设置语速播放', as
   const h = await harness('#/drill/due').render();
   h.context.S.rate = 0.75;
   h.click({reveal: '1'});
-  assert.equal((h.html.match(/class="example-audio play"/g) || []).length, 1);
+  assert.match(h.html, /class="example-set/);
+  assert.equal((h.html.match(/data-sent="book"/g) || []).length, 1);
   assert.doesNotMatch(h.html, /0\.75×|慢速|data-slow/);
   h.speech.length = 0; h.readRates.length = 0;
   h.click({sent: 'book'});
   assert.equal(h.speech.length, 1);
   assert.deepEqual(h.readRates, [0.75]);
+});
+
+test('学习新词和复习卡统一使用 example-set，含助记补充切换与朗读', async () => {
+  const h = await harness('#/drill/learn').render();
+  h.context.S.rate = 0.9;
+  assert.match(h.html, /class="example-set/);
+  assert.match(h.html, /助记补充/);
+  assert.match(h.html, /name="study-example-/);
+  assert.match(h.html, /data-sent="added:0"/);
+  h.speech.length = 0; h.readRates.length = 0;
+  h.click({sent: 'added:0'});
+  assert.equal(h.speech.length, 1);
+  assert.deepEqual(h.readRates, [0.9]);
+  const ctx = await h.context.Study.lookupCtx('u01-l01');
+  assert.equal(typeof ctx.exampleGloss, 'object');
 });
