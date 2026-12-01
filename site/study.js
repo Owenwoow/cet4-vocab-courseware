@@ -389,7 +389,7 @@ const Study = (() => {
     key ? playFile(key, onEnd, rate(), x.aud) : speakTTS(w, "en", onEnd);
   }
   /* source：book 书上例句 / added:i 助记补充第 i 条 / src 生词遇见的那句；和课文页一样逐词高亮 */
-  function saySent(x, source = "book", btn) {
+  function saySent(x, source, btn) {
     if (source === "src" && x.src) {
       readSent(btn?.closest?.(".ex") || view().querySelector(".ex.meet"), x.src.ex.en, null, rate(), x.src.aud);
       return;
@@ -1459,10 +1459,15 @@ const Study = (() => {
       if (q.kind === "spell") $("#spell").focus();
     }
   }
-  /* 学习新词的词卡：按设置自动读单词（autoSay），读完接着读例句（autoEx；没开自动读单词就直接读例句）；已经翻到别的卡就不读了 */
+  /* 学习新词的词卡：按设置读单词和当前显示的第一条例句；已经翻到别的卡就不读了 */
   function studySay(q) {
-    const x = q.x, ex = S.autoEx && x.e.ex ? () => { if (D && D.q === q && !D.back) saySent(x); } : null;
-    if (S.autoSay) sayWord(x, x.word, ex || undefined); else if (ex) ex();
+    const x = q.x;
+    const ex = S.autoEx && (x.examples?.length || x.e.ex) ? () => {
+      if (D?.q !== q || D.back) return;
+      const showBook = q.exTab === "book" && x.e.ex;
+      saySent(x, x.examples?.length && !showBook ? "added:0" : "book");
+    } : undefined;
+    if (S.autoSay) sayWord(x, x.word, ex); else ex?.();
   }
   /* 读当前题的词：听音题从第一次读完（出错也算）才开始计时，之后按 R 重听不重新计时 */
   function sayQ(q) {

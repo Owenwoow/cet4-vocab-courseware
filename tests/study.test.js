@@ -763,16 +763,22 @@ test('例句只保留单个无边框朗读按钮，并按设置语速播放', as
   assert.deepEqual(h.readRates, [0.75]);
 });
 
-test('学习新词和复习卡统一使用 example-set，含助记补充切换与朗读', async () => {
-  const h = await harness('#/drill/learn').render();
+test('学习新词默认显示并朗读助记补充，教材例句可切换', async () => {
+  const h = harness('#/drill/learn');
+  h.context.S.autoEx = true;
   h.context.S.rate = 0.9;
+  await h.render();
   assert.match(h.html, /class="example-set/);
-  assert.match(h.html, /助记补充/);
-  assert.match(h.html, /name="study-example-/);
+  assert.match(h.html, /value="added"[^>]* checked><span>助记补充<\/span>.*value="book"/);
+  assert.match(h.html, /id="study-example-\d+-added">/);
+  assert.match(h.html, /id="study-example-\d+-book" hidden>/);
   assert.match(h.html, /data-sent="added:0"/);
+  const [, no, lid] = h.html.match(/id="study-example-(\d+)-added">[\s\S]*?data-lid="(u\d+-l\d+)"/);
+  const sentence = json(`data/examples/${lid}.json`).entries[no][0].en;
+  assert.deepEqual(h.speech, [sentence]);
   h.speech.length = 0; h.readRates.length = 0;
   h.click({sent: 'added:0'});
-  assert.equal(h.speech.length, 1);
+  assert.deepEqual(h.speech, [sentence]);
   assert.deepEqual(h.readRates, [0.9]);
   const ctx = await h.context.Study.lookupCtx('u01-l01');
   assert.equal(typeof ctx.exampleGloss, 'object');

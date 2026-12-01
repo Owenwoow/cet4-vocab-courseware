@@ -372,8 +372,8 @@ function exampleItemHTML(ex, source, opt = {}) {
 function cardExamples(e, opt = {}) {
   const added = opt.examples ?? (EXAMPLES[e.no] || []);
   const sources = [];
-  if (e.ex) sources.push({id: "book", label: e.ex.type === "真" ? `真题例句 ${esc(e.ex.year)}` : "教材例句", items: [e.ex]});
   if (added.length) sources.push({id: "added", label: "助记补充", items: added});
+  if (e.ex) sources.push({id: "book", label: e.ex.type === "真" ? `真题例句 ${esc(e.ex.year)}` : "教材例句", items: [e.ex]});
   if (!sources.length) return "";
   const activeId = sources.some(s => s.id === opt.active) ? opt.active : sources[0].id;
   const name = `${opt.prefix || "example"}-${e.no ?? esc(e.word)}`;
