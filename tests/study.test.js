@@ -10,9 +10,10 @@ const studySource = read("study.js");
 // 加载真正的课文点击处理器，与学习页监听器一起测试同一次冒泡；不复制处理逻辑。
 const app = read("app.js");
 const courseClicks = app.slice(app.indexOf('document.addEventListener("click", e => {', app.indexOf("/* ---------- 其他点击")), app.indexOf("/* ---------- 设置页"));
+const speakerHelper = app.slice(app.indexOf("const SPEAKER_SVG ="), app.indexOf("function lessonExampleHTML"));
 
 function harness(hash = "#/drill/due", saved = {}) {
-  const data = new Map(Object.entries(copy(saved))), plays = [], speech = [], copied = [], messages = [], listeners = new Map();
+  const data = new Map(Object.entries(copy(saved))), plays = [], speech = [], readRates = [], copied = [], messages = [], listeners = new Map();
   const ids = new Map(), handlers = {};
   let generation = 0, studyDay = day;
   const view = {
@@ -54,15 +55,16 @@ function harness(hash = "#/drill/due", saved = {}) {
     plainMean: text => text.replace(/<[^>]*>/g, ""), meanHTML: text => text,
     sentenceHTML: en => `<div class="sent">${en}</div>`, noteOf: () => null, Sent: {anBlock: () => ""},
     videoHTML: (video, no) => Video.options(video, no).length ? '<a data-vi="0">视频</a>' : "",
-    pickVoice: rec => rec && rec.ava, rate: () => 1,
+    pickVoice: rec => rec && rec.ava, rate: () => +context.S.rate,
     playFile: key => plays.push(key), speakTTS: word => speech.push(word), speak: word => speech.push(word),
-    readSent: (root, en) => speech.push(en), stopAll: () => {}, stopMarathon: () => {},
+    readSent: (root, en, onEnd, r) => { speech.push(en); readRates.push(r); }, stopAll: () => {}, stopMarathon: () => {},
     peekOpen: () => false, closePeek: () => {}, scrollBack: () => {}, toast: message => messages.push(message),
   });
+  vm.runInContext(speakerHelper, context);
   vm.runInContext(studySource + "\nglobalThis.Study = Study;", context);
   vm.runInContext(courseClicks, context);
   const h = {
-    data, plays, speech, copied, messages, context,
+    data, plays, speech, readRates, copied, messages, context,
     setDay: d => studyDay = d,
     async navigate(hash) { context.location.hash = hash; await context.Study.render(hash); await new Promise(setImmediate); return h; },
     get html() { return view.innerHTML; },
@@ -742,4 +744,16 @@ test('离开回顾页后，尚未完成的词条加载不会覆盖新页面', as
   release(); await pending;
   assert.match(h.html, /class="home"/);
   assert.doesNotMatch(h.html, /<h1>今日单词回顾/);
+});
+
+test('例句只保留单个无边框朗读按钮，并按设置语速播放', async () => {
+  const h = await harness('#/drill/due').render();
+  h.context.S.rate = 0.75;
+  h.click({reveal: '1'});
+  assert.equal((h.html.match(/class="example-audio play"/g) || []).length, 1);
+  assert.doesNotMatch(h.html, /0\.75×|慢速|data-slow/);
+  h.speech.length = 0; h.readRates.length = 0;
+  h.click({sent: 'book'});
+  assert.equal(h.speech.length, 1);
+  assert.deepEqual(h.readRates, [0.75]);
 });

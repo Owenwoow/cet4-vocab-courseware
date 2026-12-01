@@ -363,9 +363,9 @@ const Study = (() => {
     key ? playFile(key, onEnd, rate(), x.aud) : speakTTS(w, "en", onEnd);
   }
   /* src：读生词遇见的那句（在出处那课的音频里），否则读词条自己的例句；和课文页一样逐词高亮（卡片上这两句各在一个 .ex 里） */
-  function saySent(x, slow, src) {
+  function saySent(x, src) {
     const {ex, aud} = src ? {ex: x.src.ex, aud: x.src.aud} : {ex: x.e.ex, aud: x.aud};
-    readSent(view().querySelector(src ? ".ex.meet" : ".ex:not(.meet)"), ex.en, null, slow ? 0.75 : rate(), aud);
+    readSent(view().querySelector(src ? ".ex.meet" : ".ex:not(.meet)"), ex.en, null, rate(), aud);
   }
 
   /* ---------- 公共片段 ---------- */
@@ -377,8 +377,8 @@ const Study = (() => {
   const videoOf = (x, mini) => videoHTML(x.video, Video.noOf(x.e), mini, x.word);
   /* 生词：遇见它的那句例句，生词高亮，可朗读 */
   const meetHTML = x => x.src ? `<div class="ex meet"><div class="exlab">遇见 · ${lesTitle(x.src.lid)} ${esc(x.src.entry)} 的例句</div>
-    <div class="sent" data-lid="${x.src.lid}" data-src="${esc(x.src.entry)}">${sentenceHTML(x.src.ex.en, x.card.ph ? [] : [x.src.x], noteOf(x.src.notes, x.src.ex.en), x.card.ph ? x.card.w : "")}</div><div class="dzh">${esc(x.src.ex.zh)}</div>${Sent.anBlock(noteOf(x.src.notes, x.src.ex.en), x.src.ex.zh, x.src.ex.en, x.card.ph ? [] : [x.src.x], x.card.ph ? x.card.w : "")}
-    <div class="ops"><button data-sent="src">▶ 例句</button><button data-sent="srcslow">🐢 慢速</button></div></div>` : "";
+    ${sentenceSpeaker(x.src.ex.en, "src")}<div class="sent" data-lid="${x.src.lid}" data-src="${esc(x.src.entry)}">${sentenceHTML(x.src.ex.en, x.card.ph ? [] : [x.src.x], noteOf(x.src.notes, x.src.ex.en), x.card.ph ? x.card.w : "")}</div><div class="dzh">${esc(x.src.ex.zh)}</div>${Sent.anBlock(noteOf(x.src.notes, x.src.ex.en), x.src.ex.zh, x.src.ex.en, x.card.ph ? [] : [x.src.x], x.card.ph ? x.card.w : "")}
+    </div>` : "";
   /* 生词的来历：哪天加的、书上有没有 */
   const vocabMeta = x => `生词 · ${md(x.card.at)} 加入${x.card.bk ? ` · 书中 ${lesTitle(x.card.bk[0])} #${x.card.bk[1]}${x.card.bk[2] ? " 的扩展词" : ""}` : ""}`;
   const fl = n => `<span class="fl" title="考频 ${n}/3">${"🔥".repeat(n)}</span>`;
@@ -1036,8 +1036,8 @@ const Study = (() => {
     ${x.e.tip ? `<div class="tip"><span class="tag ${esc(x.e.tip.type)}">${esc(x.e.tip.type)}</span>${esc(x.e.tip.text)}</div>` : ""}
     ${x.e.root ? `<div class="tip root"><span class="tag 构词">词根</span>${esc(x.e.root)}<span class="src add">补充</span></div>` : ""}
     ${x.e.ex ? `<div class="ex${x.e.ex.type === "真" ? " zt" : ""}"><div class="exlab">${x.e.ex.type === "真" ? `真题 ${x.e.ex.year}` : "例句"}</div>
-      <div class="sent" data-lid="${x.lid}" data-src="${esc(x.e.word)}">${sentenceHTML(x.e.ex.en, x.e.ex.key, noteOf(x.notes, x.e.ex.en))}</div><div class="dzh">${esc(x.e.ex.zh)}</div>${Sent.anBlock(noteOf(x.notes, x.e.ex.en), x.e.ex.zh, x.e.ex.en, x.e.ex.key)}
-      <div class="ops"><button data-sent="1">▶ 例句</button><button data-sent="slow">🐢 慢速</button></div></div>` : ""}
+      ${sentenceSpeaker(x.e.ex.en, "book")}<div class="sent" data-lid="${x.lid}" data-src="${esc(x.e.word)}">${sentenceHTML(x.e.ex.en, x.e.ex.key, noteOf(x.notes, x.e.ex.en))}</div><div class="dzh">${esc(x.e.ex.zh)}</div>${Sent.anBlock(noteOf(x.notes, x.e.ex.en), x.e.ex.zh, x.e.ex.en, x.e.ex.key)}
+      </div>` : ""}
     ${x.e.ext && x.e.ext.length ? `<div class="dext">${x.e.ext.map(y => `<div class="dextrow"><span class="tag">扩</span><b data-sayx="${esc(y.word)}">${esc(y.word)}</b>
       <span class="ipa">${esc(y.ipa)}</span><button class="spk sm" data-sayx="${esc(y.word)}" title="读">🔊</button>
       <span class="dext-mean">${y.senses.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</span></div>`).join("")}</div>` : ""}
@@ -1129,7 +1129,7 @@ const Study = (() => {
     if (sx) { sayWord(D.q.x, sx.dataset.sayx); return; }
     if (q.revealed) {
       const sent = t.closest("[data-sent]");
-      if (sent) { saySent(D.q.x, /slow/.test(sent.dataset.sent), sent.dataset.sent.startsWith("src")); return; }
+      if (sent) { saySent(D.q.x, sent.dataset.sent === "src"); return; }
       if (t.closest("[data-say]")) { sayWord(D.q.x); return; }
     }
     if (q.answered) return;
@@ -1140,7 +1140,7 @@ const Study = (() => {
     const rating = t.closest("[data-recall-rate]"); if (rating) { answerRecall(rating.dataset.recallRate); return; }
     if (t.closest("[data-chop]")) { chopRecall(); return; }
     const sentence = t.closest("[data-sent]");
-    if (sentence) { saySent(D.q.x, /slow/.test(sentence.dataset.sent), sentence.dataset.sent.startsWith("src")); return; }
+    if (sentence) { saySent(D.q.x, sentence.dataset.sent === "src"); return; }
   }
   function answerRecall(result) {
     if (D.rc.d !== T()) { nextRecall(); return; }
@@ -1622,7 +1622,7 @@ const Study = (() => {
       if (x) {
         const sx = t.closest("[data-sayx]"), sent = t.closest("[data-sent]");
         if (sx) sayWord(x, sx.dataset.sayx);
-        else if (sent) saySent(x, /slow/.test(sent.dataset.sent), sent.dataset.sent.startsWith("src"));
+        else if (sent) saySent(x, sent.dataset.sent === "src");
         else if (t.closest("[data-say]")) sayWord(x);
       }
       return;
@@ -1660,12 +1660,12 @@ const Study = (() => {
       if (t.closest("[data-fwd]")) { goFwd(); return; }
       if (D.back) {                                  // 回看中：只响应读音和例句
         const px = curQ().x, sx = t.closest("[data-sayx]"), s = t.closest("[data-sent]");
-        if (sx) sayWord(px, sx.dataset.sayx); else if (s) saySent(px, /slow/.test(s.dataset.sent), s.dataset.sent.startsWith("src")); else if (t.closest("[data-say]")) sayWord(px);
+        if (sx) sayWord(px, sx.dataset.sayx); else if (s) saySent(px, s.dataset.sent === "src"); else if (t.closest("[data-say]")) sayWord(px);
         return;
       }
       if (q.kind === "flip" && (t.closest("[data-flip]") || (!q.flipped && t.closest(".dcard") && !t.closest("[data-say]")))) { q.flipped = true; showCard(); return; }
       const sx = t.closest("[data-sayx]"); if (sx) { sayWord(x, sx.dataset.sayx); return; }
-      const s = t.closest("[data-sent]"); if (s) { const v = s.dataset.sent; saySent(x, /slow/.test(v), v.startsWith("src")); return; }
+      const s = t.closest("[data-sent]"); if (s) { saySent(x, s.dataset.sent === "src"); return; }
       if (t.closest("[data-say]")) { sayQ(q); return; }
       const r = t.closest("[data-rate]"); if (r) { rateFlip(r.dataset.rate); return; }
       if (t.closest("[data-chop]")) { chopCur(); return; }

@@ -337,27 +337,32 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .tip.root{margin-top:-4px}
 .tip .src{font-size:11px;border-radius:8px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .tip .src.add{background:var(--blue-soft);color:var(--blue)}
-.ex{border-left:3px solid var(--blue);padding:2px 0 2px 12px;margin:12px 0 6px}
+.ex{display:flow-root;border-left:3px solid var(--blue);padding:2px 0 2px 12px;margin:12px 0 6px}
 .ex.zt{border-left-color:var(--pink)}
 .exlab{font-size:12px;font-weight:600;color:var(--blue)}
 .ex.zt .exlab{color:var(--pink)}
-.suppBtn{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
-.suppBtn.on{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:var(--ok)}
-.supp-box{margin:8px 0 6px;padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--ok)}
-.supp-box[hidden]{display:none}
-.supp-head{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--sub);margin-bottom:4px}
-.supp-head .src.add{font-size:11px;font-weight:400;border-radius:8px;padding:0 6px;background:var(--blue-soft);color:var(--blue)}
-.ex.supp-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-left:none;padding:6px 0;margin:0}
-.ex.supp-item + .ex.supp-item{border-top:1px dashed var(--line)}
-.supp-main{min-width:0;flex:1}
-.supp-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px}
-.supp-tag{font-size:11px;line-height:1.4;padding:0 6px;margin-right:0;color:var(--ok);flex:none}
-.supp-tag.ph-tag{color:var(--blue)}
-.ex.supp-item .sent{font-size:15px;line-height:1.55}
-.ex.supp-item .zh{font-size:13.5px;line-height:1.5;margin-top:2px}
-.ex.supp-item.is-phrase .zh{margin-top:0;margin-left:4px}
-.supp-ops{display:flex;gap:5px;flex:none;padding-top:1px}
-.supp-ops .spk.sm{width:26px;height:26px;font-size:12px}
+.example-set{--example-color:var(--blue);position:relative;margin:12px 0 6px;padding:6px 14px 11px;border-inline-start:3px solid var(--example-color);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--example-color) 5%,var(--card))}
+.example-set.exam-source{--example-color:var(--pink)}
+.example-set:has([value="added"]:checked),.example-set:has(.supp-item):not(:has(.book-ex)){--example-color:var(--ok)}
+.example-sources{display:flex;flex-wrap:wrap;padding-right:36px;column-gap:14px}
+.example-sources :is(label,.source-name){position:relative;display:grid;align-items:center;min-height:30px;font-size:13px;line-height:1.4;color:var(--sub)}
+.example-sources label{cursor:pointer}
+.example-sources input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.example-sources :is(.source-name,label:has(:checked)){color:var(--example-color);font-weight:650}
+.example-sources label:has(:checked)::after{content:"";position:absolute;bottom:1px;left:0;right:0;height:2px;border-radius:2px;background:currentColor;pointer-events:none}
+.example-sources label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:-2px;border-radius:4px}
+@media (hover:hover){.example-sources label:hover{color:var(--ink)}}
+.example-set .ex{display:flow-root;position:static;border:0;padding:5px 0 0;margin:0}
+.example-set .anBtn{top:10px;right:14px}
+.example-set .supp-item + .supp-item{margin-top:8px;padding-top:9px;border-top:1px solid var(--line)}
+.supp-item .sent .key{color:var(--ok)}
+.example-set .zh{margin-top:2px}
+.example-audio{float:right;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;margin:-3px -10px 0 6px;border:none;border-radius:50%;background:transparent;color:var(--sub);transition:color .15s,background-color .15s}
+.example-audio svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media (hover:hover){.example-audio:hover{color:var(--example-color,var(--accent));background:color-mix(in srgb,var(--example-color,var(--accent)) 12%,transparent)}}
+.example-audio:active{color:var(--example-color,var(--accent));background:color-mix(in srgb,var(--example-color,var(--accent)) 18%,transparent)}
+.example-audio:focus-visible{outline:2px solid var(--example-color,var(--accent));outline-offset:2px}
+.supp-kind{font-size:12px;color:var(--sub);margin-right:.65em}
 .sent{font-size:18px;line-height:1.8}
 .sent .w,.snip .w{cursor:pointer;border-radius:3px}
 @media (hover:hover){.sent .w:hover,.snip .w:hover{background:var(--accent-soft)}}
@@ -725,7 +730,10 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .dextrow .tag{color:var(--accent)}
 .dextrow b{color:var(--ink);font-size:15px;cursor:pointer}
 /* 生词：遇见它的那句例句 */
-.ex.meet{border-left-color:var(--ok)}
+.dback .ex{--example-color:var(--blue)}
+.dback .ex.zt{--example-color:var(--pink)}
+.dback .ex .example-audio{margin:2px -6px 0 6px}
+.ex.meet{--example-color:var(--ok);border-left-color:var(--ok)}
 .ex.meet .exlab{color:var(--ok)}
 .ex.meet .sent .key,.ex.meet .snip .key{color:var(--ok)}
 .drill{--drill-button-width:180px;--drill-button-height:44px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}

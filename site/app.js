@@ -349,37 +349,44 @@ const allEntries = () => L.groups.flatMap(g => g.entries);
 const entryOf = card => WORDMAP.get(card.dataset.word).entry;
 const flames = n => "🔥".repeat(n) + `<i>${"🔥".repeat(3 - n)}</i>`;
 
-function lessonExampleHTML(ex, label, suppCount = 0) {
-  const note = noteOf(NOTES, ex.en);
-  const suppBtn = suppCount ? `<button class="suppBtn" data-count="${suppCount}" aria-expanded="false">▸ 助记${suppCount > 1 ? ` · ${suppCount}` : ""}</button>` : "";
-  return `<div class="ex book-ex${ex.type === "真" ? " zt" : ""}">
-      ${label ? `<div class="exlab">${label}</div>` : ""}
-      <div class="sent" lang="en">${sentenceHTML(ex.en, ex.key, note)}</div>
+const SPEAKER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function sentenceSpeaker(en, studySource) {
+  const action = studySource ? ` data-sent="${studySource}"` : "";
+  return `<button type="button" class="example-audio play"${action} title="朗读" aria-label="朗读 ${esc(en)}">${SPEAKER_SVG}</button>`;
+}
+
+function lessonExampleHTML(ex, source) {
+  const added = source === "added";
+  const note = added ? null : noteOf(NOTES, ex.en);
+  const phrase = added && !/[.?!]$/.test(ex.en.trim());
+  return `<div class="ex ${added ? "supp-item" : "book-ex"}${ex.type === "真" ? " zt" : ""}">
+      ${sentenceSpeaker(ex.en)}
+      <div>${phrase ? '<span class="supp-kind">词组</span>' : ""}<span class="sent" lang="en"${added ? " data-example" : ""}>${sentenceHTML(ex.en, ex.key, note)}</span></div>
       <div class="zh">${esc(ex.zh)}</div>${Sent.anBlock(note, ex.zh, ex.en, ex.key)}
-      <div class="ops"><button class="play">▶ 播放例句</button><button class="play" data-slow="1">🐢 慢速</button>${suppBtn}</div>
     </div>`;
 }
 
-function suppItemHTML(ex) {
-  const isPhrase = !/[.?!]$/.test(String(ex.en || "").trim());
-  const tag = `<span class="tag supp-tag${isPhrase ? " ph-tag" : ""}">${isPhrase ? "词组" : "句"}</span>`;
-  const sent = `<span class="sent" lang="en" data-example>${sentenceHTML(ex.en, ex.key, null)}</span>`;
-  const body = isPhrase
-    ? `<div class="supp-line">${tag}${sent}<span class="zh">${esc(ex.zh)}</span></div>`
-    : `<div class="supp-line">${tag}${sent}</div><div class="zh">${esc(ex.zh)}</div>`;
-  return `<div class="ex supp-item${isPhrase ? " is-phrase" : ""}">
-      <div class="supp-main">${body}</div>
-      <div class="supp-ops"><button class="spk sm play" title="播放" aria-label="播放">🔊</button></div>
-    </div>`;
+function cardExamples(e) {
+  const added = EXAMPLES[e.no] || [];
+  const sources = [];
+  if (e.ex) sources.push({id: "book", label: e.ex.type === "真" ? `真题例句 ${esc(e.ex.year)}` : "教材例句", items: [e.ex]});
+  if (added.length) sources.push({id: "added", label: "助记补充", items: added});
+  if (!sources.length) return "";
+  const name = `example-${e.no}`;
+  const header = sources.length === 1
+    ? `<div class="example-sources"><span class="source-name">${sources[0].label}</span></div>`
+    : `<div class="example-sources" role="radiogroup" aria-label="${esc(e.word)} 的例句来源">
+        ${sources.map((s, i) => `<label><input type="radio" name="${name}" value="${s.id}" aria-controls="${name}-${s.id}"${i === 0 ? " checked" : ""}><span>${s.label}</span></label>`).join("")}
+      </div>`;
+  const panels = sources.map((s, i) => `<div id="${name}-${s.id}"${i === 0 ? "" : " hidden"}>
+    ${s.items.map(ex => lessonExampleHTML(ex, s.id)).join("")}</div>`).join("");
+  return `<div class="example-set${e.ex?.type === "真" ? " exam-source" : ""}">${header}${panels}</div>`;
 }
 
 function cardHTML(e) {
   const multi = e.prons.length > 1;
   const senses = e.prons.map(p => p.senses.map((s, i) =>
     `<div class="sense">${multi && i === 0 ? `<span class="ipa">${esc(p.ipa)}</span>` : ""}<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}</div>`).join("")).join("");
-  const added = EXAMPLES[e.no] || [];
-  const bookEx = e.ex ? lessonExampleHTML(e.ex, e.ex.type === "真" ? `真题 ${e.ex.year}` : "例句", added.length) : "";
-  const supplementalEx = added.length ? `<div class="supp-box" hidden><div class="supp-head"><span>助记用法</span><span class="src add">补充</span></div>${added.map(suppItemHTML).join("")}</div>` : "";
   const exts = e.ext && e.ext.length ? `<div class="exts">${e.ext.map(x => `<div class="extrow" data-ext="${esc(x.word)}">
       <span class="tag">扩</span><b>${esc(x.word)}</b>${x.alt ? `<span class="ipa">/${esc(x.alt)}</span>` : ""}
       <span class="ipa">${esc(x.ipa)}</span><button class="spk sm" data-say="${esc(x.word)}" title="读">🔊</button>
@@ -395,7 +402,7 @@ function cardHTML(e) {
     <div class="senses">${senses}</div>
     ${e.tip ? `<div class="tip"><span class="tag ${esc(e.tip.type)}">${esc(e.tip.type)}</span>${esc(e.tip.text)}</div>` : ""}
     ${e.root ? `<div class="tip root"><span class="tag 构词">词根</span>${esc(e.root)}<span class="src add">补充</span></div>` : ""}
-    ${bookEx}${supplementalEx}${exts}
+    ${cardExamples(e)}${exts}
   </article>`;
 }
 
@@ -754,6 +761,19 @@ document.addEventListener("touchend", e => {
 });
 
 /* ---------- 其他点击 ---------- */
+function showExampleSource(input) {
+  for (const source of $$("input", input.closest(".example-sources"))) {
+    const active = source === input;
+    source.checked = active;
+    document.getElementById(source.getAttribute("aria-controls")).hidden = !active;
+  }
+}
+$("#groups").addEventListener("change", e => {
+  if (e.target.matches(".example-sources input")) {
+    stopMarathon();
+    showExampleSource(e.target);
+  }
+});
 document.addEventListener("click", e => {
   const t = e.target;
   // 学习卡会在本次点击内重画；原按钮已脱离 DOM 时，closest 找不到 .study。
@@ -761,23 +781,12 @@ document.addEventListener("click", e => {
   const inStudy = e.composedPath().includes($("#studyView"));
   if (inStudy && !pop.contains(t)) pop.style.display = "none";
   if (inStudy || t.closest(".top,.drawer,.fabs,.settings,.viewer,.study,.peek")) { if (!t.closest(".search")) $("#qres").style.display = "none"; return; }
-  if (t.dataset.say || t.classList.contains("play")) stopMarathon();
+  const playBtn = t.closest(".play");
+  if (t.dataset.say || playBtn) stopMarathon();
   if (t.dataset.say) { speak(t.dataset.say); return; }
-  if (t.classList.contains("play")) {
-    const ex = t.closest(".ex"), en = ex.querySelector(".sent").textContent;
-    readSent(ex, en, null, t.dataset.slow ? 0.75 : rate()); return;
-  }
-  const suppBtn = t.closest(".suppBtn");
-  if (suppBtn) {
-    const box = suppBtn.closest(".card")?.querySelector(".supp-box");
-    if (box) {
-      box.hidden = !box.hidden;
-      const open = !box.hidden, n = Number(suppBtn.dataset.count || 0);
-      suppBtn.classList.toggle("on", open);
-      suppBtn.setAttribute("aria-expanded", String(open));
-      suppBtn.textContent = `${open ? "▾" : "▸"} 助记${n > 1 ? ` · ${n}` : ""}`;
-    }
-    return;
+  if (playBtn) {
+    const ex = playBtn.closest(".ex"), en = ex.querySelector(".sent").textContent;
+    readSent(ex, en); return;
   }
   if (t.dataset.goto) { gotoWord(t.dataset.goto); return; }
   if (t.dataset.pages) { const [a, b] = t.dataset.pages.split("-").map(Number); openPages(a, b); return; }
@@ -826,7 +835,7 @@ function renderSettings() {
         <button class="voice${S.voice === v ? " on" : ""}" data-set="voice" data-val="${v}"${have.includes(v) ? "" : " disabled"}>
           <b>${VOICE_NAMES[v]}</b><small>${have.includes(v) ? VOICE_DESC[v] : "本课未生成"}</small>
           ${L ? `<span class="try" data-try="${v}" title="试听">🔊</span>` : ""}</button>`).join("")}</div>
-      <div class="row"><span><b>语速</b><small>单词、例句都按这个速度播放；例句旁的 🐢 始终是慢速</small></span>
+      <div class="row"><span><b>语速</b><small>单词、例句都按这个速度播放</small></span>
         ${seg("rate", [[0.75, "慢"], [0.9, "较慢"], [1, "常速"]])}</div>
       ${sw("autoSay", "新词卡与看词题自动读音", "今日回忆、听音和拼写题始终读词；手动读音不计提示") }
       ${L ? `<p class="hint">试听词：${esc(sample)}</p>` : ""}
@@ -1108,7 +1117,11 @@ function buildSteps() {
     if (zh) steps.push({card, el: q(".senses"), run: f => speakZh(meaning(e.word), f)});
     const ex = q(".book-ex");
     if (e.ex && ex) {
-      steps.push({card, el: ex.querySelector(".sent"), run: f => readSent(ex, e.ex.en, f), gap: 800});
+      steps.push({card, el: ex.querySelector(".sent"), run: f => {
+        const book = q('.example-sources input[value="book"]');
+        if (book && !book.checked) showExampleSource(book);
+        readSent(ex, e.ex.en, f);
+      }, gap: 800});
       if (zh) steps.push({card, el: ex.querySelector(".zh"), run: f => speakZh(e.ex.zh, f)});
     }
     $$(".extrow", card).forEach(row => {
