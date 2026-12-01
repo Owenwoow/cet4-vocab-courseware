@@ -7,6 +7,7 @@ const read = file => fs.readFileSync(path.join(__dirname, "../site", file), "utf
 const json = file => JSON.parse(read(file));
 const copy = value => JSON.parse(JSON.stringify(value));
 const studySource = read("study.js");
+const memoSource = read("memo.js");
 // 加载真正的课文点击处理器，与学习页监听器一起测试同一次冒泡；不复制处理逻辑。
 const app = read("app.js");
 const courseClicks = app.slice(app.indexOf('document.addEventListener("click", e => {', app.indexOf("/* ---------- 其他点击")), app.indexOf("/* ---------- 设置页"));
@@ -63,6 +64,7 @@ function harness(hash = "#/drill/due", saved = {}) {
     EXAMPLES: {}, NOTES: {sents: {}}, CSS: {escape: s => s},
   });
   vm.runInContext(exampleHelpers, context);
+  vm.runInContext(memoSource + "\nglobalThis.Memo = Memo;", context);
   vm.runInContext(studySource + "\nglobalThis.Study = Study;", context);
   vm.runInContext(courseClicks, context);
   const h = {
@@ -774,4 +776,23 @@ test('学习新词和复习卡统一使用 example-set，含助记补充切换�
   assert.deepEqual(h.readRates, [0.9]);
   const ctx = await h.context.Study.lookupCtx('u01-l01');
   assert.equal(typeof ctx.exampleGloss, 'object');
+});
+
+test('我的笔记：回忆卡正面不露出笔记，揭晓后显示，我的笔记页路由可渲染', async () => {
+  const h = await harness('#/drill/due', {
+    'memo:specific': {w: 'specific', t: '谐音记法：特别具体的', ln: ['dose'], k: 'u07-l01', src: 'back', at: day, u: 1000},
+  }).render();
+  assert.doesNotMatch(h.html, /谐音记法：特别具体的|dmemo/);
+  h.click({recallReveal: '1'});
+  if (h.word() === 'specific') {
+    assert.match(h.html, /谐音记法：特别具体的/);
+    assert.match(h.html, /data-msay="dose"/);
+  } else {
+    assert.match(h.html, /写一句自己的记法/);
+  }
+  assert.equal(h.context.Study.isStudy('#/notes'), true);
+  assert.equal(h.context.Study.isStudy('#/notes?q=specific'), true);
+  await h.navigate('#/notes');
+  assert.match(h.html, /我的笔记/);
+  assert.match(h.html, /notesList/);
 });

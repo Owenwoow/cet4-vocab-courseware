@@ -13,6 +13,7 @@ test("分类：练习断点归学习记录，认不出的归其他", () => {
   assert.equal(Backup.catOf("set:roundSize"), "set");
   for (const k of ["learn:u01-l01:g1", "srs:apple", "log:2026-10-19"]) assert.equal(Backup.catOf(k), "study");
   assert.equal(Backup.catOf("vocab:find"), "vocab");
+  assert.equal(Backup.catOf("memo:dental"), "memo");
   for (const k of ["last", "lw:u01-l01", "pos:u01-l01"]) assert.equal(Backup.catOf(k), "pos");
   for (const k of ["vpGeo", "peekTab", "listFold", "listHide", "sideOff", "learnPeek"]) assert.equal(Backup.catOf(k), "ui");
   assert.equal(Backup.catOf("drill:u01"), "study");
@@ -23,10 +24,10 @@ test("分类：练习断点归学习记录，认不出的归其他", () => {
 test("summary：每类条数包含断点，不算墓碑，设置的 0 照样算", () => {
   const n = Backup.summary({
     "known:a": [1, 5], "known:b": [0, 6], "set:roundSize": [0, 1], "set:voice": ["ryan", 1],
-    "srs:a": [{d: 1}, 2], "learn:x:g1": [0, 3], "vocab:find": [{z: "发现"}, 2], "drill:u01": [{i: 3}, 9],
+    "srs:a": [{d: 1}, 2], "learn:x:g1": [0, 3], "vocab:find": [{z: "发现"}, 2], "memo:dental": [{w: "dental", t: "牙科的"}, 2], "memo:gone": [0, 3], "drill:u01": [{i: 3}, 9],
     "last": ["u01-l01", 1], "learnPeek": [{w: true, n: false}, 1], "zzz": [1, 1],
   });
-  assert.deepEqual(n, {known: 1, set: 2, study: 2, vocab: 1, pos: 1, ui: 1, other: 1});
+  assert.deepEqual(n, {known: 1, set: 2, study: 2, vocab: 1, memo: 1, pos: 1, ui: 1, other: 1});
 });
 
 test("合并：每个键取时间较新的，本机更新的不被改回", () => {
@@ -158,7 +159,7 @@ test("文字：说明里有导出时间、来自、怎么导入和字段含义�
   assert.match(f["drill:<范围>"], /同一学习日/);
   // 每类的键前缀、drill: 都有解释，以后新增类别忘了写会在这里提醒
   const names = Object.keys(f);
-  for (const p of ["learn:", "srs:", "log:", "vocab:", "known:", "set:", "lw:", "pos:", "drill:", "last", "vpGeo"])
+  for (const p of ["learn:", "srs:", "log:", "vocab:", "memo:", "known:", "set:", "lw:", "pos:", "drill:", "last", "vpGeo"])
     assert.ok(names.some(k => k.includes(p)), "字段含义缺 " + p);
   // 说明里每一项（含字段含义里的每一条）单独占一行
   for (const k of Object.keys(m)) assert.equal(ls.filter(l => l.startsWith(`  ${JSON.stringify(k)}: `)).length, 1, k);
@@ -170,7 +171,7 @@ test("文字：说明里的每类条数等于 summary（按中文名、不算墓
   const n = Backup.summary(SAMPLE), shown = JSON.parse(txt)["说明"]["每类条数"];
   assert.deepEqual(shown, Object.fromEntries(Backup.CATS.map(c => [c.name, n[c.id]])));
   assert.deepEqual(Object.keys(shown), Backup.CATS.map(c => c.name));
-  assert.deepEqual(shown, {"已会": 2, "设置": 3, "学习记录和复习卡": 8, "生词本": 2, "阅读位置": 3, "界面状态": 2, "其他": 1});
+  assert.deepEqual(shown, {"已会": 2, "设置": 3, "学习记录和复习卡": 8, "生词本": 2, "我的笔记": 0, "阅读位置": 3, "界面状态": 2, "其他": 1});
 });
 
 test("文字：d 每条记录一行，条数不丢", () => {
