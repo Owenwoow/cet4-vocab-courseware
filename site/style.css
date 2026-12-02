@@ -736,6 +736,12 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .ex.meet{border-left-color:var(--ok)}
 .ex.meet .exlab{color:var(--ok)}
 .ex.meet .sent .key,.ex.meet .snip .key{color:var(--ok)}
+.meet-source :is(.source-name,.meet)[hidden]{display:none}
+.example-sources .meet-toggle{display:flex;justify-content:space-between;gap:8px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.meet-toggle span{flex:none;font-size:17px}
+.meet-toggle span::before{content:"＋"}
+.meet-toggle[aria-expanded="true"] span::before{content:"−"}
+.meet-toggle:focus-visible{outline:2px solid var(--example-color);outline-offset:2px;border-radius:4px}
 .drill{--drill-button-width:180px;--drill-button-height:44px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 /* 操作栏保留在文档流中，末尾内容可完整滚到按钮上方；只悬浮按钮，周围保持透明。 */
 .dops{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}
@@ -889,9 +895,14 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .study .recall .recall-cover *{pointer-events:none}
 .study .recall .dzh.recall-cover~.anBtn,.study .recall .dzh.recall-cover~.an{filter:blur(6px);pointer-events:none;user-select:none}
 .study .recall .recall-cover:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.recall .dops{flex-wrap:wrap;gap:10px}
+.recall .dops{flex-wrap:wrap;gap:8px}
+.recall .dops:has(> wa-button + wa-button)>wa-button{flex-basis:min(var(--drill-button-width),calc((100% - 8px) / 2))}
 .recall .dops>.recall-rubric,.recall .dops>.recall-verdict{flex-basis:100%;margin:0;text-align:center}
-.recall-ratings{display:flex;flex:1 0 100%;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.recall-ratings{--rating-count:1;display:flex;flex:1 0 100%;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.recall-ratings:has(> :nth-child(2)){--rating-count:2}
+.recall-ratings:has(> :nth-child(3)){--rating-count:3}
+.recall-ratings>wa-button{flex-basis:clamp(min(100%,5.5rem),calc((100% + 8px) / var(--rating-count) - 8px),var(--drill-button-width))}
+.recall-ratings>wa-button::part(base){padding-inline:4px}
 .hint-used{font-size:13px;color:var(--accent);margin:18px 0 0;text-align:center}
 .recall-verdict{font-weight:700}
 @media(max-width:600px){.recall .dbar{flex-wrap:wrap}.recall .dops{position:static}.recall .dword{overflow-wrap:anywhere}}

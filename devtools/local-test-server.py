@@ -14,6 +14,7 @@ MODES = {
     'more': ('额外到期复习', '#/drill/more'),
     'learn': ('学习新词', '#/drill/learn'),
     'meaning': ('词义回忆', '#/drill/all?practice=meaning'),
+    'practice-mobile': ('练习按钮与「遇见」例句', '#/drill/vocab?practice=meaning'),
     'recognition': ('看词选义（四选一）', '#/drill/all?practice=recognition'),
     'reverse': ('看义选词', '#/drill/all?practice=reverse'),
     'listen': ('听音选义', '#/drill/all?practice=listen'),
@@ -97,9 +98,9 @@ class Handler(SimpleHTTPRequestHandler):
             if mode not in MODES:
                 self.send_error(404)
                 return
-            seed = json.dumps(entries(mode in ('budget', 'backlog', 'complete'), mode), ensure_ascii=False).replace('<', '\\u003c')
-            if mode in ('quick', 'onboarding'):
-                seed = '[]'
+            seed = '[]'
+            if mode not in ('quick', 'onboarding', 'practice-mobile'):
+                seed = json.dumps(entries(mode in ('budget', 'backlog', 'complete'), mode), ensure_ascii=False).replace('<', '\\u003c')
             destination = json.dumps(MODES[mode][1])
             self.html('''<!doctype html><meta charset="utf-8"><title>准备测试数据</title><p>正在准备演示数据…</p><script src="/srs.js"></script><script>
             const items = ''' + seed + ''', mode = ''' + json.dumps(mode) + ''', day = SRS.today(), previous = SRS.add(day,-1), now = Date.now(), doc = {};
@@ -157,6 +158,16 @@ class Handler(SimpleHTTPRequestHandler):
             if (mode === 'memo-back') {
               doc['set:drillOrder'] = ['alpha', now];
               doc['memo:dental'] = [{w:'dental', t:'dent=牙；-al 形容词“……的”，区别于 dentist（牙医）', ln:['dentist'], k:'u08-l01', src:'confuse', at:day, u:now}, now];
+            }
+            if (mode === 'practice-mobile') {
+              for (const [word, form, source, entry, book, no] of [
+                ['operate', 'operating', 'u07-l04', 'swell', 'u06-l03', 75],
+                ['essential', 'essential', 'u07-l02', 'rhythm', 'u02-l02', 11],
+              ]) {
+                const card = SRS.freshCard(previous, 'local-test-' + word);
+                doc['vocab:'+word] = [{...card, w:word, x:form, k:source, e:entry, bk:[book,no,false], at:previous}, now];
+              }
+              doc['set:drillOrder'] = ['alpha', now];
             }
             if (mode !== 'onboarding') {
               for (const [k,v] of Object.entries({autoSay:false,autoEx:false,voice:'ava'})) doc['set:'+k]=[v,now];
