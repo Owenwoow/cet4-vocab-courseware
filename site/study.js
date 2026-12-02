@@ -1354,17 +1354,35 @@ const Study = (() => {
     const s = Recall.summary(D.rc), pairs = [];
     if (D.sc === "today" && !D.practice) pairs.push([nightKey(), {...nightRecord(), finished: true, skipped: false}]);
     if (D.save) Sync.setMany([...pairs, [progKey(D.progressScope), 0]]);
+    const tally = s.independent + s.effort + s.hinted + s.failed ? `<div class="tally round-tally" role="group" aria-label="本轮首次作答">
+      <span class="g"><b>${s.independent + s.effort}</b>独立想起</span>
+      <span class="m"><b>${s.hinted}</b>提示后想起</span>
+      <span class="f"><b>${s.failed}</b>未想起</span></div>` : "";
+    const progress = [
+      s.total ? `${D.extra ? "本轮完成" : "本轮首答"} ${s.completed} / ${s.total} 词` : "",
+      s.legacy ? `旧版成绩 ${s.legacy} 词` : "",
+      s.chopped ? `已斩 ${s.chopped} 词` : ""
+    ].filter(Boolean).join(" · ");
+    function renderResult(title, remainingText, actions, details, detailsLabel = "练习详情") {
+      const status = [progress, remainingText].filter(Boolean).join(" · ");
+      view().innerHTML = `<section class="drill end recall-end" aria-labelledby="roundTitle">
+        <div class="round-overview"><div class="round-heading">
+          <h1 id="roundTitle">${s.completed ? '<span class="round-check" aria-hidden="true">✓</span>' : ""}${title}</h1>
+          ${status ? `<p class="round-progress">${status}</p>` : ""}</div>${tally}</div>
+        <div class="round-toolbar"><div class="ops">${actions}</div>
+          ${details ? `<button class="round-toggle" aria-expanded="false" aria-controls="roundDetails">${detailsLabel}</button>` : ""}</div>
+        ${details ? `<div class="round-details" id="roundDetails" hidden>${details}</div>` : ""}</section>`;
+    }
     if (D.extra) {
       const extra = strengthenStatus(), remaining = extra.pending.length;
-      view().innerHTML = `<div class="drill end"><h1>${remaining ? "这一轮巩固完成" : extra.total ? "本次巩固已完成" : "暂无待巩固词"}</h1>
-        <div class="tally"><span>本轮完成 <b>${s.completed}/${s.total}</b></span><span class="g">独立想起 <b>${s.independent + s.effort}</b></span><span class="m">提示后 <b>${s.hinted}</b></span><span class="f">未想起 <b>${s.failed}</b></span></div>
-        ${remaining ? `<p>还有 <b>${remaining}</b> 个词待巩固 · 已独立想起 ${extra.done} / ${extra.total} 词</p>` : ""}
-        <p class="note">自愿巩固只供练习，不改变首次成绩、熟练度或复习排期。</p>
-        ${remaining ? `<details><summary>查看剩余词</summary><p class="note">${extra.pending.map(row => esc(row.word)).join("、")}</p></details>` : ""}
-        <div class="ops">${remaining ? `<wa-button size="medium" variant="brand" data-strengthen-continue="1">继续巩固</wa-button>` : ""}${btn("#/", "回首页", remaining ? undefined : 'variant="brand"', "medium")}${!remaining && extra.total ? strengthenRestart() : ""}</div></div>`;
+      const title = remaining ? "这一轮巩固完成" : extra.total ? "本次巩固已完成" : "暂无待巩固词";
+      const actions = `${remaining ? `<wa-button size="medium" variant="brand" data-strengthen-continue="1">继续巩固</wa-button>` : ""}${btn("#/", "回首页", remaining ? undefined : 'variant="brand"', "medium")}${!remaining && extra.total ? strengthenRestart() : ""}`;
+      const details = s.total ? `${remaining ? `<p>${extra.pending.map(row => esc(row.word)).join("、")}</p>` : ""}
+        <p>自愿巩固只供练习，已独立想起 ${extra.done} / ${extra.total} 词。</p>` : "";
+      renderResult(title, remaining ? `还有 <b>${remaining}</b> 个词待巩固` : "", actions, details, remaining ? "查看剩余词" : "练习详情");
       return;
     }
-    const more = D.sc === "due" && !D.practice ? dueTodo(dueStat()) : 0;
+    const more = D.sc === "due" && !D.practice ? dueTodo() : 0;
     const dailyResults = D.daily ? planResults(planStatus()) : null;
     const extra = D.daily ? strengthenStatus() : null;
     const types = D.mk ? MK.map(([kind, label]) => {
@@ -1372,13 +1390,18 @@ const Study = (() => {
       const records = words.map(w => D.rc.first[w]);
       return `<li><b>${label} ${words.length}</b>：独立 ${records.filter(r => Recall.independent(r?.result)).length} · 提示 ${records.filter(r => r?.result === "hinted").length} · 未想起 ${records.filter(r => r?.result === "failed").length}${records.some(r => r?.result === "legacy") ? "（含旧版成绩）" : ""}</li>`;
     }).join("") : "";
-    view().innerHTML = `<div class="drill end"><h1>${D.daily && !more ? "今日计划已完成" : s.total ? "这一轮任务完成" : "暂无待做词"}</h1><div class="tally"><span>完成 <b>${s.completed}/${s.total}</b></span><span class="g">独立想起 <b>${s.independent + s.effort}</b></span><span>其中费劲 <b>${s.effort}</b></span><span class="m">提示后 <b>${s.hinted}</b></span><span class="f">未想起/想错 <b>${s.failed}</b></span>${s.legacy ? `<span>旧版成绩 <b>${s.legacy}</b></span>` : ""}${s.chopped ? `<span>斩 <b>${s.chopped}</b></span>` : ""}</div>${types ? `<ul class="ktally">${types}</ul>` : ""}
-      ${dailyResults ? `<p>今日首答：独立想起 ${dailyResults.independent} · 提示后想起 ${dailyResults.hinted} · 未想起/想错 ${dailyResults.failed} · <b>首答待巩固 ${dailyResults.strengthen.length}</b> · 已达到掌握标准 ${dailyResults.mastered} · 尚在积累证据 ${dailyResults.accumulating}</p>` : ""}
-      <p>补测 ${s.retries}/${D.rc.added} · 独立想起 ${s.retrySuccess} · 提示后 ${s.retryHinted} · 未想起 ${s.retryFailed}</p>
-      ${s.strengthen.length ? `<details><summary>查看本轮首答需巩固的词（${s.strengthen.length}）</summary><p class="note">${s.strengthen.map(esc).join("、")}</p></details>` : ""}
-      <p class="note">首答决定排期，补测单独记录。未学词仅供练习。</p>
-      ${D.daily && !more ? `<p class="note">${extra.total && !extra.pending.length ? "本次巩固已完成。" : "剩余积压会分批安排，新词由你自行选择。"}</p>` : ""}${more ? `<p class="note">今日计划还剩 ${more} 词</p>` : ""}
-      <div class="ops">${more ? `<wa-button variant="brand" id="nextRound">继续今日计划</wa-button>` : extra?.pending.length ? btn("#/drill/strengthen", "继续巩固", undefined, "medium") : extra?.total ? strengthenRestart() : ""}${btn("#/", "回首页", 'variant="brand"', "medium")}${btn("#/drill", "自由抽查", undefined, "medium")}</div></div>`;
+    const nextAction = more ? `<wa-button size="medium" variant="brand" id="nextRound">继续今日计划</wa-button>`
+      : extra?.pending.length ? btn("#/drill/strengthen", "继续巩固", 'variant="brand"', "medium") : "";
+    const detail = [
+      s.strengthen.length ? `<p><b>本轮待巩固（${s.strengthen.length}）</b><br>${s.strengthen.map(esc).join("、")}</p>` : "",
+      s.effort ? `<p>独立想起的词中，有 ${s.effort} 个想得较慢。</p>` : "",
+      D.rc.added ? `<p><b>本轮补测 ${s.retries}/${D.rc.added}</b><br>独立想起 ${s.retrySuccess} · 提示后想起 ${s.retryHinted} · 未想起 ${s.retryFailed}</p>` : "",
+      types ? `<ul class="ktally">${types}</ul>` : "",
+      dailyResults ? `<p><b>今日首次作答</b><br>独立想起 ${dailyResults.independent} · 提示后想起 ${dailyResults.hinted} · 未想起 ${dailyResults.failed}<br>待巩固 ${dailyResults.strengthen.length} · 已达到掌握标准 ${dailyResults.mastered} · 尚在积累证据 ${dailyResults.accumulating}</p>` : ""
+    ].join("");
+    const title = D.daily && !more ? "今日计划已完成" : s.total ? "本轮练习完成" : "暂无待做词";
+    const actions = `${nextAction}${btn("#/", "回首页", nextAction ? undefined : 'variant="brand"', "medium")}${!nextAction && extra?.total ? strengthenRestart() : ""}`;
+    renderResult(title, more ? `今日还剩 ${more} 词` : "", actions, detail + '<a class="round-free" href="#/drill">自由抽查</a>', detail ? "练习详情" : "更多选项");
   }
 
   /* 正在看的那一题：回看时是历史里的，否则是当前题 */
@@ -1908,6 +1931,13 @@ const Study = (() => {
   }
   function onClick(e) {
     const t = e.target, v = view();
+    const roundToggle = t.closest(".round-toggle");
+    if (roundToggle) {
+      const details = v.querySelector("#roundDetails");
+      details.hidden = !details.hidden;
+      roundToggle.setAttribute("aria-expanded", String(!details.hidden));
+      return;
+    }
     const msay = t.closest("[data-msay]");
     if (msay && !t.closest(".recall-cover")) { speakAnyWord(msay.dataset.msay); return; }
     if (t.closest("[data-recap-copy]")) {
