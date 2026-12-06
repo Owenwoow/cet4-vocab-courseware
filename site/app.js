@@ -858,7 +858,6 @@ function renderSettings() {
         ${seg("roundSize", [[8, "8"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [40, "40"], [0, "不限"]])}</div>
       <div class="row"><span><label for="settingsTargetDate"><b>首轮过完目标日</b></label><small>选填；设了按目标控速与 1.25 倍漏学补排、超出预算自动顺延；留空按每日时长自然推进</small></span><input id="settingsTargetDate" type="date" data-set="targetDate" value="${esc(S.targetDate)}"></div>
       <div class="row"><span><label for="settingsExamDate"><b>考试日期</b></label><small>选填，用于首页倒计时和考前复习安排</small></span><input id="settingsExamDate" type="date" data-set="examDate" value="${esc(S.examDate)}"></div>
-      <p class="note">全站统一采用主动回忆与自动配新词；新词按书序环形推进（U10 后自动绕回 U1–U6 补齐未学词）。</p>
     </section>
     <section class="panel"><h2>新词闯关</h2>
       <div class="row"><span><b>每个新词过几关</b><small>同时用于今日新词与自由学习新词：先看词卡，再依次练词义、听音、拼写</small></span>
