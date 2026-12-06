@@ -7,13 +7,13 @@ function item(i, kind = 'legacy') {
   if (kind === 'relearn') c = S.rateRecall(c, 'failed', '2026-11-01', {id:'y'+i});
   return {word:'w'+i, card:c, order:i};
 }
-test('总预算约束所有队列和首次复习；输入不变、词单可复现且不重复', () => {
+test('总预算按时长约束所有到期队列；输入不变、词单可复现且不重复', () => {
   const items = Array.from({length:300}, (_,i)=>item(i, i%3===0?'legacy':i%3===1?'relearn':'new'));
   items.push(items[0]); const before = JSON.stringify(items);
   const p = S.makeDailyPlan(items, day);
-  assert.ok(p.items.length <= 50 && p.items.length > 0); assert.equal(new Set(p.items.map(x=>x.word)).size, p.items.length);
-  assert.equal(S.makeDailyPlan(Array.from({length:80},(_,i)=>item(i,"new")),day).items.length,40);
-  assert.deepEqual(new Set(p.items.map(x=>x.kind)), new Set(['calibrate','relearn','review']));
+  assert.ok(p.items.length <= 55 && p.items.length > 0); assert.equal(new Set(p.items.map(x=>x.word)).size, p.items.length);
+  assert.equal(S.makeDailyPlan(Array.from({length:80},(_,i)=>item(i,"new")),day).items.length, 55);
+  assert.deepEqual(new Set(p.items.map(x=>x.kind)), new Set(['relearn','review']));
   assert.ok((p.items.length+p.budget.retryLimit)*p.budget.seconds <= 20*60);
   assert.deepEqual(S.makeDailyPlan(items,day),p); assert.equal(JSON.stringify(items),before);
   const weak = items.map(x=>({...x,card:{...x.card,recall:{...x.card.recall,history:[{day:'2026-11-01',result:'failed'}]}}}));
@@ -21,16 +21,19 @@ test('总预算约束所有队列和首次复习；输入不变、词单可复�
   assert.equal(S.makeDailyPlan(items,day,{cap:12}).items.length,12);
   assert.equal(S.makeDailyPlan(items,day,{cap:12,credited:12}).items.length,0);
 });
-test('队列不足会让出容量；未到期校准不改变原排期、旧成绩或同步时间', () => {
+test('取消主动旧词校准：未到期旧卡不提前拉进今日计划，到期后自然进入复习且不改原字段或时间', () => {
   const old = item(1), original = {...old.card,d:'2026-12-01'}; old.card=original;
   const doc = {'srs:w1':[original,123], 'srs:gone':[0,124]};
   assert.deepEqual(S.upgradeDoc(doc),doc);
   const p = S.makeDailyPlan([old,...Array.from({length:60},(_,i)=>item(i+2,'new'))],day,{cap:10});
-  assert.equal(p.items.length,10); assert.ok(p.items.some(x=>x.kind==='calibrate'));
+  assert.equal(p.items.length,10); assert.ok(!p.items.some(x=>x.word==='w1'));
+  assert.ok(!p.items.some(x=>x.kind==='calibrate'));
   assert.equal(old.card.d,'2026-12-01'); assert.equal(old.card.recall.days,0);
-  const graded = S.rateRecall(old.card,'independent',day,{id:'calibrate'});
-  assert.equal(graded.d,original.d); assert.equal(graded.s,original.s); assert.equal(graded.recall.days,0);
-  assert.equal(S.level(graded),S.level(original));
+  const duePlan = S.makeDailyPlan([old], '2026-12-01');
+  assert.equal(duePlan.items.length, 1); assert.equal(duePlan.items[0].kind, 'review');
+  const graded = S.rateRecall(old.card,'independent','2026-12-01',{id:'due-first',key:'w1',exam:''});
+  assert.ok(graded.d > '2026-12-01'); assert.equal(graded.s, original.s + 1);
+  assert.equal(S.level(graded), S.level(original));
 });
 test('迁移按校准覆盖、近七日独立表现和负担建议退出；新词无必做条件', () => {
   const items = Array.from({length:10},(_,i)=>item(i));
@@ -85,16 +88,13 @@ test('恢复当日分词结果不重放主任务，旧快照不能复活已完�
   n=R.restoreDaily(n,{w1:{first:{result:'failed'},retryWanted:true,retry:{result:'independent'}}});
   assert.ok(!n.queue.some(q=>q.w==='w1')); assert.equal(n.first.w1.result,'failed');
 });
-
-test('先打开空首页再导入旧卡会进入迁移，主动退出后新导入的少量旧卡不重开迁移界面', () => {
+test('历史迁移状态函数仍可兼容调用，但日常排期只排到期词、不生成校准队列', () => {
   const empty=S.migrationState([],day), restored=S.migrationState([item(1)],day,empty);
   assert.equal(restored.mode,'active');assert.equal(restored.cohort.length,1);
-  assert.equal(S.migrationState([item(1),item(2)],day,restored).cohort.length,2);
-  const exited={...restored,mode:'normal',ended:day};
-  assert.equal(S.migrationState([item(1),item(2)],day,exited),exited);
-  assert.ok(S.makeDailyPlan([item(2)],day).items.some(x=>x.kind==='calibrate'));
+  assert.equal(S.makeDailyPlan([item(2)],day).items[0].kind,'review');
+  const futureOld = item(3); futureOld.card.d = S.add(day, 10);
+  assert.equal(S.makeDailyPlan([futureOld], day).items.length, 0);
 });
-
 test('显式覆盖备份能替换固定计划和完成记录，旧云端不能反盖恢复批次', () => {
   const p=S.makeDailyPlan([item(1)],day,{created:1,id:'old'}), q=S.makeDailyPlan([item(2)],day,{created:2,id:'restore'});
   const local={['plan:'+day]:[p,1], 'task:test':[{life:'life',first:{result:'failed',at:1}},1]};
@@ -104,7 +104,6 @@ test('显式覆盖备份能替换固定计划和完成记录，旧云端不能�
   assert.deepEqual(S.mergeStudyRecord('plan:'+day,out['plan:'+day],local['plan:'+day]),out['plan:'+day]);
   assert.equal(S.mergeStudyRecord('task:test',out['task:test'],local['task:test'])[0].first.result,'independent');
 });
-
 test('离线设备另一份计划的已完成主任务抵扣总预算，并保留待补测，不在同步后加量', () => {
   const items=[item(1),item(2),item(3),item(4)], plan=S.makeDailyPlan(items.slice(0,2),day,{cap:2});
   const records=Object.fromEntries(items.slice(2).map(x=>[x.card.life,{d:day,life:x.card.life,word:x.word,first:{result:'independent',planned:true,at:1}}]));
@@ -114,11 +113,78 @@ test('离线设备另一份计划的已完成主任务抵扣总预算，并保�
   status=S.dailyStatus(plan,items,records);assert.equal(status.completed,2);assert.equal(status.finished,false);assert.equal(status.todo,1);
   assert.equal(status.rows.filter(x=>x.pendingRetry)[0].word,'w3');
 });
-
-test('旧设备同步同一计划不会抹掉固定的每轮数量', () => {
+test('旧设备同步同一计划不会抹掉固定的每轮数量；plan:goal 按最新同步覆盖', () => {
   const old = S.makeDailyPlan([item(1)], day, {id:'same', created:1});
   const upgraded = {...old, roundSize:20};
   for (const [a,b] of [[[old,2],[upgraded,1]], [[upgraded,1],[old,2]]]) {
     assert.equal(S.mergeStudyRecord('plan:'+day,a,b)[0].roundSize,20);
   }
+  const g1 = [{target:'2027-04-30', started:day, initialRemaining:1800}, 10];
+  const g2 = [{target:'2027-05-15', started:day, initialRemaining:1800}, 20];
+  assert.deepEqual(S.mergeStudyRecord('plan:goal', g1, g2), g2);
+  assert.deepEqual(S.mergeStudyRecord('plan:goal', g2, g1), g2);
+});
+test('环形续推：U7–U8 学完先推 U9–U10，到 U10 末尾自动绕回 U1–U6；遗忘旧词不拉回锚点', () => {
+  const book = [];
+  for (let u = 1; u <= 10; u++) for (let n = 1; n <= 4; n++) {
+    const lid = `u${String(u).padStart(2,'0')}-l01`;
+    book.push({word: `u${u}w${n}`, lid, no: n, order: u * 1e6 + 1e4 + n});
+  }
+  const mk = (u, n, p, pAt = 0, extra = {}) => ({
+    word: `u${u}w${n}`,
+    card: {...S.freshCard('2026-10-01', `life-${u}-${n}`), k: `u${String(u).padStart(2,'0')}-l01`, g: 1, o: n, p, pAt, ...extra},
+  });
+  const cards = [
+    ...[1,2,3,4].map(n => mk(7, n, '2026-10-20', 0, n === 1 ? {a: '2026-11-02', l: 1} : {})),
+    ...[1,2,3,4].map(n => mk(8, n, '2026-10-25')),
+  ];
+  const seq1 = S.circularNewWords(book, cards, {known: ['u1w1']}).map(x => x.word);
+  assert.equal(seq1[0], 'u9w1');
+  assert.equal(seq1[7], 'u10w4');
+  assert.equal(seq1[8], 'u1w2');
+  assert.ok(seq1.includes('u6w4'));
+  assert.equal(seq1.length, 40 - 8 - 1);
+  const cards2 = [...cards, ...[1,2,3,4].map(n => mk(9, n, '2026-11-01')), ...[1,2,3,4].map(n => mk(10, n, '2026-11-02'))];
+  const seq2 = S.circularNewWords(book, cards2, {known: ['u1w1']}).map(x => x.word);
+  assert.equal(seq2[0], 'u1w2');
+  assert.equal(seq2.at(-1), 'u6w4');
+  const cards3 = [...cards2, mk(1, 2, '2026-11-03', 100), mk(1, 3, '2026-11-03', 200)];
+  assert.equal(S.circularNewWords(book, cards3, {known: ['u1w1']})[0].word, 'u1w4');
+});
+test('统一排期自动配新词：保底新词、minNew=0 先清复习、目标日 1.25× 补排顺延、全书学完停配新词', () => {
+  const book = Array.from({length: 200}, (_, i) => ({word: 'b' + i, lid: 'u01-l01', no: i + 1, order: i}));
+  const heavyReviews = Array.from({length: 120}, (_, i) => item(i, 'new'));
+  const withFloor = S.makeDailyPlan(heavyReviews, day, {minutes: 20, minNew: 5, book, allCards: []});
+  assert.equal(withFloor.newItems.length, 5);
+  assert.ok((withFloor.items.length + withFloor.budget.retryLimit) * withFloor.budget.seconds + withFloor.newItems.length * withFloor.budget.newSeconds <= 20 * 60);
+  const zeroFloor = S.makeDailyPlan(heavyReviews, day, {minutes: 20, minNew: 0, book, allCards: []});
+  assert.equal(zeroFloor.newItems.length, 0);
+  assert.equal(zeroFloor.items.length, 55);
+  const target = S.add(day, 19);
+  const goal = {target, started: S.add(day, -15), initialRemaining: 200};
+  const catchup = S.makeDailyPlan([], day, {minutes: 60, minNew: 5, targetDate: target, goal, book, allCards: []});
+  assert.equal(catchup.newItems.length, 8);
+  assert.ok(catchup.finish > target);
+  const allLearned = book.map((x, i) => ({word: x.word, card: {...S.freshCard('2026-10-01', 'l'+i), d: S.add(day, 5)}}));
+  const donePlan = S.makeDailyPlan([], day, {minutes: 20, minNew: 5, book, allCards: allLearned});
+  assert.equal(donePlan.newItems.length, 0);
+  assert.equal(donePlan.remaining, 0);
+  assert.equal(donePlan.finish, day);
+});
+test('dailyStatus 同时统计复习与自动新词完成，validProgress 保留当日新词断点并过滤已建卡', () => {
+  const book = [{word:'n1',lid:'u01-l01',no:1,order:1},{word:'n2',lid:'u01-l01',no:2,order:2}];
+  const rev = [item(1,'new')];
+  const p = S.makeDailyPlan(rev, day, {minutes: 20, minNew: 5, book, allCards: rev});
+  assert.equal(p.items.length, 1); assert.equal(p.newItems.length, 2);
+  let st = S.dailyStatus(p, rev, {}, {srsWords: new Set(['w1'])});
+  assert.equal(st.total, 3); assert.equal(st.completed, 0); assert.equal(st.finished, false);
+  const rec = {[rev[0].card.life]: {first: {result: 'independent', at: 1}}};
+  st = S.dailyStatus(p, rev, rec, {srsWords: new Set(['w1', 'n1'])});
+  assert.equal(st.reviewCompleted, 1); assert.equal(st.newCompleted, 1); assert.equal(st.newTodo, 1); assert.equal(st.finished, false);
+  st = S.dailyStatus(p, rev, rec, {srsWords: new Set(['w1', 'n1', 'n2'])});
+  assert.equal(st.completed, 3); assert.equal(st.finished, true);
+  const doc = {['plan:'+day]: [p, 1], 'srs:n1': [S.freshCard(day, 'ln1'), 2]};
+  const vp = R.validProgress({d: day, dailyNew: p.id, w: ['n1', 'n2'], done: ['n1'], st: {}}, doc, day);
+  assert.deepEqual(vp.w, ['n2']);
+  assert.equal(R.validProgress({d: S.add(day, -1), dailyNew: p.id, w: ['n2']}, doc, day), 0);
 });

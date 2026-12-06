@@ -7,9 +7,9 @@ const settings = source.slice(source.indexOf("const DEFAULTS ="), source.indexOf
 test("新用户默认学习量与已保存设置兼容", () => {
   const load = entries => vm.runInNewContext(settings + "\nloadSettings(); S", {Sync: {entries: () => entries}});
   const fresh = load([]);
-  assert.deepEqual([fresh.dailyCap, fresh.dailyMinutes, fresh.roundSize], [40, 20, 20]);
-  assert.equal(fresh.examDate, "");
-  const saved = load([["dailyCap", 120], ["dailyMinutes", 30], ["roundSize", 0], ["examDate", "2026-12-12"]]);
-  assert.deepEqual([saved.dailyCap, saved.dailyMinutes, saved.roundSize], [120, 30, 0]);
-  assert.equal(saved.examDate, "2026-12-12");
+  assert.deepEqual([fresh.dailyMinutes, fresh.minNew, fresh.roundSize, fresh.learnStages], [20, 5, 10, 1]);
+  assert.deepEqual([fresh.examDate, fresh.targetDate], ["", ""]);
+  const saved = load([["dailyMinutes", 60], ["minNew", 0], ["roundSize", 0], ["learnStages", 2], ["examDate", "2027-06-12"], ["targetDate", "2027-05-15"], ["dailyCap", 120], ["learningMode", "quick"]]);
+  assert.deepEqual([saved.dailyMinutes, saved.minNew, saved.roundSize, saved.learnStages], [60, 0, 0, 2]);
+  assert.deepEqual([saved.examDate, saved.targetDate], ["2027-06-12", "2027-05-15"]);
 });
