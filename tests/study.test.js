@@ -202,6 +202,38 @@ test("今日新词逐词过完词群最后一词自动勾词群，并让生词�
   assert.match(h.html, new RegExp(lastEntry.word));
 });
 
+test("逐词新学未满整群且无复习时仍计连续天数，周总结不报「没记录」", async () => {
+  const sGrp = json("data/lessons/u07-l01.json").groups.find(g => g.entries.some(e => e.word === "specific")).no;
+  const dGrp = json("data/lessons/u08-l01.json").groups.find(g => g.entries.some(e => e.word === "dose")).no;
+  const saved = {
+    "srs:pack": {...SRS.freshCard(day, "p-pack"), k: "u09-l01", g: 1, o: 1, f: 2, p: day, pAt: 1},
+    "srs:specific": 0,
+    "srs:dose": 0,
+    [`learn:u07-l01:g${sGrp}`]: 0,
+    [`learn:u08-l01:g${dGrp}`]: 0,
+  };
+  const h = await harness("#/", saved).render();
+  assert.match(h.html, /连续 1 天/);
+  await h.navigate("#/week");
+  assert.match(h.html, /<div class="drow now">[\s\S]*?每日新词[\s\S]*?1 词/);
+  assert.doesNotMatch(h.html, /<div class="drow now">[\s\S]*?没记录/);
+});
+
+test("旧同日已锁定计划含 calibrate 类型时回忆卡顶栏不显示 undefined", async () => {
+  const saved = fullBookDone({
+    ["plan:" + day]: {
+      v: 1, d: day, id: "legacy-locked", created: 1, startedAt: 2, roundSize: 25,
+      budget: {minutes: 20, seconds: 20, newSeconds: 45, retryLimit: 2, limit: 25, minNew: 0},
+      credited: 0, available: 1,
+      items: [{word: "specific", life: "specific|0", kind: "calibrate"}],
+      newItems: [],
+    },
+  });
+  const h = await harness("#/drill/due", saved).render();
+  assert.match(h.html, /旧词校准/);
+  assert.doesNotMatch(h.html, /undefined/);
+});
+
 test("环形续推：U7–U10 都记为学过后，nextGroups 自动绕回 U1 而不是误判全部学完", () => {
   const book = json("data/book.json"), saved = {};
   for (const u of book.parts[0].units) if (u.no >= 7) {

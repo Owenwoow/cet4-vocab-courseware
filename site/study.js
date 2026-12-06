@@ -484,6 +484,7 @@ const Study = (() => {
     const days = new Set(Sync.entries("log:").filter(([, v]) => v && (v.g + v.m + v.f) > 0).map(([d]) => d));
     for (const e of quickChecks()) days.add(e.d);
     for (const [, d] of learnMarks()) days.add(d);
+    for (const x of allCards()) if (x.card.p) days.add(x.card.p);
     for (const [, v] of vocabMarks()) days.add(v.at);
     let t = T(), n = 0;
     if (!days.has(t)) t = SRS.add(t, -1);   // 今天还没学不算断
@@ -520,7 +521,7 @@ const Study = (() => {
         <div class="today-next"><div><b>今天暂无到期词</b>${!remaining && totalBook ? `<p>全书 ${totalBook} 词已完成首轮，可在自由抽查里巩固。</p>` : ""}</div>
         ${next ? `<div class="today-action">${btn("#/drill/learn", next, 'variant="brand"', "medium")}</div>` : ""}</div></wa-card>`;
     }
-    const kinds = {review: "到期复习", relearn: "遗忘重学"};
+    const kinds = {review: "到期复习", relearn: "遗忘重学", calibrate: "旧词校准"};
     const breakdown = [
       ...Object.entries(kinds).map(([kind, label]) => {
         const n = plan.items.filter(x => x.kind === kind).length;
@@ -566,15 +567,6 @@ const Study = (() => {
       <nav class="free-entries" aria-label="自由学习入口">
         ${nx || progGet("learn") ? entry("#/drill/learn", "learn", progGet("learn") ? "继续学新词" : "学习新词") : ""}
         ${last ? entry(`#/${last}/cont`, "book", "打开课件") : ""}${entry("#/list/all", "browse", "浏览已学词")}${entry("#/log", "log", "学习记录")}</nav></wa-card>`;
-  }
-  /* 最近一次有学习动作的日期（评过分、记过词群、加过生词）：首页判断连续几天没学 */
-  function lastActive() {
-    let last = "";
-    for (const e of quickChecks()) if (e.d > last) last = e.d;
-    for (const [d, v] of Sync.entries("log:")) if (v && (v.g + v.m + v.f) > 0 && d > last) last = d;
-    for (const [, d] of learnMarks()) if (d > last) last = d;
-    for (const [, v] of vocabMarks()) if (v.at > last) last = v.at;
-    return last;
   }
   function weekCounts(mon) {
     const lm = new Map(learnMarks()), learned = {};
@@ -1213,11 +1205,12 @@ const Study = (() => {
     // 沿用原词卡，英文例句保持明文，中文答案区（含译文）一次遮盖；视频入口揭晓后再显示，稳定保留三个评分按钮。
     const head = `${wordHead(x, q.revealed)}${backHTML(x, {covered: !q.revealed})}`;
     const kind = D.daily ? D.plan.items.find(ref => ref.word === x.word)?.kind : "";
+    const kindLabel = kind ? ({review: "到期复习", relearn: "遗忘重学", calibrate: "旧词校准"})[kind] || "" : "";
     const rate = (r, label, variant) => `<wa-button variant="${variant}" data-recall-rate="${r}">${label}</wa-button>`;
     const controls = q.answered ? `<p class="recall-verdict">${RECALL_LABEL[q.answered]}</p><wa-button variant="brand" data-next="1">继续 <kbd>空格</kbd></wa-button>` : q.revealed
       ? `<div class="recall-ratings">${q.choiceWrong ? "" : q.hints.length ? rate("hinted", "提示后想起", "warning") : rate("independent", "想起来了", "success") + rate("effort", "想得费劲", "brand")}${rate("failed", "没想起来", "danger")}</div>`
       : `<wa-button variant="brand" data-recall-reveal="1">揭晓 <kbd>空格</kbd></wa-button>${D.extra ? "" : chopBtn(x)}`;
-    put(`<div class="drill recall flipped"><div class="dbar"><span>${esc(D.title)}${kind ? " · " + ({review: "到期复习", relearn: "遗忘重学"})[kind] : ""}${q.retry ? " · 补测" : ""}</span><wa-progress-bar value="${s.total ? Math.round(s.completed / s.total * 100) : 0}"></wa-progress-bar><span>已做 ${s.completed}/${s.total}${D.extra ? "" : ` · 补测 ${s.retries}/${D.rc.added}`}</span><a href="#/" class="dx" title="退出并保存">${D.daily ? "今天到这里" : "✕"}</a></div><div class="dcard${q.revealed ? "" : " locked"}">${head}</div><div class="dops">${controls}</div></div>`);
+    put(`<div class="drill recall flipped"><div class="dbar"><span>${esc(D.title)}${kindLabel ? " · " + kindLabel : ""}${q.retry ? " · 补测" : ""}</span><wa-progress-bar value="${s.total ? Math.round(s.completed / s.total * 100) : 0}"></wa-progress-bar><span>已做 ${s.completed}/${s.total}${D.extra ? "" : ` · 补测 ${s.retries}/${D.rc.added}`}</span><a href="#/" class="dx" title="退出并保存">${D.daily ? "今天到这里" : "✕"}</a></div><div class="dcard${q.revealed ? "" : " locked"}">${head}</div><div class="dops">${controls}</div></div>`);
     {
       const cover = (selector, kind, label) => {
         for (const el of view().querySelectorAll(selector)) {
@@ -1791,7 +1784,7 @@ const Study = (() => {
       ${quickN ? `<p class="note">本周快速检查 ${quickN} 次，识别与正式回忆分别记录。</p>` : ""}
       <div class="ops">${btn(`#/drill/${encodeURIComponent("w2:" + mon)}`, "开始周复习（本周 + 上周）", 'variant="brand"')} ${btn(`#/list/${encodeURIComponent("w:" + mon)}`, "浏览本周的词")}</div>
       <section class="panel"><h2>每天学了什么</h2>${days.map((x, i) => `<div class="drow${x.d === t ? " now" : ""}"><span class="dd">周${WEEK[(i + 1) % 7]} ${md(x.d)}</span>
-        <span class="dg">${(byDay[x.d] || []).map(g => `<a href="#/${g.lid}/g${g.g}">${lesTitle(g.lid)} · ${g.g} ${esc(g.info ? g.info.title : "")}</a>`).join("")}${x.vocab.length ? `<span class="dv">生词：${x.vocab.map(esc).join("、")}</span>` : ""}${(byDay[x.d] || x.vocab.length) ? "" : `<small>${x.d > t ? "" : i === 6 ? "复习日" : "没记录"}</small>`}</span>
+        <span class="dg">${(byDay[x.d] || []).map(g => `<a href="#/${g.lid}/g${g.g}">${lesTitle(g.lid)} · ${g.g} ${esc(g.info ? g.info.title : "")}</a>`).join("")}${x.vocab.length ? `<span class="dv">生词：${x.vocab.map(esc).join("、")}</span>` : ""}${(byDay[x.d] || x.vocab.length) ? "" : x.learned ? `<small>每日新词</small>` : x.reviewed ? `<small>仅复习</small>` : `<small>${x.d > t ? "" : i === 6 ? "复习日" : "没记录"}</small>`}</span>
         <span class="dn">${x.learned ? x.learned + " 词" : ""}${x.vocab.length ? `${x.learned ? " + " : ""}生词 ${x.vocab.length}` : ""}${x.reviewed ? ` · 复 ${x.reviewed}` : ""}</span></div>`).join("")}</section>
       <section class="panel"><h2>本周最常忘的词</h2>${worst.length ? `<div class="worst">${worst.map(x => `<span data-w="${esc(x.word)}">${esc(x.word)}${x.card.l ? ` <small>✗${x.card.l}</small>` : ""}</span>`).join("")}</div>
         ${btn(`#/list/hard`, "打开难词本")}` : `<p class="note">还没有忘过的词</p>`}</section>

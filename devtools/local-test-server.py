@@ -149,11 +149,11 @@ class Handler(SimpleHTTPRequestHandler):
               doc['quick:course'] = [{v: 1, id: 'demo-quick', started: SRS.add(day, -5), created: now - 500}, now - 500];
             }
             if (mode === 'target-gap') {
-              const targetDate = SRS.add(day, 40), baseDate = SRS.add(day, -20);
-              doc['set:dailyMinutes'] = [30, now];
+              const targetDate = SRS.add(day, 30), baseDate = SRS.add(day, -30);
+              doc['set:dailyMinutes'] = [60, now];
               doc['set:minNew'] = [5, now];
               doc['set:targetDate'] = [targetDate, now];
-              doc['plan:goal'] = [{v: 1, targetDate, baseDate, baseRemaining: 1200, baseDailyNew: 20}, now - 500];
+              doc['plan:goal'] = [{target: targetDate, started: baseDate, initialRemaining: 2323}, now - 500];
             }
             if (mode === 'backlog') {
               doc['set:dailyMinutes'] = [20, now];

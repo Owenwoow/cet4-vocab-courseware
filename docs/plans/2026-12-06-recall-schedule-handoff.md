@@ -1,6 +1,6 @@
 # 交接：用 dev-ask 把回忆卡提示与每日排期的调整点问清楚，形成可执行方案
 
-- 状态：待接手
+- 状态：已完成（已收敛并实施，详见 [2026-12-06-recall-and-daily-schedule.md](2026-12-06-recall-and-daily-schedule.md)）
 - 日期：2026-12-06
 - 来自：讨论会话，只读代码、未改任何功能代码；已诊断出提示 bug 原因与“长期学不到新词”的原因，并给出初版方案
 - 先读：`docs/plans/2026-10-28-active-recall.md`（回忆评分规则）、`docs/plans/2026-11-02-daily-learning.md`（每日计划与旧词校准）、`docs/plans/2026-11-06-quick-study.md`（快速过书）

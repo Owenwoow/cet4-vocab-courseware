@@ -269,7 +269,7 @@ test("兼容旧版记录与新版键：migration/quick/旧设置/plan:goal/今�
     "migration:state": [{v: 1, mode: "active", started: "2026-10-01", cohort: [{word: "dose", life: "l1"}]}, 100],
     "quick:course": [{v: 1, id: "q1", started: "2026-10-01", created: 90}, 100],
     "quick:check:2026-10-31:dose": [{d: "2026-10-31", word: "dose", result: "g"}, 100],
-    "plan:goal": [{v: 1, targetDate: "2027-06-01", baseDate: "2026-10-31", baseRemaining: 1000, baseDailyNew: 5}, 100],
+    "plan:goal": [{target: "2027-06-01", started: "2026-10-31", initialRemaining: 1000}, 100],
     "plan:2026-10-31": [{v: 1, id: "p1", d: "2026-10-31", items: [], newItems: [{word: "pack", lid: "u09-l01", no: 1}], budget: {minutes: 20, limit: 25, retryLimit: 4}}, 100],
     "set:learningMode": ["quick", 100],
     "set:dailyCap": [40, 100],

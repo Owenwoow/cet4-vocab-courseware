@@ -1,6 +1,6 @@
 # 统一每日学习排期、环形续推与回忆卡收拢
 
-- 状态：进行中（2026-12-06）
+- 状态：已完成（2026-12-06，已合回本地 `main`，待用户本地验收后确认推送部署）
 - 替代与修订：替代 [2026-11-02-daily-learning.md](2026-11-02-daily-learning.md) 中的旧词主动校准与「新词始终自选」、替代 [2026-11-06-quick-study.md](2026-11-06-quick-study.md) 中的独立快速过书模式，并小幅修订 [2026-10-28-active-recall.md](2026-10-28-active-recall.md) / `50dc540` 的回忆卡译文与视频细节。
 - 基线：`main`（`f78b2e2`），工作区干净；`python pipeline/validate.py` 40 课 0 错误，`node --test "tests/*.test.js"` 186 通过 / 1 跳过 / 0 失败。
 
@@ -34,6 +34,21 @@
 
 ## 实施分组
 
-- 组 1（核心模块）：`site/srs.js`、`tests/srs.test.js`、`tests/daily.test.js`、`tests/quick.test.js`
+- 组 1（核心模块）：`site/srs.js`、`site/recall.js`、`tests/srs.test.js`、`tests/daily.test.js`、`tests/quick.test.js`
 - 组 2（页面、设置与验收夹具）：`site/study.js`、`site/app.js`、`site/backup.js`、`site/style.css`、`site/index.html`、`tests/study.test.js`、`tests/settings.test.js`、`tests/backup.test.js`、`devtools/local-test-server.py`
-- 组 3（审查、浏览器验证与收尾）：只读审查子代理检查核心改动 + 浏览器走查与旧 CSS 缓存验证 + 合并 `main` + 更新文档
+- 组 3（审查、浏览器验证与收尾）：只读审查子代理（Pro）+ 真实浏览器验收（含 `::part(base)` 尺寸、320/375px、150% 等效缩放、亮暗主题、旧 CSS 缓存版本升级）+ 合并 `main` + 更新文档
+
+## 验证与审查结果
+
+- **单元测试**：`node --test "tests/*.test.js"` 共 192 项（191 通过、0 失败、1 项真实本地备份文件测试因本机无样本跳过）。
+- **课件数据校验**：`python pipeline/validate.py` 40 课全部通过，0 错误；`python -m py_compile devtools/local-test-server.py`、`git diff --check` 通过。
+- **只读代码审查**（Pro）：发现 3 个确定问题与 1 条建议，已全部修复并补测：
+  1. `streak()` 与 `renderWeek()` 未计入未满整群的逐词新学日期 `p` → 已补齐并新增单元测试与浏览器复验。
+  2. `devtools/local-test-server.py` 的 `target-gap` 夹具（及 `tests/backup.test.js`）里 `plan:goal` 字段名与 `planGoal()` 不一致 → 已统一为 `{target, started, initialRemaining}` 并复验 1.25× 上限（复习 4 + 新词 49）与自动顺延提示。
+  3. `showRecall()` 顶栏未兼容老用户同学习日已锁定旧计划中的 `calibrate` 类型 → 已兼容映射并判空，补测无 `undefined`。
+  4. 清理 `site/style.css` 与 `site/study.js` 已下线的 `quick` / `dailyCap` / `learningMode` 样式与 `lastActive()` 死代码，并同步升级 `site/index.html` 中 `style.css?v=20261206-unified-daily-2`。
+- **真机浏览器验收**（`http://127.0.0.1:18775/test`）：
+  - 回忆卡揭晓前英文例句可见、答案区单层模糊、视频按钮隐藏；点击模糊译文一次揭晓并显示视频与 3 个按钮（`想起来了` / `想得费劲` / `没想起来`），`::part(base)` 在 1280/853/375/320/250px 下均为 44px 高、16px 字号、同排等宽居中无截断，亮暗主题清晰可读。
+  - 复习完成无缝切入 `今日新词`，过关即建卡且跨刷新续做不重复；`wrap` 情景 U7–U10 学完后自动绕回 `U1 L1 第 1 群`（`space`），逐词新学 1 词后首页显示 `连续 1 天`、周总结显示 `每日新词 · 1 词`。
+  - `legacy` 情景无校准/无模式切换、导出备份确认未到期旧卡原到期日未变；`backlog` 情景保底 5 词且切 `0（先清复习）` 即时重算；`full-done` / `empty` / 单步首次引导均通过。
+  - 未自动化覆盖（记入 `docs/待人工验收.md`）：本地无 `audio-store` 时的真实音频听感、真实多设备 GitHub Gist 云同步。
