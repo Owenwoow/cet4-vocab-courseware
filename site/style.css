@@ -135,7 +135,7 @@ button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 /* 设置页：说明长、按钮多的行放不下时，按钮换到下一行（手机上） */
 .settings .row:has(>.seg){flex-wrap:wrap}.settings .row:has(>.seg)>span{flex:1 1 240px}
 .settings .seg:has(>[data-set="dailyCap"]),.settings .seg:has(>[data-set="dailyMinutes"]),.settings .seg:has(>[data-set="roundSize"]),.settings .seg:has(>[data-set="learningMode"]),.settings .seg:has(>[data-set="quickDays"]),.settings .seg:has(>[data-set="quickMinutes"]){max-width:100%;flex-wrap:wrap}
-.settings [data-set="learningMode"],.settings [data-set="quickDays"],.settings [data-set="quickMinutes"]{flex:1;min-width:6em}
+.settings [data-set="dailyMinutes"],.settings [data-set="minNew"],.settings [data-set="roundSize"],.settings [data-set="learnStages"]{flex:1 1 auto;min-width:4.5em}
 .onboarding{
   --inset:28px;container-type:inline-size;
   width:min(528px,calc(100% - 28px));max-width:none;max-height:calc(100% - 24px);
@@ -544,8 +544,12 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .steps4 .sd small{color:var(--sub);font-size:13px}
 .steps4 li.done b{color:var(--sub)}
 .steps4 wa-button{flex:none}
-/* 今日学习：计划状态 → 首答表现 → 下一步；细项默认收起。 */
+/* 今日学习：全书首轮进度 → 计划状态 → 首答表现 → 下一步；细项默认收起。 */
 .today .mh{justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.today-book{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.today-book-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px;font-size:13px;color:var(--sub)}
+.today-book-meta b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.today-book wa-progress-bar{--height:7px}
 .today-status{display:flex;align-items:center;gap:12px;padding:2px 0 20px}
 .today-status>div{flex:1;min-width:0}
 .today-status b{display:block;font-size:17px;font-weight:600;line-height:1.5}

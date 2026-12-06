@@ -100,6 +100,12 @@ const Recall = (() => {
       const plan = doc["quick:plan:" + day]?.[0];
       return plan?.id === v.quick ? {...v, seen: (v.seen || []).filter(w => plan.items.some(x => x.word === w))} : 0;
     }
+    if (v.dailyNew) {
+      const plan = doc["plan:" + day]?.[0];
+      if (!plan || plan.id !== v.dailyNew) return 0;
+      const pending = (v.w || []).filter(w => !doc["known:" + w]?.[0] && !doc["srs:" + w]?.[0] && (plan.newItems || []).some(x => x.word === w));
+      return pending.length ? {...v, w: pending, done: (v.done || []).filter(w => pending.includes(w))} : 0;
+    }
     if (v.g) {
       const gs = [].concat(v.g).filter(g => !doc["learn:" + g]?.[0]);
       return gs.length ? {...v, g: Array.isArray(v.g) ? gs : gs[0]} : 0;

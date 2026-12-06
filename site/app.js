@@ -15,16 +15,15 @@ loadKnown();
 const VOICE_NAMES = {ava: "Ava", andrew: "Andrew", sonia: "Sonia", ryan: "Ryan"};
 const VOICE_DESC = {ava: "美式 · 女声", andrew: "美式 · 男声", sonia: "英式 · 女声", ryan: "英式 · 男声"};
 const DEFAULTS = {voice: "ava", rate: 1, mask: false, hideKnown: false, scope: "group", withZh: true, loop: false, theme: "auto",
-  examDate: "", dailyCap: 40, dailyMinutes: 20, learningMode: "precise", quickDays: 45, quickMinutes: 30, autoSay: true, drillOrder: "course", drillMode: "quiz", phLine: true, videoPrefer: "精讲带背", videoWebfull: true,
-  /* 学习新词、复习（study.js 用，默认值 = 加设置之前的行为）：learnStages 每个新词过几关（1 看词选义 / 2 + 听音选义 / 3 + 拼写）；
-     learnSize 一次学多少（1 / 2 群，15 = 至少 15 词）；autoEx 学新词词卡读完单词接着读例句；autoNext 答对（记得）后 1.5 秒自动下一题；
-     slowMode 想得久算模糊（loose ×1.5 / std / strict ×0.75 / off 不按时间）；quizListen、quizSpell 出不出听音、拼写题；roundSize 今天到期每轮最多几个（0 = 不限） */
-  learnStages: 2, learnSize: 1, autoEx: false, autoNext: false, slowMode: "std", quizListen: true, quizSpell: true, roundSize: 20, practiceType: "meaning"};
-const NUM_SETS = ["rate", "dailyCap", "dailyMinutes", "quickDays", "quickMinutes", "learnStages", "learnSize", "roundSize"];   // 设置页按钮上的值是字符串，这几个存成数字
-const MINUTE_OPTIONS = {
-  dailyMinutes: [10, 20, 30].map(n => [n, n + " 分钟"]),
-  quickMinutes: [20, 30, 45, 60].map(n => [n, n + " 分钟"]),
-};
+  examDate: "", targetDate: "", dailyMinutes: 20, minNew: 5, autoSay: true, drillOrder: "course", drillMode: "quiz", phLine: true, videoPrefer: "精讲带背", videoWebfull: true,
+  /* 学习新词、复习（study.js 用）：dailyMinutes 每日时长预算；minNew 每天保底新词（0 / 5 / 10）；targetDate 可选首轮过完目标日；
+     learnStages 每个新词过几关（1 看词选义 / 2 + 听音选义 / 3 + 拼写）；learnSize 自由学习新词一次学多少（1 / 2 群，15 = 至少 15 词）；
+     autoEx 学新词词卡读完单词接着读例句；autoNext 答对（记得）后 1.5 秒自动下一题；slowMode 想得久算模糊；
+     quizListen、quizSpell 出不出听音、拼写题；roundSize 今日学习每轮最多几个（0 = 不限） */
+  learnStages: 1, learnSize: 1, autoEx: false, autoNext: false, slowMode: "std", quizListen: true, quizSpell: true, roundSize: 10, practiceType: "meaning"};
+const NUM_SETS = ["rate", "dailyMinutes", "minNew", "learnStages", "learnSize", "roundSize"];   // 设置页按钮上的值是字符串，这几个存成数字
+const MINUTE_OPTIONS = [15, 20, 30, 45, 60, 90].map(n => [n, n + " 分钟"]);
+const ONBOARDING_MINUTES = [15, 20, 30, 60].map(n => [n, n + " 分钟"]);
 const S = {...DEFAULTS};
 const loadSettings = () => Object.assign(S, DEFAULTS, Object.fromEntries(Sync.entries("set:")));
 function setS(k, v) {
@@ -833,9 +832,10 @@ function renderSettings() {
   const sample = L ? allEntries()[0].word : "hello";
   const back = prevHash, bm = back.match(/^#\/u(\d\d)-l(\d\d)/);
   const time = Study.timeSummary();
+  const timeDetail = [time.reviewWords ? `复习 ${time.reviewWords}` : "", time.newWords ? `新词 ${time.newWords}` : ""].filter(Boolean).join(" · ");
   const timeSummary = time.started
-    ? `今日词单已锁定（${time.minutes} 分钟、${time.words} 词），修改时长次日生效。`
-    : `今日预计 ${time.words} 词（${time.minutes} 分钟）${time.allAvailable ? "，已包含所有可推荐词" : ""}。`;
+    ? `今日词单已锁定（${time.minutes} 分钟、${time.words} 词${timeDetail ? `：${timeDetail}` : ""}），修改安排次日生效。`
+    : `今日预计 ${time.words} 词（${time.minutes} 分钟${timeDetail ? ` · ${timeDetail}` : ""}）${time.allAvailable ? "，已包含全部可排词" : ""}。`;
   $("#settingsView").innerHTML = `
     <a class="back" href="${back}">← 返回${bm ? ` Unit ${+bm[1]} · Lesson ${+bm[2]}` : Study.isStudy(back) && !/^#\/(drill|list|week|log|notes)/.test(back) ? "首页" : ""}</a>
     <h1>设置</h1>
@@ -849,26 +849,21 @@ function renderSettings() {
       ${sw("autoSay", "新词卡与看词题自动读音", "今日回忆、听音和拼写题始终读词；手动读音不计提示") }
       ${L ? `<p class="hint">试听词：${esc(sample)}</p>` : ""}
     </section>
-    <section class="panel"><h2>学习安排</h2>
-      <div class="row"><span><b>学习模式</b><small>切换后从首页继续，已做任务和旧词校准进度保留，由程序自动衔接</small></span>
-        ${seg("learningMode", [["precise", "精细记忆"], ["quick", "快速过书"]])}</div>
-      <div class="row"><span><label for="settingsExamDate"><b>考试日期</b></label><small>选填，用于首页倒计时和考前复习安排</small></span><input id="settingsExamDate" type="date" data-set="examDate" value="${esc(S.examDate)}"></div>
-      ${S.learningMode === "quick" ? `<div class="row"><span><b>过书目标</b><small>默认 45 天；按实际进度自动补排，超出时间预算时顺延预计完成日，次日生效</small></span>${seg("quickDays", [[30, "30 天"], [45, "45 天"]])}</div>
-       <div class="row"><span><b>每日过书时间</b><small>新词约占四分之三，少量复习自动穿插。</small><small>${timeSummary}</small></span>${seg("quickMinutes", MINUTE_OPTIONS.quickMinutes)}</div><p class="note">只需完成首页今日安排。陌生词、漏学补排和全书过完后的轻量维护都由程序处理。</p>` : `<p class="note">按正式回忆安排复习、遗忘重学与旧词校准；学习新词可自由选择。</p>`}
-    </section>
-    <section class="panel"><h2>精细记忆 · 今日学习</h2>
-      <div class="row"><span><b>每日推荐词数上限</b><small>到期复习、遗忘重学和旧词校准共用上限；实际推荐量还会受时间预算与近期表现影响，次日生效</small></span>
-        ${seg("dailyCap", [[25, "25"], [40, "40"], [50, "50"], [60, "60"], [80, "80"], [120, "120"], [200, "200"]])}</div>
-      <div class="row"><span><b>每日时间预算</b><small>含主任务和最多 5 次同日补测；按预计用时推荐词数，不会计时催促。</small><small>${S.learningMode === "quick" ? "当前快速过书的安排由「每日过书时间」决定。" : timeSummary}</small></span>
-        ${seg("dailyMinutes", MINUTE_OPTIONS.dailyMinutes)}</div>
+    <section class="panel"><h2>今日学习</h2>
+      <div class="row"><span><b>每日学习时长</b><small>到期复习、遗忘重学与自动新词共用这份时间预算，按近 7 日实际用时估算，不会计时催促。</small><small>${timeSummary}</small></span>
+        ${seg("dailyMinutes", MINUTE_OPTIONS)}</div>
+      <div class="row"><span><b>每天保底新词</b><small>复习很满时仍为新词预留的最低词数；选「0」表示优先清复习，有余量再学新词</small></span>
+        ${seg("minNew", [[0, "0（先清复习）"], [5, "5 词"], [10, "10 词"]])}</div>
       <div class="row"><span><b>每轮学习词数</b><small>只拆分今日计划，不增加总量；“不限”表示整份计划一轮做完，下一学习日生效</small></span>
-        ${seg("roundSize", [[15, "15"], [20, "20"], [25, "25"], [40, "40"], [0, "不限"]])}</div>
-      <p class="note">主动回忆由你自评，困难词可在预算内有限补测；新词学习不计入每日完成条件。</p>
+        ${seg("roundSize", [[8, "8"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [40, "40"], [0, "不限"]])}</div>
+      <div class="row"><span><label for="settingsTargetDate"><b>首轮过完目标日</b></label><small>选填；设了按目标控速与 1.25 倍漏学补排、超出预算自动顺延；留空按每日时长自然推进</small></span><input id="settingsTargetDate" type="date" data-set="targetDate" value="${esc(S.targetDate)}"></div>
+      <div class="row"><span><label for="settingsExamDate"><b>考试日期</b></label><small>选填，用于首页倒计时和考前复习安排</small></span><input id="settingsExamDate" type="date" data-set="examDate" value="${esc(S.examDate)}"></div>
+      <p class="note">全站统一采用主动回忆与自动配新词；新词按书序环形推进（U10 后自动绕回 U1–U6 补齐未学词）。</p>
     </section>
-    <section class="panel"><h2>自由学习 · 新词闯关</h2>
-      <div class="row"><span><b>每个新词过几关</b><small>先看词卡，再依次练词义、听音、拼写；题型按下方开关调整</small></span>
+    <section class="panel"><h2>新词闯关</h2>
+      <div class="row"><span><b>每个新词过几关</b><small>同时用于今日新词与自由学习新词：先看词卡，再依次练词义、听音、拼写</small></span>
         ${seg("learnStages", [[1, "1 关"], [2, "2 关"], [3, "3 关"]])}</div>
-      <div class="row"><span><b>一次学多少</b><small>按完整词群取词，不拆最后一群；过关后自动记为已学，下一次开始学新词时生效</small></span>
+      <div class="row"><span><b>自由学新词一次学多少</b><small>仅影响「自由学习 → 学习新词」，按完整词群取词，下一次开始时生效</small></span>
         ${seg("learnSize", [[1, "1 群"], [2, "2 群"], [15, "至少 15 词"]])}</div>
       ${sw("quizListen", "新词听音关卡", "关闭后，第 2 关改为看义选词")}
       ${sw("quizSpell", "新词拼写关卡", "关闭后，第 3 关改为看义选词；若与上一关重复且有例句，则改为语境填空")}
@@ -1034,7 +1029,7 @@ $("#settingsView").addEventListener("change", e => {
   }
   if (t.name === "bkMode" && bkPending) { bkPending.mode = t.value; return; }
   if (t.type === "checkbox" && t.dataset.set) setS(t.dataset.set, t.checked);
-  else if (t.dataset.set && (t.value || t.type === "date")) setS(t.dataset.set, t.value);
+  else if (t.dataset.set && (t.value || t.type === "date")) { setS(t.dataset.set, t.value); if (t.dataset.set === "targetDate") renderSettings(); }
 });
 
 const onboarding = $("#onboarding"), onboardingForm = onboarding.querySelector("form");
@@ -1047,51 +1042,29 @@ function needsOnboarding() {
     return !!value && /^(known|learn|srs|vocab|log|drill|task|pos|browse|evening|quick:check):/.test(key);
   });
 }
-const onboardingMinutesKey = () => onboardingForm.elements.learningMode.value === "quick" ? "quickMinutes" : "dailyMinutes";
-function updateOnboardingMode() {
-  const key = onboardingMinutesKey();
-  onboarding.querySelector(".onboarding-times").innerHTML = MINUTE_OPTIONS[key].map(([n, label]) =>
-    `<label><input type="radio" name="minutes" value="${n}"${n === S[key] ? " checked" : ""} required><span>${label}</span></label>`).join("");
-}
-function showOnboardingStep(step) {
-  const schedule = step === 2;
-  onboardingForm.noValidate = !schedule;
-  onboarding.querySelector(".onboarding-modes").hidden = schedule;
-  onboarding.querySelector(".onboarding-schedule").hidden = !schedule;
-  $("#onboardingRestore").hidden = schedule;
-  $("#onboardingBack").hidden = !schedule;
-  onboarding.querySelector(".onboarding-progress").setAttribute("aria-valuenow", String(step));
-  $("#onboardingTitle").textContent = schedule ? "安排学习时间" : "你想怎么学？";
-  onboarding.querySelector(".onboarding-start span").textContent = !schedule ? "下一步"
-    : onboardingForm.elements.learningMode.value === "quick" ? "开始今日学习" : "学第一组词";
-  if (onboarding.open) $("#onboardingTitle").focus();
+function updateOnboardingTimes() {
+  const chosen = ONBOARDING_MINUTES.some(([n]) => n === S.dailyMinutes) ? S.dailyMinutes : 20;
+  onboarding.querySelector(".onboarding-times").innerHTML = ONBOARDING_MINUTES.map(([n, label]) =>
+    `<label><input type="radio" name="minutes" value="${n}"${n === chosen ? " checked" : ""} required><span>${label}</span></label>`).join("");
 }
 function showOnboarding() {
   onboardingForm.reset();
-  updateOnboardingMode();
-  showOnboardingStep(1);
+  updateOnboardingTimes();
   onboarding.showModal();
+  $("#onboardingTitle").focus();
 }
 function completeOnboarding(settings = []) {
   Sync.setMany([["set:onboardingDone", true], ...settings]);
   loadSettings();
   onboarding.close();
 }
-onboardingForm.addEventListener("change", e => {
-  if (e.target.name === "learningMode") updateOnboardingMode();
-});
 onboardingForm.addEventListener("submit", e => {
   e.preventDefault();
-  if (onboarding.querySelector(".onboarding-schedule").hidden) {
-    showOnboardingStep(2);
-    return;
-  }
-  const data = new FormData(onboardingForm), mode = data.get("learningMode");
-  completeOnboarding([["set:learningMode", mode], ["set:" + onboardingMinutesKey(), +data.get("minutes")], ["set:examDate", data.get("examDate")]]);
-  location.hash = mode === "quick" ? "#/drill/quick" : "#/drill/learn";
+  const data = new FormData(onboardingForm);
+  completeOnboarding([["set:dailyMinutes", +data.get("minutes") || 20], ["set:examDate", data.get("examDate") || ""]]);
+  location.hash = "#/drill/due";
 });
 onboarding.addEventListener("cancel", e => { e.preventDefault(); completeOnboarding(); });
-$("#onboardingBack").addEventListener("click", () => showOnboardingStep(1));
 $("#onboardingSkip").addEventListener("click", () => completeOnboarding());
 $("#onboardingRestore").addEventListener("click", () => {
   openRestoreSettings = true;

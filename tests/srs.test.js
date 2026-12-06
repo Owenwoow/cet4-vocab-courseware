@@ -87,7 +87,7 @@ test("错开：隔 7 天以下不动；7 天及以上按词错开 −1 / 0 / +1�
   assert.equal(seen.size, 3);
   assert.equal(SRS.spread(14, "abandon", MON), SRS.spread(14, "abandon", MON));
   assert.equal(SRS.stationGap(1), 3); assert.equal(SRS.stationGap(2), 7);
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map(lv => SRS.stationGap(3, lv)), [7, 7, 10, 14, 21, 30]);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(lv => SRS.stationGap(3, lv)), [7, 7, 10, 14, 21, 45]);
 });
 
 test("周末学的也能走完，站与站之间至少隔一天", () => {
@@ -157,6 +157,7 @@ test("难词本：最近忘了，或忘过两次以上，或还有没分清的�
   assert.ok(SRS.isHard({r: "g", l: 0, cf: ["adopt"]}));      // 混淆后还没带着它答对过
   assert.ok(!SRS.isHard({r: "g", l: 0, cf: []}));
   assert.ok(!SRS.isHard(SRS.newCard(MON)));
+  assert.ok(!SRS.isHard({r: "m", l: 0, recall: {v: 1, level: 2, result: "hinted"}}));   // 历史 hinted 不进难词本
 });
 
 test("到期列表：拖得久的先来，同日火苗多的先来，再按课本顺序；没到期的不出现", () => {
@@ -257,9 +258,9 @@ test("s≥3 间隔按熟练度；模糊也进站，但打断连对落到 2 级�
   assertNear(SRS.rate({...base, h: "gf", l: 1}, "g", t).d, t, 10);                       // 2 级 10 天
   assertNear(SRS.rate({...base, h: "ggg", q: 1}, "g", t).d, t, 14);                       // 3 级 14 天
   assertNear(SRS.rate({...base, h: "ggg", q: 2}, "g", t).d, t, 21);                       // 4 级 21 天
-  assertNear(SRS.rate({...base, h: "ggg", q: 3}, "g", t).d, t, 30);                       // 5 级 30 天
+  assertNear(SRS.rate({...base, h: "ggg", q: 3}, "g", t).d, t, 45);                       // 5 级 45 天
   const m = SRS.rate({...base, s: 4, h: "ggg", q: 3}, "m", t, {type: T.SPELL});
-  assertNear(m.d, t, 10); assert.equal(m.s, 5); assert.equal(SRS.level(m), 2); assert.equal(m.q, 3);   // 本该 5 级 30 天
+  assertNear(m.d, t, 10); assert.equal(m.s, 5); assert.equal(SRS.level(m), 2); assert.equal(m.q, 3);   // 本该 5 级 45 天
   assertNear(SRS.rate({...base, s: 4, h: "ggg", q: 2, l: 2}, "m", t).d, t, 7);            // 忘过 2 次：1 级，7 天
   const s1 = {a: "2026-10-06", s: 1, d: t, n: 1, l: 0, h: "g"};
   assert.equal(SRS.rate(s1, "m", t).s, 2); assert.equal(SRS.rate(s1, "m", t).d, SRS.rate(s1, "g", t).d);   // 前两站和记得同一站
@@ -284,9 +285,9 @@ test("考前封顶：窗口前复习、到期又晚于 12-09 的，分散到 12-
   assert.ok(SRS.chop(c, "2026-11-25", "abandon", "").d > "2026-12-09");
 });
 
-test("斩：直接 5 级，30 天后（或考前窗口）抽查", () => {
+test("斩：直接 5 级，45 天后（或考前窗口）抽查", () => {
   const c = SRS.chop(card({n: 1, h: "g", s: 1}), "2026-10-13", "abandon");
-  assert.equal(SRS.level(c), 5); assert.equal(c.s, 4); assert.equal(c.d, "2026-11-12");
+  assert.equal(SRS.level(c), 5); assert.equal(c.s, 4); assert.equal(c.d, "2026-11-27");
   assert.equal(SRS.pickType(c), T.QUICK);
   const late = SRS.chop(card({}), "2026-11-20", "abandon");
   assert.ok(late.d >= "2026-12-05" && late.d <= "2026-12-09");
@@ -449,7 +450,7 @@ test("方案文档里的 abandon：一路走到牢记（10-19 模糊照样进站
   step("g", c.d, T.MEAN, 3, 14);
   step("g", c.d, T.CONTEXT, 4);                     // 4 级 21 天会超过 12-09，封顶到考前窗口
   assert.ok(c.d >= "2026-12-05" && c.d <= "2026-12-09", c.d);
-  step("g", c.d, T.SPELL, 5, 30);                   // 窗口里复习，不封顶
+  step("g", c.d, T.SPELL, 5, 45);                   // 窗口里复习，不封顶
 });
 
 test("干扰项：义项拆分与词性", () => {
@@ -566,7 +567,7 @@ test("关掉拼写：一路记得能走到牢记，间隔按放宽的熟练度�
   assert.equal(SRS.level(c, {off}), 5);
   assert.equal(SRS.level(c), 4);                                                      // 不放宽时还差拼写
   const t = "2026-10-20", base = {a: "2026-09-01", s: 3, d: t, n: 4, l: 0, h: "ggg", q: 2};
-  assertNear(SRS.rate(base, "g", t, {off}).d, t, 30);                                 // 5 级 30 天
+  assertNear(SRS.rate(base, "g", t, {off}).d, t, 45);                                 // 5 级 45 天
   assertNear(SRS.rate(base, "g", t).d, t, 21);                                        // 默认 4 级 21 天
 });
 
