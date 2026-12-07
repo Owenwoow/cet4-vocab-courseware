@@ -248,7 +248,8 @@ const Study = (() => {
     return {total: rows.length, done: rows.length - pending.length, pending};
   }
   const strengthenRound = () => strengthenStatus().pending.map(row => row.x);
-  const strengthenRestart = () => `<wa-button size="medium" appearance="outlined" data-strengthen-restart="1">再练全部</wa-button>`;
+  const extraNewRoundN = () => (+S.roundSize > 0 ? +S.roundSize : 10);
+  const pendingNewWords = () => SRS.circularNewWords(bookWords(), allCards(), {known, learnMarks: learnMarks(), lastLesson: store.get("last")});
   const moreRound = () => { const t = T(); return SRS.queue(liveCards(), t, t, lvOpt()).filter(x => !SRS.isMust(x.card, t)).slice(0, MORE_N); };
   const isRound = sc => sc === "due" || sc === "more";   // 按到期复习一轮轮出的范围：词单按 queue 排、接着做只认进度里的词单、结束页按类型统计
 
@@ -421,7 +422,7 @@ const Study = (() => {
       return;
     }
     const st = {}; for (const [w, s] of D.st) st[w] = {...s};   // 拷一份：D.st 里的对象之后还会改
-    Sync.setMany([...extra, [progKey(D.progressScope || D.sc), {d: T(), id: D.attemptId, ...(D.dailyNew ? {dailyNew: D.plan.id, w: D.items.map(x => x.word)} : D.learn ? {} : {w: D.items.map(x => x.word)}), done: [...D.done], st, rated: Object.fromEntries(D.rated), ...(D.lg && D.lg.gs.length ? {g: D.lg.gs.length === 1 ? D.lg.gs[0].g.key : D.lg.gs.map(p => p.g.key)} : {}), ...(D.mk ? {mk: D.mk} : {})}]]);
+    Sync.setMany([...extra, [progKey(D.progressScope || D.sc), {d: T(), id: D.attemptId, ...(D.dailyNew ? {dailyNew: D.plan.id, w: D.items.map(x => x.word)} : D.extraNew ? {extraNew: 1, w: D.items.map(x => x.word)} : D.learn ? {} : {w: D.items.map(x => x.word)}), done: [...D.done], st, rated: Object.fromEntries(D.rated), ...(D.lg && D.lg.gs.length ? {g: D.lg.gs.length === 1 ? D.lg.gs[0].g.key : D.lg.gs.map(p => p.g.key)} : {}), ...(D.mk ? {mk: D.mk} : {})}]]);
   }
   const progClear = sc => Sync.set(progKey(sc), 0, true);
 
@@ -516,10 +517,10 @@ const Study = (() => {
       ? (!remaining ? "首轮已过完" : plan.finish ? `已学 ${covered}/${totalBook} · 预计 ${md(plan.finish)} 过完` : `已学 ${covered} / ${totalBook} 词`)
       : "日常学习";
     if (!total && !results.external) {
-      const next = progGet("learn") ? "继续学新词" : nextGroups(1).length ? "学一组新词" : "";
+      const next = remaining > 0 ? (progGet("learn") ? "继续学新词" : "开始学新词") : "";
       return `<wa-card class="mod today"><div slot="header" class="mh"><b>今日学习</b><span class="sub">${subText}</span></div>
-        <div class="today-next"><div><b>今天暂无到期词</b>${!remaining && totalBook ? `<p>全书 ${totalBook} 词已完成首轮，可在自由抽查里巩固。</p>` : ""}</div>
-        ${next ? `<div class="today-action">${btn("#/drill/learn", next, 'variant="brand"', "medium")}</div>` : ""}</div></wa-card>`;
+        <div class="today-next"><div><b>今天暂无到期词</b>${!remaining && totalBook ? `<p>全书 ${totalBook} 词已完成首轮，可在自由抽查里巩固。</p>` : `<p>可直接按小轮推进新词，随时可停。</p>`}</div>
+        <div class="today-action">${next ? btn("#/drill/learn", next, 'variant="brand"', "medium") : btn("#/drill", "自由抽查", 'appearance="outlined"', "medium")}</div></div></wa-card>`;
     }
     const kinds = {review: "到期复习", relearn: "遗忘重学", calibrate: "旧词校准"};
     const breakdown = [
@@ -530,43 +531,36 @@ const Study = (() => {
       newTotal ? `自动新词 ${newTotal}` : "",
     ].filter(Boolean).join(" · ");
     const retryText = pendingRetries ? ` · 还有 ${pendingRetries} 次同日补测` : retries ? ` · 已补测 ${retries} 次` : "";
-    const extra = strengthenStatus(status), extraDone = extra.total > 0 && !extra.pending.length;
+    const extra = strengthenStatus(status), extraDone = extra.total > 0 && !extra.pending.length, hasMoreNew = remaining > 0;
     const nextTitle = !finished ? (reviewTodo ? "按自己的节奏，分次完成" : reviewTotal ? "复习已完成，继续学今日新词" : "按自己的节奏，开始今天的新词")
-      : extraDone ? "本次巩固已完成" : extra.total ? `还有 ${extra.pending.length} 个词待巩固` : "今日计划已完成";
+      : extra.pending.length ? `还有 ${extra.pending.length} 个词待巩固`
+      : extraDone ? "本次巩固已完成" : "今日计划已完成";
     const nextNote = !finished
       ? (reviewTodo && newTodo ? "先完成到期复习，再学今日新词；每轮随时可停。" : "剩余计划可分次完成。")
-      : extraDone || !extra.total ? "" : extra.done ? `已独立想起 ${extra.done} / ${extra.total} 词` : "可选练习，随时可以结束。";
+      : extra.pending.length ? (extra.done ? `已独立想起 ${extra.done} / ${extra.total} 词` : "可选练习，随时可以结束。")
+      : hasMoreNew ? `有余力可以再学一轮新词（每轮 ${extraNewRoundN()} 词），随时可停。`
+      : totalBook ? "全书首轮已过完，可在自由抽查里按需练习。" : "";
     const partText = [reviewTotal ? `复习 ${reviewCompleted}/${reviewTotal}` : "", newTotal ? `新词 ${newCompleted}/${newTotal}` : ""].filter(Boolean).join(" · ");
     const progress = `${reviewTotal ? `计划内首答 ${results.completed}/${reviewTotal} 词${retryText}` : ""}${reviewTotal && newTotal ? " · " : ""}${newTotal ? `今日新词 ${newCompleted}/${newTotal} 词` : ""}${results.external ? ` · 计划外首答 ${results.external} 词` : ""}`;
     const adjustment = plan.credited || status.rows.some(row => row.waived || !row.x && !row.record.first);
     const deferNote = plan.targetDate && plan.finish && plan.finish > plan.targetDate
       ? `<p>已按每日时长预算自动顺延，预计 ${md(plan.finish)} 过完（原目标 ${md(plan.targetDate)}）。</p>` : "";
     const hasRecall = reviewTotal > 0 || results.rows.length > 0;
+    const todayAction = !finished ? btn("#/drill/due", progGet("due") || progGet("due-new") || completed ? "继续学习" : "开始学习", 'variant="brand"', "medium")
+      : extra.pending.length ? btn("#/drill/strengthen", "继续巩固", 'variant="brand"', "medium")
+      : hasMoreNew ? btn("#/drill/learn", "继续学新词", 'variant="brand"', "medium")
+      : btn("#/drill", "自由抽查", 'appearance="outlined"', "medium");
     return `<wa-card class="mod today"><div slot="header" class="mh"><b>今日学习</b><span class="sub">${subText}</span></div>
       ${totalBook ? `<div class="today-book"><div class="today-book-meta"><span>全书首轮进度</span><b>${covered} / ${totalBook}</b></div><wa-progress-bar value="${bookPct}"></wa-progress-bar></div>` : ""}
       <div class="today-status"><span class="today-dot${finished ? " done" : ""}" aria-hidden="true">${finished ? "✓" : `<svg viewBox="0 0 40 40"><circle class="today-ring-track" cx="20" cy="20" r="16"/><circle class="today-ring-value" cx="20" cy="20" r="16" pathLength="100" stroke-dasharray="${total ? completed / total * 100 : 0} 100"/></svg>`}</span><div><b>${finished ? "今日计划已完成" : completed ? "今日计划进行中" : `今天推荐 ${total} 词`}</b><small>${completed} / ${total} 词已完成${partText ? `（${partText}）` : ""}${pendingRetries ? ` · 待补测 ${pendingRetries} 次` : ""}</small></div>${finished ? `<span class="today-badge">计划完成</span>` : ""}</div>
       ${hasRecall ? `<div class="today-memory"><div class="today-section-label"><b>今日首答</b><a href="#/list/recap">回顾今日单词 →</a></div><div class="today-metrics">
         <div class="today-independent"><strong>${results.independent}</strong><span>独立想起</span></div><div class="today-strengthen"><strong>${results.strengthen.length}</strong><span>需巩固</span></div></div></div>` : ""}
       <div class="today-next"><div><b>${nextTitle}</b>${nextNote ? `<p>${nextNote}</p>` : ""}</div>
-        <div class="today-action">${!finished ? btn("#/drill/due", progGet("due") || progGet("due-new") || completed ? "继续学习" : "开始学习", 'variant="brand"', "medium") : extraDone ? strengthenRestart() : extra.total ? btn("#/drill/strengthen", "继续巩固", 'variant="brand"', "medium") : ""}</div></div>
+        <div class="today-action">${todayAction}</div></div>
       <details class="today-details"><summary><span>查看详细数据</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="today-detail-content">
         <p>${progress}</p>${hasRecall ? `<div class="today-stats"><span>想起来了 ${results.independent}</span><span>待巩固 ${results.strengthen.length}</span><span>已达到掌握标准 ${results.mastered}</span><span>尚在积累证据 ${results.accumulating}</span>${results.hinted ? `<span>历史提示 ${results.hinted}</span>` : ""}<span>没想起来 ${results.failed}</span></div>` : ""}
         ${breakdown ? `<p class="today-breakdown">${breakdown}</p>` : ""}${deferNote}${hasRecall ? `<p>待巩固指首答没想起来或历史提示；首答统计保留，巩固进度另记，不改变正式复习排期。</p>` : ""}
         ${status.quickCredit ? `<p>历史快速检查已抵扣 ${status.quickCredit} 个任务，只计工作量，不计正式回忆成绩。</p>` : ""}${adjustment ? `<p>历史抵扣、已退役或抵扣的计划词不计入首答。</p>` : ""}<p>${finished ? "剩余词会自动安排。" : `预算 ${plan.budget.minutes} 分钟 · 可分次完成`}</p></div></details></wa-card>`;
-  }
-  function modFree() {
-    const nx = nextGroups(1)[0], last = store.get("last") || nx?.lid;
-    const icons = {
-      learn: '<path d="M12 5v14M4 5.5C7 4 9 4 12 5.5c3-1.5 5-1.5 8 0v13c-3-1.5-5-1.5-8 0-3-1.5-5-1.5-8 0z"/>',
-      book: '<path d="M6 3h13v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM3 17h16M8 7h7M8 11h5"/>',
-      browse: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M12 10h5M12 14h3"/>',
-      log: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1 1 2-2m-3 7 1 1 2-2m3-5h3m-3 6h3"/>',
-    };
-    const entry = (href, icon, title) => `<a class="free-entry" href="${href}"><span class="free-entry-top"><svg class="free-entry-icon" viewBox="0 0 24 24" aria-hidden="true">${icons[icon]}</svg></span><b>${title}</b></a>`;
-    return `<wa-card class="mod free-learning"><div slot="header" class="mh"><b>自由学习</b><span class="sub">今日计划外自由选择</span><a href="#/drill">自由抽查 →</a></div>
-      <nav class="free-entries" aria-label="自由学习入口">
-        ${nx || progGet("learn") ? entry("#/drill/learn", "learn", progGet("learn") ? "继续学新词" : "学习新词") : ""}
-        ${last ? entry(`#/${last}/cont`, "book", "打开课件") : ""}${entry("#/list/all", "browse", "浏览已学词")}${entry("#/log", "log", "学习记录")}</nav></wa-card>`;
   }
   function weekCounts(mon) {
     const lm = new Map(learnMarks()), learned = {};
@@ -589,18 +583,17 @@ const Study = (() => {
   }
   function modLinks() {
     const hard = liveCards().filter(x => SRS.isHard(x.card)).length, nv = vocabCards().length, nm = Memo.all().length;
-    return `<div class="mod links">
-      <a href="#/week" class="lk"><b>📅 周总结</b><small>本周学了什么、状态如何</small></a>
-      <a href="#/list/hard" class="lk"><b>📕 难词本 ${hard ? `<wa-badge pill variant="danger">${hard}</wa-badge>` : ""}</b><small>忘过的词和没分清的易混词</small></a>
-      <a href="#/list/vocab" class="lk"><b>📒 生词本 ${nv ? `<wa-badge pill variant="neutral">${nv}</wa-badge>` : ""}</b><small>例句里点生词加进来的</small></a>
-      <a href="#/notes" class="lk"><b>✎ 我的笔记 ${nm ? `<wa-badge pill variant="neutral">${nm}</wa-badge>` : ""}</b><small>自创记法与易混词区分</small></a>
-      <a href="#/drill" class="lk"><b>🎲 自由抽查</b><small>选范围和顺序随便抽</small></a></div>`;
+    return `<nav class="mod links tools-bar" aria-label="词库与工具">
+      <a href="#/list/hard" class="lk"><b>📕 难词本 ${hard ? `<wa-badge pill variant="danger">${hard}</wa-badge>` : ""}</b><small>易忘与易混词</small></a>
+      <a href="#/list/vocab" class="lk"><b>📒 生词本 ${nv ? `<wa-badge pill variant="neutral">${nv}</wa-badge>` : ""}</b><small>例句点词收藏</small></a>
+      <a href="#/notes" class="lk"><b>✎ 我的笔记 ${nm ? `<wa-badge pill variant="neutral">${nm}</wa-badge>` : ""}</b><small>自创记法与对比</small></a>
+      <a href="#/drill" class="lk"><b>🎲 自由抽查</b><small>按范围专项练习</small></a></nav>`;
   }
   function modUnits() {
     const per = {};
     for (const x of allCards()) { const u = +x.card.k.slice(1, 3); per[u] = (per[u] || 0) + 1; }
-    const units = BOOK.parts.flatMap(p => p.units);
-    return `<wa-card class="mod"><div slot="header" class="mh"><b>课程</b><span class="sub">环里是已经学过的词</span></div>
+    const units = BOOK.parts.flatMap(p => p.units), last = store.get("last") || nextGroups(1)[0]?.lid;
+    return `<wa-card class="mod"><div slot="header" class="mh"><b>课程</b><span class="sub">环里是已经学过的词</span><span class="mh-links">${last ? `<a href="#/${last}/cont">继续上次课件</a>` : ""}<a href="#/log">学习记录</a></span></div>
       <div class="units">${units.map(u => { const n = per[u.no] || 0, pct = u.words ? Math.round(n / u.words * 100) : 0, first = u.lessons.find(l => l.ready);
         return `<a class="unit" href="${first ? "#/" + first.id : "#/"}"><wa-progress-ring value="${pct}" style="--size:56px;--track-width:5px;--indicator-width:5px">${n || ""}</wa-progress-ring>
           <span>Unit ${u.no}</span><small>${u.words} 词</small></a>`; }).join("")}</div></wa-card>`;
@@ -618,7 +611,7 @@ const Study = (() => {
       <div class="lvlegend">${order.map(i => `<a href="#/list/lv:${i}">${lvDot(i)}${LV_NAME[i]} <b>${n[i]}</b></a>`).join("")}</div>
       <p class="note">熟练度随回忆表现更新，点标签查看对应单词。</p></wa-card>`;
   }
-  const MODULES = [modHero, modToday, modFree, modMastery, modWeek, modLinks, modUnits];
+  const MODULES = [modHero, modToday, modMastery, modWeek, modLinks, modUnits];
   const FOOT = `<p class="foot">课件以刘晓艳《英语四级 · 你还在背单词吗》的词汇和词群编排为基础，加入了大量自行整理、改写和补充的学习内容。非官方课件，仅供个人学习，不可商用。 <a href="https://github.com/Owenwoow/cet4-vocab-courseware" target="_blank" rel="noopener">GitHub 项目</a></p>`;
 
   function renderHome() {
@@ -709,10 +702,14 @@ const Study = (() => {
         ${source ? `<div class="lsrc">${target ? `<a href="#/${encodeURIComponent(x.lid)}/w/${encodeURIComponent(target)}">${esc(source)} · 查看出处 →</a>` : esc(source)}</div>` : ""}</article>`;
     }).join("");
     const empty = !results.rows.length ? "今天还没有首答记录，完成今日学习后可以来这里回顾。" : filter === "strengthen" ? "今天的首答没有需要巩固的词，可以切换查看其他单词。" : filter === "still-weak" ? "暂无巩固后仍未独立想起的词；尚未巩固的词不计入此处。" : "这个分类里还没有单词。";
+    const recapActions = [
+      rows.length ? `<button class="recap-copy" data-recap-copy="1"><span aria-hidden="true">⧉</span> ${copyLabel}</button>` : "",
+      extra.total > 0 && !extra.pending.length ? `<button class="recap-copy" data-strengthen-restart="1">再练全部</button>` : "",
+    ].filter(Boolean).join("");
     view().innerHTML = `<div class="recap listv"><a class="recap-back" href="#/">← 回首页</a>
       <div class="vh"><h1>今日单词回顾 <small>${md(day)} · ${results.rows.length} 词</small></h1></div>
       <p class="note">按今日首次词义作答分类；补测和巩固后想起的词仍保留在原分类中。</p>
-      <div class="recap-toolbar"><nav class="recap-filters" aria-label="今日单词分类">${tabs.map(([key, title, count]) => `<a href="#/list/recap?show=${key}"${key === filter ? ' aria-current="page"' : ""}>${title}<span>${count}</span></a>`).join("")}</nav>${rows.length ? `<button class="recap-copy" data-recap-copy="1"><span aria-hidden="true">⧉</span> ${copyLabel}</button>` : ""}</div>
+      <div class="recap-toolbar"><nav class="recap-filters" aria-label="今日单词分类">${tabs.map(([key, title, count]) => `<a href="#/list/recap?show=${key}"${key === filter ? ' aria-current="page"' : ""}>${title}<span>${count}</span></a>`).join("")}</nav>${recapActions ? `<div class="recap-actions">${recapActions}</div>` : ""}</div>
       ${results.strengthen.length ? `<p class="recap-progress">首答需巩固 ${results.strengthen.length} 词 · 自愿巩固已独立想起 ${extra.done} / ${extra.total} 词</p>` : ""}
       ${content || `<p class="empty">${empty}</p>`}</div>`;
     view()._items = details.filter(Boolean);
@@ -766,10 +763,16 @@ const Study = (() => {
   let D = null;   // 当前这一轮
   const quickChecks = () => Sync.entries("quick:check:").map(([, e]) => e).filter(e => e?.word);
   function timeSummary() {
-    const plan = dailyPlan({preview: true});
+    const day = T(), plan = dailyPlan({preview: true});
     const reviewWords = plan.items.length + (plan.credited || 0), newWords = (plan.newItems || []).length;
-    return {started: dailyStarted(plan), minutes: plan.budget.minutes, words: reviewWords + newWords, reviewWords, newWords,
-      allAvailable: plan.items.length === plan.available && newWords === (plan.remaining || 0)};
+    const started = dailyStarted(plan);
+    const nextDay = started ? SRS.add(day, 1) : day;
+    const nextPlan = started ? SRS.makeDailyPlan(liveCards(), nextDay, buildPlanOpt(nextDay, {credited: 0}, true)) : plan;
+    const nextReview = nextPlan.items.length + (nextPlan.credited || 0), nextNew = (nextPlan.newItems || []).length;
+    return {started, minutes: plan.budget.minutes, words: reviewWords + newWords, reviewWords, newWords,
+      allAvailable: plan.items.length === plan.available && newWords === (plan.remaining || 0),
+      next: {minutes: nextPlan.budget.minutes, words: nextReview + nextNew, reviewWords: nextReview, newWords: nextNew,
+        allAvailable: nextPlan.items.length === nextPlan.available && nextNew === (nextPlan.remaining || 0)}};
   }
   const WINDOW = 8, HIST = 30, AUTO_MS = 1500;      // 学新词同时在背最多 8 个；「上一个」最多回看 30 个；答对后自动下一题停 1.5 秒（复习每轮几个见 roundN）
   const KIND_NO = {mean: 0, listen: 1, cloze: 2, reverse: 2, spell: 3, flip: 4};
@@ -780,15 +783,15 @@ const Study = (() => {
   function renderPicker() {
     setHead("巩固模式");
     const n = sc => scopeInfo(sc).items().length;
-    const nx = nextGroups(1)[0], batch = nx && nextBatch();
-    const dueSv = progGet("due"), scopes = [["due", "今日学习", dueSv && dueSv.w ? dueSv.w.length - dueSv.done.length : dueRoundN(dueStat())],["learn", "学习新词", nx ? 1 : 0, batch || (nx ? `${lesTitle(nx.lid)} 第 ${nx.no} 群` : "全部学完")], ["today", "今天学的"], ["yesterday", "昨天学的"], ["week", "本周学的"],
+    const remNew = pendingNewWords().length, learnSv = progGet("learn");
+    const dueSv = progGet("due"), scopes = [["due", "今日学习", dueSv && dueSv.w ? dueSv.w.length - dueSv.done.length : dueRoundN(dueStat())],["learn", "学习新词", remNew ? 1 : 0, remNew ? (learnSv?.extraNew ? "继续本轮新词" : `每轮 ${extraNewRoundN()} 词`) : "全部学完"], ["today", "今天学的"], ["yesterday", "昨天学的"], ["week", "本周学的"],
       ["lastweek", "上周学的"], ["weeks", "本周 + 上周"], ["hard", "难词本"], ["vocab", "生词本"], ["all", "全部已学"]];
     const units = BOOK.parts.flatMap(p => p.units);
     view().innerHTML = `<div class="picker">
       <h1>自由抽查</h1><p class="note">词义回忆会按首次回忆调整已学词的排期；选择识别、听音、拼写、语境只记各自成绩，不改变词义熟练度，自由新词和专项练习均不影响今日计划的完成评价。</p>
       <section class="panel"><h2>练什么</h2>
         <div class="seg">${PRACTICES.map(([v, l]) => `<button data-practice="${v}" class="${(S.practiceType || "meaning") === v ? "on" : ""}">${l}</button>`).join("")}</div>
-        <p class="note">「今日学习」使用唯一固定推荐计划，到期复习、遗忘重学与自动新词共用每日时长预算；不随抽查类型改变。「学习新词」按环形书序先看词卡再闯关，可作为额外加餐。新词关数和一次学习量在设置里调整</p></section>
+        <p class="note">「今日学习」使用唯一固定推荐计划，到期复习、遗忘重学与自动新词共用每日时长预算。「学习新词」按环形书序每轮逐词推进，可作为额外加餐。</p></section>
       <section class="panel"><h2>抽查顺序</h2>
         <div class="seg">${ORDERS.map(([v, l]) => `<button data-order="${v}" class="${S.drillOrder === v ? "on" : ""}">${l}</button>`).join("")}</div></section>
       <section class="panel"><h2>抽哪些词</h2><div class="scopes">
@@ -899,6 +902,18 @@ const Study = (() => {
     return q;
   }
 
+  async function loadNewBatch(batch) {
+    const lids = [...new Set(batch.map(r => r.lid))];
+    const ls = Object.fromEntries(await Promise.all(lids.map(async id => [id, await getLesson(id)])));
+    const items = batch.map((r, idx) => {
+      const L2 = ls[r.lid], hit = L2?.by.get(r.word);
+      return hit && {word: hit.e.word, card: null, freq: hit.e.freq, order: idx, lid: r.lid, e: hit.e, grp: hit.g,
+        aud: L2.aud, notes: L2.notes, video: L2.video, map: L2.map, examples: L2.examples?.[hit.e.no] || []};
+    }).filter(Boolean);
+    const pool = await buildPool(items);
+    const pp = items.some(isPh) ? await buildPhrasePool(items) : {phs: [], vbs: []};
+    return {items, pool, pp};
+  }
   async function startDailyNew(plan, status, hash) {
     setHead("今日学习 · 今日新词");
     view().innerHTML = `<p class="empty">加载中…</p>`;
@@ -912,25 +927,41 @@ const Study = (() => {
       view().innerHTML = `<div class="drill end"><h1>今日计划已完成 🎉</h1><p class="note">今日复习与新词都已完成。</p><div class="ops">${btn("#/", "回首页", 'variant="brand"', "medium")}</div></div>`;
       return;
     }
-    let items = [], pool = [], pp = {phs: [], vbs: []};
-    try {
-      const lids = [...new Set(batch.map(r => r.lid))];
-      const ls = Object.fromEntries(await Promise.all(lids.map(async id => [id, await getLesson(id)])));
-      items = batch.map((r, idx) => {
-        const L2 = ls[r.lid], hit = L2?.by.get(r.word);
-        return hit && {word: hit.e.word, card: null, freq: hit.e.freq, order: idx, lid: r.lid, e: hit.e, grp: hit.g,
-          aud: L2.aud, notes: L2.notes, video: L2.video, map: L2.map, examples: L2.examples?.[hit.e.no] || []};
-      }).filter(Boolean);
-      pool = await buildPool(items);
-      if (items.some(isPh)) pp = await buildPhrasePool(items);
-    } catch (err) { loadFail(err); return; }
+    let loaded;
+    try { loaded = await loadNewBatch(batch); } catch (err) { loadFail(err); return; }
     if (location.hash !== hash) return;
     if (dailyPlan().id !== plan.id) return startDrill("due");
     const st = new Map(kept.length && keep?.st ? Object.entries(keep.st).filter(([w]) => pendingByWord.has(w)) : []);
-    D = {sc: "due", progressScope: "due-new", practice: "", daily: true, dailyNew: true, plan, attemptId: keep?.id || newId(),
-      mk: null, title: "今日新词", items, learn: true, lg: null, save: true, flip: false, pool, ...pp, hash,
+    D = {sc: "due", progressScope: "due-new", practice: "", daily: true, dailyNew: true, extraNew: false, day: T(), plan, attemptId: keep?.id || newId(),
+      mk: null, title: "今日新词", items: loaded.items, learn: true, lg: null, save: true, flip: false, pool: loaded.pool, ...loaded.pp, hash,
       stages: Math.min(3, Math.max(1, +(plan.learnStages || S.learnStages) || 1)),
-      queue: items.slice(0, WINDOW), pending: items.slice(WINDOW),
+      queue: loaded.items.slice(0, WINDOW), pending: loaded.items.slice(WINDOW),
+      st, kind: new Map(), cf: new Map(), rated: new Map(), done: new Set(), passed: 0, res: {g: 0, m: 0, f: 0},
+      q: null, hist: [], back: 0, wordClock: new Map()};
+    progSave();
+    next();
+  }
+  async function startExtraNew(hash) {
+    setHead("巩固 · 学习新词");
+    view().innerHTML = `<p class="empty">加载中…</p>`;
+    const pending = pendingNewWords();
+    if (!pending.length) {
+      progClear("learn");
+      view().innerHTML = `<div class="drill end"><h1>全书新词已学完 🎉</h1><p class="note">Part 01 的词已全部完成首轮覆盖。</p><div class="ops">${btn("#/", "回首页", 'variant="brand"', "medium")}${btn("#/drill", "自由抽查", undefined, "medium")}</div></div>`;
+      return;
+    }
+    const sv = progGet("learn"), keep = sv && sv.extraNew && Array.isArray(sv.w) ? sv : null;
+    const pendingByWord = new Map(pending.map(r => [r.word, r]));
+    const kept = keep ? keep.w.map(w => pendingByWord.get(w)).filter(Boolean) : [];
+    const batch = kept.length ? kept : pending.slice(0, extraNewRoundN());
+    let loaded;
+    try { loaded = await loadNewBatch(batch); } catch (err) { loadFail(err); return; }
+    if (location.hash !== hash) return;
+    const st = new Map(kept.length && keep?.st ? Object.entries(keep.st).filter(([w]) => pendingByWord.has(w)) : []);
+    D = {sc: "learn", progressScope: "learn", practice: "", daily: false, dailyNew: false, extraNew: true, day: T(), plan: null, attemptId: keep?.id || newId(),
+      mk: null, title: "学习新词", items: loaded.items, learn: true, lg: null, save: true, flip: false, pool: loaded.pool, ...loaded.pp, hash,
+      stages: Math.min(3, Math.max(1, +S.learnStages || 1)),
+      queue: loaded.items.slice(0, WINDOW), pending: loaded.items.slice(WINDOW),
       st, kind: new Map(), cf: new Map(), rated: new Map(), done: new Set(), passed: 0, res: {g: 0, m: 0, f: 0},
       q: null, hist: [], back: 0, wordClock: new Map()};
     progSave();
@@ -938,6 +969,7 @@ const Study = (() => {
   }
   async function startDrill(sc, preset) {
     if (!preset && sc === "quick") return startDrill("due");
+    if (!preset && sc === "learn") return startExtraNew(location.hash);
     const info = preset ? {title: preset.title} : scopeInfo(sc);
     if (!info) { location.hash = "#/drill"; return; }
     setHead("巩固 · " + info.title);
@@ -1333,10 +1365,12 @@ const Study = (() => {
           ${details ? `<button class="round-toggle" aria-expanded="false" aria-controls="roundDetails">${detailsLabel}</button>` : ""}</div>
         ${details ? `<div class="round-details" id="roundDetails" hidden>${details}</div>` : ""}</section>`;
     }
+    const hasMoreNew = pendingNewWords().length > 0;
     if (D.extra) {
       const extra = strengthenStatus(), remaining = extra.pending.length;
       const title = remaining ? "这一轮巩固完成" : extra.total ? "本次巩固已完成" : "暂无待巩固词";
-      const actions = `${remaining ? `<wa-button size="medium" variant="brand" data-strengthen-continue="1">继续巩固</wa-button>` : ""}${btn("#/", "回首页", remaining ? undefined : 'variant="brand"', "medium")}${!remaining && extra.total ? strengthenRestart() : ""}`;
+      const doneAction = !remaining && hasMoreNew ? btn("#/drill/learn", "继续学新词", 'variant="brand"', "medium") : "";
+      const actions = `${remaining ? `<wa-button size="medium" variant="brand" data-strengthen-continue="1">继续巩固</wa-button>` : doneAction}${btn("#/", "回首页", remaining || doneAction ? undefined : 'variant="brand"', "medium")}`;
       const details = s.total ? `${remaining ? `<p>${extra.pending.map(row => esc(row.word)).join("、")}</p>` : ""}
         <p>自愿巩固只供练习，已独立想起 ${extra.done} / ${extra.total} 词。</p>` : "";
       renderResult(title, remaining ? `还有 <b>${remaining}</b> 个词待巩固` : "", actions, details, remaining ? "查看剩余词" : "练习详情");
@@ -1353,7 +1387,8 @@ const Study = (() => {
     }).join("") : "";
     const nextToNew = D.daily && !st.reviewTodo && st.newTodo > 0;
     const nextAction = more ? `<wa-button size="medium" variant="brand" id="nextRound">${nextToNew ? "学今日新词" : "继续今日计划"}</wa-button>`
-      : extra?.pending.length ? btn("#/drill/strengthen", "继续巩固", 'variant="brand"', "medium") : "";
+      : extra?.pending.length ? btn("#/drill/strengthen", "继续巩固", 'variant="brand"', "medium")
+      : D.daily && hasMoreNew ? btn("#/drill/learn", "继续学新词", 'variant="brand"', "medium") : "";
     const detail = [
       s.strengthen.length ? `<p><b>本轮待巩固（${s.strengthen.length}）</b><br>${s.strengthen.map(esc).join("、")}</p>` : "",
       s.effort ? `<p>独立想起的词中，有 ${s.effort} 个想得较慢。</p>` : "",
@@ -1363,7 +1398,7 @@ const Study = (() => {
     ].join("");
     const title = D.daily && !more ? "今日计划已完成" : s.total ? "本轮练习完成" : "暂无待做词";
     const remainingText = nextToNew ? `复习已完成 · 今日还有 ${st.newTodo} 个新词` : more ? `今日还剩 ${more} 词` : "";
-    const actions = `${nextAction}${btn("#/", "回首页", nextAction ? undefined : 'variant="brand"', "medium")}${!nextAction && extra?.total ? strengthenRestart() : ""}`;
+    const actions = `${nextAction}${btn("#/", "回首页", nextAction ? undefined : 'variant="brand"', "medium")}`;
     renderResult(title, remainingText, actions, detail + '<a class="round-free" href="#/drill">自由抽查</a>', detail ? "练习详情" : "更多选项");
   }
 
@@ -1435,10 +1470,10 @@ const Study = (() => {
     const past = D.back > 0, q = curQ(), x = q.x, c = x.card, total = D.items.length;
     const retry = !past && q.state === "ask" && (D.learn ? (D.st.get(x.word) || {}).err : D.rated.has(x.word));
     const stage = D.learn && !past ? (q.kind === "study" ? "先看一遍" : `第 ${(q.lst || 0) + 1}/${D.stages} 关`) : "";
-    const restart = D.save && !D.dailyNew && (D.passed || D.rated.size || [...D.st.values()].some(s => s.seen)) ? `<button class="drestart" data-restart="1" title="清掉这一轮的进度，从头再来">从头再来</button>` : "";
+    const restart = D.save && !D.dailyNew && !D.extraNew && (D.passed || D.rated.size || [...D.st.values()].some(s => s.seen)) ? `<button class="drestart" data-restart="1" title="清掉这一轮的进度，从头再来">从头再来</button>` : "";
     pop.style.display = "none";
     const bar = `<div class="dbar"><span>${esc(D.title)}</span><wa-progress-bar value="${Math.round(D.passed / total * 100)}"></wa-progress-bar>
-      <span>${D.learn ? "过关 " : ""}${D.passed}/${total}</span>${restart}<a href="#/" class="dx" title="${D.dailyNew ? "退出并保存" : "结束"}">${D.dailyNew ? "今天到这里" : "✕"}</a></div>`;
+      <span>${D.learn ? "过关 " : ""}${D.passed}/${total}</span>${restart}<a href="#/" class="dx" title="${D.dailyNew || D.extraNew ? "退出并保存" : "结束"}">${D.dailyNew || D.extraNew ? "今天到这里" : "✕"}</a></div>`;
     const meta = `<div class="dmeta">${past ? `<b class="pastk">回看 · 上 ${D.back} 个</b> · ` : ""}${x.nb ? vocabMeta(x) : `${lesTitle(x.lid)} · 词群 ${x.grp.no} ${esc(x.grp.title)}`} · <b class="qk">${KIND_NAME[q.kind]}</b>${stage ? ` · ${stage}` : ""}${retry ? ` · <b class="again">再来一次</b>` : ""}${past && q.kind !== "study" ? ` · ${q.chopped ? "已斩" : RESULT[q.r] || ""}` : ""}${c || D.learn ? "" : " · 未记为学过"}</div>`;
     const prevBtn = D.back < D.hist.length ? `<wa-button appearance="outlined" data-prev="1" title="回看上一个词">← 上一个</wa-button>` : "";
     const pastOps = `${prevBtn}<wa-button variant="brand" data-fwd="1">${D.back > 1 ? "下一个 →" : "回到当前 →"} <kbd>空格</kbd></wa-button>`;
@@ -1506,7 +1541,8 @@ const Study = (() => {
   function goFwd() { if (D.back > 0) { stopAll(); D.memoEdit = null; D.back--; showCard(); } }
 
   function dailyNewExpired() {
-    if (!D?.dailyNew || D.plan.d === T()) return false;
+    const expired = (D?.dailyNew && D.plan.d !== T()) || (D?.extraNew && D.day && D.day !== T());
+    if (!expired) return false;
     stopMeetLayout?.(); D.q = null;
     view().innerHTML = `<p class="empty">已进入新的学习日，请${btn("#/", "回首页")}重新开始；已学词卡已保留。</p>`;
     return true;
@@ -1616,7 +1652,7 @@ const Study = (() => {
       if (!s.skills[kind] && KIND_NO[kind] !== undefined && kind !== "flip") s.skills[kind] = r;
       if (ok) s.stage++; else { s.stage = 0; if (!conf) s.err++; }   // 混淆不算错次数
       D.st.set(x.word, s);
-      if (ok && (s.stage >= D.stages || s.err >= 3 || kind === "flip")) { D.passed++; D.done.add(x.word); if (D.pending.length) D.queue.push(D.pending.shift()); D.dailyNew ? commitNewWord(x, s) : learnGroupsDone(); }
+      if (ok && (s.stage >= D.stages || s.err >= 3 || kind === "flip")) { D.passed++; D.done.add(x.word); if (D.pending.length) D.queue.push(D.pending.shift()); (D.dailyNew || D.extraNew) ? commitNewWord(x, s) : learnGroupsDone(); }
       else reinsert(x);
     } else if (ok) { D.passed++; D.done.add(x.word); }
     else reinsert(x);
@@ -1707,14 +1743,25 @@ const Study = (() => {
     if (D.save) progClear(D.progressScope || D.sc);
     if (D.dailyNew) {
       const missed = D.items.filter(x => (D.st.get(x.word) || {}).err), st = planStatus(), extra = strengthenStatus(st);
-      const more = st.newTodo > 0, doneAll = st.finished;
+      const more = st.newTodo > 0, doneAll = st.finished, hasMoreNew = pendingNewWords().length > 0;
       const nextAction = more ? `<wa-button size="medium" variant="brand" id="nextRound">继续学今日新词</wa-button>`
-        : extra.pending.length ? btn("#/drill/strengthen", "继续巩固", 'variant="brand"', "medium") : "";
+        : extra.pending.length ? btn("#/drill/strengthen", "继续巩固", 'variant="brand"', "medium")
+        : hasMoreNew ? btn("#/drill/learn", "继续学新词", 'variant="brand"', "medium") : "";
       view().innerHTML = `<div class="drill end"><h1>${doneAll ? "今日计划已完成 🎉" : "本轮新词完成 🎉"}</h1>
         <p class="note">${more ? `今日还剩 ${st.newTodo} 个新词，已过关的词已建卡、次日开始复习。` : "今日复习与新词都已完成，过关新词次日开始复习。"}</p>
         <div class="tally"><span>本轮新学 <b>${D.passed}</b></span><span class="g">一次就过 <b>${D.items.filter(x => !(D.st.get(x.word) || {}).err).length}</b></span><span class="f">错过才过 <b>${missed.length}</b></span></div>
         ${missed.length ? `<p class="note">本轮需要多练的：${missed.map(x => esc(x.word)).join("、")}。成绩分专项保留，不把听音或拼写错误当成词义遗忘。</p>` : ""}
         <div class="ops">${nextAction}${btn("#/", "回首页", nextAction ? undefined : 'variant="brand"', "medium")} ${btn("#/list/today", "浏览今天的词", undefined, "medium")}</div></div>`;
+      return;
+    }
+    if (D.extraNew) {
+      const missed = D.items.filter(x => (D.st.get(x.word) || {}).err), rem = pendingNewWords().length;
+      const nextBtn = rem ? `<wa-button size="medium" variant="brand" id="nextGroup">再学一轮新词</wa-button>` : "";
+      view().innerHTML = `<div class="drill end"><h1>本轮新词完成 🎉</h1>
+        <p class="note">${rem ? `已过关的词已建卡、次日开始复习；全书还剩 ${rem} 个未学词。` : "Part 01 的词已全部完成首轮覆盖 🎉"}</p>
+        <div class="tally"><span>本轮新学 <b>${D.passed}</b></span><span class="g">一次就过 <b>${D.items.filter(x => !(D.st.get(x.word) || {}).err).length}</b></span><span class="f">错过才过 <b>${missed.length}</b></span></div>
+        ${missed.length ? `<p class="note">本轮需要多练的：${missed.map(x => esc(x.word)).join("、")}。成绩分专项保留，不把听音或拼写错误当成词义遗忘。</p>` : ""}
+        <div class="ops">${nextBtn}${btn("#/", "回首页", nextBtn ? undefined : 'variant="brand"', "medium")} ${btn("#/list/today", "浏览今天的词", undefined, "medium")}</div></div>`;
       return;
     }
     if (D.learn) {
@@ -1911,7 +1958,7 @@ const Study = (() => {
     const arg = m[2] && decodeURIComponent(m[2]);
     if (m[1] === "log") { D = null; renderLog(arg); if (!arg || y) scrollBack(y, h); return; }
     if (m[1] === "notes") { D = null; await renderNotes(arg); scrollBack(y, h); return; }
-    if (m[1] === "drill") { if (!arg) { D = null; renderPicker(); } else { y = 0; if (!D || D.hash !== h || D.dailyNew && D.plan.d !== T()) await startDrill(arg); else if (D.q) showCard(); else endDrill(); } }
+    if (m[1] === "drill") { if (!arg) { D = null; renderPicker(); } else { y = 0; if (!D || D.hash !== h || D.dailyNew && D.plan.d !== T() || D.extraNew && D.day !== T()) await startDrill(arg); else if (D.q) showCard(); else endDrill(); } }
     else if (m[1] === "list") { D = null; await renderList(arg); }
     else { D = null; await renderWeek(arg); }
     scrollBack(y, h);   // 加载期间又去了别的页就不动

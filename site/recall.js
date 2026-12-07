@@ -106,6 +106,10 @@ const Recall = (() => {
       const pending = (v.w || []).filter(w => !doc["known:" + w]?.[0] && !doc["srs:" + w]?.[0] && (plan.newItems || []).some(x => x.word === w));
       return pending.length ? {...v, w: pending, done: (v.done || []).filter(w => pending.includes(w))} : 0;
     }
+    if (v.extraNew) {
+      const pending = (v.w || []).filter(w => !doc["known:" + w]?.[0] && !doc["srs:" + w]?.[0]);
+      return pending.length ? {...v, w: pending, done: (v.done || []).filter(w => pending.includes(w))} : 0;
+    }
     if (v.g) {
       const gs = [].concat(v.g).filter(g => !doc["learn:" + g]?.[0]);
       return gs.length ? {...v, g: Array.isArray(v.g) ? gs : gs[0]} : 0;

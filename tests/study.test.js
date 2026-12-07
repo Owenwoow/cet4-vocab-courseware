@@ -407,12 +407,31 @@ test('同步另一份词单已完成的主任务抵扣推荐量，外部未完�
   await h.navigate('#/');assert.match(h.html,/今日计划已完成/);
 });
 
-test('复习偏多时主动选择的新词学习量仍按设置执行', async () => {
-  const h = harness('#/drill/learn', {'set:dailyCap': 1});
-  h.context.S.learnSize = 2;
+test('学习新词统一为逐词按轮续推：按 roundSize 取词、不限时默认 10 词，过关即建卡且跨刷新续做', async () => {
+  const h = harness('#/drill/learn', {'set:roundSize': 2, 'set:learnStages': 1});
   await h.render();
+  const sv = h.data.get('drill:learn');
+  assert.equal(sv.extraNew, 1);
+  assert.equal(sv.w.length, 2);
+  const w1 = h.word();
   h.click({studied: '1'});
-  assert.equal([].concat(h.data.get('drill:learn').g).length, 2);
+  const w2 = h.word();
+  assert.notEqual(w2, w1);
+  h.click({studied: '1'});
+  const qWord = h.word();
+  const ref = h.context.BOOK.search[qWord];
+  const lesson = json(`data/lessons/${ref[0]}.json`);
+  const entry = lesson.groups.flatMap(g => g.entries).find(e => e.word === qWord);
+  const sense0 = entry.prons[0].senses[0].mean;
+  const optMatches = [...h.html.matchAll(/data-opt="(\d)"[^>]*><kbd>\d<\/kbd><span>([^<]+)<\/span>/g)];
+  const ansOpt = optMatches.find(m => m[2].includes(sense0))[1];
+  h.click({opt: ansOpt});
+  assert.equal(h.data.get('srs:' + qWord).p, day);
+  const other = qWord === w1 ? w2 : w1;
+  const restored = await harness('#/drill/learn', Object.fromEntries(h.data)).render();
+  assert.equal(restored.word(), other);
+  const unlim = await harness('#/drill/learn', {'set:roundSize': 0}).render();
+  assert.equal(unlim.data.get('drill:learn').w.length, 10);
 });
 
 test('今日首答与待巩固保留，额外巩固不重计成绩或改排期', async () => {
@@ -435,7 +454,30 @@ test('今日首答与待巩固保留，额外巩固不重计成绩或改排期',
   assert.deepEqual(h.data.get('srs:'+first),card); assert.deepEqual(h.data.get('log:'+day),log);
   assert.match(h.html,/自愿巩固只供练习/);
   await h.navigate('#/');assert.match(h.html,/待巩固 1/);
-  assert.match(h.html,/本次巩固已完成/); assert.match(h.html,/再练全部/); assert.doesNotMatch(h.html,/继续巩固/);
+  assert.match(h.html,/本次巩固已完成/); assert.match(h.html,/自由抽查/); assert.doesNotMatch(h.html,/继续巩固|再练全部/);
+  await h.navigate('#/list/recap');
+  assert.match(h.html,/data-strengthen-restart="1"[^>]*>再练全部/);
+});
+
+test('首页精简三层结构，巩固完成或全对完成时有未学词直接引导继续学新词', async () => {
+  const h = await harness('#/drill/due', {'set:dailyMinutes': 10, 'set:minNew': 0}).render();
+  // 先构造一个仅含复习的今日计划（全书仍有大量未学词），全对完成
+  const plan = h.data.get('plan:' + day);
+  h.data.set('plan:' + day, {...plan, newItems: []});
+  await h.navigate('#/drill/due');
+  let count = 0;
+  while (h.word() && count++ < 10) { h.click({recallReveal: '1'}); h.click({recallRate: 'independent'}); }
+  assert.match(h.html, /今日计划已完成/);
+  assert.match(h.html, /href="#\/drill\/learn"[^>]*>继续学新词/);
+  assert.doesNotMatch(h.html, /再练全部/);
+  await h.navigate('#/');
+  assert.match(h.html, /href="#\/drill\/learn"[^>]*>继续学新词/);
+  assert.doesNotMatch(h.html, /自由学习|再练全部/);
+  assert.equal((h.html.match(/href="#\/week"/g) || []).length > 0, true);
+  assert.doesNotMatch(h.html, /class="lk"><b>📅 周总结/);
+  assert.match(h.html, /class="mod links tools-bar"/);
+  assert.match(h.html, /href="#\/log">学习记录/);
+  assert.match(h.html, /继续上次课件/);
 });
 
 async function readyStrengthen() {
@@ -558,19 +600,33 @@ test("未开始时按新时长/保底/目标日重算推荐量，进入首题之
   assert.match(h.html, /今天推荐 25 词/);
 });
 
-test("设置预览包含复习与自动新词，时长变化即时重算且不提前保存计划", () => {
+test("设置预览包含复习与自动新词，已锁定时仍实时估算明日安排且不提前保存计划", async () => {
   const h = harness("#/settings", fullBookDone());
-  assert.deepEqual(copy(h.context.Study.timeSummary()), {started: false, minutes: 20, words: 2, reviewWords: 2, newWords: 0, allAvailable: true});
+  const s1 = copy(h.context.Study.timeSummary());
+  assert.deepEqual({started: s1.started, minutes: s1.minutes, words: s1.words, reviewWords: s1.reviewWords, newWords: s1.newWords, allAvailable: s1.allAvailable},
+    {started: false, minutes: 20, words: 2, reviewWords: 2, newWords: 0, allAvailable: true});
+  assert.deepEqual(s1.next, {minutes: 20, words: 2, reviewWords: 2, newWords: 0, allAvailable: true});
   h.context.S.dailyMinutes = 15;
-  assert.deepEqual(copy(h.context.Study.timeSummary()), {started: false, minutes: 15, words: 2, reviewWords: 2, newWords: 0, allAvailable: true});
+  const s2 = copy(h.context.Study.timeSummary());
+  assert.deepEqual({started: s2.started, minutes: s2.minutes, words: s2.words, reviewWords: s2.reviewWords, newWords: s2.newWords, allAvailable: s2.allAvailable},
+    {started: false, minutes: 15, words: 2, reviewWords: 2, newWords: 0, allAvailable: true});
   assert.equal(h.data.has("plan:" + day), false);
   const h2 = harness("#/settings", {"set:dailyMinutes": 20, "set:minNew": 5});
   const s20 = h2.context.Study.timeSummary();
-  assert.ok(s20.newWords > 0 && s20.reviewWords === 2);
+  assert.ok(s20.newWords >= 20 && s20.reviewWords === 2);
   h2.context.S.dailyMinutes = 60;
   const s60 = h2.context.Study.timeSummary();
-  assert.ok(s60.newWords > s20.newWords);
+  assert.equal(s60.newWords, 30);
   assert.equal(h2.data.has("plan:" + day), false);
+  // 锁定今日计划后，切时长时 next 立即跟随变化，原计划不变
+  await h2.navigate("#/drill/due");
+  const locked = h2.data.get("plan:" + day);
+  h2.context.S.dailyMinutes = 15;
+  const sLocked = h2.context.Study.timeSummary();
+  assert.equal(sLocked.started, true);
+  assert.equal(sLocked.minutes, locked.budget.minutes);
+  assert.equal(sLocked.next.minutes, 15);
+  assert.ok(sLocked.next.newWords > 0 && sLocked.next.newWords <= 20);
 });
 
 test('计划外首答单列，历史抵扣和退役词不冒充首答', async () => {

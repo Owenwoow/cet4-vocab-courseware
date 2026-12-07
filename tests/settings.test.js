@@ -2,14 +2,50 @@
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const source = fs.readFileSync(path.join(__dirname, "../site/app.js"), "utf8");
-const settings = source.slice(source.indexOf("const DEFAULTS ="), source.indexOf("function setS("));
+const settings = source.slice(source.indexOf("const VOICE_NAMES ="), source.indexOf("function setS("));
+const renderCode = source.slice(source.indexOf("const seg ="), source.indexOf("/* ---------- 设置页：导出"));
 
 test("新用户默认学习量与已保存设置兼容", () => {
-  const load = entries => vm.runInNewContext(settings + "\nloadSettings(); S", {Sync: {entries: () => entries}});
-  const fresh = load([]);
-  assert.deepEqual([fresh.dailyMinutes, fresh.minNew, fresh.roundSize, fresh.learnStages], [20, 5, 10, 1]);
+  const load = entries => vm.runInNewContext(settings + "\nloadSettings(); ({S, MINUTE_OPTIONS})", {Sync: {entries: () => entries}});
+  const {S: fresh, MINUTE_OPTIONS} = load([]);
+  assert.deepEqual([fresh.dailyMinutes, fresh.minNew, fresh.roundSize, fresh.learnStages, fresh.autoNext], [20, 5, 10, 1, true]);
   assert.deepEqual([fresh.examDate, fresh.targetDate], ["", ""]);
-  const saved = load([["dailyMinutes", 60], ["minNew", 0], ["roundSize", 0], ["learnStages", 2], ["examDate", "2027-06-12"], ["targetDate", "2027-05-15"], ["dailyCap", 120], ["learningMode", "quick"]]);
-  assert.deepEqual([saved.dailyMinutes, saved.minNew, saved.roundSize, saved.learnStages], [60, 0, 0, 2]);
+  assert.deepEqual(Array.from(MINUTE_OPTIONS, ([n]) => n), [15, 20, 30, 45, 60]);
+  const {S: saved} = load([["dailyMinutes", 90], ["minNew", 0], ["roundSize", 25], ["learnStages", 2], ["autoNext", false], ["examDate", "2027-06-12"], ["targetDate", "2027-05-15"], ["dailyCap", 120], ["learningMode", "quick"]]);
+  assert.deepEqual([saved.dailyMinutes, saved.minNew, saved.roundSize, saved.learnStages, saved.autoNext], [90, 0, 25, 2, false]);
   assert.deepEqual([saved.examDate, saved.targetDate], ["2027-06-12", "2027-05-15"]);
+});
+
+test("设置页保留原分块结构与顺序，1/2/3 关联动显隐子开关并展示明日实时预览", () => {
+  function renderWith(override = {}, summary = {started: true, minutes: 20, words: 33, reviewWords: 28, newWords: 5, allAvailable: false, next: {minutes: 30, words: 45, reviewWords: 20, newWords: 25, allAvailable: false}}) {
+    const view = {innerHTML: ""};
+    const ctx = {
+      Sync: {entries: () => [], connected: false},
+      known: new Set(),
+      L: null,
+      AUD: {voices: []},
+      prevHash: "#/",
+      Study: {isStudy: () => true, timeSummary: () => summary},
+      esc: s => String(s ?? ""),
+      bkPreview: () => "",
+      renderSyncPanel: () => {},
+      $: sel => sel === "#settingsView" ? view : null,
+      allEntries: () => [{word: "hello"}],
+    };
+    vm.runInNewContext(settings + "\nloadSettings(); Object.assign(S, " + JSON.stringify(override) + ");\n" + renderCode + "\nrenderSettings();", ctx);
+    return view.innerHTML;
+  }
+  const h1 = renderWith({learnStages: 1});
+  const order = ["<h2>发音</h2>", "<h2>今日学习</h2>", "<h2>新词闯关</h2>", "<h2>课文阅读</h2>", "<h2>课件配套脚本</h2>", "<h2>自由抽查</h2>", "<h2>磨耳朵</h2>", "<h2>外观</h2>", "<h2>数据</h2>", 'id="syncPanel"'];
+  const idxs = order.map(tok => h1.indexOf(tok));
+  assert.ok(idxs.every(i => i >= 0));
+  assert.deepEqual(idxs, [...idxs].sort((a, b) => a - b));
+  assert.match(h1, /按当前设置，明日预计约 45 词（30 分钟：复习 20 · 新词 25）/);
+  assert.doesNotMatch(h1, /新词听音关卡|新词拼写关卡|自由学新词一次学多少|1\.25 倍|90 分钟|settings-more/);
+  const h2 = renderWith({learnStages: 2});
+  assert.match(h2, /新词听音关卡/);
+  assert.doesNotMatch(h2, /新词拼写关卡/);
+  const h3 = renderWith({learnStages: 3});
+  assert.match(h3, /新词听音关卡/);
+  assert.match(h3, /新词拼写关卡/);
 });

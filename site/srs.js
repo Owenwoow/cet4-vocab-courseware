@@ -532,8 +532,9 @@ const SRS = (() => {
         const needed = Math.ceil(remaining / daysLeft);
         newCount = Math.min(remaining, Math.max(floorNew, Math.min(maxNewByTime, catchupCap, needed)));
       } else {
-        const steadyCap = Math.max(floorNew, Math.ceil(totalSec * 0.5 / budget.newSeconds));
-        newCount = Math.min(remaining, Math.max(floorNew, Math.min(maxNewByTime, steadyCap)));
+        // 未设目标日时：复习排完后剩余时间尽量给新词，单日自动新词封顶 30 词防隔天雪崩。
+        const autoCap = Math.max(floorNew, 30);
+        newCount = Math.min(remaining, Math.max(floorNew, Math.min(maxNewByTime, autoCap)));
       }
     }
     const newItems = pendingNew.slice(0, newCount).map(x => ({word: x.word, lid: x.lid, no: x.no}));

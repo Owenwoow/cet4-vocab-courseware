@@ -17,12 +17,12 @@ const VOICE_DESC = {ava: "美式 · 女声", andrew: "美式 · 男声", sonia: 
 const DEFAULTS = {voice: "ava", rate: 1, mask: false, hideKnown: false, scope: "group", withZh: true, loop: false, theme: "auto",
   examDate: "", targetDate: "", dailyMinutes: 20, minNew: 5, autoSay: true, drillOrder: "course", drillMode: "quiz", phLine: true, videoPrefer: "精讲带背", videoWebfull: true,
   /* 学习新词、复习（study.js 用）：dailyMinutes 每日时长预算；minNew 每天保底新词（0 / 5 / 10）；targetDate 可选首轮过完目标日；
-     learnStages 每个新词过几关（1 看词选义 / 2 + 听音选义 / 3 + 拼写）；learnSize 自由学习新词一次学多少（1 / 2 群，15 = 至少 15 词）；
+     learnStages 每个新词过几关（1 看词选义 / 2 + 听音选义 / 3 + 拼写）；learnSize 保留兼容旧同步；
      autoEx 学新词词卡读完单词接着读例句；autoNext 答对（记得）后 1.5 秒自动下一题；slowMode 想得久算模糊；
-     quizListen、quizSpell 出不出听音、拼写题；roundSize 今日学习每轮最多几个（0 = 不限） */
-  learnStages: 1, learnSize: 1, autoEx: false, autoNext: false, slowMode: "std", quizListen: true, quizSpell: true, roundSize: 10, practiceType: "meaning"};
+     quizListen、quizSpell 出不出听音、拼写题；roundSize 每轮词数（0 = 不限） */
+  learnStages: 1, learnSize: 1, autoEx: false, autoNext: true, slowMode: "std", quizListen: true, quizSpell: true, roundSize: 10, practiceType: "meaning"};
 const NUM_SETS = ["rate", "dailyMinutes", "minNew", "learnStages", "learnSize", "roundSize"];   // 设置页按钮上的值是字符串，这几个存成数字
-const MINUTE_OPTIONS = [15, 20, 30, 45, 60, 90].map(n => [n, n + " 分钟"]);
+const MINUTE_OPTIONS = [15, 20, 30, 45, 60].map(n => [n, n + " 分钟"]);
 const ONBOARDING_MINUTES = [15, 20, 30, 60].map(n => [n, n + " 分钟"]);
 const S = {...DEFAULTS};
 const loadSettings = () => Object.assign(S, DEFAULTS, Object.fromEntries(Sync.entries("set:")));
@@ -832,10 +832,12 @@ function renderSettings() {
   const sample = L ? allEntries()[0].word : "hello";
   const back = prevHash, bm = back.match(/^#\/u(\d\d)-l(\d\d)/);
   const time = Study.timeSummary();
-  const timeDetail = [time.reviewWords ? `复习 ${time.reviewWords}` : "", time.newWords ? `新词 ${time.newWords}` : ""].filter(Boolean).join(" · ");
+  const fmtParts = t => [t.reviewWords ? `复习 ${t.reviewWords}` : "", t.newWords ? `新词 ${t.newWords}` : ""].filter(Boolean).join(" · ");
+  const next = time.next || time, nextDetail = fmtParts(next), timeDetail = fmtParts(time);
   const timeSummary = time.started
-    ? `今日词单已锁定（${time.minutes} 分钟、${time.words} 词${timeDetail ? `：${timeDetail}` : ""}），修改安排次日生效。`
-    : `今日预计 ${time.words} 词（${time.minutes} 分钟${timeDetail ? ` · ${timeDetail}` : ""}）${time.allAvailable ? "，已包含全部可排词" : ""}。`;
+    ? `今日词单已锁定（${time.minutes} 分钟、${time.words} 词）；按当前设置，明日预计约 ${next.words} 词（${next.minutes} 分钟${nextDetail ? `：${nextDetail}` : ""}）。`
+    : `今日预计约 ${time.words} 词（${time.minutes} 分钟${timeDetail ? `：${timeDetail}` : ""}）${time.allAvailable ? "，已排完所有可学词" : ""}。`;
+  const stages = Math.min(3, Math.max(1, +S.learnStages || 1));
   $("#settingsView").innerHTML = `
     <a class="back" href="${back}">← 返回${bm ? ` Unit ${+bm[1]} · Lesson ${+bm[2]}` : Study.isStudy(back) && !/^#\/(drill|list|week|log|notes)/.test(back) ? "首页" : ""}</a>
     <h1>设置</h1>
@@ -844,39 +846,38 @@ function renderSettings() {
         <button class="voice${S.voice === v ? " on" : ""}" data-set="voice" data-val="${v}"${have.includes(v) ? "" : " disabled"}>
           <b>${VOICE_NAMES[v]}</b><small>${have.includes(v) ? VOICE_DESC[v] : "本课未生成"}</small>
           ${L ? `<span class="try" data-try="${v}" title="试听">🔊</span>` : ""}</button>`).join("")}</div>
-      <div class="row"><span><b>语速</b><small>单词、例句都按这个速度播放</small></span>
+      <div class="row"><span><b>语速</b><small>单词和例句的播放速度</small></span>
         ${seg("rate", [[0.75, "慢"], [0.9, "较慢"], [1, "常速"]])}</div>
-      ${sw("autoSay", "新词卡与看词题自动读音", "今日回忆、听音和拼写题始终读词；手动读音不计提示") }
+      ${sw("autoSay", "自动读词", "出现单词时自动播放发音")}
       ${L ? `<p class="hint">试听词：${esc(sample)}</p>` : ""}
     </section>
     <section class="panel"><h2>今日学习</h2>
-      <div class="row"><span><b>每日学习时长</b><small>到期复习、遗忘重学与自动新词共用这份时间预算，按近 7 日实际用时估算，不会计时催促。</small><small>${timeSummary}</small></span>
+      <div class="row"><span><b>每日学习时长</b><small>每天大概投入多久，系统自动分配复习和新词。</small><small class="time-preview">${timeSummary}</small></span>
         ${seg("dailyMinutes", MINUTE_OPTIONS)}</div>
-      <div class="row"><span><b>每天保底新词</b><small>复习很满时仍为新词预留的最低词数；选「0」表示优先清复习，有余量再学新词</small></span>
-        ${seg("minNew", [[0, "0（先清复习）"], [5, "5 词"], [10, "10 词"]])}</div>
-      <div class="row"><span><b>每轮学习词数</b><small>只拆分今日计划，不增加总量；“不限”表示整份计划一轮做完，下一学习日生效</small></span>
-        ${seg("roundSize", [[8, "8"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [40, "40"], [0, "不限"]])}</div>
-      <div class="row"><span><label for="settingsTargetDate"><b>首轮过完目标日</b></label><small>选填；设了按目标控速与 1.25 倍漏学补排、超出预算自动顺延；留空按每日时长自然推进</small></span><input id="settingsTargetDate" type="date" data-set="targetDate" value="${esc(S.targetDate)}"></div>
+      <div class="row"><span><b>复习很满时</b><small>只在复习占满时长时生效；复习不忙时会自动多排新词</small></span>
+        ${seg("minNew", [[0, "先清复习"], [5, "保底 5 词"], [10, "保底 10 词"]])}</div>
+      <div class="row"><span><b>每轮词数</b><small>把今日计划拆成几小轮，方便分次完成，明天生效</small></span>
+        ${seg("roundSize", [[10, "10"], [15, "15"], [20, "20"], [0, "不限"]])}</div>
+      <div class="row"><span><label for="settingsTargetDate"><b>首轮过完目标日</b></label><small>选填；想在某天前过完第一轮可填，系统会自动调节每天新词量</small></span><input id="settingsTargetDate" type="date" data-set="targetDate" value="${esc(S.targetDate)}"></div>
       <div class="row"><span><label for="settingsExamDate"><b>考试日期</b></label><small>选填，用于首页倒计时和考前复习安排</small></span><input id="settingsExamDate" type="date" data-set="examDate" value="${esc(S.examDate)}"></div>
     </section>
     <section class="panel"><h2>新词闯关</h2>
-      <div class="row"><span><b>每个新词过几关</b><small>同时用于今日新词与自由学习新词：先看词卡，再依次练词义、听音、拼写</small></span>
+      <div class="row"><span><b>每个新词过几关</b><small>先看词卡再考几关；1 关最快，后续靠复习巩固</small></span>
         ${seg("learnStages", [[1, "1 关"], [2, "2 关"], [3, "3 关"]])}</div>
-      <div class="row"><span><b>自由学新词一次学多少</b><small>仅影响「自由学习 → 学习新词」，按完整词群取词，下一次开始时生效</small></span>
-        ${seg("learnSize", [[1, "1 群"], [2, "2 群"], [15, "至少 15 词"]])}</div>
-      ${sw("quizListen", "新词听音关卡", "关闭后，第 2 关改为看义选词")}
-      ${sw("quizSpell", "新词拼写关卡", "关闭后，第 3 关改为看义选词；若与上一关重复且有例句，则改为语境填空")}
-      ${sw("autoEx", "新词词卡自动读例句", "看新词卡时播放例句；开启自动读词后会接着读") }
+      ${stages >= 2 ? sw("quizListen", "新词听音关卡", "关闭后第 2 关改为看义选词") : ""}
+      ${stages >= 3 ? sw("quizSpell", "新词拼写关卡", "关闭后第 3 关改为看义选词或语境填空") : ""}
+      ${sw("autoEx", "新词自动读例句", "看新词卡时顺带自动朗读例句")}
+      ${sw("autoNext", "答对后自动下一题", "选择题和拼写答对后短暂停顿并自动继续")}
     </section>
     <section class="panel"><h2>课文阅读</h2>
-      ${sw("mask", "背诵模式", "遮住释义、记忆法和译文；点单词意思一次全开，例句译文单独点开。课文页右下角「遮」也能随手切换")}
-      ${sw("hideKnown", "隐藏已会", "标为「已会」的词卡不显示，磨耳朵也跳过它们")}
-      ${sw("phLine", "例句词组下划线", "例句里标出的词组（书外补充）画虚线；关掉只是不画线，点词组照样显示词组释义")}
-      <div class="row"><span><b>讲解视频优先用</b><small>词卡上 ▶ 先播哪一种：精讲带背每课一段（约 1 小时，到 U8）；全程班每单元一段（约 4 小时，U1–U10 都有）。选的这种没有这个词就用另一种，播放窗里也随时能换</small></span>
+      ${sw("mask", "背诵模式", "遮住释义、记忆法和译文，点开查看")}
+      ${sw("hideKnown", "隐藏已会", "不显示已标为「已会」的词，磨耳朵也会跳过")}
+      ${sw("phLine", "例句词组下划线", "用虚线标出例句词组，关掉后仍可点击查义")}
+      <div class="row"><span><b>讲解视频优先用</b><small>优先播精讲带背或全程班，播放时可随时切换</small></span>
         ${seg("videoPrefer", [["精讲带背", "精讲带背"], ["全程班", "全程班"]])}</div>
     </section>
     <section class="panel"><h2>课件配套脚本</h2>
-      ${sw("videoWebfull", "B 站网页全屏", "从课件跳转时自动铺满网页，按 Esc 退出；需先安装下方脚本")}
+      ${sw("videoWebfull", "B 站网页全屏", "从课件跳转时自动网页全屏，需先安装下方脚本")}
       ${scripts.map(s => `<div class="row script-row"><span><b>${s.name}</b><small>${s.desc}</small></span>
         <a class="script-install" href="tools/${s.file}" target="_blank" rel="noopener" aria-label="安装${s.name}">安装 ${outIcon}</a></div>`).join("")}
       <div class="script-help">
@@ -884,32 +885,31 @@ function renderSettings() {
         <details><summary>安装链接只显示源码？</summary><p>在油猴中添加新脚本，粘贴全部源码并保存。</p></details>
       </div>
     </section>
-    <section class="panel"><h2>自由练习</h2>
-      <div class="row"><span><label for="settingsPractice"><b>默认练习类型</b></label><small>自由抽查进入时使用；今日学习始终采用词义回忆</small></span>
+    <section class="panel"><h2>自由抽查</h2>
+      <div class="row"><span><label for="settingsPractice"><b>默认练习类型</b></label><small>进入自由抽查时默认使用，不影响今日学习</small></span>
         <select id="settingsPractice" data-set="practiceType">${[["meaning", "词义回忆"], ["recognition", "看词选义"], ["reverse", "看义选词"], ["listen", "听音"], ["spell", "拼写"], ["context", "语境"]].map(([v, label]) => `<option value="${v}"${S.practiceType === v ? " selected" : ""}>${label}</option>`).join("")}</select></div>
-      <div class="row"><span><b>抽查顺序</b><small>只影响自由练习；今日学习按计划排序，新词按课件顺序</small></span>
+      <div class="row"><span><b>抽查顺序</b><small>只影响自由抽查的出题顺序</small></span>
         ${seg("drillOrder", [["course", "课件顺序"], ["alpha", "字母顺序"], ["freq", "重要性"], ["random", "随机"]])}</div>
-      ${sw("autoNext", "答对后自动下一题", "用于新词闯关和自由练习的选择、拼写题；答对停留 1.5 秒，点击或按键可暂停。主动回忆评分后直接继续")}
-      <div class="row"><span><b>选择题判分速度</b><small>用于新词闯关与自由选择题；超时答对记为模糊，不影响主动回忆自评</small></span>
+      <div class="row"><span><b>选择题判分速度</b><small>超时答对记为模糊，不影响主动回忆自评</small></span>
         ${seg("slowMode", [["loose", "宽松"], ["std", "标准"], ["strict", "严格"], ["off", "关掉"]])}</div>
     </section>
     <section class="panel"><h2>磨耳朵</h2>
-      <div class="row"><span><b>播放范围</b><small>从右下角 🎧 开始</small></span>${seg("scope", [["group", "当前词群"], ["lesson", "整课"]])}</div>
+      <div class="row"><span><b>播放范围</b><small>从课文页右下角 🎧 开始</small></span>${seg("scope", [["group", "当前词群"], ["lesson", "整课"]])}</div>
       ${sw("withZh", "读中文", "单词后读释义，例句后读译文")}
       ${sw("loop", "循环播放")}
     </section>
     <section class="panel"><h2>外观</h2>
-      <div class="row"><span><b>主题</b><small>自动跟随系统深浅色</small></span>${seg("theme", [["auto", "自动"], ["light", "浅色"], ["dark", "深色"]])}</div>
+      <div class="row"><span><b>主题</b><small>跟随系统或手动固定深浅色</small></span>${seg("theme", [["auto", "自动"], ["light", "浅色"], ["dark", "深色"]])}</div>
     </section>
     <section class="panel"><h2>数据</h2>
-      <div class="row"><span><b>「已会」记录</b><small>共 ${known.size} 个词${Sync.connected ? "，已开启云同步，清空会同步到所有设备" : "，只存在这台设备的浏览器里"}</small></span>
+      <div class="row"><span><b>「已会」记录</b><small>共 ${known.size} 个词${Sync.connected ? "，清空会同步到所有设备" : ""}</small></span>
         <button class="danger" id="clearKnown"${known.size ? "" : " disabled"}>清空</button></div>
-      <div class="row"><span><b>导出备份</b><small>把这台设备上的设置和学习记录存成一个文件（不含云同步 token）</small></span>
+      <div class="row"><span><b>导出备份</b><small>把设置和学习记录存成一个文件</small></span>
         <button id="bkExport">导出</button></div>
-      <div class="row"><span><b>导入备份</b><small>选之前导出的文件，先看内容再确认，可以只导其中几类</small></span>
+      <div class="row"><span><b>导入备份</b><small>选择备份文件，预览确认后再导入</small></span>
         <button id="bkImport">导入…</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       ${bkPreview()}
-      <p class="hint">数据存在这个浏览器里，每个网址各存一份（本地版和线上版分开）；网页打不开那个位置。导出的文件在浏览器的下载文件夹，下载栏里点「在文件夹中显示」能找到。</p>
+      <p class="hint">数据保存在当前浏览器，换设备建议开启下方云同步或导出备份。</p>
     </section>
     <section class="panel" id="syncPanel"></section>`;
   renderSyncPanel();

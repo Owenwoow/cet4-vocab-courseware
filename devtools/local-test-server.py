@@ -16,13 +16,16 @@ MODES = {
     'target-gap': ('首轮目标日：漏学顺延与 1.25× 上限', '#/'),
     'backlog': ('大量积压：保底 5 个新词', '#/'),
     'full-done': ('全书首轮学完（仅保留到期复习）', '#/'),
-    'complete': ('今日已完成（仍有积压）', '#/'),
+    'complete': ('今日已完成（仍有未学词 → 继续学新词）', '#/'),
     'strengthen': ('首答已完成（待巩固）', '#/'),
+    'strengthen-done': ('巩固已完成（→ 继续学新词，回顾页可再练全部）', '#/'),
+    'light-day': ('复习量少：20 分钟自动排足新词', '#/'),
+    'settings': ('设置页（原顺序精简 + 明日实时预览）', '#/settings'),
     'relearn': ('遗忘词重新学习', '#/'),
     'empty': ('全书学完且暂无到期词', '#/'),
     'today': ('旧晚间路由（兼容）', '#/drill/today'),
     'more': ('额外到期复习', '#/drill/more'),
-    'learn': ('自由学习新词（按词群）', '#/drill/learn'),
+    'learn': ('继续学新词（按小轮逐词）', '#/drill/learn'),
     'meaning': ('词义回忆', '#/drill/all?practice=meaning'),
     'practice-mobile': ('练习按钮与「遇见」例句', '#/drill/vocab?practice=meaning'),
     'recognition': ('看词选义（四选一）', '#/drill/all?practice=recognition'),
@@ -97,9 +100,9 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_error(404)
                 return
             seed = '[]'
-            if mode not in ('onboarding', 'practice-mobile', 'wrap'):
+            if mode not in ('onboarding', 'practice-mobile', 'wrap', 'light-day'):
                 seed = json.dumps(entries(mode in ('backlog', 'complete'), mode), ensure_ascii=False).replace('<', '\\u003c')
-            need_book = mode in ('wrap', 'full-done', 'complete', 'strengthen', 'empty', 'target-gap')
+            need_book = mode in ('wrap', 'full-done', 'complete', 'strengthen', 'strengthen-done', 'settings', 'empty', 'target-gap')
             book_json = (SITE / 'data' / 'book.json').read_text(encoding='utf-8').replace('<', '\\u003c') if need_book else 'null'
             destination = json.dumps(MODES[mode][1])
             self.html('''<!doctype html><meta charset="utf-8"><title>准备测试数据</title><p>正在准备演示数据…</p><script src="/srs.js"></script><script>
@@ -159,18 +162,28 @@ class Handler(SimpleHTTPRequestHandler):
               doc['set:dailyMinutes'] = [20, now];
               doc['set:minNew'] = [5, now];
             }
-            if (['full-done', 'complete', 'strengthen', 'empty'].includes(mode)) {
+            if (['full-done', 'empty'].includes(mode)) {
               markRestKnown(new Set(items.map(x => x.word)));
             }
-            if (['complete','strengthen'].includes(mode)) {
+            if (mode === 'light-day') {
+              doc['set:dailyMinutes'] = [20, now];
+              doc['set:minNew'] = [5, now];
+              doc['set:roundSize'] = [10, now];
+            }
+            if (['complete','strengthen','strengthen-done','settings'].includes(mode)) {
               const plan=SRS.makeDailyPlan(active(),day,{minutes:mode==='strengthen'?10:20,minNew:0,id:'demo-'+mode,created:now});
               plan.startedAt = now;
               doc['plan:'+day]=[plan,now];
-              for(const [i,ref] of plan.items.entries()) {
-                const c=doc['srs:'+ref.word][0], id=SRS.dailyAttempt(day,c.life);
-                const result=mode==='strengthen'&&i>0?'failed':'independent';
-                doc['srs:'+ref.word]=[SRS.rateRecall(c,result,day,{id}),now];
-                doc[SRS.taskKey(day,c.life)]=[{d:day,word:ref.word,life:c.life,first:{result,at:now,planned:true}},now];
+              if (mode !== 'settings') {
+                for(const [i,ref] of plan.items.entries()) {
+                  const c=doc['srs:'+ref.word][0], id=SRS.dailyAttempt(day,c.life);
+                  const result=['strengthen','strengthen-done'].includes(mode)&&i>0?'failed':'independent';
+                  doc['srs:'+ref.word]=[SRS.rateRecall(c,result,day,{id}),now];
+                  doc[SRS.taskKey(day,c.life)]=[{d:day,word:ref.word,life:c.life,first:{result,at:now,planned:true}},now];
+                  if (mode === 'strengthen-done' && result === 'failed') {
+                    doc['drill:strengthen-result:' + encodeURIComponent(c.life)] = [{d:day,life:c.life,word:ref.word,result:'independent'}, now + 10];
+                  }
+                }
               }
             }
             if (mode === 'memo') {

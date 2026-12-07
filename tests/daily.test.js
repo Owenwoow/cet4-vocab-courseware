@@ -187,4 +187,18 @@ test('dailyStatus 同时统计复习与自动新词完成，validProgress 保留
   const vp = R.validProgress({d: day, dailyNew: p.id, w: ['n1', 'n2'], done: ['n1'], st: {}}, doc, day);
   assert.deepEqual(vp.w, ['n2']);
   assert.equal(R.validProgress({d: S.add(day, -1), dailyNew: p.id, w: ['n2']}, doc, day), 0);
+  const extraVp = R.validProgress({d: day, extraNew: 1, w: ['n1', 'n2'], done: [], st: {}}, doc, day);
+  assert.deepEqual(extraVp.w, ['n2']);
+  assert.equal(R.validProgress({d: S.add(day, -1), extraNew: 1, w: ['n2']}, doc, day), 0);
+});
+test('未设目标日时放开 50% 隐形限制，复习少时自动排足新词并按 30 词单日封顶防雪崩', () => {
+  const book = Array.from({length: 100}, (_, i) => ({word: 'n' + i, lid: 'u01-l01', no: i + 1, order: i}));
+  const p15 = S.makeDailyPlan([], day, {minutes: 15, minNew: 5, book, allCards: []});
+  const p20 = S.makeDailyPlan([], day, {minutes: 20, minNew: 5, book, allCards: []});
+  const p30 = S.makeDailyPlan([], day, {minutes: 30, minNew: 5, book, allCards: []});
+  const p60 = S.makeDailyPlan([], day, {minutes: 60, minNew: 5, book, allCards: []});
+  assert.equal(p15.newItems.length, 20);
+  assert.equal(p20.newItems.length, 26);
+  assert.equal(p30.newItems.length, 30);
+  assert.equal(p60.newItems.length, 30);
 });
