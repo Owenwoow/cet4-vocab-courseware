@@ -23,7 +23,6 @@ const DEFAULTS = {voice: "ava", rate: 1, mask: false, hideKnown: false, scope: "
   learnStages: 1, learnSize: 1, autoEx: false, autoNext: true, slowMode: "std", quizListen: true, quizSpell: true, roundSize: 10, practiceType: "meaning"};
 const NUM_SETS = ["rate", "dailyMinutes", "minNew", "learnStages", "learnSize", "roundSize"];   // 设置页按钮上的值是字符串，这几个存成数字
 const MINUTE_OPTIONS = [15, 20, 30, 45, 60].map(n => [n, n + " 分钟"]);
-const ONBOARDING_MINUTES = [15, 20, 30, 60].map(n => [n, n + " 分钟"]);
 const S = {...DEFAULTS};
 const loadSettings = () => Object.assign(S, DEFAULTS, Object.fromEntries(Sync.entries("set:")));
 function setS(k, v) {
@@ -1041,17 +1040,66 @@ function needsOnboarding() {
     return !!value && /^(known|learn|srs|vocab|log|drill|task|pos|browse|evening|quick:check):/.test(key);
   });
 }
-function updateOnboardingTimes() {
-  const chosen = ONBOARDING_MINUTES.some(([n]) => n === S.dailyMinutes) ? S.dailyMinutes : 20;
-  onboarding.querySelector(".onboarding-times").innerHTML = ONBOARDING_MINUTES.map(([n, label]) =>
-    `<label><input type="radio" name="minutes" value="${n}"${n === chosen ? " checked" : ""} required><span>${label}</span></label>`).join("");
+const setupTitles = ["每天从「今日学习」开始", "先安排你的学习时间", "选一个适合你的练法", "今天就这样学"];
+const setupPractice = [
+  ["认词", "自动读词，看词选义", 1, true],
+  ["安静学习", "不自动播放，只练看词选义", 1, false],
+  ["加练听力", "看词选义，再听音选义", 2, true],
+  ["加练拼写", "看词选义、听音选义，再练拼写", 3, true]
+];
+let setupStep, followExam;
+function setupChoices(id, name, options, selected) {
+  $(id).innerHTML = options.map(([value, label, hint]) =>
+    `<label><input type="radio" name="${name}" value="${value}" ${value === selected ? "checked" : ""}><span>${label}${hint ? `<small>${hint}</small>` : ""}</span></label>`).join("");
+}
+function setupSettings() {
+  const v = Object.fromEntries(new FormData(onboardingForm));
+  const [, , learnStages, autoSay] = setupPractice[+v.practice];
+  return {dailyMinutes: +v.minutes, examDate: v.examDate, targetDate: v.targetDate,
+    roundSize: +v.round, minNew: +v.floor, learnStages, autoSay, quizListen: autoSay, quizSpell: autoSay};
+}
+function setupSummary() {
+  const s = setupSettings(), {plan} = Study.firstPlan(s), count = plan.newItems.length;
+  const size = s.roundSize || count, rounds = Math.ceil(count / size);
+  const minutes = Math.ceil(count * plan.budget.newSeconds / 60);
+  const practice = setupPractice[+onboardingForm.elements.practice.value][1];
+  const late = s.targetDate && plan.finish > s.targetDate;
+  $("#setupPreview").innerHTML = `
+    <div class="setup-total"><strong>${count} 个新词</strong>约 ${minutes} 分钟 · 共 ${rounds} 轮</div>
+    <div><b>第一轮 · ${Math.min(count, size)} 词</b><p>从 ${esc(plan.newItems[0]?.word || "第一课")} 开始。${practice}。</p></div>
+    <div><b>以后每天 · ${s.dailyMinutes} 分钟</b><p>有到期词就先复习，剩余时间学新词。${s.minNew ? `复习多时尽量留出 ${s.minNew} 个新词的位置。` : "复习排满时暂停新词。"}系统会根据实际用时调整词量。</p></div>
+    ${s.targetDate ? `<div class="setup-goal"><b>首轮目标 · ${esc(s.targetDate)}</b><p>${late ? `按今天的速度，约到 ${esc(plan.finish)} 才能过完。可以返回增加时长，或保持当前安排，进度自动顺延。` : "按今天的速度有望赶上。后续复习会占用时间，预计进度会随之调整。"}</p></div>` : ""}
+    ${s.examDate && s.targetDate > s.examDate ? "<p>首轮目标晚于考试。如果想在考前过完，可以返回调整日期。</p>" : ""}
+    <p>下次从首页「今日学习」继续。以上安排可在设置里调整。</p>`;
+}
+function showSetupStep(step) {
+  setupStep = step;
+  onboardingForm.noValidate = step === 0; // 从日期页退回介绍时，隐藏的无效日期不能挡住下一步。
+  $$("[data-step]", onboarding).forEach(el => { el.hidden = +el.dataset.step !== step; });
+  $("#setupStep").textContent = `第 ${step + 1} / ${setupTitles.length} 步`;
+  $("#onboardingTitle").textContent = setupTitles[step];
+  $("#onboardingRestore").hidden = step !== 0;
+  $("#setupBack").hidden = step === 0;
+  $(".onboarding-start span").textContent = ["安排学习", "下一步", "查看安排", "开始今日学习"][step];
+  if (step === 3) setupSummary();
+  $(".onboarding-body").scrollTop = 0;
+  $("#onboardingTitle").focus();
 }
 function showOnboarding() {
   onboardingForm.reset();
-  updateOnboardingTimes();
+  followExam = true;
+  const {examDate, targetDate} = onboardingForm.elements;
+  examDate.min = targetDate.min = SRS.today();
+  examDate.oninput = () => { if (followExam) targetDate.value = examDate.value; };
+  targetDate.oninput = () => { followExam = false; };
+  setupChoices("#setupMinutes", "minutes", MINUTE_OPTIONS.map(([n]) => [n, n]), 20);
+  setupChoices("#setupPractice", "practice", setupPractice.map(([label, hint], i) => [i, label, hint]), 0);
+  setupChoices("#setupRound", "round", [[10, "10"], [15, "15"], [20, "20"], [0, "不限"]], 10);
+  setupChoices("#setupFloor", "floor", [[0, "先清复习"], [5, "留 5 词"], [10, "留 10 词"]], 5);
   onboarding.showModal();
-  $("#onboardingTitle").focus();
+  showSetupStep(0);
 }
+$("#setupBack").onclick = () => showSetupStep(setupStep - 1);
 function completeOnboarding(settings = []) {
   Sync.setMany([["set:onboardingDone", true], ...settings]);
   loadSettings();
@@ -1059,8 +1107,13 @@ function completeOnboarding(settings = []) {
 }
 onboardingForm.addEventListener("submit", e => {
   e.preventDefault();
-  const data = new FormData(onboardingForm);
-  completeOnboarding([["set:dailyMinutes", +data.get("minutes") || 20], ["set:examDate", data.get("examDate") || ""]]);
+  if (setupStep < 3) return showSetupStep(setupStep + 1);
+  if (!needsOnboarding()) { onboarding.close(); return; }
+  const settings = setupSettings(), {plan, goal} = Study.firstPlan(settings);
+  const pairs = Object.entries(settings).map(([k, v]) => ["set:" + k, v]);
+  pairs.push(["plan:" + plan.d, plan]);
+  if (goal) pairs.push(["plan:goal", goal]);
+  completeOnboarding(pairs);
   location.hash = "#/drill/due";
 });
 onboarding.addEventListener("cancel", e => { e.preventDefault(); completeOnboarding(); });

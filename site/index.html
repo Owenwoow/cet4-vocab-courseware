@@ -33,7 +33,7 @@
 <!-- 组件库 Web Awesome：只引主题变量和组件加载器（用到哪个组件自动加载哪个），不引 native.css，免得改动课文页 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/styles/themes/default.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/webawesome.loader.js"></script>
-<link rel="stylesheet" href="style.css?v=20261207-home-settings-3">
+<link rel="stylesheet" href="style.css?v=20261207-first-plan">
 </head>
 <body class="homePage sideOff">
 <noscript>
@@ -77,18 +77,35 @@
 <dialog class="onboarding" id="onboarding" aria-labelledby="onboardingTitle">
   <form>
     <header class="onboarding-head">
-      <button type="button" id="onboardingSkip" aria-label="稍后设置" title="稍后设置">×</button>
-      <h2 id="onboardingTitle" tabindex="-1" autofocus>安排每天学习时间</h2>
+      <button type="button" id="onboardingSkip" aria-label="跳过，使用默认安排" title="跳过，使用默认安排">×</button>
+      <div class="setup-step" id="setupStep"></div>
+      <h2 id="onboardingTitle" tabindex="-1" autofocus></h2>
     </header>
     <div class="onboarding-body">
-      <div class="onboarding-schedule">
-        <fieldset><legend>每日学习时长</legend><div class="onboarding-times"></div></fieldset>
-        <label class="onboarding-date"><span>考试日期 <small>选填</small></span><input type="date" name="examDate"></label>
+      <div class="onboarding-schedule" data-step="0">
+        <p>每天打开首页，在「今日学习」点开始或继续。该复习哪些词、接着学哪一课，都已经排好。</p>
+        <div class="setup-tour"><i class="mode-art flashcards" aria-hidden="true"></i><div><b>跟着词卡学，一次一小轮</b><p>先看词卡，再做练习。中途退出，当天回来可以接着做。复习时按真实记忆作答，没记牢的词会再安排。</p></div></div>
+        <div class="setup-tour"><i class="mode-art open-book" aria-hidden="true"></i><div><b>遇到不懂的词，随手查</b><p>点例句里的词就能查义、加入生词本。容易混淆的词可以放进「我的笔记」对比，还能从词条跳到对应的视频讲解。</p></div></div>
+        <p>进度默认保存在当前浏览器。换设备后，可以从已有备份或云同步恢复。</p>
       </div>
+      <div class="onboarding-schedule" data-step="1" hidden>
+        <p>按平时能坚持的时间来选。考试日期用于倒计时和考前复习。</p>
+        <fieldset><legend>每天能留多少分钟？</legend><div class="onboarding-times" id="setupMinutes"></div></fieldset>
+        <label class="onboarding-date"><span>考试日期 <small>还没定可以留空</small></span><input type="date" name="examDate"></label>
+        <label class="onboarding-date"><span>希望哪天过完一遍新词？</span><input type="date" name="targetDate" aria-describedby="goalHint">
+          <small id="goalHint">填考试日期后会自动跟随。想留时间复习可以提前，清空则按每天可用时间安排。</small></label>
+      </div>
+      <div class="onboarding-schedule" data-step="2" hidden>
+        <fieldset><legend>新词想练到哪一步？</legend><div class="setup-options" id="setupPractice"></div></fieldset>
+        <fieldset><legend>一次能连续学多少词？</legend><div class="onboarding-times" id="setupRound"></div></fieldset>
+        <fieldset><legend>复习很多的那天，怎么安排新词？</legend><div class="onboarding-times" id="setupFloor"></div></fieldset>
+      </div>
+      <div class="onboarding-schedule" data-step="3" id="setupPreview" hidden></div>
     </div>
     <footer class="onboarding-actions">
       <button type="button" id="onboardingRestore">恢复已有进度</button>
-      <button class="onboarding-start" type="submit"><span>开始今日学习</span><i aria-hidden="true"></i></button>
+      <button type="button" id="setupBack" hidden>上一步</button>
+      <button class="onboarding-start" type="submit"><span>下一步</span><i aria-hidden="true"></i></button>
     </footer>
   </form>
 </dialog>

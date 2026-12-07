@@ -170,8 +170,7 @@ const Study = (() => {
     }
     return {recentReviewSec: revN >= 5 ? revSec / revN : 0, recentNewSec: newN >= 3 ? newSec / newN : 0};
   }
-  function planGoal(day, book, preview) {
-    const target = typeof S.targetDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(S.targetDate) ? S.targetDate : "";
+  function planGoal(day, book, preview, target) {
     if (!target) return null;
     const old = Sync.get("plan:goal", 0);
     if (old && old.target === target && old.started && old.initialRemaining > 0) return old;
@@ -180,15 +179,21 @@ const Study = (() => {
     if (!preview && rem > 0) Sync.set("plan:goal", goal);
     return goal;
   }
-  function buildPlanOpt(day, base = {}, preview = false) {
+  function buildPlanOpt(day, base = {}, preview = false, settings = S) {
     const book = bookWords(), timing = recentTiming(day);
-    const minutes = Math.max(5, Math.min(180, +S.dailyMinutes || 20));
-    const minNew = Math.max(0, Math.min(30, S.minNew === 0 ? 0 : (+S.minNew || 5)));
-    const targetDate = typeof S.targetDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(S.targetDate) ? S.targetDate : "";
-    const learnStages = Math.min(3, Math.max(1, +S.learnStages || 1));
-    const goal = planGoal(day, book, preview);
+    const minutes = Math.max(5, Math.min(180, +settings.dailyMinutes || 20));
+    const minNew = Math.max(0, Math.min(30, settings.minNew === 0 ? 0 : (+settings.minNew || 5)));
+    const targetDate = typeof settings.targetDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(settings.targetDate) ? settings.targetDate : "";
+    const learnStages = Math.min(3, Math.max(1, +settings.learnStages || 1));
+    const goal = planGoal(day, book, preview, targetDate);
     return {minutes, minNew, targetDate, goal, learnStages, book, allCards: allCards(), known,
       learnMarks: learnMarks(), lastLesson: store.get("last"), ...timing, ...base};
+  }
+  // 首页已按默认设置生成过未开始的词单。首次确认时连同分轮和目标基线一起替换。
+  function firstPlan(settings) {
+    const day = T(), opt = buildPlanOpt(day, {id: newId(), created: Date.now()}, true, settings);
+    const plan = {...SRS.makeDailyPlan(liveCards(), day, opt), roundSize: settings.roundSize, learnStages: opt.learnStages};
+    return {plan, goal: opt.goal};
   }
   // 旧版预览和已开始的词单格式相同，用已有正式进度或当日新学词识别是否开始。
   const dailyStarted = p => !!(p.startedAt || progGet("due") || progGet("due-new") || p.credited
@@ -2176,5 +2181,5 @@ const Study = (() => {
   const bind = () => { view().addEventListener("click", onClick); view().addEventListener("input", onInput); view().addEventListener("change", onChange); view().addEventListener("toggle", onToggle, true); };
   bind();
 
-  return {isStudy, render, refresh, timeSummary, lookupCtx, markGroups, unmarkGroups, learnDate, nextGroups, vocabGet, addVocab, removeVocab, forgetBook};
+  return {isStudy, render, refresh, firstPlan, timeSummary, lookupCtx, markGroups, unmarkGroups, learnDate, nextGroups, vocabGet, addVocab, removeVocab, forgetBook};
 })();

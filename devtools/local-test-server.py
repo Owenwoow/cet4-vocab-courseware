@@ -8,7 +8,7 @@ from urllib.parse import urlparse, parse_qs
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 MODES = {
-    'onboarding': ('新用户首次引导（单步）', '#/'),
+    'onboarding': ('新用户首次引导（功能介绍与学习安排）', '#/'),
     'home': ('今日首页（复习+自动新词）', '#/'),
     'due': ('今日学习（3按钮回忆卡+自动新词）', '#/drill/due'),
     'wrap': ('环形续推：U7–U10 学完绕回 U1', '#/'),
