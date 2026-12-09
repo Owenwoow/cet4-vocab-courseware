@@ -17,8 +17,11 @@ MODES = {
     'backlog': ('大量积压：保底 5 个新词', '#/'),
     'full-done': ('全书首轮学完（仅保留到期复习）', '#/'),
     'complete': ('今日已完成（仍有未学词 → 继续学新词）', '#/'),
-    'strengthen': ('首答已完成（待巩固）', '#/'),
-    'strengthen-done': ('巩固已完成（→ 继续学新词，回顾页可再练全部）', '#/'),
+    'strengthen': ('首答已完成（回顾入口与待巩固词）', '#/'),
+    'strengthen-done': ('旧巩固记录兼容（今日词表）', '#/list/recap'),
+    'recall-window': ('回炉小窗（15 词，前 5 词先消化）', '#/drill/due'),
+    'recap-quick': ('中途抽空（分批轮换 12 词）', '#/drill/recap-quick'),
+    'recap-night': ('睡前回顾（重点、全部、连播磨耳朵）', '#/drill/recap-night'),
     'light-day': ('复习量少：20 分钟自动排足新词', '#/'),
     'settings': ('设置页（原顺序精简 + 明日实时预览）', '#/settings'),
     'relearn': ('遗忘词重新学习', '#/'),
@@ -41,7 +44,11 @@ MODES = {
 
 def entries(many=False, mode=''):
     found = []
-    if mode in ('memo-confuse', 'memo-back'):
+    limits = {'recall-window': 15, 'recap-quick': 12, 'recap-night': 12}
+    if mode in limits:
+        spec = [('u07-l01', [])]
+        many = True
+    elif mode in ('memo-confuse', 'memo-back'):
         spec = [('u08-l01', ['dental', 'dentist'])]
     elif mode == 'memo':
         spec = [('u08-l01', ['dental', 'dentist']), ('u02-l02', ['adapt', 'adopt']), ('u07-l01', ['specific'])]
@@ -55,7 +62,7 @@ def entries(many=False, mode=''):
             for entry in group['entries']:
                 if entry['word'] in words or many:
                     found.append({'lid': lid, 'group': group['no'], 'word': entry['word'], 'no': entry['no'], 'freq': entry['freq']})
-    return list({x['word']: x for x in found}.values())[:120]
+    return list({x['word']: x for x in found}.values())[:limits.get(mode, 120)]
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -127,6 +134,23 @@ class Handler(SimpleHTTPRequestHandler):
               doc['srs:'+x.word] = [card, now]; doc[`learn:${x.lid}:g${x.group}`] = [previous, now];
             }
             const active=()=>Object.entries(doc).filter(([k])=>k.startsWith('srs:')).map(([k,[card]],order)=>({word:k.slice(4),card,order}));
+            if (mode === 'recall-window') {
+              doc['set:minNew'] = [0, now];
+              doc['set:roundSize'] = [15, now];
+            }
+            if (['recap-quick', 'recap-night'].includes(mode)) {
+              for (const [i, {word, card}] of active().entries()) {
+                if (i >= 3 && i <= 6) {
+                  Object.assign(card, {p: day, d: SRS.add(day, 1)});
+                  continue;
+                }
+                const result = i < 2 ? 'failed' : 'independent';
+                const first = {result, at: now};
+                doc['srs:'+word] = [SRS.rateRecall(card, result, day, {id: SRS.dailyAttempt(day, card.life), at: now}), now];
+                const retry = i === 0 ? {retry:{result:'failed', stubborn:true, passed:false, tries:3, step:0, lastKind:'reverse', at:now}} : {};
+                doc[SRS.taskKey(day,card.life)] = [{d:day, word, life:card.life, first, ...retry}, now];
+              }
+            }
             if (mode === 'due') {
               doc['set:dailyMinutes'] = [15, now];
               doc['set:minNew'] = [3, now];
@@ -214,6 +238,7 @@ class Handler(SimpleHTTPRequestHandler):
             if (mode !== 'onboarding') {
               for (const [k,v] of Object.entries({autoSay:false,autoEx:false,voice:'ava'})) doc['set:'+k]=[v,now];
             }
+            if (mode === 'recap-quick') doc['set:autoSay'] = [true, now];
             if (localStorage.getItem('lx:local-test:sync:cfg')) {
               document.body.textContent = '测试专用存储中存在云同步配置，已停止初始化。';
               throw new Error('测试地址存在已有数据');

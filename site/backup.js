@@ -10,9 +10,10 @@
    导入按键前缀分类，可勾选类别：
      已会 known: / 设置 set: / 学习记录和复习卡 learn: srs: log:（三者绑在一起，拆开会对不上）/ 生词本 vocab: /
      阅读位置 last、lw:、pos: / 界面状态 vpGeo、peekTab、listFold、listHide、sideOff、learnPeek / 其他（认不出的键，以后新增的）
-     drill:（练习断点）并入学习记录，只恢复同一学习日的有效断点；晚间任务 evening:、每日计划 plan:、分词完成 task: 和迁移阶段 migration: 也在学习记录中。
+     drill:（练习断点）并入学习记录，只恢复同一学习日的有效断点；睡前回顾 evening:、抽空回顾 recap:、
+     每日计划 plan:、分词完成 task: 和迁移阶段 migration: 也在学习记录中。
    两种方式：
-     merge 合并 = 每个键取时间较新的（规则同 sync.js 的 merge），永远不会把本机更新的记录改回去
+     merge 合并 = 按同步规则合并计划、任务和回顾，普通键取较新的记录
      overwrite 覆盖 = 勾选类别里文件有的键写入文件的值、时间记 now；文件里没有、本机有的：
        已会 / 学习记录和复习卡 / 生词本记 0（墓碑）；设置恢复成默认值（不记 0，有的设置合法值就是 0，比如 roundSize）；
        阅读位置、界面状态、其他不动。值已经和目标一样的键跳过 */
@@ -22,7 +23,7 @@ const Backup = (() => {
   const CATS = [
     {id: "known", name: "已会", prefixes: ["known:"], tomb: true},
     {id: "set", name: "设置", prefixes: ["set:"]},
-    {id: "study", name: "学习记录和复习卡", prefixes: ["learn:", "srs:", "log:", "evening:", "browse:", "drill:", "plan:", "task:", "migration:", "quick:"], tomb: true},
+    {id: "study", name: "学习记录和复习卡", prefixes: ["learn:", "srs:", "log:", "evening:", "recap:", "browse:", "drill:", "plan:", "task:", "migration:", "quick:"], tomb: true},
     {id: "vocab", name: "生词本", prefixes: ["vocab:"], tomb: true},
     {id: "memo", name: "我的笔记", prefixes: ["memo:"], tomb: true},
     {id: "pos", name: "阅读位置", keys: ["last"], prefixes: ["lw:", "pos:"]},
@@ -62,7 +63,7 @@ const Backup = (() => {
         const merged = rules ? rules.mergeStudyRecord(k, l, q) : !l || newer(q, l) ? q : l;
         if (!l || !same(l, merged)) out.push([k, merged]);
       }
-      else out.push([k, [p[0] && (/^(plan|task|quick):/.test(k) || p[0].quickSource) ? {...p[0], reset: now} : p[0], now]]); // 显式覆盖新任务记录时开启新恢复批次，旧云端词单不能反盖
+      else out.push([k, [p[0] && (/^(plan|task|quick|evening|recap):/.test(k) || p[0].quickSource) ? {...p[0], reset: now} : p[0], now]]); // 显式覆盖任务和回顾时开启新恢复批次
     }
     if (mode === "overwrite") for (const [k, l] of Object.entries(localDoc)) {
       if (k in fileDoc) continue;
@@ -84,7 +85,7 @@ const Backup = (() => {
   /* 生成备份文件内容（对象；真正写进文件的文字用 text） */
   const make = (d, at, origin) => ({app: APP, v: V, at, origin, d});
 
-  /* 备份文件里「说明 → 字段含义」：d 里各种键的意思。和 study.js 文件头的说明保持一致，改字段时两处一起改 */
+  /* 备份文件里「说明 → 字段含义」：d 里各种键的意思。 */
   const FIELDS = {
     "learn:<课id>:g<词群号>": "学的日期",
     "srs:<词>": "复习卡：a 学习日、s 已过几站、d 下次复习日、l 忘过几次、r 最近一次结果（g 记得 / m 模糊 / f 忘了）、n 复习次数、"
@@ -98,12 +99,13 @@ const Backup = (() => {
     "last": "上次读的课",
     "lw:<课id>、pos:<课id>": "阅读位置",
     [BY_ID.ui.keys.join("、")]: "界面状态",
-    "drill:<范围>": "练习断点，只恢复同一学习日且对应卡片/词群仍有效的进度；rc 含提示、首次表现、有限补测及任务标识",
+    "drill:<范围>": "练习断点，只恢复同一学习日且卡片或词群仍有效的进度；rc 保存首答、提示、回炉小窗与顽固词；recap-quick 为抽空回顾断点，recap-night 为睡前回顾断点",
     "drill:strengthen-result:<生命周期>": "当日自愿巩固的逐词结果 d、life、word、result；独立想起后移出练习名单，重练记 0，不改变首答成绩和正式排期",
-    "evening:<日期>": "晚间独立任务：items 按卡片生命周期保存结果，finished 完成，skipped 跳过；不以白天答题日判断完成",
+    "evening:<日期>": "睡前回顾：v 为格式版本，d 为学习日，scope 为范围，weak 为薄弱词，seen 为已回顾词，items 为分词结果，finished 和 finishedAt 记录完成状态和时间；兼容旧晚间任务及 skipped，reset 为覆盖批次",
+    "recap:<日期>": "抽空回顾的当日轮换：d 为学习日，seen 为已回顾词，batches 为批次数，updatedAt 为更新时间，reset 为覆盖批次",
     "browse:<日期>": "途中浏览记录，不计回忆成功",
-    "plan:<日期>": "当日固定推荐词单：items 为到期复习/重学词、newItems 为自动新词；budget 含每日时长、预计用时、保底新词及补测预留，finish 为预计首轮完成日；reset 为显式覆盖恢复批次；plan:goal 记录首轮目标日基线",
-    "task:<日期>:<生命周期>": "同一词当天的首次回忆与补测，按生命周期去重；不覆盖首次评分，不重新推进 SRS",
+    "plan:<日期>": "当日固定推荐词单：items 为到期复习和重学词，newItems 为自动新词；budget 含每日时长、预计用时及保底新词，retryLimit 为 null 表示回炉无全天配额；finish 为预计首轮完成日，reset 为覆盖批次，plan:goal 记录首轮目标日基线",
+    "task:<日期>:<生命周期>": "同一词当天按生命周期去重的首答和回炉记录：first 决定正式排期；retryWanted 表示待安排回炉，retryProgress 保存当前步数、次数、上次题型和时间，retry 保存过关或顽固词终态，reset 为覆盖批次",
     "migration:state": "历史旧词校准阶段记录（新版不再使用，保留兼容）",
     "quick:": "历史快速过书记录（新版已收拢为唯一每日学习，保留兼容）",
   };
@@ -154,6 +156,16 @@ const Backup = (() => {
     return `{\n${outer.join(",\n")}\n}\n`;
   }
 
+  const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  function validRecapRecord(value) {
+    if (value === 0) return true;
+    if (!isObject(value)) return false;
+    for (const key of ["seen", "weak"]) {
+      if (Object.hasOwn(value, key) && (!Array.isArray(value[key]) || !value[key].every(w => typeof w === "string"))) return false;
+    }
+    return !Object.hasOwn(value, "items") || isObject(value.items);
+  }
+
   /* 解析备份文件文字：格式不对返回 null */
   function parse(text) {
     let o;
@@ -162,7 +174,10 @@ const Backup = (() => {
     const d = o.d;
     if (!d || typeof d !== "object" || Array.isArray(d)) return null;
     if (Object.keys(d).some(k => k === "__proto__" || k === "constructor" || k === "prototype")) return null;
-    for (const p of Object.values(d)) if (!Array.isArray(p) || p.length !== 2 || typeof p[1] !== "number" || !isFinite(p[1])) return null;
+    for (const [key, p] of Object.entries(d)) {
+      if (!Array.isArray(p) || p.length !== 2 || !Number.isFinite(p[1])) return null;
+      if (/^(recap|evening):/.test(key) && !validRecapRecord(p[0])) return null;
+    }
     return {at: typeof o.at === "number" ? o.at : 0, origin: typeof o.origin === "string" ? o.origin : "", d};
   }
 

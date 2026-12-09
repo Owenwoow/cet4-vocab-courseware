@@ -5,9 +5,31 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const SRS = require("../site/srs.js");
+const Recall = require("../site/recall.js");
 
 const MON = "2026-10-05", TUE = "2026-10-06", WED = "2026-10-07", THU = "2026-10-08", FRI = "2026-10-09";
 const SAT = "2026-10-10", SUN = "2026-10-11";
+
+test("轮内回炉过关或转顽固词后，首答失败仍是唯一排期记录", () => {
+  const initial = SRS.freshCard(MON, "life"), {life} = initial, word = "word", id = SRS.dailyAttempt(TUE, life);
+  const card = SRS.rateRecall(initial, "failed", TUE, {id, at: 3});
+  const first = SRS.firstToday(card, TUE);
+  assert.equal(card.d, WED);
+  for (const passed of [true, false]) {
+    let s = Recall.restoreDaily(Recall.create([{word, card}], TUE, "round"),
+      {[word]: {first, retryWanted: true}});
+    for (const kind of passed ? ["mean", "reverse"] : ["mean", "cloze", "mean"]) {
+      s = Recall.next(Recall.answerRetry(s, passed, kind));
+    }
+    const task = {d: TUE, word, life, first, retryWanted: true, retry: {...s.retry[word], at: 9}};
+    const doc = {"srs:word": [card, 4], [SRS.taskKey(TUE, life)]: [task, 9]};
+    const sameCard = SRS.upgradeDoc(doc)["srs:word"];
+    assert.equal(s.retry[word].passed, passed); assert.equal(s.retry[word].stubborn, !passed);
+    assert.deepEqual(s.first[word], {result: "failed", hints: []});
+    assert.deepEqual(sameCard, [card, 4]); assert.equal(sameCard[0].d, WED);
+    assert.equal(SRS.rateRecall(sameCard[0], "independent", TUE, {id, at: 9}), card);
+  }
+});
 
 test("同步优先保留已开始的词单，两端均开始时取较早的一份", () => {
   for (const [key, course] of [["plan:" + MON, {}], ["quick:plan:" + MON, {course: "first", courseCreated: 1}]]) {

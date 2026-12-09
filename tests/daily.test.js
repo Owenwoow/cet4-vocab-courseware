@@ -11,10 +11,13 @@ test('总预算按时长约束所有到期队列；输入不变、词单可复�
   const items = Array.from({length:300}, (_,i)=>item(i, i%3===0?'legacy':i%3===1?'relearn':'new'));
   items.push(items[0]); const before = JSON.stringify(items);
   const p = S.makeDailyPlan(items, day);
-  assert.ok(p.items.length <= 55 && p.items.length > 0); assert.equal(new Set(p.items.map(x=>x.word)).size, p.items.length);
-  assert.equal(S.makeDailyPlan(Array.from({length:80},(_,i)=>item(i,"new")),day).items.length, 55);
+  assert.ok(p.items.length <= 60 && p.items.length > 0); assert.equal(new Set(p.items.map(x=>x.word)).size, p.items.length);
+  assert.equal(S.makeDailyPlan(Array.from({length:80},(_,i)=>item(i,"new")),day).items.length, 60);
+  assert.equal(p.budget.retryLimit, null);
+  assert.deepEqual(S.dailyBudget([], day), {minutes: 20, seconds: 20, newSeconds: p.budget.newSeconds, retryLimit: null, limit: 60});
+  assert.equal(S.dailyBudget(items, day, {recentReviewSec: 30}).limit, 40);
   assert.deepEqual(new Set(p.items.map(x=>x.kind)), new Set(['relearn','review']));
-  assert.ok((p.items.length+p.budget.retryLimit)*p.budget.seconds <= 20*60);
+  assert.ok(p.items.length * p.budget.seconds <= 20*60);
   assert.deepEqual(S.makeDailyPlan(items,day),p); assert.equal(JSON.stringify(items),before);
   const weak = items.map(x=>({...x,card:{...x.card,recall:{...x.card.recall,history:[{day:'2026-11-01',result:'failed'}]}}}));
   assert.ok(S.makeDailyPlan(weak,day).budget.limit < 50);
@@ -57,6 +60,56 @@ test('固定计划完成后积压不会再变成未完成；补测计负担，�
   assert.equal(S.dailyStatus(p,[rebuilt],{}).finished,true);
   assert.equal(S.makeDailyPlan([rebuilt],day).items.length,0);
 });
+test('十五个当日失败词全部保留待回炉，进行中仍待回炉，终态单独统计顽固词', () => {
+  const items = Array.from({length: 15}, (_, i) => item(i, 'new'));
+  const plan = S.makeDailyPlan(items, day);
+  const records = Object.fromEntries(items.map(({word, card: {life}}) => [life, {
+    d: day, life, word, first: {result: 'failed', at: 1}, retryWanted: true
+  }]));
+  const [a, b, c] = items.map(x => x.card.life);
+  records[a].retryProgress = {step: 1, tries: 2, lastKind: 'mean', at: 2};
+  let status = S.dailyStatus({...plan, budget: {...plan.budget, retryLimit: 5}}, items, records);
+  assert.equal(status.pendingRetries, 15); assert.equal(status.reviewTodo, 15);
+  assert.equal(status.retries, 0); assert.equal(status.stubbornCount, 0);
+  records[a].retry = {result: 'failed', stubborn: true, passed: false, tries: 3, step: 1, lastKind: 'reverse', at: 4};
+  delete records[a].retryProgress;
+  records[b].retry = {result: 'independent', at: 4}; // 旧版终态仍算完成。
+  records[c].first.result = 'effort';
+  status = S.dailyStatus(plan, items, records);
+  assert.equal(status.pendingRetries, 12); assert.equal(status.stubbornCount, 1);
+  assert.equal(status.rows.find(row => row.life === a).record.retry.lastKind, 'reverse');
+  assert.equal(status.retries, 2);
+});
+test('旧每日配额留下的困难词恢复回炉，省略标志的历史记录和终态保持原义', () => {
+  const items = Array.from({length: 10}, (_, i) => item(i, 'new'));
+  const plan = S.makeDailyPlan(items, day);
+  const records = Object.fromEntries(items.map(({word, card: {life}}, i) => [life, {
+    d: day, life, word, first: {result: i === 5 ? 'hinted' : 'failed', at: 1, planned: true}, retryWanted: i < 5
+  }]));
+  const old = records[items[5].card.life], complete = records[items[6].card.life], omitted = records[items[7].card.life];
+  const unplanned = records[items[8].card.life], inProgress = records[items[9].card.life];
+  complete.retry = {result: 'independent', at: 4};
+  delete omitted.retryWanted;
+  unplanned.first.planned = false;
+  delete inProgress.retryWanted;
+  inProgress.first.planned = false;
+  inProgress.retryProgress = {step: 0, tries: 1, lastKind: 'mean', at: 4};
+  const status = S.dailyStatus(plan, items, records);
+  assert.deepEqual(status.rows.filter(row => row.pendingRetry).map(row => row.word).sort(),
+    ['w0', 'w1', 'w2', 'w3', 'w4', 'w5', 'w9']);
+  assert.ok(!Object.hasOwn(status.rows.find(row => row.word === 'w7').record, 'retryWanted'));
+  const merge = (record, snapshot = {...record}) => {
+    const key = S.taskKey(day, record.life), a = [record, 4], b = [snapshot, 8];
+    const merged = S.mergeStudyRecord(key, a, b);
+    assert.deepEqual(merged, S.mergeStudyRecord(key, b, a));
+    return merged[0];
+  };
+  assert.equal(merge(old).retryWanted, true);
+  assert.equal(merge(inProgress).retryWanted, true);
+  assert.equal(merge(complete).retry.result, 'independent');
+  assert.ok(!Object.hasOwn(merge(omitted), 'retryWanted'));
+  assert.equal(merge(unplanned).retryWanted, false);
+});
 test('计划与完成合并可交换、幂等，晚到旧快照不能清除首次或补测；墓碑不复活', () => {
   const items=[item(1)], p=S.makeDailyPlan(items,day,{id:'A',created:1}), q=S.makeDailyPlan(items,day,{id:'B',created:2});
   assert.deepEqual(S.mergeStudyRecord('plan:'+day,[p,1],[q,20]),[p,1]);
@@ -67,6 +120,90 @@ test('计划与完成合并可交换、幂等，晚到旧快照不能清除首�
   assert.deepEqual(merged,S.mergeStudyRecord('task:x',b,a));
   assert.deepEqual(merged,S.mergeStudyRecord('task:x',merged,a));
   assert.deepEqual(S.mergeStudyRecord('task:x',merged,[0,3]),[0,3]);
+});
+test('分词任务合并保留最早首答与终态，进行中依次比较 tries、step、at', () => {
+  const key = S.taskKey(day, 'life'), merge = (a, b) => S.mergeStudyRecord(key, a, b);
+  const base = {d: day, life: 'life', word: 'word', retryWanted: true};
+  const first = {result: 'failed', at: 2}, laterFirst = {result: 'independent', at: 4};
+  const progress = {tries: 2, step: 1, lastKind: 'listen', at: 12};
+  const current = [{...base, first, retryProgress: progress}, 12];
+  for (const worse of [{tries: 1, step: 1, at: 30}, {tries: 2, step: 0, at: 30}, {tries: 2, step: 1, at: 11}]) {
+    const other = [{...base, first: laterFirst, retryProgress: {...worse, lastKind: 'mean'}}, 40];
+    const merged = merge(current, other);
+    assert.deepEqual(merged, merge(other, current));
+    assert.deepEqual(merged, merge(merged, merged));
+    assert.deepEqual(merged[0].first, first); assert.deepEqual(merged[0].retryProgress, progress);
+  }
+  const pass = {result: 'independent', passed: true, stubborn: false, tries: 2, step: 2, lastKind: 'reverse', at: 16};
+  const stubborn = {result: 'failed', passed: false, stubborn: true, tries: 3, step: 1, lastKind: 'cloze', at: 15};
+  const terminal = retry => [{...base, first: laterFirst, retry}, 20];
+  const merged = merge(current, merge(terminal(pass), terminal(stubborn)));
+  assert.deepEqual(merged, merge(merge(terminal(stubborn), current), terminal(pass)));
+  assert.deepEqual(merged[0].retry, stubborn); assert.deepEqual(merged[0].first, first);
+  assert.ok(!Object.hasOwn(merged[0], 'retryProgress'));
+  assert.deepEqual(merge(merged, [{...base, first, retryProgress: progress}, 20]), merged);
+  const restored = [{...base, first: laterFirst, reset: 24}, 24];
+  assert.deepEqual(merge(restored, [{...merged[0]}, 30]), restored);
+  assert.deepEqual(merge([{...merged[0]}, 30], restored), restored);
+});
+
+test('回顾合并汇合两端进度，保留新版完成时间和旧晚间结果，覆盖批次优先', () => {
+  const evening = 'evening:' + day, recap = 'recap:' + day;
+  const legacy = {d: day, finished: false, skipped: true, items: {life3: {word: 'three', first: 'failed'}}};
+  const newer = {v: 2, d: day, finished: true, finishedAt: 17, scope: 'weak', weak: ['zero'], seen: ['one', 'zero'],
+    items: {life0: {word: 'zero', retry: 'independent'}, life1: {word: 'one'}}};
+  const incomplete = {v: 2, d: day, finished: false, scope: 'weak', weak: ['two'], seen: ['two', 'one'],
+    items: {life2: {word: 'two'}}};
+  const [completed, pending, old] = [[newer, 17], [incomplete, 21], [legacy, 23]];
+  const merge = (key, a, b) => {
+    const result = S.mergeStudyRecord(key, a, b);
+    assert.deepEqual(result, S.mergeStudyRecord(key, b, a));
+    assert.deepEqual(result, S.mergeStudyRecord(key, result, result));
+    assert.deepEqual(a, S.mergeStudyRecord(key, a, a));
+    return result;
+  };
+  const night = merge(evening, merge(evening, completed, pending), old);
+  assert.deepEqual(night, merge(evening, merge(evening, old, completed), pending));
+  assert.deepEqual(night[0], {...newer, skipped: false, weak: ['two', 'zero'], seen: ['one', 'two', 'zero'],
+    items: {life0: {word: 'zero', retry: 'independent'}, life1: {word: 'one'}, life2: {word: 'two'},
+      life3: {word: 'three', first: 'failed'}}});
+  const quick = merge(recap, [{d: day, seen: ['two', 'one'], batches: 3, updatedAt: 10}, 26],
+    [{d: day, seen: ['three', 'two'], batches: 2, updatedAt: 12}, 20]);
+  assert.deepEqual(quick, [{d: day, seen: ['one', 'three', 'two'], batches: 3, updatedAt: 12}, 26]);
+  for (const [key, result] of [[evening, night], [recap, quick]]) {
+    const reset = [{d: day, seen: [], reset: 30}, 30];
+    assert.deepEqual(merge(key, [result[0], 60], reset), reset);
+  }
+});
+test('睡前回顾按逐词作答时间判胜，旧的还不熟不覆盖已通过的词', () => {
+  const key = 'evening:' + day;
+  const pass = {word: 'cleared', weak: false, at: 30};
+  const weak = {word: 'again', weak: true, at: 40};
+  const equalA = {word: 'equal', weak: true, at: 20};
+  const equalB = {word: 'equal', weak: false, at: 20};
+  const a = [{v: 2, d: day, weak: ['historical'], items: {cleared: pass, equal: equalA,
+    again: {word: 'again', weak: false, at: 15}}}, 50];
+  const b = [{v: 2, d: day, weak: ['cleared'], items: {cleared: {word: 'cleared', weak: true, at: 10},
+    equal: equalB, again: weak}}, 60];
+  const merged = S.mergeStudyRecord(key, a, b);
+  assert.deepEqual(merged, S.mergeStudyRecord(key, b, a));
+  assert.deepEqual(merged, S.mergeStudyRecord(key, merged, merged));
+  assert.deepEqual(merged[0].items, {cleared: pass, again: weak, equal: equalA});
+  assert.deepEqual(merged[0].weak, ['again', 'equal', 'historical']);
+});
+
+test('同步回顾时过滤脏词单和非法 items 容器', () => {
+  const a = [{v: 2, d: day, seen: ['red', 12, {}, null], weak: ['red', false], items: {red: {weak: true, at: 1}}}, 10];
+  const b = [{v: 2, d: day, seen: 123, weak: 'bad', items: ['invalid']}, 20];
+  for (const key of ['evening:' + day, 'recap:' + day]) {
+    const actual = S.mergeStudyRecord(key, a, b);
+    assert.deepEqual(actual, S.mergeStudyRecord(key, b, a));
+    assert.deepEqual(actual[0].seen, ['red']);
+    if (key.startsWith('evening:')) {
+      assert.deepEqual(actual[0].weak, ['red']);
+      assert.deepEqual(actual[0].items, a[0].items);
+    }
+  }
 });
 test('备份对新状态分类并保持同步合并规则；跨日只忽略断点，历史任务和晚间保留', () => {
   const p=S.makeDailyPlan([item(1)],day,{id:'A',created:1});
@@ -156,10 +293,10 @@ test('统一排期自动配新词：保底新词、minNew=0 先清复习、目�
   const heavyReviews = Array.from({length: 120}, (_, i) => item(i, 'new'));
   const withFloor = S.makeDailyPlan(heavyReviews, day, {minutes: 20, minNew: 5, book, allCards: []});
   assert.equal(withFloor.newItems.length, 5);
-  assert.ok((withFloor.items.length + withFloor.budget.retryLimit) * withFloor.budget.seconds + withFloor.newItems.length * withFloor.budget.newSeconds <= 20 * 60);
+  assert.ok(withFloor.items.length * withFloor.budget.seconds + withFloor.newItems.length * withFloor.budget.newSeconds <= 20 * 60);
   const zeroFloor = S.makeDailyPlan(heavyReviews, day, {minutes: 20, minNew: 0, book, allCards: []});
   assert.equal(zeroFloor.newItems.length, 0);
-  assert.equal(zeroFloor.items.length, 55);
+  assert.equal(zeroFloor.items.length, 60);
   const target = S.add(day, 19);
   const goal = {target, started: S.add(day, -15), initialRemaining: 200};
   const catchup = S.makeDailyPlan([], day, {minutes: 60, minNew: 5, targetDate: target, goal, book, allCards: []});

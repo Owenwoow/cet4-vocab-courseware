@@ -399,8 +399,8 @@ const SRS = (() => {
   const shift = (c, n) => ({...c, a: add(c.a, n), d: add(c.d, n)});
 
   /* 2026-11-02：统一每日计划。以下只选择任务，评分仍唯一走 rateRecall。
-     所有队列共用张数和预计用时预算（补测预留最多五次）；计划开始后固定，4 点换日。
-     plan 是不可变词单；task 按学习日及 life 分键，保存首次与补测，不能靠日志总数重算完成。
+     所有队列共用预计用时预算；计划开始后固定，4 点换日。轮内回炉由 Recall 管理。
+     plan 是不可变词单；task 按学习日及 life 分键，分别保存首答、回炉进度和终态。
      旧四选一不作校准证据；结构升级不改卡片、排期或业务时间。 */
   const recalled = c => !!c.z || !!c.recall?.result || !!c.recall?.history?.length;
   const needsCalibration = c => c.recall?.origin !== "new" && !recalled(c);
@@ -480,9 +480,8 @@ const SRS = (() => {
     const newSeconds = Number.isFinite(+opt.recentNewSec) && +opt.recentNewSec > 0
       ? Math.max(20, Math.min(120, Math.round(+opt.recentNewSec))) : NEW_STAGE_SEC[stages];
     const slots = Math.max(1, Math.floor(minutes * 60 / seconds));
-    const retryLimit = Math.min(5, Math.floor(slots / 6));
-    const limit = Math.min(cap, Math.max(0, slots - retryLimit));
-    return {minutes, ...(Number.isFinite(cap) ? {cap} : {}), seconds, newSeconds, retryLimit, limit};
+    const limit = Math.min(cap, slots);
+    return {minutes, ...(Number.isFinite(cap) ? {cap} : {}), seconds, newSeconds, retryLimit: null, limit};
   }
   function makeDailyPlan(items, day, opt = {}) {
     const budget = dailyBudget(items, day, opt), seen = new Set(), queues = {relearn: [], review: []};
@@ -507,8 +506,7 @@ const SRS = (() => {
     const reviewBudgetSec = Math.max(0, totalSec - reservedNewSec);
     const reviewSlots = Math.floor(reviewBudgetSec / budget.seconds);
     const available = queues.relearn.length + queues.review.length;
-    const retryLimit = available ? Math.min(5, Math.floor(reviewSlots / 6)) : 0;
-    const reviewCap = Math.min(budget.cap ?? Infinity, Math.max(0, reviewSlots - retryLimit));
+    const reviewCap = Math.min(budget.cap ?? Infinity, reviewSlots);
     const credited = Math.max(0, Math.floor(+opt.credited || 0)), selected = [], used = {relearn: 0, review: 0};
     // 按紧迫度在重学与到期复习间动态分配；空队列立即让出容量，不再把未到期旧卡提前拉进计划。
     while (selected.length < Math.max(0, reviewCap - credited)) {
@@ -517,8 +515,7 @@ const SRS = (() => {
       const x = queues[kind].shift(); used[kind]++;
       selected.push({word: x.word, life: x.card.life, kind});
     }
-    const effectiveRetry = selected.length ? retryLimit : 0;
-    const usedReviewSec = (selected.length + effectiveRetry) * budget.seconds;
+    const usedReviewSec = selected.length * budget.seconds;
     const leftSec = Math.max(0, totalSec - usedReviewSec);
     const maxNewByTime = Math.floor(leftSec / budget.newSeconds);
     const targetDate = typeof opt.targetDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(opt.targetDate) ? opt.targetDate : "";
@@ -539,15 +536,21 @@ const SRS = (() => {
     }
     const newItems = pendingNew.slice(0, newCount).map(x => ({word: x.word, lid: x.lid, no: x.no}));
     const finish = !remaining ? (totalBook ? day : "") : newItems.length ? add(day, Math.max(0, Math.ceil(remaining / newItems.length) - 1)) : "";
-    const finalBudget = {...budget, retryLimit: effectiveRetry, limit: reviewCap, minNew};
+    const finalBudget = {...budget, limit: reviewCap, minNew};
     return {v: 1, d: day, id: opt.id || day, created: opt.created || 0, budget: finalBudget, credited, available,
       items: selected, newItems, targetDate, finish, covered, remaining, totalBook};
+  }
+  function taskNeedsRetry({first, retry, retryWanted, retryProgress}) {
+    // 旧版每日配额用显式 false 记录超出配额的困难词，缺字段的历史记录维持原义。
+    return !retry && ["failed", "hinted"].includes(first?.result)
+      && (retryWanted === true || !!retryProgress || retryWanted === false && !!first.planned);
   }
   function dailyStatus(plan, items, records = {}, opt = {}) {
     const live = new Map(items.map(x => [x.word, x])), rows = (plan?.items || []).map(ref => {
       const x = live.get(ref.word), retired = !x || x.card.life !== ref.life;
-      const record = records[ref.life]?.first ? records[ref.life] : !retired && firstToday(x.card, plan.d) ? {first: firstToday(x.card, plan.d)} : {};
-      return {...ref, x: retired ? null : x, record, done: retired || !!record.first, pendingRetry: !retired && !!record.retryWanted && !record.retry};
+      const saved = records[ref.life], first = !retired && firstToday(x.card, plan.d);
+      const record = saved?.first && (!saved.d || saved.d === plan.d) ? saved : first ? {first} : {};
+      return {...ref, x: retired ? null : x, record, done: retired || !!record.first};
     });
     // 离线设备可能已完成另一份词单：这些真实主任务抵扣本计划，不能在同步后再加一轮。
     const plannedLives = new Set(rows.map(row => row.life));
@@ -559,11 +562,10 @@ const SRS = (() => {
     let credit = external.length;
     for (const row of rows.slice().reverse()) if (credit && !row.done) { row.done = true; row.waived = true; row.x = null; credit--; }
     rows.push(...external);
-    const reserved = rows.filter(x => x.record.retryWanted && ["failed", "hinted"].includes(x.record.first?.result))
-      .sort((a, b) => (a.record.first.at || 0) - (b.record.first.at || 0) || a.word.localeCompare(b.word)).slice(0, plan?.budget?.retryLimit ?? 5);
     for (const row of rows) {
-      row.record = {...row.record, retryWanted: reserved.includes(row)};
-      row.pendingRetry = !!row.x && row.record.retryWanted && !row.record.retry;
+      const wantsRetry = taskNeedsRetry(row.record);
+      if (wantsRetry && row.record.retryWanted !== true) row.record = {...row.record, retryWanted: true};
+      row.pendingRetry = !!row.x && wantsRetry;
     }
     // 历史跨模式快速检查只抵扣旧计划任务量，不伪造正式回忆成绩、补测或掌握证据。
     const quickWords = new Set(opt.quickWords || []);
@@ -575,6 +577,7 @@ const SRS = (() => {
     const reviewActual = rows.filter(x => x.done && !x.waived).length + (plan?.credited || 0);
     const reviewCompleted = Math.min(reviewTotal, reviewActual + quickCredit);
     const retries = rows.filter(x => x.record.retry).length, pendingRetries = rows.filter(x => x.pendingRetry).length;
+    const stubbornCount = rows.filter(x => x.record.retry?.stubborn === true).length;
     const reviewTodo = rows.filter(x => !x.done || x.pendingRetry).length;
     const srsWords = opt.srsWords instanceof Set ? opt.srsWords : new Set(items.filter(x => !x.vocab).map(x => x.word));
     const knownSet = opt.known instanceof Set ? opt.known : new Set(opt.known || []);
@@ -582,11 +585,54 @@ const SRS = (() => {
     const newTotal = newRows.length, newCompleted = newRows.filter(x => x.done).length, newTodo = newTotal - newCompleted;
     const total = reviewTotal + newTotal, completed = reviewCompleted + newCompleted, todo = reviewTodo + newTodo;
     return {rows, newRows, reviewCompleted, reviewTotal, reviewTodo, newCompleted, newTotal, newTodo,
-      completed, total, quickCredit, retries, pendingRetries, todo,
+      completed, total, quickCredit, retries, pendingRetries, stubbornCount, todo,
       finished: reviewCompleted === reviewTotal && !pendingRetries && newTodo === 0, workload: reviewActual + retries + newCompleted};
   }
-  /* 只有新计划键使用不可变首份规则；完成键合并首次和补测，避免旧断点覆盖新完成。
-     其他键继续原逐键取新协议，墓碑仍取较新值；导入覆盖仍可显式替换。 */
+  const earliestEvent = (x, y) => !x ? y : !y ? x
+    : (x.at || 0) < (y.at || 0) || (x.at || 0) === (y.at || 0) && JSON.stringify(x) <= JSON.stringify(y) ? x : y;
+  const furthestRetry = (x, y) => {
+    if (!x || !y) return x || y;
+    const order = (x.tries || 0) - (y.tries || 0) || (x.step || 0) - (y.step || 0) || (x.at || 0) - (y.at || 0);
+    return (order || (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) > 0 ? x : y;
+  };
+  const words = value => Array.isArray(value) ? value.filter(w => typeof w === "string") : [];
+  const wordUnion = (a, b) => [...new Set([...words(a), ...words(b)])].sort();
+  const recordObject = value => value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  const numberOrZero = value => Number.isFinite(value) ? value : 0;
+  function latestEveningItem(a, b) {
+    if (a === undefined || b === undefined) return a ?? b;
+    const order = numberOrZero(a?.at) - numberOrZero(b?.at);
+    return order > 0 || order === 0 && JSON.stringify(a) >= JSON.stringify(b) ? a : b;
+  }
+  function mergeEvening(older, latest) {
+    const result = {...older, ...latest};
+    if (older.v === 2 || latest.v === 2) {
+      result.v = 2;
+      if (latest.v !== 2 && older.scope !== undefined) result.scope = older.scope;
+    }
+    if (older.finished !== undefined || latest.finished !== undefined) result.finished = !!(older.finished || latest.finished);
+    if (older.finishedAt !== undefined || latest.finishedAt !== undefined) result.finishedAt = Math.max(numberOrZero(older.finishedAt), numberOrZero(latest.finishedAt));
+    if (older.skipped !== undefined || latest.skipped !== undefined) result.skipped = !result.finished && !!result.skipped;
+    if (older.seen !== undefined || latest.seen !== undefined) result.seen = wordUnion(older.seen, latest.seen);
+    if (older.items !== undefined || latest.items !== undefined) {
+      const a = recordObject(older.items), b = recordObject(latest.items);
+      result.items = Object.fromEntries(wordUnion(Object.keys(a), Object.keys(b)).map(w => {
+        return [w, latestEveningItem(Object.hasOwn(a, w) ? a[w] : undefined, Object.hasOwn(b, w) ? b[w] : undefined)];
+      }));
+    }
+    if (result.v === 2 || older.weak !== undefined || latest.weak !== undefined) {
+      const weak = new Set(wordUnion(older.weak, latest.weak));
+      if (result.v === 2) for (const [w, item] of Object.entries(result.items || {})) {
+        if (item?.weak === false) weak.delete(w);
+        if (item?.weak === true) weak.add(w);
+      }
+      result.weak = [...weak].sort();
+    }
+    return result;
+  }
+
+  /* 计划保留首份，分词任务合并首答和回炉，回顾汇合两端进度。
+     墓碑取较新值，显式导入覆盖使用恢复批次。 */
   function mergeStudyRecord(key, a, b) {
     if (!a) return b;
     if (!b) return a;
@@ -598,7 +644,7 @@ const SRS = (() => {
       const recalledA = !!a[0].recall?.history?.length, recalledB = !!b[0].recall?.history?.length;
       if (recalledA !== recalledB) return recalledA ? a : b;
     }
-    if (/^(plan|task|quick):/.test(key) && (a[0].reset || 0) !== (b[0].reset || 0)) return (a[0].reset || 0) > (b[0].reset || 0) ? a : b;
+    if (/^(plan|task|quick|evening|recap):/.test(key) && (a[0].reset || 0) !== (b[0].reset || 0)) return (a[0].reset || 0) > (b[0].reset || 0) ? a : b;
     if ((/^plan:\d{4}-\d{2}-\d{2}$/.test(key) || key.startsWith("quick:plan:") || key === "quick:course") && a[0].v === 1 && b[0].v === 1) {
       // 同一安排中，已开始的词单优先于首页预览；两端都已开始则取较早的一份。
       const startedA = a[0].startedAt || Infinity, startedB = b[0].startedAt || Infinity;
@@ -611,10 +657,25 @@ const SRS = (() => {
       return rank(a[0]) <= rank(b[0]) ? a : b;
     }
     if (key.startsWith("quick:check:")) return (a[0].at || 0) < (b[0].at || 0) || a[0].at === b[0].at && JSON.stringify(a[0]) < JSON.stringify(b[0]) ? a : b;
-    if (key.startsWith("task:") && a[0].life === b[0].life) {
-      const pick = (x, y) => !x ? y : !y ? x : (x.at || 0) < (y.at || 0) || (x.at || 0) === (y.at || 0) && JSON.stringify(x) <= JSON.stringify(y) ? x : y;
-      const base = newer ? a[0] : b[0], first = pick(a[0].first, b[0].first), retry = pick(a[0].retry, b[0].retry);
-      return [{...base, first, ...(retry ? {retry} : {}), retryWanted: ["failed", "hinted"].includes(first?.result) && !!(a[0].retryWanted || b[0].retryWanted)}, Math.max(a[1], b[1])];
+    if (/^(task|evening|recap):/.test(key)) {
+      if (a[1] === b[1] && JSON.stringify(a[0]) === JSON.stringify(b[0])) return a;
+      const [older, latest] = newer ? [b[0], a[0]] : [a[0], b[0]];
+      const stamp = Math.max(a[1], b[1]);
+      if (key.startsWith("task:") && a[0].life === b[0].life) {
+        const {first: lastFirst, retry: lastRetry, retryProgress: lastProgress, retryWanted: lastWanted, ...base} = latest;
+        const first = earliestEvent(older.first, lastFirst), retry = earliestEvent(older.retry, lastRetry);
+        const progress = retry ? null : furthestRetry(older.retryProgress, lastProgress);
+        const record = {...base, ...(first ? {first} : {}), ...(retry ? {retry} : {}), ...(progress ? {retryProgress: progress} : {})};
+        if (typeof lastWanted === "boolean" || typeof older.retryWanted === "boolean") {
+          record.retryWanted = ["failed", "hinted"].includes(first?.result) && (older.retryWanted === true || lastWanted === true);
+        }
+        if (taskNeedsRetry(record)) record.retryWanted = true;
+        return [record, stamp];
+      }
+      if (key.startsWith("evening:")) return [mergeEvening(older, latest), stamp];
+      if (key.startsWith("recap:")) return [{...older, ...latest, seen: wordUnion(older.seen, latest.seen),
+        batches: Math.max(numberOrZero(older.batches), numberOrZero(latest.batches)),
+        updatedAt: Math.max(numberOrZero(older.updatedAt), numberOrZero(latest.updatedAt))}, stamp];
     }
     return newer ? a : b;
   }
@@ -694,7 +755,7 @@ const SRS = (() => {
   return {EXAM, TYPE, today, reviews, add, diff, dow, monday, stationGap, spread, stationDue, examCap, newCard, isDue,
     rate, rateRecall, rateSkill, recallResult, recallGrade, legacyLevel, upgradeCard, upgradeDoc, freshCard, chop, isHard, dueList, isPhrase, level, streak, pickType, gradeChoice, gradeSpell, editDist, similar, senseKeys, posSet, distractorTag, confAdd, confDrop, shuffleSpread, pairSimilar,
     isMust, mustKind, band, queue, loadTier, forecast, shift,
-    recalled, needsCalibration, dailyAttempt, taskKey, firstToday, migrationState, migrationStatus, circularNewWords, dailyBudget, makeDailyPlan, dailyStatus, mergeStudyRecord,
+    recalled, needsCalibration, dailyAttempt, taskKey, taskNeedsRetry, firstToday, migrationState, migrationStatus, circularNewWords, dailyBudget, makeDailyPlan, dailyStatus, mergeStudyRecord,
     quickCheckKey, quickProgress, makeQuickPlan, quickStatus};
 })();
 if (typeof module === "object" && module.exports) module.exports = SRS;

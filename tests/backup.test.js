@@ -3,6 +3,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const Backup = require("../site/backup.js");
+const SRS = require("../site/srs.js");
+const Recall = require("../site/recall.js");
 
 const ALL = Backup.CATS.map(c => c.id);
 const DEF = {voice: "ava", rate: 1, roundSize: 25, autoSay: true};
@@ -17,6 +19,7 @@ test("分类：练习断点归学习记录，认不出的归其他", () => {
   for (const k of ["last", "lw:u01-l01", "pos:u01-l01"]) assert.equal(Backup.catOf(k), "pos");
   for (const k of ["vpGeo", "peekTab", "listFold", "listHide", "sideOff", "learnPeek"]) assert.equal(Backup.catOf(k), "ui");
   assert.equal(Backup.catOf("drill:u01"), "study");
+  assert.equal(Backup.catOf("recap:2026-12-09"), "study");
   assert.equal(Backup.catOf("newThing"), "other");
   assert.equal(Backup.catOf("lastX"), "other");
 });
@@ -157,9 +160,13 @@ test("文字：说明里有导出时间、来自、怎么导入和字段含义�
   assert.match(f["srs:<词>"], /cf 易混词/);
   assert.match(f["vocab:<原形>"], /bk 书中位置/);
   assert.match(f["drill:<范围>"], /同一学习日/);
-  // 每类的键前缀、drill: 都有解释，以后新增类别忘了写会在这里提醒
+  assert.match(f["drill:<范围>"], /recap-quick.*recap-night/);
+  assert.match(f["evening:<日期>"], /finishedAt/);
+  assert.match(f["recap:<日期>"], /batches/);
+  assert.match(f["task:<日期>:<生命周期>"], /retryProgress/);
+  assert.match(f["plan:<日期>"], /retryLimit 为 null/);
   const names = Object.keys(f);
-  for (const p of ["learn:", "srs:", "log:", "vocab:", "memo:", "known:", "set:", "lw:", "pos:", "drill:", "last", "vpGeo"])
+  for (const p of Backup.CATS.flatMap(c => [...(c.prefixes || []), ...(c.keys || [])]))
     assert.ok(names.some(k => k.includes(p)), "字段含义缺 " + p);
   // 说明里每一项（含字段含义里的每一条）单独占一行
   for (const k of Object.keys(m)) assert.equal(ls.filter(l => l.startsWith(`  ${JSON.stringify(k)}: `)).length, 1, k);
@@ -262,6 +269,19 @@ test("解析：__proto__ / constructor 这类键整份拒绝", () => {
     assert.equal(Backup.parse(`{"app":"cet4-vocab","v":1,"at":1,"d":{"known:a":[1,5],"${k}":[1,5]}}`), null);
 });
 
+test("解析拒绝回顾记录中的非法词单和非对象 items，仍接受旧晚间记录与墓碑", () => {
+  const d = "2026-12-09", recap = "recap:" + d, night = "evening:" + d;
+  for (const key of [recap, night]) {
+    for (const fields of [{seen: 123}, {seen: "word"}, {seen: ["word", 123]}, {seen: null},
+      {weak: false}, {weak: ["word", {}]}, {items: []}, {items: "word"}, {items: null}]) {
+      const file = Backup.text({[key]: [{d, ...fields}, 10]}, 12);
+      assert.equal(Backup.parse(file), null, key + " " + JSON.stringify(fields));
+    }
+  }
+  const valid = {[recap]: [0, 10], [night]: [{d, items: {life: {word: "word", first: "failed"}}, skipped: true}, 10]};
+  assert.deepEqual(Backup.parse(Backup.text(valid, 12)).d, valid);
+});
+
 test("兼容旧版记录与新版键：migration/quick/旧设置/plan:goal/今日新词断点均可解析与合并", () => {
   const now = new Date(2026, 9, 31, 12, 0).getTime();
   const nextNow = new Date(2026, 10, 1, 12, 0).getTime();
@@ -285,4 +305,57 @@ test("兼容旧版记录与新版键：migration/quick/旧设置/plan:goal/今�
   // 跨日后今日新词断点不导入
   const nextDayOps = Backup.plan({}, parsed.d, ALL, "merge", nextNow, DEF);
   assert.ok(!nextDayOps.some(([k]) => k === "drill:due-new"));
+});
+
+test("两种今日回顾记录导出再解析无损，合并汇合进度，覆盖开启新批次", () => {
+  const d = "2026-12-09", now = new Date(2026, 11, 9, 12).getTime();
+  const quick = "recap:" + d, night = "evening:" + d;
+  const local = {
+    [quick]: [{d, seen: ["red"], batches: 2, updatedAt: 110}, 110],
+    [night]: [{v: 2, d, scope: "weak", weak: ["red"], seen: ["red"], items: {red: {first: "failed"}},
+      finished: true, finishedAt: 105}, 110],
+  };
+  const file = {
+    [quick]: [{d, seen: ["blue"], batches: 1, updatedAt: 115}, 115],
+    [night]: [{v: 2, d, scope: "weak", weak: ["blue"], seen: ["blue"], items: {blue: {first: "effort"}},
+      finished: false, finishedAt: 0}, 115],
+  };
+  const parsed = Backup.parse(Backup.text(file, now, "recap"));
+  assert.deepEqual(parsed, {d: file, at: now, origin: "recap"});
+  assert.equal(Backup.summary(parsed.d).study, 2);
+  assert.deepEqual(Backup.plan(local, file, ["vocab"], "merge", now), []);
+  const merged = toObj(Backup.plan(local, parsed.d, ["study"], "merge", now));
+  assert.deepEqual(merged[quick], [{d, seen: ["blue", "red"], batches: 2, updatedAt: 115}, 115]);
+  assert.equal(merged[night][0].finished, true); assert.equal(merged[night][0].finishedAt, 105);
+  assert.deepEqual(merged[night][0].items, {blue: {first: "effort"}, red: {first: "failed"}});
+  const overwritten = toObj(Backup.plan(local, parsed.d, ["study"], "overwrite", now));
+  for (const key of [quick, night]) {
+    assert.deepEqual(overwritten[key], [{...file[key][0], reset: now}, now]);
+    assert.deepEqual(SRS.mergeStudyRecord(key, [local[key][0], now + 1], overwritten[key]), overwritten[key]);
+  }
+});
+
+test("今日回顾的两个断点保留当天有效词、回炉进度，跨日不导入", () => {
+  const d = "2026-12-09", now = new Date(2026, 11, 9, 12).getTime(), tomorrow = new Date(2026, 11, 10, 12).getTime();
+  const items = ["keep", "removed", "reborn"].map(word => ({word, card: SRS.freshCard(d, word)}));
+  const [keep, , reborn] = items;
+  let s = Recall.create(items, d, "recap");
+  s.current.revealed = true;
+  s = Recall.next(Recall.answer(s, "failed"));
+  const data = {
+    "srs:keep": [keep.card, 100], "srs:removed": [0, 200], "srs:reborn": [SRS.freshCard(d, "another life"), 200],
+    "drill:recap-quick": [Recall.snapshot(s), 210], "drill:recap-night": [Recall.snapshot(s), 211],
+  };
+  assert.notEqual(reborn.card.life, data["srs:reborn"][0].life);
+  for (const mode of ["merge", "overwrite"]) {
+    const today = toObj(Backup.plan({}, data, ["study"], mode, now));
+    const next = toObj(Backup.plan({}, data, ["study"], mode, tomorrow));
+    for (const key of ["drill:recap-quick", "drill:recap-night"]) {
+      const progress = today[key][0];
+      assert.deepEqual(progress.w, ["keep"]); assert.deepEqual(progress.done, ["keep"]);
+      assert.equal(progress.rc.current.w, "keep"); assert.equal(progress.rc.current.retry, true);
+      assert.equal(progress.rc.active.keep.tries, 0);
+      assert.ok(!Object.hasOwn(next, key));
+    }
+  }
 });

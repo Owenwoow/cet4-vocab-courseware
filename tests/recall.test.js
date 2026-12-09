@@ -25,31 +25,86 @@ test("提示永久保存；直接揭晓不算提示；四选一错不能自评�
   s = R.next(s); s.current.revealed = true; s.current.choiceWrong = true;
   s = R.answer(s, "hinted"); assert.equal(s.first.word1.result, "failed");
 });
-test("补测隔三个其他词，每词最多一次、全轮最多五张，全部失败也能结束", () => {
-  let s = R.create(items(9), day, "task"); s = answer(s, "failed");
-  assert.deepEqual(s.queue.slice(0, 4).map(q => q.w), ["word1", "word2", "word3", "word0"]);
-  let n = 1;
-  while (s.current) { assert.ok(++n <= 14); s = answer(s, "failed"); }
+test("十五词全忘，前五词消化一词才发第六词，全员回炉且小窗始终不超限", () => {
+  let s = R.create(items(15), day, "daily");
+  let first = 0, questions = 0, maxActive = 0;
+  const history = [];
+  while (s.current) {
+    const {w, retry} = s.current;
+    assert.ok(++questions <= 45);
+    if (!retry) {
+      assert.equal(w, "word" + first);
+      if (++first === 6) assert.ok(items(5).some(x => s.retry[x.word]?.passed));
+    } else {
+      const previous = history.lastIndexOf(w);
+      if (Object.keys(s.active).length > 1) assert.notEqual(history.at(-1), w);
+      if (first === 5) assert.ok(history.length - previous > 3);
+    }
+    history.push(w);
+    s.current.revealed = true;
+    s = R.answer(s, retry ? "independent" : "failed");
+    maxActive = Math.max(maxActive, Object.keys(s.active).length);
+    assert.ok(maxActive <= R.WINDOW_LIMIT);
+    s = R.next(s);
+    assert.ok(Object.keys(s.active).length <= R.WINDOW_LIMIT);
+  }
   const result = R.summary(s);
-  assert.equal(n, 14); assert.equal(result.completed, 9); assert.equal(result.retries, 5);
-  assert.equal(result.strengthen.length, 9); assert.ok(result.finished);
+  assert.equal(maxActive, 5); assert.equal(questions, 45);
+  assert.equal(result.failed, 15); assert.equal(result.retrySuccess, 15);
+  assert.equal(result.strengthen.length, 15); assert.equal(result.mastered, 15);
+  assert.equal(result.activeCount, 0); assert.equal(result.pendingFirst, 0); assert.ok(result.finished);
 });
-test("补测独立成功不覆盖首次失败；单词很少时队列仍有限", () => {
-  let s = answer(R.create(items(1), day, "task"), "failed");
-  assert.deepEqual(s.current.hints, []); assert.equal(s.current.revealed, false);
-  s = answer(s, "independent");
-  assert.equal(s.first.word0.result, "failed"); assert.equal(R.summary(s).retrySuccess, 1);
-  assert.deepEqual(R.summary(s).strengthen, ["word0"]);
+test("换题阶梯和静音、无例句、词组、无释义兜底", () => {
+  assert.equal(R.pickRetryKind(0, null), "mean");
+  assert.equal(R.pickRetryKind(0, "mean"), "cloze");
+  assert.equal(R.pickRetryKind(0, "mean", {hasCloze: false}), "listen");
+  assert.equal(R.pickRetryKind(0, "mean", {hasCloze: false, allowListen: false}), "reverse");
+  assert.equal(R.pickRetryKind(1, "reverse"), "listen");
+  assert.equal(R.pickRetryKind(1, "mean", {seed: -2}), "cloze");
+  assert.equal(R.pickRetryKind(1, "mean", {allowListen: false, seed: 1}), "cloze");
+  assert.equal(R.pickRetryKind(1, "mean", {hasCloze: false, seed: 1}), "listen");
+  assert.equal(R.pickRetryKind(1, "reverse", {hasCloze: false, allowListen: false}), "reverse");
+  assert.equal(R.pickRetryKind(1, "mean", {isPhrase: true}), "mean");
+  assert.equal(R.pickRetryKind(1, "mean", {isPhrase: true, hasMean: false}), "recall");
+  const kinds = Array.from({length: 9}, (_, seed) => R.pickRetryKind(1, "mean", {seed}));
+  assert.deepEqual(new Set(kinds), new Set(["reverse", "listen", "cloze"]));
 });
-test("四十个困难词均保留待巩固，有限补测成功或失败都不覆盖首次表现", () => {
-  let s = R.create(items(40), day, "daily");
-  while (s.current) s = answer(s, s.current.retry ? "independent" : "failed");
-  const result = R.summary(s);
-  assert.equal(result.completed, 40); assert.equal(result.failed, 40);
-  assert.equal(result.retries, 5); assert.equal(result.retrySuccess, 5);
-  assert.equal(result.strengthen.length, 40); assert.ok(result.finished);
+test("小窗未满时回炉词隔三题重排，后面仍有首答词也会及时发出", () => {
+  let s = answer(R.create(items(15), day, "round"), "failed");
+  for (let i = 1; i <= 4; i++) {
+    assert.equal(s.current.w, "word" + i); assert.equal(s.current.retry, false);
+    s = answer(s, "independent");
+  }
+  assert.equal(s.current.w, "word0"); assert.equal(s.current.retry, true);
+  s = R.next(R.answerRetry(s, true, "mean"));
+  for (let i = 5; i <= 7; i++) {
+    assert.equal(s.current.w, "word" + i); assert.equal(s.current.retry, false);
+    s = answer(s, "independent");
+  }
+  assert.equal(s.current.w, "word0"); assert.equal(s.current.retry, true);
+  s = R.next(R.answerRetry(s, true, "reverse"));
+  assert.equal(s.current.w, "word8"); assert.equal(s.retry.word0.passed, true);
 });
-test("混合首答统计按真实记录计算，补测预算外的困难词仍待巩固", () => {
+test("单词连错三次移出小窗，第三次走完两步则仍算过关", () => {
+  for (const outcomes of [[false, false, false], [false, true, true]]) {
+    let s = answer(R.create(items(1), day, "task"), "failed");
+    const first = s.first;
+    assert.deepEqual(s.current.hints, []); assert.equal(s.current.revealed, false);
+    for (const ok of outcomes) {
+      const {step, lastKind} = s.active.word0;
+      s = R.answerRetry(s, ok, R.pickRetryKind(step, lastKind));
+      assert.deepEqual(R.answerRetry(s, !ok, "mean"), s);
+      s = R.next(s);
+    }
+    const passed = outcomes.at(-1);
+    assert.deepEqual(s.first, first);
+    assert.deepEqual(s.retry.word0, {result: passed ? "independent" : "failed", passed,
+      stubborn: !passed, tries: R.MAX_RETRY_TRIES, step: passed ? R.RETRY_STEPS : 0, lastKind: passed ? "reverse" : "mean"});
+    assert.deepEqual(R.summary(s).stubborn, passed ? [] : ["word0"]);
+    assert.ok(R.summary(s).finished); assert.equal(s.current, null);
+  }
+});
+test("混合首答统计按真实记录计算，费劲不回炉，提示后的词也回炉", () => {
   let s = R.create(items(40), day, "daily");
   const results = [...Array(12).fill("independent"), ...Array(8).fill("effort"),
     ...Array(5).fill("hinted"), ...Array(15).fill("failed")];
@@ -58,7 +113,8 @@ test("混合首答统计按真实记录计算，补测预算外的困难词仍�
   const result = R.summary(s);
   assert.equal(result.completed, 40); assert.equal(result.independent + result.effort, 20);
   assert.equal(result.hinted, 5); assert.equal(result.failed, 15);
-  assert.equal(result.strengthen.length, 20); assert.equal(result.retries, 5);
+  assert.equal(result.strengthen.length, 20); assert.equal(result.retries, 20);
+  assert.equal(result.stubborn.length, 20);
 });
 test("卡片生命周期改变或删除，断点不能继承旧结果；旧选择成绩保留原义", () => {
   let s = answer(R.create(items(2), day, "a"), "independent");
@@ -68,9 +124,11 @@ test("卡片生命周期改变或删除，断点不能继承旧结果；旧选�
   s = R.create(items(2), day, "legacy", {rated: {word0: "g"}, done: ["word0"]});
   assert.equal(R.summary(s).legacy, 1); assert.equal(R.summary(s).independent, 0);
 });
-test("旧版未完成失败词继续有限补测，不把旧成绩或补测成功追认为首次独立回忆", () => {
+test("旧版未完成失败词继续回炉，旧成绩和回炉成功保留原义", () => {
   let s = R.create(items(1), day, "legacy", {rated: {word0: "f"}, done: []});
   assert.equal(s.current.retry, true); assert.equal(s.added, 1);
+  s = answer(s, "independent");
+  assert.equal(s.active.word0.step, 1); assert.equal(s.active.word0.lastKind, "recall");
   s = answer(s, "independent");
   assert.equal(R.summary(s).legacy, 1); assert.equal(R.summary(s).independent, 0);
   assert.equal(R.summary(s).retrySuccess, 1); assert.ok(R.summary(s).finished);
@@ -82,6 +140,8 @@ test("晚间独立完成、跳过、追加词，不从白天答题日期推断",
   assert.ok(R.nightStats(a, record).finished);
   assert.ok(!R.nightStats(a, {...record, skipped: true}).finished);
   assert.equal(R.nightStats(items(3), record).pending, 1);
+  const v2 = {v: 2, seen: ["word1"], items: {word0: {first: "failed"}}, finished: true};
+  assert.deepEqual(R.nightStats(a, v2), {total: 2, done: 2, pending: 0, finished: true, skipped: false});
 });
 test("到期独立进站；费劲间隔保守；提示降为认识且不进站；失败次日", () => {
   const c = fresh();
@@ -146,10 +206,89 @@ test("备份恢复当日有效断点，忽略跨日、已删/重建卡，不恢�
   const roundTrip = B.parse(B.text(out, now, "isolated")); assert.deepEqual(roundTrip.d, out);
 });
 
-test('补测配额可受每日预算限制，权威首次无需补测时旧断点不再恢复', () => {
-  let s=R.create(items(2),day,'daily');
-  s.retryLimit=0;s.current.revealed=true;s=R.answer(s,'failed');assert.equal(s.added,0);
-  s=R.create(items(2),day,'daily');s.current.revealed=true;s=R.answer(s,'failed');
-  s=R.restoreDaily(s,{word0:{first:{result:'independent'},retryWanted:false}});
-  assert.ok(!s.queue.some(q=>q.w==='word0'));
+test("显式关闭回炉；null、undefined 和旧正数配额均不截断", () => {
+  for (const [options, retries] of [[{retryLimit: 0}, 0], [{retryEnabled: false}, 0],
+    [{retryLimit: null}, 6], [{}, 6], [{retryLimit: 1}, 6]]) {
+    let s = Object.assign(R.create(items(6), day, "daily"), options);
+    let n = 0;
+    while (s.current) { assert.ok(++n <= 18); s = answer(s, s.current.retry ? "independent" : "failed"); }
+    assert.equal(R.summary(s).failed, 6);
+    assert.equal(R.summary(s).retries, retries);
+  }
+});
+
+test("v2 旧断点保留正在作答的补测和已完成旧成绩，并补回被旧配额漏掉的词", () => {
+  const a = items(4), v2 = {v: 2, d: day, id: "old", w: a.map(x => x.word),
+    refs: Object.fromEntries(a.map(x => [x.word, x.card.life])),
+    queue: [{w: "word1", retry: true}, {w: "word3", retry: false}],
+    current: {w: "word1", retry: true, hints: ["video"], revealed: true, layer: 1},
+    first: {word0: {result: "failed"}, word1: {result: "hinted"}, word2: {result: "failed"}},
+    retry: {word0: {result: "failed", hints: []}}, retryLimit: 1};
+  const s = R.create(a, day, "new", v2);
+  assert.deepEqual(s.current, v2.current); assert.equal(s.id, "old");
+  assert.deepEqual(s.retry, v2.retry);
+  assert.deepEqual(Object.keys(s.active), ["word1", "word2"]);
+  assert.deepEqual(s.pending, ["word3"]);
+});
+
+test("同步回炉进度超过一窗时分窗保留，断点恢复后终态与旧补测均不复活", () => {
+  const a = items(9), first = {result: "failed", hints: []};
+  const retryProgress = {step: 1, tries: 2, lastKind: "listen", at: 20};
+  const passed = {result: "independent", passed: true, stubborn: false, tries: 2, step: 2, lastKind: "reverse", at: 25};
+  const stubborn = {result: "failed", passed: false, stubborn: true, tries: 3, step: 1, lastKind: "mean", at: 24};
+  const legacy = {result: "hinted", at: 10};
+  const records = Object.fromEntries(a.map(({word}) => [word, {first, retryWanted: true, retryProgress}]));
+  records.word0.retry = passed; records.word1.retry = stubborn; records.word2.retry = legacy;
+  let s = R.restoreDaily(R.create(a, day, "daily"), records);
+  assert.equal(R.summary(s).activeCount, 5);
+  assert.deepEqual(Object.keys(s.waiting), ["word8"]);
+  assert.deepEqual(s.retry, {word0: passed, word1: stubborn, word2: legacy});
+  assert.deepEqual(s.active.word3, {step: 1, tries: 2, lastKind: "listen", gap: 3});
+  s = R.create(a, day, "new", R.snapshot(s).rc);
+  assert.deepEqual(s.stubborn, ["word1"]); assert.deepEqual(Object.keys(s.waiting), ["word8"]);
+  const stale = Object.fromEntries(a.map(({word}) => [word, {first, retryWanted: true,
+    retryProgress: {step: 0, tries: 1, lastKind: "mean", at: 99}}]));
+  while (s.current) {
+    s = R.restoreDaily(s, stale);
+    const w = s.current.w;
+    assert.equal(s.active[w].tries, 2);
+    s = R.next(R.answerRetry(s, true, "reverse"));
+  }
+  assert.deepEqual(s.retry.word0, passed); assert.deepEqual(s.retry.word1, stubborn);
+  assert.deepEqual(s.retry.word2, legacy); assert.equal(s.retry.word8.passed, true);
+  assert.equal(R.summary(s).completed, 9);
+});
+
+test("权威首答无需回炉时移除旧断点的待回炉词", () => {
+  const s = answer(R.create(items(2), day, "daily"), "failed");
+  const restored = R.restoreDaily(s, {word0: {first: {result: "independent"}, retryWanted: false}});
+  assert.ok(!restored.queue.some(q => q.w === "word0"));
+  assert.equal(restored.current.w, "word1");
+});
+
+test("恢复旧配额后保留第六个困难词和回炉进度，同时遵守禁用与历史终态", () => {
+  const a = items(9);
+  const refs = Object.fromEntries(a.map(x => [x.word, x.card.life]));
+  const plannedFailure = {result: "failed", planned: true};
+  const records = Object.fromEntries(a.map(({word}, i) => [word, {first: plannedFailure, retryWanted: i < 5}]));
+  records.word5.first = {...plannedFailure, result: "hinted"};
+  records.word6.retry = {result: "independent", at: 20};
+  delete records.word7.retryWanted;
+  delete records.word8.retryWanted;
+  records.word8.retryProgress = {step: 1, tries: 1, lastKind: "mean", at: 20};
+  const old = {v: 2, d: day, id: "old", w: a.map(x => x.word), refs, retryLimit: 5,
+    first: Object.fromEntries(a.map(({word}) => [word, records[word].first])),
+    current: null, queue: a.slice(0, 5).map(({word: w}) => ({w, retry: true})), retry: {}};
+  const migrated = R.create(a, day, "new", old);
+  const restored = R.restoreDaily(migrated, records);
+  assert.equal(R.summary(restored).activeCount, 5);
+  assert.deepEqual(Object.keys(restored.waiting), ["word5", "word8"]);
+  assert.equal(restored.waiting.word8.step, 1);
+  assert.deepEqual(restored.retry.word6, records.word6.retry);
+  assert.ok(!restored.queue.some(q => q.w === "word7"));
+  const disabled = R.restoreDaily({...migrated, retryEnabled: false}, records);
+  assert.deepEqual(disabled.active, {});
+  assert.deepEqual(disabled.waiting, {});
+  assert.equal(disabled.current, null);
+  assert.deepEqual(disabled.retry.word6, records.word6.retry);
 });

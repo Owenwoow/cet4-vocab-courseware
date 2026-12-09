@@ -40,6 +40,7 @@
 
 ## 项目约束
 
+- 历史计划归档规则：`docs/plans/` 下的过往计划和交接文档统一视为**归档历史，不做当前设计的约束或决策参考**；讨论和开发新需求时直接以当前代码与本文件为准，不再翻看旧计划里的「已定取舍 / 不做」去限制新方案，除非用户当次明确指定参考某一份文档。
 - 内容与书上逐字一致；书外补充（`site/data/gloss/`）在页面上标「补充」
 - 仓库和网站是公开的，允许搜索引擎收录（2026-10-20 起，见 `docs/plans/2026-10-20-seo.md`）：SEO 只做首页级（`index.html` 头部的 description / OG / 结构化数据 / `<noscript>` 简介，`site/robots.txt` 放开并指向 `site/sitemap.xml`），**不为每课生成静态页**，免得原书内容被成段收录；网页顶栏和页脚有回 GitHub 项目的链接，README 截图在 `docs/images/`
 - 原书扫描页（`site/data/pages/`）不进仓库、不部署，「看原书」只在本地版出现（`book.json` 的 `hasPages`）
@@ -48,7 +49,7 @@
 - B 站 cookie 只在本机读，不打印、不进仓库、不进 Actions；字幕原文只缓存在 `work/bili/`，仓库里只放时间点
 - 学习进度（已会、设置、上次的课、每课阅读位置）统一走 `site/sync.js` 存取，不要直接写 localStorage；新增要跨设备同步的状态也走它。云端是用户自己的私密 Gist（`cet4-progress.json`），token 只存本机，绝不写进仓库
 - 背词数据也走 `sync.js`：`learn:<课id>:g<词群号>` = 学的日期，`srs:<词>` = 复习卡，`log:<日期>` = 当天评分计数，`drill:<范围>` = 巩固做到一半的进度（当天有效、做完记 0），`vocab:<原形>` = 生词本（释义快照 + 复习卡，和 `srs:` 分开存，所在词群记为学过时记 0「毕业」）；取消记 0（墓碑），不要删键
-- 复习规则只在 `site/srs.js` 改，改了同步改 `tests/srs.test.js`；规则说明写在文件开头和 `docs/plans/2026-10-01-vocab-portal.md`
+- 复习规则只在 `site/srs.js` 改，改了同步改 `tests/srs.test.js`；规则说明直接写在 `site/srs.js` 文件开头
 - 组件库 Web Awesome 只引主题变量 `themes/default.css` 和组件加载器，不引 `native.css`、不用 `wa-page`（会改动课文页）；版本号写死在 `index.html`。新增脚本要加进部署工作流的版本号 sed
 
 ## 交付习惯

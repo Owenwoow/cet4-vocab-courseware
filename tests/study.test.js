@@ -16,7 +16,7 @@ const exampleHelpers = app.slice(app.indexOf("const SPEAKER_SVG ="), app.indexOf
 
 function harness(hash = "#/drill/due", saved = {}) {
   const data = new Map(Object.entries(copy(saved))), plays = [], speech = [], readRates = [], copied = [], messages = [], listeners = new Map();
-  const ids = new Map(), handlers = {};
+  const ids = new Map(), handlers = {}, windowEvents = new Map();
   let generation = 0, studyDay = day;
   const view = {
     _html: "", get innerHTML() { return this._html; }, set innerHTML(html) { this._html = html; generation++; },
@@ -40,16 +40,17 @@ function harness(hash = "#/drill/due", saved = {}) {
     if (!data.has("srs:" + word)) data.set("srs:" + word, {...SRS.freshCard(yesterday, word),
       ...(hash === "#/drill/more" ? {a: SRS.add(day, -10), s: 2, n: 2, v: 2, t: yesterday, r: "g", h: "gg", d: day} : {}),
       k: lid, g: group.no, o: entry.no, f: entry.freq});
-    if (!data.has(`learn:${lid}:g${group.no}`)) data.set(`learn:${lid}:g${group.no}`, day);
+    if (!data.has(`learn:${lid}:g${group.no}`)) data.set(`learn:${lid}:g${group.no}`, yesterday);
   }
   const known = new Set(Sync.entries("known:").filter(([, v]) => v).map(([w]) => w));
   const context = vm.createContext({
     SRS: {...SRS, today: () => studyDay}, Recall, Video, Vocab, Sync, URLSearchParams, setTimeout, clearTimeout,
     navigator: {clipboard: {writeText: async text => { copied.push(text); }}},
-    location: {hash}, document: {title: "测试", addEventListener(type, fn, capture) {
+    location: {hash, replace(hash) { this.hash = hash; }}, document: {title: "测试", addEventListener(type, fn, capture) {
       if (!listeners.has(type)) listeners.set(type, []);
       listeners.get(type).push({fn, capture: !!capture});
     }},
+    addEventListener(type, fn) { windowEvents.set(type, fn); },
     $, $$: () => [], known, pop: {style: {}, contains: () => false},
     BOOK: json("data/book.json"), store: {get: (key, fallback) => fallback},
     S: {examDate: "2026-12-12", targetDate: Sync.get("set:targetDate", ""), voice: "ava", rate: 1, roundSize: Sync.get("set:roundSize", 25), dailyMinutes: Sync.get("set:dailyMinutes", 20), minNew: Sync.get("set:minNew", 5), learnStages: Sync.get("set:learnStages", 1), quizListen: true, quizSpell: true, autoSay: false, autoEx: false},
@@ -71,6 +72,7 @@ function harness(hash = "#/drill/due", saved = {}) {
   const h = {
     data, plays, speech, readRates, copied, messages, context,
     setDay: d => studyDay = d,
+    leave(hash) { context.location.hash = hash; windowEvents.get("hashchange")?.(); },
     async navigate(hash) { context.location.hash = hash; await context.Study.render(hash); await new Promise(setImmediate); return h; },
     get html() { return view.innerHTML; },
     word: () => view.innerHTML.match(/class="dword"[^>]*>([^<]+)</)?.[1],
@@ -276,7 +278,8 @@ test("回忆自动读词，手动读音不计提示；评分后直接进入下�
 
 test("早间、晚间、自由回忆共用卡片；揭晓前隐藏视频，揭晓后显示视频和 3 个直观按钮", async () => {
   for (const hash of ["#/drill/due", "#/drill/more", "#/drill/today", "#/drill/all?practice=meaning"]) {
-    const h = await harness(hash).render();
+    const saved = hash.endsWith("/today") ? {"learn:u07-l01:g2": day} : {};
+    const h = await harness(hash, saved).render();
     assert.match(h.html, /class="drill recall flipped"/);
     assert.doesNotMatch(h.html, /data-vi="0"/);
     assert.match(h.html, /data-recall-reveal/);
@@ -343,15 +346,44 @@ test("全书学完且暂无到期词时首页不报假完成；未设考试日�
   assert.doesNotMatch(h.html, /今日计划已完成|0 \/ 0|距四级/);
 });
 
-test("今日计划跨轮固定，补测只计实际负担，刷新与自由练习不重复正式评分", async () => {
+function answerRound(h, result = "independent") {
+  h.click({recallReveal:"1"});
+  h.click({recallRate:result});
+}
+
+function chooseCorrect(h, w = h.progress().current.w) {
+  const ref = h.context.BOOK.search[w];
+  const e = json(`data/lessons/${ref[0]}.json`).groups.flatMap(g => g.entries).find(e => e.word === w);
+  const mean = e.prons.flatMap(p => p.senses).slice(0, 3).map(s => `${s.pos} ${h.context.plainMean(s.mean)}`.trim()).join("；");
+  const correct = [...h.html.matchAll(/data-opt="([0-3])"[^>]*><kbd>\d<\/kbd><span>([^<]+)<\/span>/g)]
+    .find(([, , text]) => text === h.context.esc(w) || text === h.context.esc(mean));
+  assert.ok(correct, `找得到 ${w} 的正确选项`);
+  h.key(String(+correct[1] + 1));
+}
+
+test("今日计划跨轮固定，回炉两步完成，刷新与自由练习不重复正式评分", async () => {
   let h = await harness("#/drill/due", fullBookDone()).render();
   const plan=h.data.get("plan:"+day), first=h.word();
   h.click({recallReveal:"1"}); h.click({recallRate:"failed"});
   assert.equal(h.data.get("log:"+day).f,1);
+  const firstCard = copy(h.data.get("srs:" + first));
+  const firstResult = copy(h.data.get(SRS.taskKey(day, firstCard.life)).first);
   h=await harness("#/drill/due",Object.fromEntries(h.data)).render();
-  let n=0;
-  while(h.word() && n++<10) {h.click({recallReveal:"1"});h.click({recallRate:"independent"});}
-  assert.ok(n<10); assert.match(h.html,/今日计划已完成/);
+  answerRound(h);
+  const key = SRS.taskKey(day, h.data.get("srs:" + first).life);
+  assert.match(h.html,/回炉 第 1\/2 步.*看词选义/s);
+  chooseCorrect(h);
+  assert.equal(h.data.get(key).retryProgress.step, 1);
+  assert.equal(h.data.get(key).retry, undefined);
+  h = await harness("#/drill/due", Object.fromEntries(h.data)).render();
+  assert.match(h.html, /回炉 第 2\/2 步.*(?:看义选词|例句填空)/s);
+  assert.equal(h.progress().active[first].tries, 1);
+  chooseCorrect(h);
+  h.key(" ");
+  assert.match(h.html,/今日计划已完成/);
+  assert.equal(h.data.get(key).retryProgress, undefined);
+  assert.deepEqual(h.data.get(key).first, firstResult);
+  assert.deepEqual(h.data.get("srs:" + first), firstCard);
   assert.equal(h.data.get("log:"+day).f,1); assert.equal(h.data.get("log:"+day).g,1);
   const saved=h.data.get("srs:"+first); assert.equal(saved.recall.result,"failed"); assert.equal(saved.s,0);
   assert.equal(h.data.get(SRS.taskKey(day,saved.life)).retry.result,"independent");
@@ -363,6 +395,115 @@ test("今日计划跨轮固定，补测只计实际负担，刷新与自由练�
   assert.deepEqual(h.data.get("log:"+day),log);
   assert.equal(h.data.get("srs:"+first).recall.result,"failed");
 });
+
+function reviewSeed(count) {
+  const lid = "u07-l01", lesson = json(`data/lessons/${lid}.json`);
+  const rows = lesson.groups.flatMap(g => g.entries.map(e => ({g: g.no, e}))).slice(0, count);
+  const cards = {"srs:specific": 0, "srs:dose": 0, "set:minNew": 0};
+  for (const {g, e} of rows) cards["srs:" + e.word] = {...SRS.freshCard(yesterday, e.word), k: lid, g, o: e.no, f: e.freq};
+  return {words: rows.map(({e}) => e.word), cards};
+}
+
+test("自由回忆回炉答后刷新，保留两步进度并跳过已通过或已转顽固的反馈卡", async () => {
+  const hash = "#/drill/all?practice=meaning", {cards, words: [word]} = reviewSeed(1);
+  for (const pass of [true, false]) {
+    let h = await harness(hash, cards).render();
+    answerRound(h, "failed");
+    const cardKey = "srs:" + word, taskKey = SRS.taskKey(day, h.data.get(cardKey).life);
+    const card = copy(h.data.get(cardKey)), log = copy(h.data.get("log:" + day));
+    const respond = () => pass ? chooseCorrect(h) : h.key("0");
+    respond();
+    assert.match(h.html, /data-next=/);
+    const progress = copy(h.data.get(taskKey).retryProgress);
+    h = await harness(hash, Object.fromEntries(h.data)).render();
+    assert.equal(h.progress().current.answered, undefined);
+    assert.doesNotMatch(h.html, /data-next=|class="qopt ok"/);
+    assert.equal(h.progress().active[word].step, progress.step);
+    assert.equal(h.progress().active[word].tries, progress.tries);
+    if (!pass) { respond(); h.key(" "); }
+    respond();
+    assert.equal(h.progress().active[word], undefined);
+    assert.match(h.html, /data-next=/);
+    const task = copy(h.data.get(taskKey));
+    assert.equal(task.retry.passed, pass);
+    assert.equal(task.retry.stubborn, !pass);
+    h = await harness(hash, Object.fromEntries(h.data)).render();
+    assert.match(h.html, /本轮练习完成/);
+    assert.doesNotMatch(h.html, /data-next=|dcard locked|recall-cover/);
+    assert.deepEqual(h.data.get(taskKey), task);
+    assert.deepEqual(h.data.get(cardKey), card);
+    assert.deepEqual(h.data.get("log:" + day), log);
+  }
+});
+
+test("15 词首答全错时回炉小窗最多 5 词，连错 3 次释放名额并保留正式成绩", async () => {
+  const {cards} = reviewSeed(15), h = await harness("#/drill/due", cards).render();
+  const firstFive = [];
+  for (let i = 0; i < 5; i++) {
+    assert.equal(h.progress().current.retry, false);
+    firstFive.push(h.word());
+    answerRound(h, "failed");
+  }
+  assert.match(h.html, /已首答 5\/15 · 待消化 5/);
+  assert.doesNotMatch(h.html, /补测\s*\d+\//);
+  const pocket = copy(firstFive.map(w => h.data.get("srs:" + w)));
+  for (let i = 0; i < 60 && h.progress(); i++) {
+    const task = h.progress().current;
+    if (task.retry) {
+      const old = h.data.get(SRS.taskKey(day, h.progress().refs[task.w]));
+      assert.equal(old.retry, undefined);
+      assert.match(h.html, /回炉 第 1\/2 步/);
+      h.key("0");
+      assert.match(h.html, /class="dback"/);
+      assert.equal(h.progress().current.w, task.w);
+      h.key(" ");
+    } else {
+      if (Object.keys(h.progress().first).length === 5) {
+        assert.ok(firstFive.some(w => h.progress().retry[w]?.stubborn));
+      }
+      answerRound(h, "failed");
+    }
+  }
+  assert.match(h.html, /今日顽固词 15 个/);
+  assert.match(h.html, /回顾今日单词/);
+  for (const [i, w] of firstFive.entries()) {
+    const card = h.data.get("srs:" + w), task = h.data.get(SRS.taskKey(day, card.life));
+    assert.deepEqual(card, pocket[i]);
+    assert.equal(task.first.result, "failed");
+    assert.equal(task.retry.tries, 3);
+    assert.equal(task.retry.stubborn, true);
+    assert.equal(task.retryProgress, undefined);
+  }
+  assert.equal(h.data.get("log:" + day).f, 15);
+});
+
+test("回炉词组沿用看词选义，无释义回到遮词；静音无例句使用看义选词", async () => {
+  const cards = {"srs:specific": 0, "srs:dose": 0, "set:minNew": 0};
+  const words = [["a phrase", "n. 演示词组"], ["no-meaning", ""], ["glossed", "n. 演示释义"]];
+  for (const [word, m] of words) {
+    cards["vocab:" + word] = {...SRS.freshCard(yesterday, word), w: word, m, at: yesterday, k: "u07-l01"};
+  }
+  const h = await harness("#/drill/due", cards).render();
+  for (let i = 0; i < words.length; i++) answerRound(h, "failed");
+  const kinds = new Map();
+  for (let i = 0; i < 9 && h.progress(); i++) {
+    const w = h.progress().current.w, wordKinds = kinds.get(w) || [];
+    const kind = h.html.match(/class="qk">([^<]+)<\/b>/)?.[1] || "遮词";
+    wordKinds.push(kind); kinds.set(w, wordKinds);
+    if (kind === "遮词") answerRound(h);
+    else {
+      const meaning = words.find(([word]) => word === w)[1];
+      const correct = [...h.html.matchAll(/data-opt="([0-3])"[^>]*><kbd>\d<\/kbd><span>([^<]+)<\/span>/g)]
+        .find(([, , text]) => text === w || text === meaning);
+      assert.ok(correct);
+      h.click({opt: correct[1]});
+    }
+    h.key(" ");
+  }
+  assert.deepEqual(kinds.get("a phrase"), ["看词选义", "看词选义"]);
+  assert.deepEqual(kinds.get("no-meaning"), ["遮词", "遮词"]);
+  assert.deepEqual(kinds.get("glossed"), ["看词选义", "看义选词"]);
+});
 test("按时长预算安排到期词，完成后不会被剩余积压改成未完成", async () => {
   const extra={'set:dailyMinutes':10};
   for(const lid of ['u07-l01','u08-l01']){
@@ -372,7 +513,7 @@ test("按时长预算安排到期词，完成后不会被剩余积压改成未�
   const saved=fullBookDone(extra);
   const h=await harness('#/',saved).render();
   const p=copy(h.data.get('plan:'+day));
-  assert.equal(p.items.length, 25);
+  assert.equal(p.items.length, 30);
   await h.navigate('#/drill/due');
   let count=0;
   while(count++<80){
@@ -402,7 +543,8 @@ test('同步另一份词单已完成的主任务抵扣推荐量，外部未完�
   const saved={['srs:dose']:graded,['plan:'+day]:{v:1,d:day,id:'canonical',created:1,credited:0,items:[{word:'specific',life:'specific|0',kind:'review'}],budget:{limit:1,cap:1,minutes:20,seconds:20,retryLimit:5}},
     [SRS.taskKey(day,dose.life)]:{d:day,word:'dose',life:dose.life,first:{result:'failed',planned:true,at:100},retryWanted:true}};
   const h=await harness('#/drill/due',saved).render();assert.equal(h.word(),'dose');assert.equal(h.progress().current.retry,true);
-  h.click({recallReveal:'1'});h.click({recallRate:'independent'});
+  chooseCorrect(h); h.key(" ");
+  chooseCorrect(h); h.key(" ");
   assert.match(h.html,/今日计划已完成/);assert.equal(h.data.get('srs:dose').recall.result,'failed');assert.equal(h.data.get('log:'+day),undefined);
   await h.navigate('#/');assert.match(h.html,/今日计划已完成/);
 });
@@ -434,29 +576,60 @@ test('学习新词统一为逐词按轮续推：按 roundSize 取词、不限时
   assert.equal(unlim.data.get('drill:learn').w.length, 10);
 });
 
-test('今日首答与待巩固保留，额外巩固不重计成绩或改排期', async () => {
+test("干扰项不足四项时新学和自由抽查仍可选答，只有回炉回退到遮词", async () => {
+  const lid = "u07-l01", file = `data/lessons/${lid}.json`, example = json(file);
+  const words = ["specific", "doctor"], group = example.groups.find(g => g.entries.some(e => e.word === words[0]));
+  const entries = group.entries.filter(e => words.includes(e.word));
+  const limitPool = h => {
+    h.context.BOOK.search = Object.fromEntries(words.map(w => [w, h.context.BOOK.search[w]]));
+    h.context.fetchJSON = async url => {
+      if (url === file) return {...example, groups: [{...group, entries}]};
+      if (url.startsWith("data/lessons/")) throw new Error("其他课不可用");
+      return json(url);
+    };
+    return h.render();
+  };
+  const learn = await limitPool(harness("#/drill/learn", {"srs:specific": 0, "srs:dose": 0}));
+  for (const _ of words) learn.click({studied: "1"});
+  for (const _ of words) {
+    const w = learn.word();
+    assert.equal((learn.html.match(/class="qopt"/g) || []).length, 2);
+    chooseCorrect(learn, w);
+    assert.equal(learn.data.get("srs:" + w).p, day);
+    learn.click({next: "1"});
+  }
+  assert.match(learn.html, /本轮新词完成/);
+  const quiz = await limitPool(harness("#/drill/all?practice=recognition", {"srs:dose": 0}));
+  assert.equal((quiz.html.match(/class="qopt"/g) || []).length, 2);
+  chooseCorrect(quiz, quiz.word());
+  assert.match(quiz.html, /答对了/);
+  const recall = await limitPool(harness("#/drill/all?practice=meaning", {"srs:dose": 0}));
+  answerRound(recall, "failed");
+  assert.match(recall.html, /回炉 第 1\/2 步/);
+  assert.match(recall.html, /data-recall-reveal=/);
+  assert.doesNotMatch(recall.html, /class="qopts"/);
+  answerRound(recall);
+  assert.match(recall.html, /class="dcard"/);
+  assert.match(recall.html, /data-next=/);
+});
+
+test('今日首答后立即显示回顾入口，旧巩固路由转入词表', async () => {
   const h = await harness('#/drill/due', fullBookDone()).render();
-  const first=h.word();
-  assert.match(h.html,/今天到这里/);
-  h.click({recallReveal:'1'}); h.click({recallRate:'failed'});
+  const first = h.word();
+  answerRound(h, 'failed');
   await h.navigate('#/');
-  assert.match(h.html,/计划内首答 1\/2 词/); assert.match(h.html,/待巩固 1/); assert.match(h.html,/继续学习/);
-  await h.navigate('#/drill/due');
-  let count=0;
-  while(h.word() && count++<10){h.click({recallReveal:'1'});h.click({recallRate:'independent'});}
-  assert.match(h.html,/今日计划已完成/); assert.match(h.html,/待巩固 1/);
-  assert.match(h.html,/已达到掌握标准 0/); assert.match(h.html,/继续巩固/);
-  const card=copy(h.data.get('srs:'+first)), log=copy(h.data.get('log:'+day));
-  await h.navigate('#/drill/strengthen'); assert.equal(h.word(),first);
-  assert.doesNotMatch(h.html,/data-chop/); h.key('S'); h.click({chop:'1'});
-  assert.equal(h.word(),first); assert.deepEqual(h.data.get('srs:'+first),card);
-  h.click({recallReveal:'1'});h.click({recallRate:'independent'});
-  assert.deepEqual(h.data.get('srs:'+first),card); assert.deepEqual(h.data.get('log:'+day),log);
-  assert.match(h.html,/自愿巩固只供练习/);
-  await h.navigate('#/');assert.match(h.html,/待巩固 1/);
-  assert.match(h.html,/本次巩固已完成/); assert.match(h.html,/自由抽查/); assert.doesNotMatch(h.html,/继续巩固|再练全部/);
-  await h.navigate('#/list/recap');
-  assert.match(h.html,/data-strengthen-restart="1"[^>]*>再练全部/);
+  assert.match(h.html, /计划内首答 1\/2 词/);
+  assert.match(h.html, /待巩固 1/);
+  assert.match(h.html, /继续学习/);
+  assert.match(h.html, /href="#\/drill\/recap-quick"[^>]*>.*中途抽空/);
+  assert.match(h.html, /href="#\/drill\/recap-night"[^>]*>.*睡前回顾/);
+  assert.doesNotMatch(h.html, /继续巩固/);
+  const before = copy([...h.data]);
+  await h.navigate('#/drill/strengthen');
+  assert.equal(h.context.location.hash, '#/list/recap');
+  await h.navigate(h.context.location.hash);
+  assert.deepEqual(recapWords(h.html), [first]);
+  assert.deepEqual([...h.data], before);
 });
 
 test('首页精简三层结构，巩固完成或全对完成时有未学词直接引导继续学新词', async () => {
@@ -480,73 +653,6 @@ test('首页精简三层结构，巩固完成或全对完成时有未学词直�
   assert.match(h.html, /继续上次课件/);
 });
 
-async function readyStrengthen() {
-  const h = await harness('#/drill/due', fullBookDone()).render();
-  let count = 0;
-  while (h.word() && count++ < 10) {
-    const retry = h.progress().current.retry;
-    h.click({recallReveal:'1'}); h.click({recallRate: retry ? 'independent' : 'failed'});
-  }
-  assert.ok(count < 10); assert.match(h.html,/今日计划已完成/);
-  return h;
-}
-
-test('巩固每轮各练一次，下一轮只出未独立想起的词，首页保留首答并更新剩余量', async () => {
-  const h = await readyStrengthen();
-  const formal = copy([...h.data].filter(([k]) => /^(srs:|task:|log:|plan:)/.test(k)));
-  await h.navigate('#/drill/strengthen');
-  const first = h.word(); h.click({recallReveal:'1'}); h.click({recallRate:'effort'});
-  const second = h.word(); assert.notEqual(second,first);
-  h.click({recallReveal:'1'}); h.click({recallRate:'failed'});
-  assert.equal(h.word(),undefined); assert.match(h.html,/还有 <b>1<\/b> 个词待巩固/);
-  assert.match(h.html,/查看剩余词/); assert.doesNotMatch(h.html,/补测|自由抽查/);
-  await h.navigate('#/');
-  assert.match(h.html,/还有 1 个词待巩固/); assert.match(h.html,/已独立想起 1 \/ 2 词/);
-  assert.match(h.html,/待巩固 2/);
-  await h.navigate('#/drill/strengthen'); assert.equal(h.word(),second);
-  h.click({recallReveal:'1'}); h.click({recallRate:'failed'});
-  assert.equal(h.word(),undefined); // 不再自动插入同日补测，避免一轮内反复出现。
-  h.click({strengthenContinue:'1'}); await new Promise(setImmediate);
-  assert.equal(h.word(),second);
-  h.click({recallReveal:'1'}); h.click({recallRate:'independent'});
-  assert.match(h.html,/本次巩固已完成/); assert.doesNotMatch(h.html,/继续巩固|查看剩余词/);
-  await h.navigate('#/'); assert.match(h.html,/本次巩固已完成/); assert.match(h.html,/待巩固 2/);
-  assert.deepEqual([...h.data].filter(([k]) => /^(srs:|task:|log:|plan:)/.test(k)),formal);
-  h.click({strengthenRestart:'1'}); await h.navigate(h.context.location.hash);
-  assert.equal(h.data.get('drill:strengthen').rc.w.length,2); // 再练全部确实恢复完整名单。
-  assert.deepEqual([...h.data].filter(([k]) => /^(srs:|task:|log:|plan:)/.test(k)),formal);
-});
-
-test('巩固可退出续练，刷新和旧断点不会复活已独立想起的词，结果仅当日有效', async () => {
-  const h = await readyStrengthen(); await h.navigate('#/drill/strengthen');
-  const stale = copy(h.data.get('drill:strengthen')), first = h.word();
-  h.click({recallReveal:'1'}); h.click({recallRate:'independent'});
-  const second = h.word(); h.click({recallReveal:'1'});
-  const restored = await harness('#/drill/strengthen',Object.fromEntries(h.data)).render();
-  assert.equal(restored.word(),second); assert.doesNotMatch(restored.html,/data-recall-reveal/);
-  h.data.set('drill:strengthen',stale);
-  await h.navigate('#/drill/strengthen'); assert.equal(h.word(),second);
-  h.setDay(SRS.add(day,1)); await h.navigate('#/drill/due');
-  let count = 0;
-  while (h.word() && count++ < 10) { const retry = h.progress().current.retry; h.click({recallReveal:'1'}); h.click({recallRate:retry ? 'independent':'failed'}); }
-  await h.navigate('#/drill/strengthen');
-  assert.ok(h.data.get('drill:strengthen').rc.w.includes(first));
-});
-
-test('备份保留当日逐词巩固结果，跨日导入不会误判为巩固完成', async () => {
-  const Backup = require('../site/backup.js');
-  const h = await readyStrengthen(); await h.navigate('#/drill/strengthen');
-  h.click({recallReveal:'1'}); h.click({recallRate:'independent'});
-  const entries = [...h.data].filter(([k]) => k.startsWith('drill:strengthen-result:'));
-  assert.equal(entries.length,1);
-  const [key,value] = entries[0], stamp = Date.parse(day+'T12:00:00Z');
-  const doc = Object.fromEntries([...h.data].map(([k,v]) => [k,[v,stamp]]));
-  const imported = Backup.plan({},doc,['study'],'merge',stamp);
-  assert.deepEqual(imported.find(([k]) => k===key)[1][0],value);
-  const tomorrow = Backup.plan({},doc,['study'],'merge',stamp+86400000);
-  assert.equal(tomorrow.find(([k]) => k===key),undefined);
-});
-
 test('当日计划固定每轮数量，设置变化次日才影响新计划', async () => {
   const h=await harness('#/', {'set:dailyCap':2}).render();
   const p=copy(h.data.get('plan:'+day)); assert.equal(p.roundSize,25);
@@ -568,19 +674,19 @@ test("未开始时按新时长/保底/目标日重算推荐量，进入首题之
   }
   const saved = fullBookDone(extra);
   const h = await harness("#/", saved).render(), key = "plan:" + day;
-  assert.match(h.html, /今天推荐 25 词/);
+  assert.match(h.html, /今天推荐 30 词/);
   h.context.S.dailyMinutes = 30;
   const sum = copy(h.context.Study.timeSummary());
   assert.equal(sum.started, false);
   assert.equal(sum.minutes, 30);
-  assert.equal(sum.words, 85);
+  assert.equal(sum.words, 90);
   assert.equal(h.data.get(key).budget.minutes, 10);
   await h.navigate("#/");
-  assert.match(h.html, /今天推荐 85 词/);
+  assert.match(h.html, /今天推荐 90 词/);
   assert.match(h.html, /预算 30 分钟/);
   await h.navigate("#/drill/due");
   const plan = h.data.get(key), checkpoint = h.data.get("drill:due");
-  assert.equal(plan.items.length, 85);
+  assert.equal(plan.items.length, 90);
   assert.equal(plan.budget.minutes, 30);
   assert.ok(plan.startedAt);
   h.context.S.dailyMinutes = 10;
@@ -597,7 +703,7 @@ test("未开始时按新时长/保底/目标日重算推荐量，进入首题之
   h.setDay(SRS.add(day, 1));
   await h.navigate("#/");
   assert.match(h.html, /预算 10 分钟/);
-  assert.match(h.html, /今天推荐 25 词/);
+  assert.match(h.html, /今天推荐 30 词/);
 });
 
 test("设置预览包含复习与自动新词，已锁定时仍实时估算明日安排且不提前保存计划", async () => {
@@ -680,13 +786,12 @@ test('按当前分类复制单词，并提示复制失败', async () => {
 test('今日回顾与首页首答一致，默认只看薄弱词，切换分类和读音不改学习数据', async () => {
   const h = await recapFixture();
   await h.navigate('#/');
-  assert.match(h.html, /href="#\/list\/recap">回顾今日单词/);
+  assert.match(h.html, /href="#\/list\/recap"[^>]*>查看词表/);
   const before = copy([...h.data]);
   assert.equal(h.context.Study.isStudy('#/list/recap?show=all'), true);
   await h.navigate('#/list/recap');
   assert.deepEqual(recapWords(h.html), ['specific']);
-  assert.match(h.html, /首答：未想起\/想错/);
-  assert.match(h.html, /尚未巩固/);
+  assert.match(h.html, /class="recap-result needs-work">复习没想起<\/span>/);
   assert.match(h.html, /首答需巩固<span>1<\/span>/);
   assert.match(h.html, /首答独立想起<span>1<\/span>/);
   assert.match(h.html, /全部<span>2<\/span>/);
@@ -712,35 +817,11 @@ test('回顾保留提示和费劲的首答区别，同日补测成功不改变�
   await h.navigate('#/list/recap');
   assert.deepEqual(recapWords(h.html), ['specific']);
   assert.match(h.html, /首答：提示后想起/);
-  assert.match(h.html, /同日补测：独立想起/);
-  assert.match(h.html, /尚未自愿巩固/);
+  assert.match(h.html, /轮内回炉：独立想起/);
+  assert.match(h.html, /复习没想起/);
   await h.navigate('#/list/recap?show=independent');
   assert.deepEqual(recapWords(h.html), ['dose']);
   assert.match(h.html, /首答：独立但费劲/);
-});
-
-test('自愿巩固后想起的薄弱词仍可回顾，逐词结果刷新保留且不重计首答', async () => {
-  const h = await readyStrengthen();
-  await h.navigate('#/drill/strengthen');
-  const success = h.word();
-  h.click({recallReveal:'1'}); h.click({recallRate:'independent'});
-  const failed = h.word();
-  h.click({recallReveal:'1'}); h.click({recallRate:'failed'});
-  const saved = Object.fromEntries(h.data), restored = await harness('#/list/recap',saved).render();
-  const before = copy([...restored.data]);
-  assert.deepEqual(recapWords(restored.html).sort(), [success,failed].sort());
-  assert.match(restored.html, /自愿巩固：独立想起/);
-  assert.match(restored.html, /自愿巩固：未想起\/想错/);
-  assert.match(restored.html, /自愿巩固已独立想起 1 \/ 2 词/);
-  assert.equal((restored.html.match(/首答：未想起\/想错/g) || []).length, 2);
-  await restored.navigate('#/list/recap?show=still-weak');
-  assert.deepEqual(recapWords(restored.html), [failed]);
-  assert.match(restored.html, /复制巩固仍未想起单词/);
-  restored.click({recapCopy:'1'}); await new Promise(setImmediate);
-  assert.equal(restored.copied.at(-1), failed + ',');
-  await restored.navigate('#/list/recap?show=independent');
-  assert.deepEqual(recapWords(restored.html), []);
-  assert.deepEqual([...restored.data], before);
 });
 
 test('巩固仍未想起只包含当日已练且最新结果未独立想起的词', async () => {
@@ -748,7 +829,7 @@ test('巩固仍未想起只包含当日已练且最新结果未独立想起的�
   const card = h.data.get('srs:specific'), key = 'drill:strengthen-result:' + encodeURIComponent(card.life);
   await h.navigate('#/list/recap?show=still-weak');
   assert.deepEqual(recapWords(h.html), []);
-  assert.match(h.html, /尚未巩固的词不计入此处/);
+  assert.match(h.html, /这个分类里还没有单词/);
   h.data.set(key, {d:day, life:card.life, word:'specific', result:'hinted'});
   await h.navigate('#/list/recap?show=still-weak');
   assert.deepEqual(recapWords(h.html), ['specific']);
@@ -763,7 +844,7 @@ test('巩固仍未想起只包含当日已练且最新结果未独立想起的�
 test('没有首答和全独立想起时有明确空状态，跨学习日不混入昨天的词', async () => {
   const h = await harness('#/list/recap').render();
   assert.deepEqual(recapWords(h.html), []);
-  assert.match(h.html, /今天还没有首答记录/);
+  assert.match(h.html, /今天还没有学习或复习记录/);
   const done = await recapFixture({specific:'independent',dose:'effort'});
   await done.navigate('#/list/recap');
   assert.match(done.html, /今天的首答没有需要巩固的词/);
@@ -772,7 +853,7 @@ test('没有首答和全独立想起时有明确空状态，跨学习日不混�
   done.setDay(SRS.add(day,1));
   await done.navigate('#/list/recap?show=all');
   assert.deepEqual(recapWords(done.html), []);
-  assert.match(done.html, /今天还没有首答记录/);
+  assert.match(done.html, /今天还没有学习或复习记录/);
 });
 
 test('只有卡片当日回忆历史时可回顾，已斩词单列而不冒充独立想起', async () => {
@@ -843,6 +924,206 @@ test('离开回顾页后，尚未完成的词条加载不会覆盖新页面', as
   release(); await pending;
   assert.match(h.html, /class="home"/);
   assert.doesNotMatch(h.html, /<h1>今日单词回顾/);
+});
+
+test("只学了新词和生词时首页仍有回顾入口，空日不显示区块", async () => {
+  const empty = await harness("#/", {"set:minNew": 0}).render();
+  assert.doesNotMatch(empty.html, /class="today-recap"/);
+  const {cards, words} = reviewSeed(2);
+  cards["srs:" + words[0]].p = day;
+  cards["srs:" + words[0]].d = SRS.add(day, 1);
+  cards["srs:" + words[1]].d = SRS.add(day, 1);
+  cards[`learn:u07-l01:g${cards["srs:" + words[1]].g}`] = day;
+  cards["vocab:new phrase"] = {...SRS.freshCard(day, "new phrase"), w: "new phrase", m: "n. 新词组", at: day, k: "u07-l01"};
+  const h = await harness("#/", fullBookDone({...cards, "known:dose": 1, ...(!cards["srs:specific"] ? {"known:specific": 1} : {})})).render();
+  assert.match(h.html, /今天暂无到期词/);
+  assert.match(h.html, /回顾今日单词 <span class="recap-count">3 词<\/span>/);
+  await h.navigate("#/list/recap?show=new");
+  assert.deepEqual(recapWords(h.html).sort(), [...words, "new phrase"].sort());
+  assert.match(h.html, /中途抽空练一下/);
+  assert.match(h.html, /睡前最后过一遍/);
+  h.click({recapMask: "1"});
+  await h.navigate("#/list/recap?show=all");
+  assert.match(h.html, /class="recap listv hide"/);
+});
+
+function recapModeSeed() {
+  const {cards, words} = reviewSeed(12);
+  for (const [i, word] of words.entries()) {
+    const key = "srs:" + word, c = cards[key];
+    if (i >= 3 && i <= 6) { cards[key] = {...c, p: day, d: SRS.add(day, 1)}; continue; }
+    const result = i < 2 ? "failed" : "independent";
+    cards[key] = SRS.rateRecall(c, result, day, {id: SRS.dailyAttempt(day, c.life), at: 100});
+    cards[SRS.taskKey(day, c.life)] = {d: day, word, life: c.life, first: {result, at: 100},
+      ...(i === 0 ? {retry: {result: "failed", stubborn: true, passed: false, tries: 3, step: 0, at: 200}} : {})};
+  }
+  return {cards, words};
+}
+const formalRecords = h => copy([...h.data].filter(([k]) => /^(srs|vocab|log|task):/.test(k)));
+
+test("回顾词表分别筛选顽固、错词、新学和已想起词", async () => {
+  const {cards, words} = recapModeSeed(), h = await harness("#/list/recap", cards).render();
+  assert.deepEqual(recapWords(h.html), words.slice(0, 2));
+  await h.navigate("#/list/recap?show=stubborn");
+  assert.deepEqual(recapWords(h.html), words.slice(0, 1));
+  await h.navigate("#/list/recap?show=new");
+  assert.deepEqual(recapWords(h.html), words.slice(3, 7));
+  await h.navigate("#/list/recap?show=independent");
+  assert.deepEqual(recapWords(h.html), [words[2], ...words.slice(7)]);
+});
+
+test("中途优先抽薄弱词，每批最多 8 词，刷新续答后轮换且不改变正式记录", async () => {
+  const {cards, words} = recapModeSeed();
+  const priorityWeak = words[11];
+  cards["evening:" + day] = {v: 2, d: day, finished: true, scope: "all", seen: [priorityWeak], weak: [priorityWeak], items: {}};
+  const hash = "#/drill/recap-quick", key = "drill:recap-quick", rotation = "recap:" + day;
+  let h = await harness(hash, cards).render();
+  const first = h.data.get(key).w, formal = formalRecords(h);
+  assert.equal(first.length, 8);
+  assert.deepEqual(first.slice(0, 3), [words[0], words[1], priorityWeak]);
+  assert.deepEqual(first.slice(3, 7), words.slice(3, 7));
+  assert.match(h.html, /看词选义/);
+  assert.equal((h.html.match(/data-opt="[0-3]"/g) || []).length, 4);
+  h.key("0");
+  assert.match(h.html, /看一下释义.*class="dback"/s);
+  assert.equal(h.data.get(key).current, first[0]);
+  h = await harness(hash, Object.fromEntries(h.data)).render();
+  assert.equal(h.data.get(key).current, first[0]);
+  assert.match(h.html, /看一下释义/);
+  h.key(" ");
+  assert.match(h.html, /看义选词/);
+  for (let i = 1; i < 8; i++) { h.key("0"); h.key(" "); }
+  assert.match(h.html, /这一批回顾完成/);
+  h.click({recapAgain: "1"}); await new Promise(setImmediate);
+  const second = h.data.get(key).w;
+  assert.equal(second.length, 4);
+  assert.ok(second.every(w => !first.includes(w)));
+  for (const word of second) { assert.equal(h.data.get(key).current, word); h.key("0"); h.key(" "); }
+  h.click({recapAgain: "1"}); await new Promise(setImmediate);
+  assert.equal(h.data.get(rotation).batches, 3);
+  assert.deepEqual(h.data.get(rotation).seen, first);
+  assert.deepEqual(formalRecords(h), formal);
+  h.setDay(SRS.add(day, 1)); h.key("0");
+  assert.match(h.html, /新的学习日.*回首页/);
+  assert.equal(h.data.get(key), 0);
+  assert.equal(h.data.get("recap:" + SRS.add(day, 1)), undefined);
+});
+
+test("睡前默认重点，可切全部、回看、跨刷新续做，完成后可再看还不熟词", async () => {
+  const {cards, words} = recapModeSeed(), hash = "#/drill/recap-night", key = "drill:recap-night";
+  let h = await harness(hash, cards).render();
+  const formal = formalRecords(h), focus = [...words.slice(0, 2), ...words.slice(3, 7)];
+  assert.deepEqual(h.data.get(key).w, focus);
+  assert.equal(h.data.get(key).scope, "focus");
+  assert.match(h.html, /class="drill recall flipped recap-drill recap-night"/);
+  assert.match(h.html, /class="dcard locked".*点模糊区或空格看释义/s);
+  assert.match(h.html, /class="recap-subbar".*class="seg"/s);
+  assert.match(h.html, /variant="success" data-night-rate="pass">过<\/wa-button>/);
+  assert.equal((h.html.match(/data-night-rate=/g) || []).length, 2);
+  assert.doesNotMatch(h.html, /data-recall-rate=|data-opt=/);
+  h.key(" ");
+  assert.match(h.html, /class="dcard"><div class="dmeta">.*class="dback"/s);
+  h.click({nightRate: "weak"});
+  h.key("ArrowLeft");
+  assert.equal(h.data.get(key).current, words[0]);
+  h.click({nightRate: "weak"});
+  h = await harness(hash, Object.fromEntries(h.data)).render();
+  assert.equal(h.data.get(key).current, words[1]);
+  assert.equal(h.data.get("evening:" + day), undefined);
+  h.click({recapScope: "all"}); await new Promise(setImmediate);
+  assert.equal(h.data.get(key).w.length, 12);
+  for (let i = 0; i < 12 && h.data.get(key); i++) h.click({nightRate: "pass"});
+  assert.match(h.html, /今晚已回顾 ✓/);
+  const evening = h.data.get("evening:" + day);
+  assert.equal(evening.v, 2); assert.equal(evening.finished, true); assert.equal(evening.scope, "all");
+  assert.equal(evening.seen.length, 12);
+  assert.deepEqual(evening.weak, [words[0]]);
+  assert.equal(evening.items[words[0]].weak, true);
+  h.click({recapScope: "weak"}); await new Promise(setImmediate);
+  assert.equal(h.word(), words[0]);
+  h.click({nightRate: "pass"});
+  assert.deepEqual(h.data.get("evening:" + day).weak, []);
+  const keyEvening = "evening:" + day, updated = h.data.get(keyEvening);
+  // 模拟旧记录里的弱项名单滞后于逐词结果，抽空回顾仍应按逐词结果排序。
+  h.data.set(keyEvening, {...updated, weak: [words[0], words[11]]});
+  await h.navigate("#/");
+  assert.match(h.html, /睡前回顾<span class="recap-done">✓ 已回顾<\/span>/);
+  await h.navigate("#/drill/recap-quick");
+  assert.deepEqual(h.data.get("drill:recap-quick").w.slice(0, 6), focus);
+  assert.deepEqual(formalRecords(h), formal);
+});
+
+function fakeNightAudio(h) {
+  const timers = new Map(), audio = [];
+  let seq = 0, stops = 0;
+  h.context.setTimeout = run => { timers.set(++seq, run); return seq; };
+  h.context.clearTimeout = id => timers.delete(id);
+  h.context.stopAll = () => stops++;
+  h.context.playFile = (key, done, rate) => { audio.push([rate === 1 && key.includes("/z") ? "zh-file" : "file", key]); done?.(); };
+  h.context.speakTTS = (text, lang, done) => { audio.push([lang, text]); done?.(); };
+  const tick = () => {
+    const entry = timers.entries().next().value;
+    if (entry) { timers.delete(entry[0]); entry[1](); }
+  };
+  return {timers, audio, tick, get stops() { return stops; }};
+}
+
+test("睡前连播可按开关、操作键和离开课件路由立即停止，无语音支持也会结束", async () => {
+  const {cards} = recapModeSeed(), h = harness("#/drill/recap-night", cards);
+  h.context.fetchJSON = async file => {
+    if (file.startsWith("data/audio/")) throw new Error("no audio manifest");
+    return json(file);
+  };
+  const sound = fakeNightAudio(h);
+  await h.render();
+  const formal = formalRecords(h);
+  h.click({recapPlay: "1"});
+  assert.equal(sound.audio[0][0], "en");
+  assert.match(h.html, /停止连播/);
+  sound.tick();
+  assert.equal(sound.audio[1][0], "zh");
+  h.click({recapPlay: "1"});
+  assert.equal(sound.timers.size, 0); assert.equal(sound.stops, 1);
+  h.click({recapPlay: "1"}); h.key("Escape");
+  assert.equal(sound.timers.size, 0); assert.equal(sound.stops, 2);
+  h.click({recapPlay: "1"}); h.click({nightRate: "weak"});
+  assert.equal(sound.timers.size, 0); assert.ok(sound.stops > 2);
+  h.click({recapPlay: "1"}); h.leave("#/u07-l01");
+  assert.equal(sound.timers.size, 0);
+  await h.navigate("#/drill/recap-night");
+  h.click({recapPlay: "1"});
+  for (let i = 0; i < 20 && sound.timers.size; i++) sound.tick();
+  assert.equal(sound.timers.size, 0);
+  assert.match(h.html, /今晚已回顾 ✓/);
+  assert.equal(h.data.get("evening:" + day).weak.length, 1);
+  assert.deepEqual(formalRecords(h), formal);
+});
+
+test("睡前只有已想起词时默认全部，凌晨换日的断点失效", async () => {
+  const h = await recapFixture({specific:"independent", dose:"effort"});
+  await h.navigate("#/drill/recap-night");
+  const key = "drill:recap-night";
+  assert.equal(h.data.get(key).scope, "all");
+  h.setDay(SRS.add(day, 1));
+  h.click({nightRate: "pass"});
+  assert.match(h.html, /新的学习日.*回首页/);
+  assert.equal(h.data.get(key), 0);
+  assert.equal(h.data.get("evening:" + day), undefined);
+});
+
+test("旧回顾页面发现换日时保留另一设备已同步的今日断点", async () => {
+  const tomorrow = SRS.add(day, 1);
+  for (const scope of ["recap-quick", "recap-night"]) {
+    const {cards} = recapModeSeed(), h = await harness("#/drill/" + scope, cards).render();
+    const key = "drill:" + scope, old = h.data.get(key);
+    assert.equal(old.d, day);
+    h.setDay(tomorrow);
+    const synced = {...old, d: tomorrow, current: old.w[1], done: [old.w[0]]};
+    h.data.set(key, synced);
+    h.key(" ");
+    assert.match(h.html, /新的学习日.*回首页/);
+    assert.deepEqual(h.data.get(key), synced);
+  }
 });
 
 test('例句只保留单个无边框朗读按钮，并按设置语速播放', async () => {
