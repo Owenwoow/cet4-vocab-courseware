@@ -469,12 +469,12 @@ const Study = (() => {
   /* 讲解视频按钮（app.js 的 videoHTML）：x.video 是词条所在那课的视频数据；扩展词用主词条的号，逐词释义的生词不在书里，没有 */
   const videoOf = (x, mini) => videoHTML(x.video, Video.noOf(x.e), mini, x.word);
   /* 生词：遇见它的那句例句，生词高亮，可朗读 */
-  const meetHTML = x => {
+  const meetHTML = (x, id = "meet-example") => {
     if (!x.src) return "";
     const title = `遇见 · ${lesTitle(x.src.lid)} ${esc(x.src.entry)} 的例句`;
     return `<div class="example-set meet-source"><div class="example-sources"><span class="source-name">${title}</span>
-      <button type="button" class="source-name meet-toggle" aria-controls="meet-example" aria-expanded="true" hidden>${title}<span aria-hidden="true"></span></button></div>
-      <div class="ex meet" id="meet-example">${sentenceSpeaker(x.src.ex.en, "src")}<div><span class="sent" lang="en" data-lid="${x.src.lid}" data-src="${esc(x.src.entry)}">${sentenceHTML(x.src.ex.en, x.card.ph ? [] : [x.src.x], noteOf(x.src.notes, x.src.ex.en), x.card.ph ? x.card.w : "")}</span></div><div class="dzh">${esc(x.src.ex.zh)}</div>${Sent.anBlock(noteOf(x.src.notes, x.src.ex.en), x.src.ex.zh, x.src.ex.en, x.card.ph ? [] : [x.src.x], x.card.ph ? x.card.w : "")}</div></div>`;
+      <button type="button" class="source-name meet-toggle" aria-controls="${id}" aria-expanded="true" hidden>${title}<span aria-hidden="true"></span></button></div>
+      <div class="ex meet" id="${id}">${sentenceSpeaker(x.src.ex.en, "src")}<div><span class="sent" lang="en" data-lid="${x.src.lid}" data-src="${esc(x.src.entry)}">${sentenceHTML(x.src.ex.en, x.card.ph ? [] : [x.src.x], noteOf(x.src.notes, x.src.ex.en), x.card.ph ? x.card.w : "")}</span></div><div class="dzh">${esc(x.src.ex.zh)}</div>${Sent.anBlock(noteOf(x.src.notes, x.src.ex.en), x.src.ex.zh, x.src.ex.en, x.card.ph ? [] : [x.src.x], x.card.ph ? x.card.w : "")}</div></div>`;
   };
   /* 生词的来历：哪天加的、书上有没有 */
   const vocabMeta = x => `生词 · ${md(x.card.at)} 加入${x.card.bk ? ` · 书中 ${lesTitle(x.card.bk[0])} #${x.card.bk[1]}${x.card.bk[2] ? " 的扩展词" : ""}` : ""}`;
@@ -555,16 +555,22 @@ const Study = (() => {
     return record.v === 2 && record.d === T() && record.finished && !record.skipped;
   };
   function todayRecap(status) {
-    const all = todayWords(status), count = all.length;
-    if (!count) return "";
+    const all = todayWords(status);
+    if (!all.length) return "";
+    const live = all.filter(row => row.x);
+    const focus = live.filter(row => row.category !== "recalled").length;
     const done = recapNightDone();
-    const focusCount = all.filter(row => row.category !== "recalled").length;
+    const quick = Sync.get(progKey(RECAP_QUICK), 0);
+    const night = Sync.get(progKey(RECAP_NIGHT), 0);
+    const quickHint = quick?.d === T() ? "继续上次 · 四选一" : `最多 ${Math.min(8, live.length)} 词 · 四选一`;
+    const nightHint = night?.d === T() ? "继续上次 · 翻卡或听词" : done ? "今晚已完成，可再看一遍" :
+      `${focus ? "重点 " + focus : "全部 " + live.length} 词 · 翻卡或听词`;
     return `<section class="today-recap" aria-label="回顾今日单词">
-      <div class="today-section-label"><b>回顾今日单词 <span class="recap-count">${count} 词</span></b><a href="#/list/recap">查看词表 →</a></div>
-      <div class="today-recap-grid">
-        <a class="today-recap-card quick" href="#/drill/recap-quick"><div><b>中途抽空</b><small>每次 8 词 · 四选一快刷</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
-        <a class="today-recap-card night${done ? " done" : ""}" href="#/drill/recap-night"><div><b>睡前回顾${done ? '<span class="recap-done">✓ 已回顾</span>' : ""}</b><small>${done ? "今晚已完成，可随时再看" : `${focusCount ? `重点 ${focusCount} 词` : `全部 ${count} 词`} · 支持磨耳朵`}</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
-      </div></section>`;
+      <div class="today-section-label"><b>回顾今日单词</b><a href="#/list/recap?show=all">查看词表 · ${all.length} 词 ›</a></div>
+      ${live.length ? `<div class="today-recap-grid">
+        <a class="today-recap-card quick" href="#/drill/recap-quick"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><div><b>抽空快刷</b><small>${quickHint}</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
+        <a class="today-recap-card night" href="#/drill/recap-night"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/></svg><div><b>睡前回顾${done ? '<span class="recap-done">✓ 已回顾</span>' : ""}</b><small>${nightHint}</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
+      </div>` : ""}</section>`;
   }
   function modToday() {
     const status = planStatus(), {plan, total, completed, finished, pendingRetries, retries, reviewTotal, reviewCompleted, reviewTodo, newTotal, newCompleted, newTodo} = status;
@@ -723,16 +729,29 @@ const Study = (() => {
   let recapRender = 0, recapMasked = false;
   const weakNightWords = (record = nightRecord()) => new Set(record.v === 2
     ? (record.weak || []).filter(w => record.items?.[w]?.weak !== false) : []);
+  // 词表和续做读取同一份睡前标记，途中退出也能看到刚标过的词。
+  function nightProgress(record, saved) {
+    const weak = weakNightWords(record);
+    const itemsSeen = Object.fromEntries(Object.entries(saved?.items || {}).filter(([word, item]) =>
+      item.at >= (record.items[word]?.at || 0)));
+    for (const [word, item] of Object.entries(itemsSeen)) {
+      if (item.weak) weak.add(word);
+      else weak.delete(word);
+    }
+    return {weak, itemsSeen};
+  }
   async function renderRecap() {
     const hash = location.hash, day = T(), turn = ++recapRender;
-    const all = todayWords(planStatus()), nightWeak = weakNightWords();
+    const all = todayWords(planStatus()), saved = Sync.get(progKey(RECAP_NIGHT), 0);
+    const nightWeak = nightProgress(nightRecord(), saved?.d === day ? saved : null).weak;
     const requested = new URLSearchParams(hash.split("?")[1] || "").get("show");
     const filters = {
+      all: ["全部", "复制全部单词", () => true],
       strengthen: ["首答需巩固", "复制需巩固单词", row => row.category === "stubborn" || row.category === "failed"],
       stubborn: ["今日顽固", "复制顽固词", row => row.category === "stubborn"],
       new: ["今日新学", "复制新学词", row => row.category === "new"],
       independent: ["首答独立想起", "复制独立想起单词", row => Recall.independent(row.record.first?.result)],
-      all: ["全部", "复制全部单词", () => true],
+      ...(nightWeak.size ? {night: ["睡前还不熟", "复制睡前还不熟的词", row => row.x && nightWeak.has(row.word)]} : {}),
       "still-weak": ["巩固仍未想起", "复制巩固仍未想起单词", row => row.category === "stubborn" ||
         !!row.x && (nightWeak.has(row.word) || ["hinted", "failed"].includes(strengthenRecord(row.life)?.result))],
     };
@@ -760,26 +779,26 @@ const Study = (() => {
       const firstNote = first && !(row.category === "failed" && first === "failed") && !(row.category === "recalled" && first === "independent") ? `<span>首答：${label(first)}</span>` : "";
       const retryNote = retry ? `<span>轮内回炉：${row.record.retry?.stubborn ? "达 3 次上限" : row.record.retry?.passed ? "已通过" : label(retry)}</span>` : "";
       return `<article class="lrow recap-row" data-w="${esc(row.word)}">
-        <div class="recap-wordline">${x ? `<button class="recap-word" data-say="1" aria-label="朗读 ${esc(row.word)}">${esc(row.word)}</button><span class="ipa">${esc(ipaOf(x.e))}</span>` : `<b class="recap-word">${esc(row.word)}</b>`}</div>
+        <div class="recap-wordline">${x ? `<button class="recap-word" data-say="1" aria-label="朗读 ${esc(row.word)}">${esc(row.word)} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><span class="ipa">${esc(ipaOf(x.e))}</span>` : `<b class="recap-word">${esc(row.word)}</b>`}</div>
         <span class="recap-result${badgeCls}">${RECAP_LABEL[row.category]}</span>
-        <div class="lm">${meaning || `<span class="recap-unavailable">${x ? "暂无现成释义" : row.x ? "释义暂不可用，可稍后重试" : "已不在当前复习词单，仅保留今日首答"}</span>`}${x?.e.gloss ? `<span class="src add">补充</span>` : ""}</div>
+        <button type="button" class="lm" ${recapMasked ? 'aria-label="显示本词释义"' : "disabled"}><span>${meaning || `<span class="recap-unavailable">${x ? "暂无现成释义" : row.x ? "释义暂不可用，可稍后重试" : "已不在当前复习词单，仅保留今日首答"}</span>`}${x?.e.gloss ? `<span class="src add">补充</span>` : ""}</span></button>
         <div class="recap-followup">${firstNote}${retryNote}${practice ? `<span>自愿巩固：${label(practice.result)}</span>` : ""}${row.x && nightWeak.has(row.word) ? "<span>睡前标记还不熟</span>" : ""}${row.external ? `<span>计划外首答</span>` : ""}</div>
+        ${x && (x.e.ex || x.examples?.length || x.src) ? `<details class="recap-ex" data-index="${i}"><summary>查看例句</summary></details>` : ""}
         ${source ? `<div class="lsrc">${target ? `<a href="#/${encodeURIComponent(x.lid)}/w/${encodeURIComponent(target)}">${esc(source)} · 查看出处 →</a>` : esc(source)}</div>` : ""}</article>`;
     }).join("");
     const empty = !all.length ? "今天还没有学习或复习记录，学过单词后可以来这里回顾。" :
       filter === "strengthen" ? "今天的首答没有需要巩固的词，可以切换查看其他单词。" : "这个分类里还没有单词。";
-    const nightDone = recapNightDone(), focusCount = all.filter(row => row.category !== "recalled").length;
-    const scenes = all.length ? `<div class="recap-scenes">
-      <a class="recap-scene quick" href="#/drill/recap-quick"><div class="recap-scene-body"><b>中途抽空练一下</b><small>每批最多 8 词 · 四选一轻混刷</small></div><span class="recap-scene-go" aria-hidden="true">开始 →</span></a>
-      <a class="recap-scene night${nightDone ? " done" : ""}" href="#/drill/recap-night"><div class="recap-scene-body"><b>睡前最后过一遍${nightDone ? '<span class="recap-done">✓ 已回顾</span>' : ""}</b><small>${nightDone ? "今晚已完成，可随时再看" : `${focusCount ? `重点 ${focusCount} 词` : `全部 ${all.length} 词`} · 支持连播磨耳朵`}</small></div><span class="recap-scene-go" aria-hidden="true">进入 →</span></a>
-    </div>` : "";
+    const scenes = all.some(row => row.x) ? `<nav class="recap-scenes" aria-label="回顾今日全部词单">
+      <a href="#/drill/recap-quick">抽空快刷 ›</a><a href="#/drill/recap-night">睡前回顾 ›</a></nav>` : "";
     const visibleFilters = Object.entries(filters).filter(([key, [, , match]]) => key !== "still-weak" || filter === "still-weak" || all.some(row => row.category !== "stubborn" && match(row)));
     view().innerHTML = `<div class="recap listv${recapMasked ? " hide" : ""}"><a class="recap-back" href="#/">← 回首页</a>
-      <div class="vh"><h1>今日单词回顾 <small>${md(day)} · ${all.length} 词</small></h1>
-        ${rows.length ? `<div class="ops"><button type="button" class="recap-tool${recapMasked ? " on" : ""}" data-recap-mask="1" aria-pressed="${recapMasked}">${recapMasked ? "显示释义" : "遮住释义"}</button><button type="button" class="recap-tool" data-recap-copy="1">${filters[filter][1]}</button></div>` : ""}</div>
-      ${scenes}
+      <div class="vh"><h1>今日单词回顾 <small>${md(day)} · ${all.length} 词</small></h1>${scenes}</div>
       ${all.length ? `<nav class="recap-filters" aria-label="今日单词分类">${visibleFilters.map(([key, [title, , match]]) => `<a href="#/list/recap?show=${key}"${key === filter ? ' aria-current="page"' : ""}>${title}<span>${all.filter(match).length}</span></a>`).join("")}</nav>` : ""}
-      ${content || `<p class="empty">${empty}</p>`}</div>`;
+      ${rows.length ? `<div class="recap-tools">
+        <input type="search" id="recapSearch" placeholder="在本组搜单词或释义" aria-label="在本组搜单词或释义">
+        <button type="button" class="recap-tool" data-recap-mask="1" aria-pressed="${recapMasked}">${recapMasked ? "显示释义" : "遮住释义"}</button>
+        <button type="button" class="recap-tool" data-recap-copy="1" data-category="${filters[filter][1]}" title="${filters[filter][1]}">复制 ${rows.length} 词</button>
+      </div><div class="recap-list">${content}</div><p class="empty" role="status" hidden>本组没有匹配的词，试试其他单词或释义。</p>` : `<p class="empty">${empty}</p>`}</div>`;
     view()._items = details.filter(Boolean);
     view()._recapWords = rows.map(row => row.word);
   }
@@ -802,7 +821,7 @@ const Study = (() => {
     const day = T(), hash = location.hash, load = ++recapLoad, quick = sc === RECAP_QUICK;
     stopNightPlayback(); stopAuto(); D = null;
     const saved = Sync.get(progKey(sc), 0), keep = !restart && saved?.d === day ? saved : null;
-    const title = quick ? "中途抽空" : "睡前回顾";
+    const title = quick ? "抽空快刷" : "睡前回顾";
     setHead(title);
     const isCurrent = () => location.hash === hash && load === recapLoad;
     if (saved?.d && saved.d !== day) { D = {sc}; recapExpired(); return; }
@@ -840,12 +859,7 @@ const Study = (() => {
     } else {
       const record = nightRecord();
       nextState.scope = scope || keep?.scope || "focus";
-      nextState.weak = weakNightWords(record);
-      nextState.itemsSeen = Object.fromEntries(Object.entries(keep?.items || {}).filter(([w, item]) => item.at >= (record.items[w]?.at || 0)));
-      for (const [word, item] of Object.entries(nextState.itemsSeen)) {
-        if (item.weak) nextState.weak.add(word);
-        else nextState.weak.delete(word);
-      }
+      Object.assign(nextState, nightProgress(record, keep));
       (record.v === 2 ? record.seen || [] : []).forEach(w => nextState.seen.add(w));
       const focus = all.filter(row => row.category !== "recalled");
       nextState.focusCount = focus.length;
@@ -2497,9 +2511,14 @@ const Study = (() => {
     if (mask) {
       recapMasked = !recapMasked;
       v.querySelector(".recap")?.classList.toggle("hide", recapMasked);
-      v.querySelectorAll(".recap .lm.show").forEach(el => el.classList.remove("show"));
+      v.querySelectorAll(".recap .lm").forEach(el => {
+        el.classList.remove("show");
+        el.disabled = !recapMasked;
+        if (recapMasked) el.setAttribute("aria-label", "显示本词释义");
+        else el.removeAttribute("aria-label");
+      });
+      if (recapMasked) v.querySelectorAll(".recap-ex[open]").forEach(el => el.open = false);
       mask.textContent = recapMasked ? "显示释义" : "遮住释义";
-      mask.classList?.toggle?.("on", recapMasked);
       mask.setAttribute?.("aria-pressed", String(recapMasked));
       return;
     }
@@ -2587,7 +2606,17 @@ const Study = (() => {
     if (row && v._items) {
       const x = v._items.find(q => q.word === row.dataset.w);
       if (t.closest("[data-say]")) { x && sayWord(x); return; }
-      if (t.closest(".lm")) { t.closest(".lm").classList.toggle("show"); return; }
+      const sentence = t.closest("[data-sent]");
+      if (sentence && x) { saySent(x, sentence.dataset.sent, sentence); return; }
+      const meaning = t.closest(".lm");
+      if (meaning) {
+        const shown = meaning.classList.toggle("show");
+        if (meaning.matches?.("button")) {
+          if (shown) meaning.removeAttribute("aria-label");
+          else meaning.setAttribute("aria-label", "显示本词释义");
+        }
+        return;
+      }
     }
     const lv = t.closest("#leaveBtn");
     if (lv) {
@@ -2597,6 +2626,23 @@ const Study = (() => {
   }
   function onInput(e) {
     const t = e.target;
+    if (t.id === "recapSearch") {
+      const list = t.closest(".recap"), query = t.value.trim().toLowerCase();
+      const words = [];
+      for (const row of list.querySelectorAll(".recap-row")) {
+        const word = row.dataset.w;
+        row.hidden = !word.toLowerCase().includes(query) && !row.querySelector(".lm").textContent.toLowerCase().includes(query);
+        if (!row.hidden) words.push(word);
+      }
+      view()._recapWords = words;
+      const copy = list.querySelector("[data-recap-copy]");
+      copy.disabled = !words.length;
+      copy.title = query ? "复制搜索结果" : copy.dataset.category;
+      copy.textContent = `复制 ${words.length} 词`;
+      list.querySelector(".empty").hidden = !!words.length;
+      list.querySelector(".recap-list").hidden = !words.length;
+      return;
+    }
     if (t.id === "notesQ" && N) { N.q = t.value; paintNotesList(); return; }
     if (t.id === "memoText" || t.id === "noteEditText") {
       const cnt = t.closest?.(".dmemo")?.querySelector?.(".dmemo-cnt");
@@ -2623,7 +2669,20 @@ const Study = (() => {
   }
   /* 记录页展开别的单元时再读词数（toggle 事件不冒泡，用捕获） */
   function onToggle(e) {
-    const d = e.target; if (!d.matches || !d.matches("details.lunit") || !d.open) return;
+    const d = e.target;
+    if (!d.open || !d.matches) return;
+    if (d.matches(".recap-ex")) {
+      if (d.querySelector(".example-set")) return;
+      const word = d.closest(".recap-row").dataset.w;
+      const x = view()._items?.find(item => item.word === word);
+      if (!x) return;
+      const prefix = "recap-" + d.dataset.index;
+      const examples = cardExamples(x.e, {examples: x.examples || [], notes: x.notes, lid: x.lid,
+        zhClass: "dzh", prefix, study: true});
+      d.insertAdjacentHTML("beforeend", examples + meetHTML(x, prefix + "-meet"));
+      return;
+    }
+    if (!d.matches("details.lunit")) return;
     const u = BOOK.parts.flatMap(p => p.units).find(x => x.no === +d.dataset.u);
     if (u) fillCounts(u.lessons.filter(l => l.ready).map(l => l.id), paintLogBar);
   }

@@ -621,7 +621,7 @@ test('今日首答后立即显示回顾入口，旧巩固路由转入词表', as
   assert.match(h.html, /计划内首答 1\/2 词/);
   assert.match(h.html, /待巩固 1/);
   assert.match(h.html, /继续学习/);
-  assert.match(h.html, /href="#\/drill\/recap-quick"[^>]*>.*中途抽空/);
+  assert.match(h.html, /href="#\/drill\/recap-quick"[^>]*>.*抽空快刷/);
   assert.match(h.html, /href="#\/drill\/recap-night"[^>]*>.*睡前回顾/);
   assert.doesNotMatch(h.html, /继续巩固/);
   const before = copy([...h.data]);
@@ -786,7 +786,7 @@ test('按当前分类复制单词，并提示复制失败', async () => {
 test('今日回顾与首页首答一致，默认只看薄弱词，切换分类和读音不改学习数据', async () => {
   const h = await recapFixture();
   await h.navigate('#/');
-  assert.match(h.html, /href="#\/list\/recap"[^>]*>查看词表/);
+  assert.match(h.html, /href="#\/list\/recap\?show=all"[^>]*>查看词表/);
   const before = copy([...h.data]);
   assert.equal(h.context.Study.isStudy('#/list/recap?show=all'), true);
   await h.navigate('#/list/recap');
@@ -937,11 +937,11 @@ test("只学了新词和生词时首页仍有回顾入口，空日不显示区�
   cards["vocab:new phrase"] = {...SRS.freshCard(day, "new phrase"), w: "new phrase", m: "n. 新词组", at: day, k: "u07-l01"};
   const h = await harness("#/", fullBookDone({...cards, "known:dose": 1, ...(!cards["srs:specific"] ? {"known:specific": 1} : {})})).render();
   assert.match(h.html, /今天暂无到期词/);
-  assert.match(h.html, /回顾今日单词 <span class="recap-count">3 词<\/span>/);
+  assert.match(h.html, /查看词表 · 3 词/);
   await h.navigate("#/list/recap?show=new");
   assert.deepEqual(recapWords(h.html).sort(), [...words, "new phrase"].sort());
-  assert.match(h.html, /中途抽空练一下/);
-  assert.match(h.html, /睡前最后过一遍/);
+  assert.match(h.html, /抽空快刷/);
+  assert.match(h.html, /睡前回顾/);
   h.click({recapMask: "1"});
   await h.navigate("#/list/recap?show=all");
   assert.match(h.html, /class="recap listv hide"/);
@@ -1030,6 +1030,11 @@ test("睡前默认重点，可切全部、回看、跨刷新续做，完成后�
   h = await harness(hash, Object.fromEntries(h.data)).render();
   assert.equal(h.data.get(key).current, words[1]);
   assert.equal(h.data.get("evening:" + day), undefined);
+  await h.navigate("#/list/recap?show=night");
+  assert.deepEqual(recapWords(h.html), [words[0]]);
+  assert.match(h.html, /睡前标记还不熟/);
+  await h.navigate(hash);
+  assert.equal(h.word(), words[1]);
   h.click({recapScope: "all"}); await new Promise(setImmediate);
   assert.equal(h.data.get(key).w.length, 12);
   for (let i = 0; i < 12 && h.data.get(key); i++) h.click({nightRate: "pass"});

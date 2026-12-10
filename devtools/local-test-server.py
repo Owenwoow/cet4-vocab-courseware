@@ -20,7 +20,8 @@ MODES = {
     'strengthen': ('首答已完成（回顾入口与待巩固词）', '#/'),
     'strengthen-done': ('旧巩固记录兼容（今日词表）', '#/list/recap'),
     'recall-window': ('回炉小窗（15 词，前 5 词先消化）', '#/drill/due'),
-    'recap-quick': ('中途抽空（分批轮换 12 词）', '#/drill/recap-quick'),
+    'recap-home': ('今日回顾入口与词表（12 词，含顽固词和新词）', '#/'),
+    'recap-quick': ('抽空快刷（分批轮换 12 词）', '#/drill/recap-quick'),
     'recap-night': ('睡前回顾（重点、全部、连播磨耳朵）', '#/drill/recap-night'),
     'light-day': ('复习量少：20 分钟自动排足新词', '#/'),
     'settings': ('设置页（原顺序精简 + 明日实时预览）', '#/settings'),
@@ -44,7 +45,7 @@ MODES = {
 
 def entries(many=False, mode=''):
     found = []
-    limits = {'recall-window': 15, 'recap-quick': 12, 'recap-night': 12}
+    limits = {'recall-window': 15, 'recap-home': 12, 'recap-quick': 12, 'recap-night': 12}
     if mode in limits:
         spec = [('u07-l01', [])]
         many = True
@@ -138,7 +139,12 @@ class Handler(SimpleHTTPRequestHandler):
               doc['set:minNew'] = [0, now];
               doc['set:roundSize'] = [15, now];
             }
-            if (['recap-quick', 'recap-night'].includes(mode)) {
+            if (mode === 'recap-home') {
+              const reviews = active().filter((_, i) => i < 3 || i > 6);
+              const plan = SRS.makeDailyPlan(reviews, day, {minutes:20, minNew:0, id:'demo-recap', created:now});
+              doc['plan:'+day] = [{...plan, startedAt:now}, now];
+            }
+            if (['recap-home', 'recap-quick', 'recap-night'].includes(mode)) {
               for (const [i, {word, card}] of active().entries()) {
                 if (i >= 3 && i <= 6) {
                   Object.assign(card, {p: day, d: SRS.add(day, 1)});

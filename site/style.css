@@ -686,28 +686,46 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 /* 今日回顾沿用浏览词表与原站卡片风格。 */
 .recap-back{display:inline-block;margin:0 0 10px;color:var(--sub);font-size:13px;text-decoration:none}
 .recap-done{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:11px;font-weight:600;vertical-align:middle}
-.today-recap{border-top:1px solid var(--line);padding:14px 0 16px}
-.today-recap .recap-count{margin-left:4px;font-weight:400;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
-.today-recap-grid,.recap-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.today-recap-card,.recap-scene{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .15s,background-color .15s}
-.today-recap-card>div,.recap-scene-body{min-width:0;display:flex;flex-direction:column;gap:2px}
-.today-recap-card b,.recap-scene-body b{font-size:14px;font-weight:600;line-height:1.4}
-.today-recap-card small,.recap-scene-body small{font-size:12px;color:var(--sub);line-height:1.45}
-.today-recap-card.quick{background:color-mix(in srgb,var(--accent-soft) 45%,var(--card));border-color:color-mix(in srgb,var(--accent) 18%,var(--line))}
-.today-recap-card .recap-arrow{flex:none;font-size:18px;line-height:1;color:var(--sub)}
-.recap-scenes{margin:10px 0 16px}
-.recap-scene{padding:13px 16px;background:var(--card)}
-.recap-scene.quick{background:color-mix(in srgb,var(--accent-soft) 50%,var(--card));border-color:color-mix(in srgb,var(--accent) 26%,var(--line))}
-.recap-scene-body b{font-size:15px}
-.recap-scene-go{flex:none;font-size:13px;font-weight:600;color:var(--sub);white-space:nowrap}
-.recap-scene.quick .recap-scene-go{color:var(--accent)}
-.recap-tool{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--sub);font-size:13px;line-height:1;cursor:pointer}
-.recap-tool.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.recap-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.recap-filters a{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--sub);font-size:13px;line-height:1.4;text-decoration:none;transition:border-color .15s,color .15s}
-.recap-filters a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
-.recap-filters a span{font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
-.recap-row{gap:6px 12px;margin-bottom:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.today-recap{padding:8px 0 16px}
+.today-recap + .today-details{border-top:0}
+.today-recap .today-section-label{margin-bottom:6px}
+.today-recap .today-section-label b{font-size:15px;font-weight:600;color:var(--ink)}
+.today-recap .today-section-label a{font-size:13px;padding:6px 0}
+.today-recap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.today-recap-card{display:flex;align-items:center;gap:12px;padding:10px 8px;margin:0 -8px;border-radius:10px;color:var(--ink);text-decoration:none}
+.today-recap-card svg,.recap-word svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.today-recap-card svg{flex:none;box-sizing:border-box;width:40px;height:40px;padding:9px;border-radius:12px;color:var(--accent);background:var(--accent-soft)}
+.today-recap-card.night svg{color:color-mix(in srgb,#856ac5 76%,var(--ink));background:color-mix(in srgb,#9674e0 15%,var(--card))}
+.today-recap-card b{font-size:15px}
+.today-recap-card small{display:block;margin-top:2px;color:var(--sub);font-size:13px}
+.recap-arrow{margin-left:auto;color:var(--sub);font-size:21px}
+.recap .vh{align-items:center;gap:8px}
+.recap-scenes{display:flex;gap:20px;flex-wrap:wrap}
+.recap-scenes a{color:var(--accent);font-size:14px;text-decoration:none;padding:6px 0}
+.recap-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.recap-tools input,.recap-tool{box-sizing:border-box;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.recap-tools input{flex:1;min-width:0}
+.recap-tool{width:116px}
+.recap-tool[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}
+.recap-filters{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 16px}
+.recap-filters a{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;color:var(--sub);font-size:14px;text-decoration:none}
+.recap-filters a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.recap-filters a span{font-size:12px;font-variant-numeric:tabular-nums}
+.recap-list{background:var(--card);border-radius:14px;padding:0 20px}
+.recap-row{gap:6px 12px;padding:18px 0;border:0;overflow-wrap:anywhere}
+.recap-row[hidden]{display:none}
+.recap-row .lm{padding:0;border:0;background:none;text-align:left;color:var(--ink);line-height:1.65;opacity:1}
+.recap-row .lm:disabled{cursor:text;user-select:text}
+.recap.hide .recap-row .lm{filter:none}
+.recap.hide .lm:not(.show)>span{display:inline-block;filter:blur(6px)}
+.recap-word svg{width:16px;height:16px;vertical-align:middle;color:var(--accent)}
+.recap-ex{min-width:0}
+.recap-ex[open]{flex-basis:100%}
+.recap-row .lsrc{flex-basis:auto;margin-left:auto}
+.recap-row .lsrc a{color:var(--sub)}
+.recap-row .lsrc a:hover{color:var(--accent)}
+.recap-ex summary{width:fit-content;color:var(--accent);font-size:13px;cursor:pointer;padding:4px 0}
+.recap-ex[open] summary{margin-bottom:8px}
 .recap-wordline{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;flex:1;min-width:0}
 .recap-word{max-width:100%;margin:0;padding:0;border:0;border-radius:3px;background:none;color:var(--ink);font-size:19px;font-weight:650;text-align:left;overflow-wrap:anywhere}
 .recap-wordline .ipa{overflow-wrap:anywhere}
@@ -726,22 +744,21 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .recap a:focus-visible,.recap button:focus-visible,.today-recap a:focus-visible,.recap-subbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(hover:hover){
   .today-section-label>a:hover,.recap-back:hover,.recap-word[data-say]:hover{color:var(--accent);text-decoration:underline}
-  .today-recap-card:hover,.recap-scene:hover,.recap-filters a:hover,.recap-tool:hover,.recap-listen-btn:hover{border-color:var(--accent)}
-  .today-recap-card:hover .recap-arrow,.recap-scene:hover .recap-scene-go{color:var(--accent)}
+  .today-recap-card:hover,.recap-filters a:not([aria-current]):hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+  .today-recap-card:hover .recap-arrow{color:var(--accent)}
+  .recap-scenes a:hover{text-decoration:underline}
+  .recap-tool:hover{border-color:var(--accent)}
 }
 @media(max-width:600px){
-  .today-recap{padding:12px 0 14px}
-  .today-recap .today-section-label{margin-bottom:8px}
-  .today-recap-grid,.recap-scenes{gap:8px}
-  .today-recap-card,.recap-scene{padding:10px 12px}
-  .recap-scene-go{display:none}
-  .recap-row{padding:12px}
+  .today-recap{padding:6px 0 8px}
+  .today-recap-grid{grid-template-columns:1fr;gap:2px}
+  .recap-tools input{flex-basis:100%}
+  .recap-tool{flex:1;height:44px;font-size:16px}
+  .recap-list{padding:0 14px}
+  .recap-row{padding:15px 0}
   .recap-drill .dbar{flex-wrap:wrap}
   .recap-drill .dbar wa-progress-bar{min-width:32px}
   .recap-drill .dops{position:static}
-}
-@media(max-width:380px){
-  .today-recap-grid,.recap-scenes{grid-template-columns:1fr}
 }
 
 /* 巩固模式 */
