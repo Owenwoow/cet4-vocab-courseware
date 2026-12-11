@@ -43,10 +43,16 @@ jobs:
         run: |
           published=$(gh run list -R "$AUDIO_REPO" -w pages-build-deployment --branch main --status success -L 1 --json headSha --jq '.[0].headSha')
           test -n "$published"
-          files=$(gh api "repos/$AUDIO_REPO/git/trees/$published" --jq '.tree[] | select(.path == "files" and .type == "tree") | .sha')
-          test -n "$files"
-          gh api "repos/$AUDIO_REPO/git/trees/$files" > "$RUNNER_TEMP/audio-tree.json"
-          python pipeline/check_audio.py --published-tree "$RUNNER_TEMP/audio-tree.json"
+          audio_tree="$RUNNER_TEMP/published-audio"
+          git init -q "$audio_tree"
+          git -C "$audio_tree" remote add origin "https://github.com/$AUDIO_REPO.git"
+          # 从已部署的提交读取文件名，避免大目录的 REST 响应超时。
+          git -C "$audio_tree" -c protocol.version=2 fetch --quiet --depth=1 --no-tags --filter=blob:none origin "$published"
+          empty_blob=$(git -C "$audio_tree" hash-object --stdin < /dev/null)
+          git -C "$audio_tree" ls-tree --format='%(objecttype) %(objectname) %(path)' "$published:files" |
+            awk -v empty="$empty_blob" '$1 == "blob" && $2 != empty { print $3 }' > "$RUNNER_TEMP/audio-files.txt"
+          test -s "$RUNNER_TEMP/audio-files.txt"
+          python pipeline/check_audio.py --published-file-list "$RUNNER_TEMP/audio-files.txt"
 
       - name: 生成目录索引
         run: python pipeline/build_index.py

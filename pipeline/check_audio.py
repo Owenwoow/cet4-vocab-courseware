@@ -1,6 +1,6 @@
 """部署前检查：每课都有音频清单，且清单里的音频已经在音频站上线。
 
-用法：python pipeline/check_audio.py [--all] [--published-tree 文件]
+用法：python pipeline/check_audio.py [--all] [--published-tree 文件 | --published-file-list 文件]
 补充例句所需文件逐一核对；提供已部署的 Git 文件树时，用文件树核对并逐课抽查线上地址。
 缺清单或文件 404 → 退出码 1，阻止部署（多半是忘了跑 publish_audio.py）。
 """
@@ -87,9 +87,11 @@ def online(url):
         return False
 
 
-def main(check_all, published_tree=None):
+def main(check_all, published_tree=None, *, published_file_list=None):
     published = None
-    if published_tree is not None:
+    if published_file_list is not None:
+        published = set(published_file_list.read_text(encoding="utf-8-sig").splitlines())
+    elif published_tree is not None:
         tree = json.loads(published_tree.read_text(encoding="utf-8"))
         if tree["truncated"]:
             raise SystemExit("已发布音频文件树不完整")
@@ -152,6 +154,8 @@ def main(check_all, published_tree=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true")
-    parser.add_argument("--published-tree", type=Path)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--published-tree", type=Path)
+    source.add_argument("--published-file-list", type=Path)
     args = parser.parse_args()
-    main(args.all, args.published_tree)
+    main(args.all, args.published_tree, published_file_list=args.published_file_list)
