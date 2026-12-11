@@ -54,20 +54,49 @@ test("十五词全忘，前五词消化一词才发第六词，全员回炉且�
   assert.equal(result.strengthen.length, 15); assert.equal(result.mastered, 15);
   assert.equal(result.activeCount, 0); assert.equal(result.pendingFirst, 0); assert.ok(result.finished);
 });
-test("换题阶梯和静音、无例句、词组、无释义兜底", () => {
+test("默认两步只排四选一，兼容旧填空标记与静音、词组、无释义", () => {
   assert.equal(R.pickRetryKind(0, null), "mean");
-  assert.equal(R.pickRetryKind(0, "mean"), "cloze");
-  assert.equal(R.pickRetryKind(0, "mean", {hasCloze: false}), "listen");
-  assert.equal(R.pickRetryKind(0, "mean", {hasCloze: false, allowListen: false}), "reverse");
+  assert.equal(R.pickRetryKind(0, "cloze"), "mean");
+  assert.equal(R.pickRetryKind(0, "mean", {allowListen: false}), "reverse");
   assert.equal(R.pickRetryKind(1, "reverse"), "listen");
-  assert.equal(R.pickRetryKind(1, "mean", {seed: -2}), "cloze");
-  assert.equal(R.pickRetryKind(1, "mean", {allowListen: false, seed: 1}), "cloze");
-  assert.equal(R.pickRetryKind(1, "mean", {hasCloze: false, seed: 1}), "listen");
-  assert.equal(R.pickRetryKind(1, "reverse", {hasCloze: false, allowListen: false}), "reverse");
+  assert.equal(R.pickRetryKind(1, "cloze", {allowListen: false}), "reverse");
+  assert.equal(R.pickRetryKind(1, "reverse", {allowListen: false}), "mean");
   assert.equal(R.pickRetryKind(1, "mean", {isPhrase: true}), "mean");
   assert.equal(R.pickRetryKind(1, "mean", {isPhrase: true, hasMean: false}), "recall");
   const kinds = Array.from({length: 9}, (_, seed) => R.pickRetryKind(1, "mean", {seed}));
-  assert.deepEqual(new Set(kinds), new Set(["reverse", "listen", "cloze"]));
+  assert.deepEqual(new Set(kinds), new Set(["reverse", "listen"]));
+});
+test("进阶回炉词块只排一次，答错后换四选一且保留已完成步数", () => {
+  const caps = {hasContext: true}, w = "word0";
+  assert.equal(R.pickRetryKind(0, null, caps), "listen");
+  assert.equal(R.pickRetryKind(0, null, {...caps, allowListen: false}), "mean");
+  assert.equal(R.pickRetryKind(1, "mean", caps), "chunks");
+  assert.equal(R.pickRetryKind(1, "mean", {...caps, isPhrase: true}), "mean");
+  let s = answer(R.create(items(1), day, "round"), "failed");
+  s = R.next(R.answerRetry(s, true, "mean"));
+  s = R.next(R.answerRetry(s, false, "chunks"));
+  s = R.create(items(1), day, "round", R.snapshot(s).rc);
+  const p = s.active[w];
+  assert.equal(p.contextUsed, true);
+  assert.equal(p.step, 1);
+  assert.equal(p.tries, 2);
+  const kind = R.pickRetryKind(p.step, p.lastKind, {...caps, contextUsed: R.usedContext(p)});
+  assert.equal(kind, "reverse");
+  s = R.next(R.answerRetry(s, true, kind));
+  assert.equal(s.retry[w].passed, true);
+  assert.equal(s.retry[w].tries, 3);
+  assert.equal(s.first[w].result, "failed");
+});
+test("跨端回炉合并保留已经做过词块，与本地完成步数一起恢复", () => {
+  const w = "word0";
+  let s = answer(R.create(items(1), day, "round"), "failed");
+  s = R.next(R.answerRetry(s, true, "mean"));
+  s = R.next(R.answerRetry(s, false, "listen"));
+  s.current.chunkDraft = {en: "This is a test.", order: [0], selected: [0]};
+  s = R.restoreDaily(s, {[w]: {first: s.first[w], retryWanted: true, retryProgress: {step: 1, tries: 2, lastKind: "listen", contextUsed: true}}});
+  assert.equal(s.active[w].tries, 2);
+  assert.equal(R.usedContext(s.active[w]), true);
+  assert.equal(s.current.chunkDraft, undefined);
 });
 test("小窗未满时回炉词隔三题重排，后面仍有首答词也会及时发出", () => {
   let s = answer(R.create(items(15), day, "round"), "failed");
@@ -99,7 +128,7 @@ test("单词连错三次移出小窗，第三次走完两步则仍算过关", ()
     const passed = outcomes.at(-1);
     assert.deepEqual(s.first, first);
     assert.deepEqual(s.retry.word0, {result: passed ? "independent" : "failed", passed,
-      stubborn: !passed, tries: R.MAX_RETRY_TRIES, step: passed ? R.RETRY_STEPS : 0, lastKind: passed ? "reverse" : "mean"});
+      stubborn: !passed, tries: R.MAX_RETRY_TRIES, step: passed ? R.RETRY_STEPS : 0, lastKind: passed ? "listen" : "mean"});
     assert.deepEqual(R.summary(s).stubborn, passed ? [] : ["word0"]);
     assert.ok(R.summary(s).finished); assert.equal(s.current, null);
   }

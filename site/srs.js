@@ -593,7 +593,9 @@ const SRS = (() => {
   const furthestRetry = (x, y) => {
     if (!x || !y) return x || y;
     const order = (x.tries || 0) - (y.tries || 0) || (x.step || 0) - (y.step || 0) || (x.at || 0) - (y.at || 0);
-    return (order || (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) > 0 ? x : y;
+    const progress = (order || (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)) > 0 ? x : y;
+    return (x.contextUsed || y.contextUsed || x.lastKind === "chunks" || y.lastKind === "chunks")
+      ? {...progress, contextUsed: true} : progress;
   };
   const words = value => Array.isArray(value) ? value.filter(w => typeof w === "string") : [];
   const wordUnion = (a, b) => [...new Set([...words(a), ...words(b)])].sort();

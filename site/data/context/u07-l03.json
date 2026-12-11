@@ -1,0 +1,2706 @@
+{
+  "device": [
+    {
+      "en": "This device measures the temperature in the room.",
+      "form": "device",
+      "zh": "这台设备可以测出房间里的温度。",
+      "pos": "n.",
+      "sense": "设备",
+      "chunks": [
+        "这台设备",
+        "可以测出",
+        "房间里的",
+        "温度"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这支药剂",
+          "hint": "这里指能测量室温的器具。"
+        }
+      ]
+    },
+    {
+      "en": "The writer uses humor as a device to win readers over.",
+      "form": "device",
+      "zh": "作者用幽默这种手段来赢得读者的信任。",
+      "pos": "n.",
+      "sense": "手段",
+      "chunks": [
+        "作者用",
+        "幽默这种手段",
+        "来赢得",
+        "读者的信任"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "幽默这种代价",
+          "hint": "幽默在这里是赢得信任的办法。"
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "en": "The nurse cleaned the equipment after each use.",
+      "form": "equipment",
+      "zh": "护士每次用完后都会清洗这些设备。",
+      "pos": "n.",
+      "sense": "设备",
+      "chunks": [
+        "护士",
+        "每次用完后",
+        "都会清洗",
+        "这些设备"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "这些药品",
+          "hint": "护士清洗的是使用过的器具。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We check our climbing equipment before every trip.",
+      "form": "equipment",
+      "zh": "每次出发前我们都会检查攀登用具。",
+      "pos": "n.",
+      "sense": "用具",
+      "chunks": [
+        "每次出发前",
+        "我们都会",
+        "检查",
+        "攀登用具"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "攀登路线",
+          "hint": "出发前检查的是登山时要用的器具。"
+        }
+      ]
+    }
+  ],
+  "apparatus": [
+    {
+      "en": "The lab uses this apparatus to measure air pressure.",
+      "form": "apparatus",
+      "zh": "实验室用这台仪器来测量气压。",
+      "pos": "n.",
+      "sense": "仪器",
+      "chunks": [
+        "实验室用",
+        "这台仪器",
+        "来测量",
+        "气压"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "这把椅子",
+          "hint": "测量气压需要仪器。"
+        }
+      ]
+    },
+    {
+      "en": "The doctor set up the apparatus beside the bed.",
+      "form": "apparatus",
+      "zh": "医生在床边架好了器械。",
+      "pos": "n.",
+      "sense": "器械",
+      "chunks": [
+        "医生",
+        "在床边",
+        "架好了",
+        "器械"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "衣架",
+          "hint": "医生在床边架设的是医疗器械。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "fix": [
+    {
+      "en": "Can you fix my bike before dinner?",
+      "form": "fix",
+      "zh": "你能在晚饭前修好我的自行车吗？",
+      "pos": "v.",
+      "sense": "修理",
+      "chunks": [
+        "你能",
+        "在晚饭前",
+        "修好",
+        "我的自行车吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "擦干",
+          "hint": "这里问的是能否把车修好。"
+        }
+      ]
+    },
+    {
+      "en": "Fix the shelf to the wall with two screws.",
+      "form": "fix",
+      "zh": "用两枚螺丝把架子固定在墙上。",
+      "pos": "v.",
+      "sense": "使固定",
+      "chunks": [
+        "用两枚螺丝",
+        "把架子",
+        "固定在",
+        "墙上"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "标记在",
+          "hint": "螺丝用来把架子牢牢装在墙上。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "air conditioning": [
+    {
+      "en": "Our classroom has no air conditioning in summer.",
+      "form": "air conditioning",
+      "zh": "夏天我们的教室里没有安装空调。",
+      "pos": "n.",
+      "sense": "空气调节系统",
+      "chunks": [
+        "夏天",
+        "我们的教室里",
+        "没有安装",
+        "空调"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "窗户",
+          "hint": "夏天缺少的是用来调节室温的设备。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Dad turned off the air conditioning before bed.",
+      "form": "air conditioning",
+      "zh": "爸爸在睡前关掉了空调。",
+      "pos": "n.",
+      "sense": "空气调节系统",
+      "chunks": [
+        "爸爸",
+        "在睡前",
+        "关掉了",
+        "空调"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "台灯",
+          "hint": "睡前关掉的是调节室温的设备。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "furnish": [
+    {
+      "en": "We need to furnish the guest room before Friday.",
+      "form": "furnish",
+      "zh": "我们得在周五前给客房添置家具。",
+      "pos": "v.",
+      "sense": "布置家具",
+      "chunks": [
+        "我们得",
+        "在周五前",
+        "给客房",
+        "添置家具"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "铺好床单",
+          "hint": "这里说的是给整间客房配家具。"
+        }
+      ]
+    },
+    {
+      "en": "The school will furnish every child with a laptop.",
+      "form": "furnish",
+      "zh": "学校将为每个孩子提供一台笔记本电脑。",
+      "pos": "v.",
+      "sense": "供应，提供",
+      "chunks": [
+        "学校将",
+        "为每个孩子",
+        "提供",
+        "一台笔记本电脑"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "预订",
+          "hint": "学校要把电脑配给每个孩子。"
+        }
+      ]
+    }
+  ],
+  "decorate": [
+    {
+      "en": "The kids helped decorate the tree with paper stars.",
+      "form": "decorate",
+      "zh": "孩子们帮忙用纸星星装饰了那棵树。",
+      "pos": "v.",
+      "sense": "装饰",
+      "chunks": [
+        "孩子们帮忙",
+        "用纸星星",
+        "装饰了",
+        "那棵树"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "遮住了",
+          "hint": "纸星星是挂在树上的装饰。"
+        }
+      ]
+    },
+    {
+      "en": "They hired someone to decorate the living room.",
+      "form": "decorate",
+      "zh": "他们请了人来装修客厅。",
+      "pos": "v.",
+      "sense": "装修",
+      "chunks": [
+        "他们",
+        "请了人",
+        "来装修",
+        "客厅"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "来打扫",
+          "hint": "请人是为了重新布置和粉刷客厅。"
+        }
+      ]
+    }
+  ],
+  "ornament": [
+    {
+      "en": "She hung one gold ornament on the tree.",
+      "form": "ornament",
+      "zh": "她在树上挂了一件金色饰品。",
+      "pos": "n.",
+      "sense": "饰物",
+      "chunks": [
+        "她",
+        "在树上",
+        "挂了一件",
+        "金色饰品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "金色外套",
+          "hint": "树上挂的是小饰物。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Carved flowers ornament the door of the old church.",
+      "form": "ornament",
+      "zh": "雕刻的花朵装饰着那座老教堂的大门。",
+      "pos": "v.",
+      "sense": "装饰",
+      "chunks": [
+        "雕刻的花朵",
+        "装饰着",
+        "那座老教堂的",
+        "大门"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "挡住了",
+          "hint": "门上的雕花起到装饰作用。"
+        }
+      ]
+    }
+  ],
+  "conclude": [
+    {
+      "en": "The doctor concluded that the fall caused the pain.",
+      "form": "concluded",
+      "zh": "医生得出结论认为疼痛是摔倒引起的。",
+      "pos": "v.",
+      "sense": "得出结论",
+      "chunks": [
+        "医生",
+        "得出结论",
+        "认为疼痛",
+        "是摔倒引起的"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "提出疑问",
+          "hint": "医生已经判断出了疼痛的原因。"
+        }
+      ]
+    },
+    {
+      "en": "We will conclude the meeting with a short vote.",
+      "form": "conclude",
+      "zh": "我们将通过一次简短的投票结束会议。",
+      "pos": "v.",
+      "sense": "结束",
+      "chunks": [
+        "我们将",
+        "通过一次简短的投票",
+        "结束",
+        "会议"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "开始",
+          "hint": "投票是会议的最后一项。"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "en": "Please send me a short summary of the meeting.",
+      "form": "summary",
+      "zh": "请发给我一份简短的会议总结。",
+      "pos": "n.",
+      "sense": "总结",
+      "chunks": [
+        "请",
+        "发给我",
+        "一份简短的",
+        "会议总结"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "会议通知",
+          "hint": "这里要的是会后要点。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "The report starts with a summary table of results.",
+      "form": "summary",
+      "zh": "这份报告一开头就是一张结果汇总表。",
+      "pos": "adj.",
+      "sense": "总结性的",
+      "chunks": [
+        "这份报告",
+        "一开头",
+        "就是一张",
+        "结果汇总表"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "结果预测表",
+          "hint": "表格汇总的是已有结果。"
+        }
+      ]
+    }
+  ],
+  "sum": [
+    {
+      "en": "He saved a small sum for his train ticket.",
+      "form": "sum",
+      "zh": "他为自己的火车票留出了一小笔钱。",
+      "pos": "n.",
+      "sense": "金额",
+      "chunks": [
+        "他",
+        "为自己的火车票",
+        "留出了",
+        "一小笔钱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个座位",
+          "hint": "他留的是买票要用的钱。"
+        }
+      ]
+    },
+    {
+      "en": "Add the two prices and write down the sum.",
+      "form": "sum",
+      "zh": "把两个价格加起来再写下总金额。",
+      "pos": "n.",
+      "sense": "总数",
+      "chunks": [
+        "把两个价格",
+        "加起来",
+        "再写下",
+        "总金额"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "较低的价格",
+          "hint": "两项相加得到的是总金额。"
+        }
+      ]
+    }
+  ],
+  "include": [
+    {
+      "en": "The rent includes water but not electricity.",
+      "form": "includes",
+      "zh": "房租里包含水费但电费得另外付。",
+      "pos": "v.",
+      "sense": "包括",
+      "chunks": [
+        "房租里",
+        "包含水费",
+        "但电费",
+        "得另外付"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "还要另付水费",
+          "hint": "水费已经算在房租里了。"
+        }
+      ]
+    },
+    {
+      "en": "Please include your phone number in the email.",
+      "form": "include",
+      "zh": "请在邮件里加上你的电话号码。",
+      "pos": "v.",
+      "sense": "使成为……的一部分",
+      "chunks": [
+        "请",
+        "在邮件里",
+        "加上",
+        "你的电话号码"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "删去",
+          "hint": "邮件中需要补充一个电话号码。"
+        }
+      ]
+    }
+  ],
+  "exclude": [
+    {
+      "en": "The figures exclude sales from our newest store.",
+      "form": "exclude",
+      "zh": "这些数据并未计入我们最新门店的销售额。",
+      "pos": "v.",
+      "sense": "不包括",
+      "chunks": [
+        "这些数据",
+        "并未计入",
+        "我们最新门店的",
+        "销售额"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "只统计了",
+          "hint": "新店销量没有纳入这些数据。"
+        }
+      ]
+    },
+    {
+      "en": "The fence is meant to exclude deer from the garden.",
+      "form": "exclude",
+      "zh": "这道围栏是为了防止鹿进入花园。",
+      "pos": "v.",
+      "sense": "防止……进入",
+      "chunks": [
+        "这道围栏",
+        "是为了",
+        "防止鹿进入",
+        "花园"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "让鹿进入",
+          "hint": "设围栏是为了把鹿挡在花园外。"
+        }
+      ]
+    }
+  ],
+  "eliminate": [
+    {
+      "en": "Boiling the water can eliminate harmful bacteria.",
+      "form": "eliminate",
+      "zh": "把水烧开就可以去除有害细菌。",
+      "pos": "v.",
+      "sense": "排除",
+      "chunks": [
+        "把水烧开",
+        "就可以",
+        "去除",
+        "有害细菌"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "养出",
+          "hint": "烧水是为了消灭水中的细菌。"
+        }
+      ]
+    },
+    {
+      "en": "One loss could eliminate our team from the tournament.",
+      "form": "eliminate",
+      "zh": "只要输一场我们队就可能被淘汰出局。",
+      "pos": "v.",
+      "sense": "（比赛中）淘汰",
+      "chunks": [
+        "只要输一场",
+        "我们队",
+        "就可能",
+        "被淘汰出局"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "晋级下一轮",
+          "hint": "输了可能离开赛场。"
+        }
+      ]
+    }
+  ],
+  "except": [
+    {
+      "en": "All the shops except the bakery close at six.",
+      "form": "except",
+      "zh": "除了面包店其他商店都在六点关门。",
+      "pos": "prep.",
+      "sense": "除……之外",
+      "chunks": [
+        "除了面包店",
+        "其他商店",
+        "都在六点",
+        "关门"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "包括面包店在内",
+          "hint": "面包店是唯一没有列入这项营业时间的商店。"
+        }
+      ]
+    },
+    {
+      "en": "I'd join you except that my knee still hurts.",
+      "form": "except",
+      "zh": "我本想和你一起去只是我的膝盖还在疼。",
+      "pos": "conj.",
+      "sense": "只是",
+      "chunks": [
+        "我本想",
+        "和你一起去",
+        "只是我的膝盖",
+        "还在疼"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "因为我的膝盖",
+          "hint": "膝盖疼是无法同行的原因。"
+        }
+      ]
+    }
+  ],
+  "exception": [
+    {
+      "en": "We made an exception for the child in the rain.",
+      "form": "exception",
+      "zh": "我们为那个淋雨的孩子这一次破了例。",
+      "pos": "n.",
+      "sense": "例外",
+      "chunks": [
+        "我们",
+        "为那个淋雨的孩子",
+        "这一次",
+        "破了例"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "改了规定",
+          "hint": "这是给孩子通融一次。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Every room has Wi-Fi, with one exception.",
+      "form": "exception",
+      "zh": "只有一间房例外其他房间都有无线网。",
+      "pos": "n.",
+      "sense": "一般情况以外的人（或事物）",
+      "chunks": [
+        "只有",
+        "一间房",
+        "例外",
+        "其他房间都有无线网"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "空着",
+          "hint": "有一间房没有无线网。"
+        }
+      ],
+      "alternatives": [
+        [
+          3,
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "herd": [
+    {
+      "en": "A herd of cows blocked the road this morning.",
+      "form": "herd",
+      "zh": "今天早上一群牛堵住了道路。",
+      "pos": "n.",
+      "sense": "兽群，牧群",
+      "chunks": [
+        "今天早上",
+        "一群牛",
+        "堵住了",
+        "道路"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一辆牛车",
+          "hint": "挡路的是一群牛。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The dogs herd the sheep into the barn at dusk.",
+      "form": "herd",
+      "zh": "黄昏时狗把羊赶进了谷仓。",
+      "pos": "v.",
+      "sense": "驱赶（兽群）",
+      "chunks": [
+        "黄昏时",
+        "狗把羊",
+        "赶进了",
+        "谷仓"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "赶出了",
+          "hint": "狗把羊群赶进谷仓。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "pigeon": [
+    {
+      "en": "A pigeon landed on my balcony this morning.",
+      "form": "pigeon",
+      "zh": "今早一只鸽子落在了我的阳台上。",
+      "pos": "n.",
+      "sense": "鸽子",
+      "chunks": [
+        "今早",
+        "一只鸽子",
+        "落在了",
+        "我的阳台上"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一只麻雀",
+          "hint": "飞到阳台上的是鸽子。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "That pigeon keeps pecking at the bread by my feet.",
+      "form": "pigeon",
+      "zh": "那只鸽子一直在啄我脚边的面包。",
+      "pos": "n.",
+      "sense": "鸽子",
+      "chunks": [
+        "那只鸽子",
+        "一直在啄",
+        "我脚边的",
+        "面包"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那只鸡",
+          "hint": "啄面包的是鸽子。"
+        }
+      ]
+    }
+  ],
+  "vivid": [
+    {
+      "en": "Her vivid account made us feel the cold.",
+      "form": "vivid",
+      "zh": "她的生动描述让我们仿佛感到了寒冷。",
+      "pos": "adj.",
+      "sense": "生动的，逼真的",
+      "chunks": [
+        "她的",
+        "生动描述",
+        "让我们仿佛",
+        "感到了寒冷"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "简短介绍",
+          "hint": "她讲得很生动，大家仿佛亲身感到了冷。"
+        }
+      ]
+    },
+    {
+      "en": "He chose a vivid green for the kitchen wall.",
+      "form": "vivid",
+      "zh": "他给厨房的墙选了一种鲜亮的绿色。",
+      "pos": "adj.",
+      "sense": "鲜艳的",
+      "chunks": [
+        "他",
+        "给厨房的墙",
+        "选了",
+        "一种鲜亮的绿色"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一种暗淡的绿色",
+          "hint": "墙面用的是很亮眼的绿色。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "survive": [
+    {
+      "en": "Both passengers survived the crash with minor injuries.",
+      "form": "survived",
+      "zh": "两名乘客在事故中都活了下来只受了轻伤。",
+      "pos": "v.",
+      "sense": "幸免于难，幸存",
+      "chunks": [
+        "两名乘客",
+        "在事故中",
+        "都活了下来",
+        "只受了轻伤"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "都昏了过去",
+          "hint": "这句说明两人在事故中都保住了性命。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Few fish can survive in this salty lake.",
+      "form": "survive",
+      "zh": "很少有鱼能在这座咸水湖里活下去。",
+      "pos": "v.",
+      "sense": "生存",
+      "chunks": [
+        "很少有鱼",
+        "能在",
+        "这座咸水湖里",
+        "活下去"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "游得快",
+          "hint": "说的是鱼在咸水中的生存能力。"
+        }
+      ]
+    }
+  ],
+  "appetite": [
+    {
+      "en": "The smell of fresh bread gave me an appetite.",
+      "form": "appetite",
+      "zh": "刚烤好的面包香让我有了胃口。",
+      "pos": "n.",
+      "sense": "胃口",
+      "chunks": [
+        "刚烤好的",
+        "面包香",
+        "让我有了",
+        "胃口"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "睡意",
+          "hint": "闻到面包香就想吃东西。"
+        }
+      ]
+    },
+    {
+      "en": "These students have a real appetite for science.",
+      "form": "appetite",
+      "zh": "这些学生对科学有着浓厚的兴趣。",
+      "pos": "n.",
+      "sense": "喜爱",
+      "chunks": [
+        "这些学生",
+        "对科学",
+        "有着",
+        "浓厚的兴趣"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "根深蒂固的偏见",
+          "hint": "这些学生对科学很感兴趣。"
+        }
+      ]
+    }
+  ],
+  "carpet": [
+    {
+      "en": "The dog left muddy prints on the carpet.",
+      "form": "carpet",
+      "zh": "那只狗在地毯上留下了带泥的脚印。",
+      "pos": "n.",
+      "sense": "地毯",
+      "chunks": [
+        "那只狗",
+        "在地毯上",
+        "留下了",
+        "带泥的脚印"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在书桌上",
+          "hint": "沾着泥的脚印留在了地毯上。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "We rolled up the carpet before moving the sofa.",
+      "form": "carpet",
+      "zh": "挪沙发前我们把地毯卷了起来。",
+      "pos": "n.",
+      "sense": "地毯",
+      "chunks": [
+        "挪沙发前",
+        "我们",
+        "把地毯",
+        "卷了起来"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "把窗帘",
+          "hint": "卷起来的是铺在地上的地毯。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "pad": [
+    {
+      "en": "She put a pad under each chair leg.",
+      "form": "pad",
+      "zh": "她在每条椅子腿下面都放了一个垫子。",
+      "pos": "n.",
+      "sense": "垫",
+      "chunks": [
+        "她",
+        "在每条椅子腿下面",
+        "都放了",
+        "一个垫子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一张纸",
+          "hint": "放在椅腿下面的是垫子。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "I wrote the address on a small pad.",
+      "form": "pad",
+      "zh": "我把地址写在了一个小便笺本上。",
+      "pos": "n.",
+      "sense": "便笺本",
+      "chunks": [
+        "我",
+        "把地址",
+        "写在了",
+        "一个小便笺本上"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一块黑板上",
+          "hint": "地址记在了小本子上。"
+        }
+      ]
+    }
+  ],
+  "blanket": [
+    {
+      "en": "She tucked the blanket around the sleeping child.",
+      "form": "blanket",
+      "zh": "她给熟睡的孩子掖好了毯子。",
+      "pos": "n.",
+      "sense": "毯子",
+      "chunks": [
+        "她",
+        "给熟睡的孩子",
+        "掖好了",
+        "毯子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "衬衣",
+          "hint": "这里说的是给孩子掖好盖着的毯子。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We spread a blanket on the grass for lunch.",
+      "form": "blanket",
+      "zh": "为了吃午饭我们在草地上铺了条毯子。",
+      "pos": "n.",
+      "sense": "毯子",
+      "chunks": [
+        "为了吃午饭",
+        "我们",
+        "在草地上",
+        "铺了条毯子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "摆了排椅子",
+          "hint": "午餐前铺的是一条毯子。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "blank": [
+    {
+      "en": "Leave the last page blank for your notes.",
+      "form": "blank",
+      "zh": "请把最后一页留空用来做笔记。",
+      "pos": "adj.",
+      "sense": "空白的",
+      "chunks": [
+        "请把",
+        "最后一页",
+        "留空",
+        "用来做笔记"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "撕掉",
+          "hint": "最后一页要保留空白以便记笔记。"
+        }
+      ]
+    },
+    {
+      "en": "Write your name in the first blank on the form.",
+      "form": "blank",
+      "zh": "请把你的名字写在表格的第一个空格里。",
+      "pos": "n.",
+      "sense": "空白处，空格",
+      "chunks": [
+        "请把",
+        "你的名字",
+        "写在表格的",
+        "第一个空格里"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "最后一行里",
+          "hint": "名字要填到表格的第一个空格。"
+        }
+      ]
+    }
+  ],
+  "vacant": [
+    {
+      "en": "The vacant apartment still has a blue front door.",
+      "form": "vacant",
+      "zh": "那套空着的公寓仍然装着一扇蓝色的入户门。",
+      "pos": "adj.",
+      "sense": "未被占用的",
+      "chunks": [
+        "那套空着的公寓",
+        "仍然装着",
+        "一扇蓝色的",
+        "入户门"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那套有人住的公寓",
+          "hint": "说的是目前无人居住的公寓。"
+        }
+      ]
+    },
+    {
+      "en": "He gave me a vacant stare before walking away.",
+      "form": "vacant",
+      "zh": "他茫然地看了我一眼就走开了。",
+      "pos": "adj.",
+      "sense": "茫然的",
+      "chunks": [
+        "他",
+        "茫然地",
+        "看了我一眼",
+        "就走开了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "愤怒地",
+          "hint": "他的眼神显得迷茫。"
+        }
+      ]
+    }
+  ],
+  "vacuum": [
+    {
+      "en": "The pump creates a vacuum inside the glass tube.",
+      "form": "vacuum",
+      "zh": "这台泵可以在玻璃管内形成真空。",
+      "pos": "n.",
+      "sense": "真空",
+      "chunks": [
+        "这台泵",
+        "可以在",
+        "玻璃管内",
+        "形成真空"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "产生水汽",
+          "hint": "泵的作用是抽走管内空气。"
+        }
+      ]
+    },
+    {
+      "en": "Could you vacuum the stairs before the guests arrive?",
+      "form": "vacuum",
+      "zh": "客人到来前你能用吸尘器清扫一下楼梯吗？",
+      "pos": "v.",
+      "sense": "用真空吸尘器清扫",
+      "chunks": [
+        "客人到来前",
+        "你能",
+        "用吸尘器",
+        "清扫一下楼梯吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "用拖把",
+          "hint": "要用吸尘器清洁楼梯。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "career": [
+    {
+      "en": "She chose a career in nursing after high school.",
+      "form": "career",
+      "zh": "高中毕业后她选择了护士这个职业。",
+      "pos": "n.",
+      "sense": "职业",
+      "chunks": [
+        "高中毕业后",
+        "她",
+        "选择了",
+        "护士这个职业"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "护理这门选修课",
+          "hint": "她选的是以后要从事的职业。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "He ended his teaching career at a small school.",
+      "form": "career",
+      "zh": "他在一所小学校结束了自己的教学生涯。",
+      "pos": "n.",
+      "sense": "事业",
+      "chunks": [
+        "他",
+        "在一所小学校",
+        "结束了",
+        "自己的教学生涯"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "自己的公开课",
+          "hint": "结束的是整个教学生涯。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "cargo": [
+    {
+      "en": "The crew unloaded the cargo before dawn.",
+      "form": "cargo",
+      "zh": "天亮前船员卸下了货物。",
+      "pos": "n.",
+      "sense": "（船或飞机装载的）货物",
+      "chunks": [
+        "天亮前",
+        "船员",
+        "卸下了",
+        "货物"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "舷梯",
+          "hint": "船员卸下的是船上装载的货物。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "en": "The pilot checked the cargo before takeoff.",
+      "form": "cargo",
+      "zh": "起飞前飞行员检查了货物。",
+      "pos": "n.",
+      "sense": "（船或飞机装载的）货物",
+      "chunks": [
+        "起飞前",
+        "飞行员",
+        "检查了",
+        "货物"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "跑道",
+          "hint": "飞行员检查的是机上货物。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    }
+  ],
+  "scar": [
+    {
+      "en": "The cut left a scar above my eyebrow.",
+      "form": "scar",
+      "zh": "那道伤口在我的眉毛上方留下了一道疤。",
+      "pos": "n.",
+      "sense": "伤疤",
+      "chunks": [
+        "那道伤口",
+        "在我的眉毛上方",
+        "留下了",
+        "一道疤"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一块淤青",
+          "hint": "伤口愈合后留下的是疤。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "The hot pan may scar your arm.",
+      "form": "scar",
+      "zh": "这个烫锅可能会让你的手臂留疤。",
+      "pos": "v.",
+      "sense": "使结疤",
+      "chunks": [
+        "这个烫锅",
+        "可能会",
+        "让你的手臂",
+        "留疤"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "发麻",
+          "hint": "热锅烫伤皮肤，可能留下疤痕。"
+        }
+      ]
+    }
+  ],
+  "carrot": [
+    {
+      "en": "She grated a carrot into the salad.",
+      "form": "carrot",
+      "zh": "她把一根胡萝卜擦成丝拌进了沙拉里。",
+      "pos": "n.",
+      "sense": "胡萝卜",
+      "chunks": [
+        "她",
+        "把一根胡萝卜",
+        "擦成丝",
+        "拌进了沙拉里"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把一根黄瓜",
+          "hint": "擦成丝拌进沙拉的是胡萝卜。"
+        }
+      ]
+    },
+    {
+      "en": "The rabbit carried a carrot back to its cage.",
+      "form": "carrot",
+      "zh": "兔子叼着一根胡萝卜回了笼子。",
+      "pos": "n.",
+      "sense": "胡萝卜",
+      "chunks": [
+        "兔子",
+        "叼着",
+        "一根胡萝卜",
+        "回了笼子"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一根芹菜",
+          "hint": "兔子叼回去的是胡萝卜。"
+        }
+      ]
+    }
+  ],
+  "root": [
+    {
+      "en": "A thick root pushed through the garden wall.",
+      "form": "root",
+      "zh": "一条粗壮的树根顶穿了花园的围墙。",
+      "pos": "n.",
+      "sense": "根",
+      "chunks": [
+        "一条粗壮的树根",
+        "顶穿了",
+        "花园的",
+        "围墙"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一条粗壮的树枝",
+          "hint": "顶穿围墙的是树根。"
+        }
+      ]
+    },
+    {
+      "en": "A loose wire was the root of the problem.",
+      "form": "root",
+      "zh": "这次故障根源在于有一根线松了。",
+      "pos": "n.",
+      "sense": "根源，基础",
+      "chunks": [
+        "这次故障",
+        "根源在于",
+        "有一根线",
+        "松了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "恰逢",
+          "hint": "电线松动是故障的根本原因。"
+        }
+      ]
+    }
+  ],
+  "carpenter": [
+    {
+      "en": "A carpenter made these shelves for our shop.",
+      "form": "carpenter",
+      "zh": "一位木匠给我们店做了这些架子。",
+      "pos": "n.",
+      "sense": "木工，木匠",
+      "chunks": [
+        "一位木匠",
+        "给我们店",
+        "做了",
+        "这些架子"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位电工",
+          "hint": "制作这些架子的是木匠。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "The carpenter replaced the rotten boards on our porch.",
+      "form": "carpenter",
+      "zh": "木匠换掉了我们门廊上腐烂的木板。",
+      "pos": "n.",
+      "sense": "木工，木匠",
+      "chunks": [
+        "木匠",
+        "换掉了",
+        "我们门廊上",
+        "腐烂的木板"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "店主",
+          "hint": "更换木板的是木匠。"
+        }
+      ]
+    }
+  ],
+  "cartoon": [
+    {
+      "en": "The paper printed a cartoon mocking the mayor.",
+      "form": "cartoon",
+      "zh": "报纸上刊登了一幅讽刺漫画嘲弄市长。",
+      "pos": "n.",
+      "sense": "（报刊中与政治或时事有关的）漫画，讽刺画",
+      "chunks": [
+        "报纸上",
+        "刊登了",
+        "一幅讽刺漫画",
+        "嘲弄市长"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一篇读者来信",
+          "hint": "用来讽刺市长的是一幅画。"
+        }
+      ]
+    },
+    {
+      "en": "My son watches the same cartoon every Saturday.",
+      "form": "cartoon",
+      "zh": "我儿子每周六都看同一部动画片。",
+      "pos": "n.",
+      "sense": "动画片",
+      "chunks": [
+        "我儿子",
+        "每周六",
+        "都看",
+        "同一部动画片"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "同一部纪录片",
+          "hint": "他每周都看那部动画片。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "paint": [
+    {
+      "en": "A drop of paint fell onto my shoe.",
+      "form": "paint",
+      "zh": "一滴油漆滴了下来落到我的鞋上。",
+      "pos": "n.",
+      "sense": "油漆",
+      "chunks": [
+        "一滴油漆",
+        "滴了下来",
+        "落到",
+        "我的鞋上"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一滴雨水",
+          "hint": "落到鞋上的是一滴油漆。"
+        }
+      ]
+    },
+    {
+      "en": "We paint animals in art class on Fridays.",
+      "form": "paint",
+      "zh": "每周五我们在美术课上用颜料画动物。",
+      "pos": "v.",
+      "sense": "用颜料画",
+      "chunks": [
+        "每周五",
+        "我们",
+        "在美术课上",
+        "用颜料画动物"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "用纸折小动物",
+          "hint": "美术课上是用颜料画动物。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "photography": [
+    {
+      "en": "Photography helps me notice small details in nature.",
+      "form": "photography",
+      "zh": "摄影让我留意到大自然里的小细节。",
+      "pos": "n.",
+      "sense": "照相术，摄影",
+      "chunks": [
+        "摄影",
+        "让我",
+        "留意到",
+        "大自然里的小细节"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "写诗",
+          "hint": "通过拍照留意大自然中的细节。"
+        }
+      ]
+    },
+    {
+      "en": "She teaches photography at the library on Saturdays.",
+      "form": "photography",
+      "zh": "每周六她都在图书馆教摄影。",
+      "pos": "n.",
+      "sense": "照相术，摄影",
+      "chunks": [
+        "每周六",
+        "她都",
+        "在图书馆",
+        "教摄影"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "教书法",
+          "hint": "她在图书馆教的是拍照。"
+        }
+      ]
+    }
+  ],
+  "chart": [
+    {
+      "en": "The chart shows our spending for each month.",
+      "form": "chart",
+      "zh": "这张图表展示了我们每个月的开支。",
+      "pos": "n.",
+      "sense": "图，图表",
+      "chunks": [
+        "这张图表",
+        "展示了",
+        "我们每个月的",
+        "开支"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这张发票",
+          "hint": "逐月开支汇总在图表上。"
+        }
+      ]
+    },
+    {
+      "en": "The captain marked the rocks on the chart.",
+      "form": "chart",
+      "zh": "船长在海图上标出了礁石的位置。",
+      "pos": "n.",
+      "sense": "海图",
+      "chunks": [
+        "船长",
+        "在海图上",
+        "标出了",
+        "礁石的位置"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在船票上",
+          "hint": "船长把礁石位置标在航海图上。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "carrier": [
+    {
+      "en": "The carrier added two flights to the island.",
+      "form": "carrier",
+      "zh": "这家航空公司增开了两班飞往那座岛的航班。",
+      "pos": "n.",
+      "sense": "（尤指经营空运的）运输公司",
+      "chunks": [
+        "这家航空公司",
+        "增开了",
+        "两班",
+        "飞往那座岛的航班"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这家旅行社",
+          "hint": "增开航班的是负责空运的公司。"
+        }
+      ]
+    },
+    {
+      "en": "This bird is a carrier of the virus.",
+      "form": "carrier",
+      "zh": "这只鸟是这种病毒的携带者。",
+      "pos": "n.",
+      "sense": "携带者",
+      "chunks": [
+        "这只鸟",
+        "是",
+        "这种病毒的",
+        "携带者"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "受害者",
+          "hint": "这只鸟身上带有这种病毒。"
+        }
+      ]
+    }
+  ],
+  "carriage": [
+    {
+      "en": "We found two empty seats in the last carriage.",
+      "form": "carriage",
+      "zh": "我们在最后一节车厢里找到了两个空座。",
+      "pos": "n.",
+      "sense": "（火车的）客车厢",
+      "chunks": [
+        "我们",
+        "在最后一节车厢里",
+        "找到了",
+        "两个空座"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在候车室里",
+          "hint": "空座在列车的最后一节车厢。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "The bride arrived at the church in a carriage.",
+      "form": "carriage",
+      "zh": "新娘坐着一辆马车来到了教堂。",
+      "pos": "n.",
+      "sense": "四轮大马车",
+      "chunks": [
+        "新娘",
+        "坐着一辆马车",
+        "来到了",
+        "教堂"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "骑着一匹马",
+          "hint": "新娘坐车来，车由马牵引。"
+        }
+      ]
+    }
+  ],
+  "cart": [
+    {
+      "en": "He loaded the boxes onto a cart.",
+      "form": "cart",
+      "zh": "他把那几箱东西装上了一辆手推车。",
+      "pos": "n.",
+      "sense": "手推车",
+      "chunks": [
+        "他",
+        "把那几箱东西",
+        "装上了",
+        "一辆手推车"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一辆卡车",
+          "hint": "箱子被装上一辆手推车。"
+        }
+      ]
+    },
+    {
+      "en": "A horse pulled the cart along the dirt road.",
+      "form": "cart",
+      "zh": "一匹马拉着货车沿土路往前走。",
+      "pos": "n.",
+      "sense": "（两轮或四轮）运货马车",
+      "chunks": [
+        "一匹马",
+        "拉着货车",
+        "沿土路",
+        "往前走"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "拖着木犁",
+          "hint": "马拉的是运货用的车。"
+        }
+      ]
+    }
+  ],
+  "automate": [
+    {
+      "en": "We can automate these daily email reminders.",
+      "form": "automate",
+      "zh": "我们可以把这类每日邮件提醒设为自动发送。",
+      "pos": "v.",
+      "sense": "使自动化",
+      "chunks": [
+        "我们可以",
+        "把这类",
+        "每日邮件提醒",
+        "设为自动发送"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "改为每周发送",
+          "hint": "设置后邮件会自动发送。"
+        }
+      ]
+    },
+    {
+      "en": "The shop wants to automate its stock checks.",
+      "form": "automate",
+      "zh": "这家店想把库存盘点改成自动进行。",
+      "pos": "v.",
+      "sense": "使自动化",
+      "chunks": [
+        "这家店",
+        "想把",
+        "库存盘点",
+        "改成自动进行"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "暂停几天",
+          "hint": "店家希望机器自动检查库存。"
+        }
+      ]
+    }
+  ],
+  "automatic": [
+    {
+      "en": "The doors are automatic and open as you approach.",
+      "form": "automatic",
+      "zh": "这些门是自动门你一靠近就会打开。",
+      "pos": "adj.",
+      "sense": "自动的",
+      "chunks": [
+        "这些门",
+        "是自动门",
+        "你一靠近",
+        "就会打开"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "装了密码锁",
+          "hint": "走近时自动门会自行打开。"
+        }
+      ]
+    },
+    {
+      "en": "I prefer an automatic in heavy city traffic.",
+      "form": "automatic",
+      "zh": "在市区堵车时我更喜欢开自动挡汽车。",
+      "pos": "n.",
+      "sense": "自动变速汽车",
+      "chunks": [
+        "在市区堵车时",
+        "我",
+        "更喜欢开",
+        "自动挡汽车"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "手动挡汽车",
+          "hint": "堵车时说话人更喜欢开能自动换挡的车。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "engine": [
+    {
+      "en": "The engine stopped just before we reached home.",
+      "form": "engine",
+      "zh": "快到家时我们的发动机熄火了。",
+      "pos": "n.",
+      "sense": "发动机，引擎",
+      "chunks": [
+        "快到家时",
+        "我们的",
+        "发动机",
+        "熄火了"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "车灯",
+          "hint": "车快到家时失去了发动机动力。"
+        }
+      ]
+    },
+    {
+      "en": "A red engine pulled the train across the bridge.",
+      "form": "engine",
+      "zh": "一个红色的火车头拉着那列火车过了桥。",
+      "pos": "n.",
+      "sense": "火车头",
+      "chunks": [
+        "一个红色的火车头",
+        "拉着",
+        "那列火车",
+        "过了桥"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一个红色的车厢",
+          "hint": "牵引列车过桥的是火车头。"
+        }
+      ]
+    }
+  ],
+  "vehicle": [
+    {
+      "en": "The police found the stolen vehicle near the station.",
+      "form": "vehicle",
+      "zh": "警方在车站附近找到了那辆被盗的车。",
+      "pos": "n.",
+      "sense": "交通工具",
+      "chunks": [
+        "警方",
+        "在车站附近",
+        "找到了",
+        "那辆被盗的车"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "那个被盗的钱包",
+          "hint": "警方找到的是被盗的车辆。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "Leave enough space for an emergency vehicle to pass.",
+      "form": "vehicle",
+      "zh": "请留出足够的空间让应急车辆通过。",
+      "pos": "n.",
+      "sense": "交通工具",
+      "chunks": [
+        "请",
+        "留出",
+        "足够的空间",
+        "让应急车辆通过"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "让行人停留",
+          "hint": "留空间是供应急车辆通行的。"
+        }
+      ]
+    }
+  ],
+  "motor": [
+    {
+      "en": "The fan stopped because its motor burned out.",
+      "form": "motor",
+      "zh": "风扇停转了因为它的电机烧坏了。",
+      "pos": "n.",
+      "sense": "发动机",
+      "chunks": [
+        "风扇",
+        "停转了",
+        "因为它的",
+        "电机烧坏了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "电源线断了",
+          "hint": "损坏的是驱动风扇转动的电机。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "The island only allows motor traffic on weekdays.",
+      "form": "motor",
+      "zh": "这座岛上只有工作日才允许机动车通行。",
+      "pos": "adj.",
+      "sense": "由发动机推动的",
+      "chunks": [
+        "这座岛上",
+        "只有工作日",
+        "才允许",
+        "机动车通行"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "自行车通行",
+          "hint": "这里限制的是靠发动机驱动的车辆。"
+        }
+      ]
+    }
+  ],
+  "motel": [
+    {
+      "en": "We found a cheap motel near the highway.",
+      "form": "motel",
+      "zh": "我们在公路旁找到了一家便宜的汽车旅馆。",
+      "pos": "n.",
+      "sense": "汽车旅馆（附有停车设施）",
+      "chunks": [
+        "我们",
+        "在公路旁",
+        "找到了一家",
+        "便宜的汽车旅馆"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "便宜的修车铺",
+          "hint": "在公路旁找到的是能住宿的汽车旅馆。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "My aunt runs a motel with twelve rooms.",
+      "form": "motel",
+      "zh": "我姨妈经营着一家有十二间客房的汽车旅馆。",
+      "pos": "n.",
+      "sense": "汽车旅馆（附有停车设施）",
+      "chunks": [
+        "我姨妈",
+        "经营着",
+        "一家有十二间客房的",
+        "汽车旅馆"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "度假村",
+          "hint": "她开的是一家面向驾车旅客的旅馆。"
+        }
+      ]
+    }
+  ],
+  "petrol": [
+    {
+      "en": "We stopped at the next station for petrol.",
+      "form": "petrol",
+      "zh": "我们在下一个加油站停下来加汽油。",
+      "pos": "n.",
+      "sense": "汽油",
+      "chunks": [
+        "我们",
+        "在下一个加油站",
+        "停下来",
+        "加汽油"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "买水",
+          "hint": "停车是为了给车加汽油。"
+        }
+      ]
+    },
+    {
+      "en": "The car uses less petrol at lower speeds.",
+      "form": "petrol",
+      "zh": "车开得慢一些这辆车用起汽油来就更省。",
+      "pos": "n.",
+      "sense": "汽油",
+      "chunks": [
+        "车开得慢一些",
+        "这辆车",
+        "用起汽油来",
+        "就更省"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "用起机油来",
+          "hint": "低速行驶时烧的是更少的汽油。"
+        }
+      ]
+    }
+  ],
+  "coach": [
+    {
+      "en": "The coach to Oxford leaves at noon.",
+      "form": "coach",
+      "zh": "去牛津的长途客车中午发车。",
+      "pos": "n.",
+      "sense": "长途客车",
+      "chunks": [
+        "去牛津的",
+        "长途客车",
+        "中午",
+        "发车"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "地铁",
+          "hint": "中午开走的是去牛津的长途客车。"
+        }
+      ]
+    },
+    {
+      "en": "I coach the school team on Monday afternoons.",
+      "form": "coach",
+      "zh": "每周一下午我负责训练校队。",
+      "pos": "v.",
+      "sense": "训练，培训",
+      "chunks": [
+        "每周一下午",
+        "我",
+        "负责训练",
+        "校队"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "负责接送",
+          "hint": "我负责带队训练。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "horn": [
+    {
+      "en": "The driver sounded his horn at the gate.",
+      "form": "horn",
+      "zh": "司机在大门口按响了喇叭。",
+      "pos": "n.",
+      "sense": "（汽车等的）喇叭",
+      "chunks": [
+        "司机",
+        "在大门口",
+        "按响了",
+        "喇叭"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "门铃",
+          "hint": "司机在门口按响的是车上的喇叭。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The goat caught its horn in the fence.",
+      "form": "horn",
+      "zh": "那只山羊的一只角卡在了围栏里。",
+      "pos": "n.",
+      "sense": "（羊、牛等动物的）角",
+      "chunks": [
+        "那只山羊的",
+        "一只角",
+        "卡在了",
+        "围栏里"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一条腿",
+          "hint": "被围栏卡住的是一只羊角。"
+        }
+      ]
+    }
+  ],
+  "fleet": [
+    {
+      "en": "The company replaced its fleet with electric vans.",
+      "form": "fleet",
+      "zh": "这家公司把整个车队都换成了电动货车。",
+      "pos": "n.",
+      "sense": "（同一机构或统一调度的）机群，车队",
+      "chunks": [
+        "这家公司",
+        "把整个车队",
+        "都换成了",
+        "电动货车"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把所有员工用车",
+          "hint": "更换的是公司统一调度的一批车辆。"
+        }
+      ]
+    },
+    {
+      "en": "The fleet sailed out of the harbor at dawn.",
+      "form": "fleet",
+      "zh": "黎明时分舰队驶出了港口。",
+      "pos": "n.",
+      "sense": "舰队",
+      "chunks": [
+        "黎明时分",
+        "舰队",
+        "驶出了",
+        "港口"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一艘渔船",
+          "hint": "出港的是一队舰船。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "flee": [
+    {
+      "en": "The villagers had to flee before the flood arrived.",
+      "form": "flee",
+      "zh": "村民们不得不在洪水到来前逃离村子。",
+      "pos": "v.",
+      "sense": "逃跑",
+      "chunks": [
+        "村民们",
+        "不得不",
+        "在洪水到来前",
+        "逃离村子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "返回村子",
+          "hint": "村民在洪水来前被迫逃离。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We saw the thief flee through the back door.",
+      "form": "flee",
+      "zh": "我们看见小偷从后门迅速跑掉了。",
+      "pos": "v.",
+      "sense": "迅速离开",
+      "chunks": [
+        "我们",
+        "看见小偷",
+        "从后门",
+        "迅速跑掉了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "溜进来了",
+          "hint": "小偷从后门跑走了。"
+        }
+      ]
+    }
+  ],
+  "breakdown": [
+    {
+      "en": "A truck breakdown blocked traffic for two hours.",
+      "form": "breakdown",
+      "zh": "一辆卡车出了故障导致交通堵了两个小时。",
+      "pos": "n.",
+      "sense": "（车辆或机器的）故障",
+      "chunks": [
+        "一辆卡车出了故障",
+        "导致",
+        "交通",
+        "堵了两个小时"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一辆卡车翻车了",
+          "hint": "路堵了两个小时是因为卡车出了故障。"
+        }
+      ]
+    },
+    {
+      "en": "The breakdown of their friendship surprised us all.",
+      "form": "breakdown",
+      "zh": "他们的友谊破裂了这让我们都很意外。",
+      "pos": "n.",
+      "sense": "（关系的）破裂",
+      "chunks": [
+        "他们的友谊",
+        "破裂了",
+        "这让我们",
+        "都很意外"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "更深了",
+          "hint": "两人的友谊走向了破裂。"
+        }
+      ]
+    }
+  ],
+  "crack": [
+    {
+      "en": "The cup may crack if you pour in boiling water.",
+      "form": "crack",
+      "zh": "倒入开水的话这个杯子有可能裂开。",
+      "pos": "v.",
+      "sense": "破裂",
+      "chunks": [
+        "倒入开水的话",
+        "这个杯子",
+        "有可能",
+        "裂开"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "变软",
+          "hint": "遇到开水，杯子可能会裂。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We covered the crack in the window with tape.",
+      "form": "crack",
+      "zh": "我们用胶带贴住了窗户上的裂缝。",
+      "pos": "n.",
+      "sense": "裂缝",
+      "chunks": [
+        "我们",
+        "用胶带",
+        "贴住了",
+        "窗户上的裂缝"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "窗户上的贴纸",
+          "hint": "用胶带盖住的是窗户上的裂口。"
+        }
+      ]
+    }
+  ],
+  "tunnel": [
+    {
+      "en": "The train entered the tunnel just past the bridge.",
+      "form": "tunnel",
+      "zh": "刚过那座桥火车就开进了隧道。",
+      "pos": "n.",
+      "sense": "地道，隧道",
+      "chunks": [
+        "刚过那座桥",
+        "火车",
+        "就开进了",
+        "隧道"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "车站",
+          "hint": "火车过桥后进入的是隧道。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Ants dug a tunnel under the flat stone.",
+      "form": "tunnel",
+      "zh": "蚂蚁在那块扁平的石头下挖出了一条通道。",
+      "pos": "n.",
+      "sense": "（动物的）洞穴通道",
+      "chunks": [
+        "蚂蚁",
+        "在那块扁平的石头下",
+        "挖出了",
+        "一条通道"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个水坑",
+          "hint": "石头下面是蚂蚁挖出来通行的洞。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "channel": [
+    {
+      "en": "Small boats must stay in the marked channel.",
+      "form": "channel",
+      "zh": "小船必须沿着标出的航道行驶。",
+      "pos": "n.",
+      "sense": "航道",
+      "chunks": [
+        "小船",
+        "必须",
+        "沿着标出的",
+        "航道行驶"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "海岸线行驶",
+          "hint": "小船要在标示的通航水道上行驶。"
+        }
+      ]
+    },
+    {
+      "en": "Switch the channel when the ads start.",
+      "form": "channel",
+      "zh": "一开始播广告就换个频道。",
+      "pos": "n.",
+      "sense": "频道",
+      "chunks": [
+        "一开始播广告",
+        "就",
+        "换个",
+        "频道"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "电台",
+          "hint": "换台是切换正在看的电视频道。"
+        }
+      ]
+    }
+  ],
+  "steer": [
+    {
+      "en": "Can you steer the boat between those rocks?",
+      "form": "steer",
+      "zh": "你能驾驶这条船从那些礁石之间穿过去吗？",
+      "pos": "v.",
+      "sense": "驾驶（船、汽车等）",
+      "chunks": [
+        "你能",
+        "驾驶这条船",
+        "从那些礁石之间",
+        "穿过去吗"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "坐着这条船",
+          "hint": "意思是由你来掌舵通过礁石。"
+        }
+      ]
+    },
+    {
+      "en": "She tried to steer the talk away from politics.",
+      "form": "steer",
+      "zh": "她试着把话题从政治上引开。",
+      "pos": "v.",
+      "sense": "引导",
+      "chunks": [
+        "她",
+        "试着",
+        "把话题",
+        "从政治上引开"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "引到政治上",
+          "hint": "她在引导大家换个话题。"
+        }
+      ]
+    }
+  ]
+}

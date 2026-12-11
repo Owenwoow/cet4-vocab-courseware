@@ -12,6 +12,7 @@ DATA = SITE / "data"
 LESSONS = DATA / "lessons"
 PAGES = DATA / "pages"                    # 压缩后的页图，供网页「看原书」
 AUDIO = DATA / "audio"                    # 每课的音频清单（小，随主仓库提交）
+CONTEXT = DATA / "context"                # 词块练习按课独立存放
 
 # 音频文件本身放在单独的仓库 cet4-vocab-audio（本地克隆在 audio-store/），由它的 Pages 提供下载。
 # 默认本地生成、推送；也可用 Actions 的 audio 工作流手动在云端生成（并发固定 3，避免被语音服务限流）。

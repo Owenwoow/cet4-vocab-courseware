@@ -8,17 +8,28 @@ const Recall = (() => {
   const independent = r => r === "independent" || r === "effort";
   const weak = result => result === "failed" || result === "hinted";
   const enabled = s => s.retryEnabled !== false && s.retryLimit !== 0;
-  const retryProgress = ({step = 0, tries = 0, lastKind = null, gap = 0} = {}) => ({step, tries, lastKind, gap});
+  const usedContext = p => !!(p?.contextUsed || p?.lastKind === "chunks");
+  const retryProgress = ({step = 0, tries = 0, lastKind = null, gap = 0, contextUsed} = {}) => ({
+    step, tries, lastKind, gap, ...(contextUsed || lastKind === "chunks" ? {contextUsed: true} : {}),
+  });
 
   function pickRetryKind(step, lastKind, caps = {}) {
-    const {hasMean = true, isPhrase = false, allowListen = true, hasCloze = true, seed = 0} = caps;
+    const {hasMean = true, isPhrase = false, allowListen = true, hasContext = false, contextUsed = false, seed = 0} = caps;
     if (!hasMean) return "recall";
-    if (isPhrase || (step === 0 && lastKind !== "mean")) return "mean";
-    const pool = (step === 0 ? ["cloze", "listen", "reverse"] : ["reverse", "listen", "cloze"])
-      .filter(kind => (allowListen || kind !== "listen") && (hasCloze || kind !== "cloze"));
-    const choices = pool.length > 1 ? pool.filter(kind => kind !== lastKind) : pool;
-    return choices[Math.abs(Math.trunc(seed || 0)) % choices.length] || choices[0];
+    if (isPhrase) return "mean";
+    if (hasContext && !contextUsed && lastKind !== "chunks") {
+      if (step > 0) return "chunks";
+      if (allowListen && lastKind !== "listen") return "listen";
+      return "mean";
+    }
+    if (step === 0 && lastKind !== "mean") return "mean";
+    const pool = allowListen ? ["reverse", "listen"] : ["reverse"];
+    const choices = pool.filter(kind => kind !== lastKind);
+    return choices[Math.abs(Math.trunc(seed || 0)) % choices.length] || "mean";
   }
+
+  const retryAhead = (remote, local) => remote && (!local || remote.tries > local.tries || remote.tries === local.tries
+    && (remote.step > local.step || remote.step === local.step && remote.lastKind !== local.lastKind));
 
   function create(items, day, id, old) {
     const refs = Object.fromEntries(items.map(x => [x.word, x.card?.life || ""]));
@@ -141,6 +152,8 @@ const Recall = (() => {
     p.tries++;
     if (ok) p.step++;
     p.lastKind = kind;
+    if (kind === "chunks") p.contextUsed = true;
+    delete q.chunkDraft;
     q.answered = ok ? "independent" : "failed";
     advanceGaps(s, q.w);
     const passed = p.step >= s.stepsRequired, stubborn = !passed && p.tries >= s.maxTries;
@@ -208,12 +221,14 @@ const Recall = (() => {
       if (!wantsRetry) continue;
       const list = Object.hasOwn(s.active, w) ? s.active : s.waiting;
       const local = Object.hasOwn(list, w) ? list[w] : null, remote = r.retryProgress;
-      if (remote && (!local || remote.tries > local.tries || remote.tries === local.tries &&
-          (remote.step > local.step || remote.step === local.step && remote.lastKind !== local.lastKind))) {
-        const progress = retryProgress({...remote, gap: local?.gap ?? RETRY_GAP});
+      if (retryAhead(remote, local)) {
+        const progress = retryProgress({...remote, contextUsed: usedContext(remote) || usedContext(local), gap: local?.gap ?? RETRY_GAP});
         if (local) list[w] = progress;
         else addRetry(s, w, progress);
         if (s.current?.w === w && s.current.retry) s.current = null;
+      } else if (local && usedContext(remote) && !usedContext(local)) {
+        local.contextUsed = true;
+        if (s.current?.w === w) delete s.current.chunkDraft;
       } else if (!local) addRetry(s, w, retryProgress({gap: RETRY_GAP}));
     }
     return s.current?.answered ? next(s) : begin(s);
@@ -258,6 +273,6 @@ const Recall = (() => {
     return result;
   }
   return {create, begin, hint, answer, next, summary, nightStats, restoreDaily, snapshot, validProgress, independent,
-    pickRetryKind, answerRetry, WINDOW_LIMIT, MAX_RETRY_TRIES, RETRY_STEPS};
+    pickRetryKind, answerRetry, retryAhead, usedContext, WINDOW_LIMIT, MAX_RETRY_TRIES, RETRY_STEPS};
 })();
 if (typeof module === "object" && module.exports) module.exports = Recall;

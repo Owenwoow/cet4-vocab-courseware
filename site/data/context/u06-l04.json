@@ -1,0 +1,3496 @@
+{
+  "profit": [
+    {
+      "en": "The cafe made a good profit this month.",
+      "form": "profit",
+      "zh": "这家咖啡馆这个月赚了可观的利润。",
+      "pos": "n.",
+      "sense": "利润",
+      "chunks": [
+        "这家咖啡馆",
+        "这个月",
+        "赚了可观的",
+        "利润"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "租金",
+          "hint": "租金是租店面要付出去的钱，这里说的是咖啡馆经营后净赚的利润。"
+        },
+        {
+          "text": "亏损",
+          "hint": "亏损是赔钱，与句中赚到的盈利正好相反。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Reading every day brings great profit to young students.",
+      "form": "profit",
+      "zh": "每天阅读能给年轻学生带来很大好处。",
+      "pos": "n.",
+      "sense": "好处",
+      "chunks": [
+        "每天阅读",
+        "能给年轻学生",
+        "带来很大",
+        "好处"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "麻烦",
+          "hint": "每天阅读是有益的习惯，不是带来麻烦，profit 在这里指收获和好处。"
+        }
+      ]
+    },
+    {
+      "en": "Both companies will profit from this new deal.",
+      "form": "profit",
+      "zh": "两家公司都将从这项新协议中得利。",
+      "pos": "v.",
+      "sense": "得利",
+      "chunks": [
+        "两家公司",
+        "都将从",
+        "这项新协议中",
+        "得利"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "退出",
+          "hint": "句子说双方都会因为新协议而获益，profit 作动词表示得利，不是退出合作。"
+        }
+      ]
+    }
+  ],
+  "benefit": [
+    {
+      "en": "Employees here get a meal benefit every month.",
+      "form": "benefit",
+      "zh": "这里的员工每月都有餐饮津贴。",
+      "pos": "n.",
+      "sense": "津贴",
+      "chunks": [
+        "这里的员工",
+        "每月",
+        "都有",
+        "餐饮",
+        "津贴"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "罚款",
+          "hint": "罚款是要扣钱的处罚，这里说的是公司每月发给员工的餐饮津贴。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Clean drinking water will benefit all the villagers.",
+      "form": "benefit",
+      "zh": "干净的饮用水将使所有村民受益。",
+      "pos": "v.",
+      "sense": "使受益",
+      "chunks": [
+        "干净的饮用水",
+        "将",
+        "使所有村民",
+        "受益"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "担忧",
+          "hint": "干净的饮用水能改善大家的生活，benefit 在这里指使村民受益，不是让人担忧。"
+        }
+      ]
+    },
+    {
+      "en": "We made this rule for the benefit of all members.",
+      "form": "benefit",
+      "zh": "我们制定这条规则是为了所有成员的利益。",
+      "pos": "n.",
+      "sense": "利益",
+      "chunks": [
+        "我们制定",
+        "这条规则",
+        "是为了",
+        "所有成员的",
+        "利益"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "面子",
+          "hint": "制定规则是为了保护大家的实际好处，benefit 在这里指共同利益，不是面子。"
+        }
+      ]
+    }
+  ],
+  "salary": [
+    {
+      "en": "My sister got a higher salary at her new job.",
+      "form": "salary",
+      "zh": "我姐姐在新工作里拿到了更高的薪水。",
+      "pos": "n.",
+      "sense": "薪水",
+      "chunks": [
+        "我姐姐",
+        "在新工作里",
+        "拿到了",
+        "更高的",
+        "薪水"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "任务",
+          "hint": "新工作里拿到更高的是报酬，salary 指的是固定发放的薪水，不是工作任务。"
+        }
+      ]
+    },
+    {
+      "en": "The office pays my salary on the first of every month.",
+      "form": "salary",
+      "zh": "公司每月一号给我发薪水。",
+      "pos": "n.",
+      "sense": "薪水",
+      "chunks": [
+        "公司",
+        "每月一号",
+        "给我发",
+        "薪水"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "账单",
+          "hint": "账单是要付出去的费用，而公司每月一号发给员工的是薪水。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "earnings": [
+    {
+      "en": "She puts half of her monthly earnings into the bank.",
+      "form": "earnings",
+      "zh": "她把每月一半的薪水存进银行。",
+      "pos": "n.",
+      "sense": "薪水",
+      "chunks": [
+        "她把",
+        "每月一半的",
+        "薪水",
+        "存进银行"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "花销",
+          "hint": "花销是花掉的钱，存进银行的是她工作赚来的薪水收入。"
+        }
+      ]
+    },
+    {
+      "en": "The small bookstore saw a rise in earnings this year.",
+      "form": "earnings",
+      "zh": "这家小书店今年的利润有所增长。",
+      "pos": "n.",
+      "sense": "利润",
+      "chunks": [
+        "这家小书店",
+        "今年的",
+        "利润",
+        "有所增长"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "成本",
+          "hint": "成本是开店要花的本钱，earnings 在商业语境下指经营赚到的利润。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "wage": [
+    {
+      "en": "The restaurant raised the hourly wage for its staff.",
+      "form": "wage",
+      "zh": "这家餐厅提高了员工的小时工资。",
+      "pos": "n.",
+      "sense": "工资",
+      "chunks": [
+        "这家餐厅",
+        "提高了",
+        "员工的",
+        "小时",
+        "工资"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "工时",
+          "hint": "工时是工作的时间长度，hourly wage 指的是按小时计算的工资报酬。"
+        }
+      ]
+    },
+    {
+      "en": "Local doctors will wage a campaign against smoking.",
+      "form": "wage",
+      "zh": "当地医生将开展一场禁烟宣传活动。",
+      "pos": "v.",
+      "sense": "开展",
+      "chunks": [
+        "当地医生",
+        "将",
+        "开展",
+        "一场禁烟宣传活动"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "取消",
+          "hint": "医生们要主动发起禁烟活动，wage 作动词常和战役或运动搭配，表示开展或发动。"
+        }
+      ]
+    }
+  ],
+  "fee": [
+    {
+      "en": "The museum charges a small fee at the door.",
+      "form": "fee",
+      "zh": "这家博物馆在门口收取少量费用。",
+      "pos": "n.",
+      "sense": "费用",
+      "chunks": [
+        "这家博物馆",
+        "在门口",
+        "收取少量",
+        "费用"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "押金",
+          "hint": "押金以后会退还，而进博物馆门口交的钱属于一次性的入场费用。"
+        }
+      ]
+    },
+    {
+      "en": "We paid a lawyer's fee for his helpful advice.",
+      "form": "fee",
+      "zh": "我们为他的有用建议支付了律师酬金。",
+      "pos": "n.",
+      "sense": "酬金",
+      "chunks": [
+        "我们",
+        "为他的有用建议",
+        "支付了",
+        "律师",
+        "酬金"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "税款",
+          "hint": "税款是交给政府的，而因律师提供专业服务而付给他的钱叫酬金。"
+        }
+      ]
+    }
+  ],
+  "fare": [
+    {
+      "en": "Please pay your bus fare when you get on.",
+      "form": "fare",
+      "zh": "请在上车时支付你的公交车费用。",
+      "pos": "n.",
+      "sense": "费用",
+      "chunks": [
+        "请在",
+        "上车时",
+        "支付你的",
+        "公交车",
+        "费用"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "罚款",
+          "hint": "上车买票要交的是乘车费用，不是违规后的罚款。"
+        }
+      ]
+    },
+    {
+      "en": "The train fare to the city center went up.",
+      "form": "fare",
+      "zh": "去市中心的火车费用上涨了。",
+      "pos": "n.",
+      "sense": "费用",
+      "chunks": [
+        "去市中心的",
+        "火车",
+        "费用",
+        "上涨了"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "速度",
+          "hint": "fare 指乘车或乘船的票价费用，这里说的是去市中心的火车票涨价了。"
+        }
+      ]
+    },
+    {
+      "en": "Our school team will fare well in the final game.",
+      "form": "fare",
+      "zh": "我们校队在决赛中将会取得成功。",
+      "pos": "v.",
+      "sense": "成功",
+      "chunks": [
+        "我们校队",
+        "在决赛中",
+        "将会取得",
+        "成功"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "失利",
+          "hint": "句中有 fare well，表示在比赛中表现出色并取得成功，不是失利。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "farewell": [
+    {
+      "en": "We held a small dinner to say farewell to Tom.",
+      "form": "farewell",
+      "zh": "我们办了一场小型晚宴来向汤姆告别。",
+      "pos": "n.",
+      "sense": "告别",
+      "chunks": [
+        "我们办了",
+        "一场小型晚宴",
+        "来向汤姆",
+        "告别"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "道歉",
+          "hint": "办晚宴送别朋友是表达告别，而不是为做错事道歉。"
+        }
+      ]
+    },
+    {
+      "en": "She gave a warm farewell at the train station.",
+      "form": "farewell",
+      "zh": "她在火车站做了一次温暖的告别。",
+      "pos": "n.",
+      "sense": "告别",
+      "chunks": [
+        "她在",
+        "火车站",
+        "做了一次",
+        "温暖的",
+        "告别"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "欢迎",
+          "hint": "在火车站送行时说的是临别的话，farewell 是告别，不是欢迎。"
+        }
+      ]
+    }
+  ],
+  "welfare": [
+    {
+      "en": "The government tries to improve public welfare every year.",
+      "form": "welfare",
+      "zh": "政府每年都在努力改善公共福利。",
+      "pos": "n.",
+      "sense": "福利",
+      "chunks": [
+        "政府",
+        "每年",
+        "都在努力改善",
+        "公共",
+        "福利"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "交通",
+          "hint": "public welfare 指面向大众的社会保障和公共福利，不只是道路交通。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Parents always care deeply about their children's welfare.",
+      "form": "welfare",
+      "zh": "父母总是深深关心孩子的幸福。",
+      "pos": "n.",
+      "sense": "幸福",
+      "chunks": [
+        "父母",
+        "总是",
+        "深深关心",
+        "孩子的",
+        "幸福"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "成绩",
+          "hint": "这里说的是父母牵挂孩子的整体安康与幸福，welfare 不仅指学习成绩。"
+        }
+      ]
+    }
+  ],
+  "pension": [
+    {
+      "en": "Older workers can draw a pension after age sixty.",
+      "form": "pension",
+      "zh": "老员工满六十岁后就能领取养老金。",
+      "pos": "n.",
+      "sense": "养老金",
+      "chunks": [
+        "老员工",
+        "满六十岁后",
+        "就能领取",
+        "养老金"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "学费",
+          "hint": "学费是上学交的钱，年满六十岁退休后领的生活保障钱叫养老金。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The soldier's family received a small pension each year.",
+      "form": "pension",
+      "zh": "这位士兵的家属每年都能领到一笔抚恤金。",
+      "pos": "n.",
+      "sense": "抚恤金",
+      "chunks": [
+        "这位士兵的家属",
+        "每年",
+        "都能领到一笔",
+        "抚恤金"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "奖金",
+          "hint": "奖金一般发给在职表现优异的人，发给军人遗属的补助款叫抚恤金。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "allowance": [
+    {
+      "en": "The school gives each teacher a book allowance.",
+      "form": "allowance",
+      "zh": "学校发给每位老师一笔购书津贴。",
+      "pos": "n.",
+      "sense": "津贴",
+      "chunks": [
+        "学校",
+        "发给每位老师",
+        "一笔购书",
+        "津贴"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "押金",
+          "hint": "购书津贴是学校专门补贴给老师的费用，不用像押金那样退还。"
+        }
+      ]
+    },
+    {
+      "en": "Students from poor families can apply for a living allowance.",
+      "form": "allowance",
+      "zh": "贫困家庭的学生可以申请生活补助。",
+      "pos": "n.",
+      "sense": "补助",
+      "chunks": [
+        "贫困家庭的",
+        "学生",
+        "可以申请",
+        "生活",
+        "补助"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "贷款",
+          "hint": "贷款以后需要连本带利还给银行，而这里的 living allowance 是不用偿还的生活补助。"
+        }
+      ]
+    }
+  ],
+  "bonus": [
+    {
+      "en": "Every worker got a year-end bonus last Friday.",
+      "form": "bonus",
+      "zh": "每位员工上周五都拿到了年终奖金。",
+      "pos": "n.",
+      "sense": "奖金",
+      "chunks": [
+        "每位员工",
+        "上周五",
+        "都拿到了",
+        "年终",
+        "奖金"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "账单",
+          "hint": "年底公司额外发给员工的激励钱款是奖金，不是需要支付的账单。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "The sunny weather on our trip was a nice bonus.",
+      "form": "bonus",
+      "zh": "旅途中晴朗的天气真是个美好的意外收获。",
+      "pos": "n.",
+      "sense": "意外收获",
+      "chunks": [
+        "旅途中",
+        "晴朗的天气",
+        "真是个美好的",
+        "意外收获"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "负担",
+          "hint": "出门旅游遇到好天气令人开心，bonus 在这里比喻额外的好事和意外收获，不是负担。"
+        }
+      ]
+    }
+  ],
+  "award": [
+    {
+      "en": "The judges will award first prize to the best speaker.",
+      "form": "award",
+      "zh": "评委们将把一等奖授予最优秀的演讲者。",
+      "pos": "v.",
+      "sense": "授予",
+      "chunks": [
+        "评委们",
+        "将把一等奖",
+        "授予",
+        "最优秀的演讲者"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "借给",
+          "hint": "奖品和荣誉是正式颁发给获奖者的，award 表示授予，不是暂时借给别人。"
+        }
+      ]
+    },
+    {
+      "en": "He put his reading award on the bookshelf.",
+      "form": "award",
+      "zh": "他把自己的阅读奖品放到了书架上。",
+      "pos": "n.",
+      "sense": "奖品",
+      "chunks": [
+        "他把自己的",
+        "阅读",
+        "奖品",
+        "放到了书架上"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "日记",
+          "hint": "award 指比赛或活动颁发的奖品、奖项，放在书架上展示，不是普通日记。"
+        }
+      ]
+    },
+    {
+      "en": "The young writer won a big award for her story.",
+      "form": "award",
+      "zh": "那位年轻作家因她的小说赢得了一笔丰厚的奖金。",
+      "pos": "n.",
+      "sense": "奖金",
+      "chunks": [
+        "那位年轻作家",
+        "因她的小说",
+        "赢得了一笔丰厚的",
+        "奖金"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "罚款",
+          "hint": "作家写出好小说得到的是鼓励性的奖金，不是惩罚性质的罚款。"
+        }
+      ]
+    }
+  ],
+  "reward": [
+    {
+      "en": "The owner offered a reward for his lost dog.",
+      "form": "reward",
+      "zh": "主人为找回走失的狗开出了一笔赏金。",
+      "pos": "n.",
+      "sense": "赏金",
+      "chunks": [
+        "主人",
+        "为找回走失的狗",
+        "开出了一笔",
+        "赏金"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "罚金",
+          "hint": "主人悬赏寻狗，给帮忙找回的人的钱叫赏金，不是罚金。"
+        }
+      ]
+    },
+    {
+      "en": "Seeing children smile is the best reward for teachers.",
+      "form": "reward",
+      "zh": "看到孩子们微笑是对老师最好的回报。",
+      "pos": "n.",
+      "sense": "回报",
+      "chunks": [
+        "看到孩子们微笑",
+        "是对老师",
+        "最好的",
+        "回报"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "考验",
+          "hint": "孩子们开心微笑让老师的付出很值得，reward 在这里指精神上的回报，不是考验。"
+        }
+      ]
+    },
+    {
+      "en": "The coach will reward the team with an ice cream.",
+      "form": "reward",
+      "zh": "教练将用冰淇淋来奖励全队。",
+      "pos": "v.",
+      "sense": "奖励",
+      "chunks": [
+        "教练",
+        "将用冰淇淋来",
+        "奖励",
+        "全队"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "批评",
+          "hint": "请全队吃冰淇淋是高兴和肯定的表现，reward 在这里是奖励，不是批评。"
+        }
+      ]
+    }
+  ],
+  "awkward": [
+    {
+      "en": "There was an awkward silence at the dinner table.",
+      "form": "awkward",
+      "zh": "餐桌上出现了一阵令人尴尬的沉默。",
+      "pos": "adj.",
+      "sense": "令人尴尬的",
+      "chunks": [
+        "餐桌上",
+        "出现了一阵",
+        "令人尴尬的",
+        "沉默"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "热烈",
+          "hint": "silence 是沉默，餐桌上冷场时的气氛是令人尴尬的，而不是热烈的。"
+        }
+      ]
+    },
+    {
+      "en": "His dance moves looked a little awkward at first.",
+      "form": "awkward",
+      "zh": "他刚开始跳舞的动作看起来有点笨拙。",
+      "pos": "adj.",
+      "sense": "笨拙的",
+      "chunks": [
+        "他刚开始",
+        "跳舞的动作",
+        "看起来有点",
+        "笨拙"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "优雅",
+          "hint": "刚开始学跳舞还没熟练，动作不协调，awkward 在这里指笨拙，不是优雅。"
+        }
+      ]
+    },
+    {
+      "en": "The reporter asked a very awkward question today.",
+      "form": "awkward",
+      "zh": "那位记者今天提了一个很难对付的问题。",
+      "pos": "adj.",
+      "sense": "难对付的",
+      "chunks": [
+        "那位记者",
+        "今天",
+        "提了一个",
+        "很难对付的",
+        "问题"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "简单",
+          "hint": "记者问了一个让人不好回答的棘手问题，awkward 在这里指难对付的，不是简单的。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "awe": [
+    {
+      "en": "The boy looked at the starry night sky in awe.",
+      "form": "awe",
+      "zh": "那个男孩怀着敬畏看着满天繁星的夜空。",
+      "pos": "n.",
+      "sense": "敬畏",
+      "chunks": [
+        "那个男孩",
+        "怀着",
+        "敬畏",
+        "看着满天繁星的夜空"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "厌烦",
+          "hint": "面对壮丽的星空内心感受到的是震撼和崇敬，in awe 表示怀着敬畏，不是厌烦。"
+        }
+      ]
+    },
+    {
+      "en": "The size of the old temple can awe every visitor.",
+      "form": "awe",
+      "zh": "这座古庙的规模能使每位游客敬畏。",
+      "pos": "v.",
+      "sense": "使敬畏",
+      "chunks": [
+        "这座古庙的规模",
+        "能",
+        "使每位游客",
+        "敬畏"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "失望",
+          "hint": "古庙宏伟的规模让人震撼，awe 作动词表示使人产生敬畏感，而不是令人失望。"
+        }
+      ]
+    }
+  ],
+  "awesome": [
+    {
+      "en": "The waterfall in the national park is an awesome sight.",
+      "form": "awesome",
+      "zh": "国家公园里的瀑布是个令人惊叹的景观。",
+      "pos": "adj.",
+      "sense": "令人惊叹的",
+      "chunks": [
+        "国家公园里的瀑布",
+        "是个",
+        "令人惊叹的",
+        "景观"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "普通",
+          "hint": "国家公园的大瀑布非常壮观震撼，awesome 在这里指令人惊叹的，不是普通的。"
+        }
+      ]
+    },
+    {
+      "en": "We had an awesome time at the beach party.",
+      "form": "awesome",
+      "zh": "我们在海滩派对上度过了很好的时光。",
+      "pos": "adj.",
+      "sense": "很好的",
+      "chunks": [
+        "我们在",
+        "海滩派对上",
+        "度过了",
+        "很好的",
+        "时光"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "无聊",
+          "hint": "awesome 在口语中常用来夸赞事物很棒，句中说派对时光很好，不是无聊。"
+        }
+      ]
+    }
+  ],
+  "retail": [
+    {
+      "en": "This jacket will retail for fifty dollars next month.",
+      "form": "retail",
+      "zh": "这件夹克下个月将以五十美元零售。",
+      "pos": "n. & v.",
+      "sense": "零售",
+      "chunks": [
+        "这件夹克",
+        "下个月",
+        "将以五十美元",
+        "零售"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "免费",
+          "hint": "夹克标价五十美元面向顾客单件出售，retail 指零售，不是免费赠送。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Online retail is growing very fast in this town.",
+      "form": "retail",
+      "zh": "线上零售在这个镇上发展得很快。",
+      "pos": "n. & v.",
+      "sense": "零售",
+      "chunks": [
+        "线上",
+        "零售",
+        "在这个镇上",
+        "发展得很快"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "制造",
+          "hint": "online retail 指直接卖给消费者的线上零售业，不是工厂里的生产制造。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "He loves to retail funny stories from his childhood.",
+      "form": "retail",
+      "zh": "他喜欢述说自己童年的趣事。",
+      "pos": "v.",
+      "sense": "述说",
+      "chunks": [
+        "他喜欢",
+        "述说",
+        "自己童年的",
+        "趣事"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "隐瞒",
+          "hint": "他乐于把童年有趣的故事讲出来，retail 在这里作动词表示详细述说，不是隐瞒。"
+        }
+      ]
+    }
+  ],
+  "tailor": [
+    {
+      "en": "The tailor fixed my broken coat pocket in ten minutes.",
+      "form": "tailor",
+      "zh": "裁缝十分钟就修好了我破损的外套口袋。",
+      "pos": "n.",
+      "sense": "裁缝",
+      "chunks": [
+        "裁缝",
+        "十分钟",
+        "就修好了我",
+        "破损的外套口袋"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "厨师",
+          "hint": "修补衣服口袋的手艺人是裁缝，而不是做饭的厨师。"
+        }
+      ]
+    },
+    {
+      "en": "We can tailor this travel plan to your schedule.",
+      "form": "tailor",
+      "zh": "我们可以按你的时间表来定做这份旅行计划。",
+      "pos": "v.",
+      "sense": "定做",
+      "chunks": [
+        "我们可以",
+        "按你的时间表来",
+        "定做",
+        "这份旅行计划"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "取消",
+          "hint": "句子是说根据你的日程专门调整设计方案，tailor 作动词指按需定做，不是取消。"
+        }
+      ]
+    }
+  ],
+  "detail": [
+    {
+      "en": "Please pay attention to every small detail in the contract.",
+      "form": "detail",
+      "zh": "请留意合同里的每一个小细节。",
+      "pos": "n.",
+      "sense": "细节",
+      "chunks": [
+        "请留意",
+        "合同里的",
+        "每一个小",
+        "细节"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "封面",
+          "hint": "看合同时要注意具体条款里的小细节，而不只是看外面的封面。"
+        }
+      ]
+    },
+    {
+      "en": "You can read the event details on our school website.",
+      "form": "details",
+      "zh": "你可以在我们学校网站上查看活动详情。",
+      "pos": "n.",
+      "sense": "详情",
+      "chunks": [
+        "你可以在",
+        "我们学校网站上",
+        "查看活动",
+        "详情"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "结果",
+          "hint": "网上公布的是活动的具体安排和详情，不只是最终结果。"
+        }
+      ]
+    }
+  ],
+  "advertise": [
+    {
+      "en": "The shop will advertise its winter sale on TV.",
+      "form": "advertise",
+      "zh": "这家店将在电视上为冬季大减价做广告。",
+      "pos": "v.",
+      "sense": "做广告",
+      "chunks": [
+        "这家店",
+        "将在电视上",
+        "为冬季大减价",
+        "做广告"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "停售",
+          "hint": "商家上电视是为了推广冬季促销活动，advertise 指打广告推销，不是停止销售。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Posters on the wall advertise the school music night.",
+      "form": "advertise",
+      "zh": "墙上的海报在宣传学校的音乐之夜。",
+      "pos": "v.",
+      "sense": "宣传",
+      "chunks": [
+        "墙上的海报",
+        "在",
+        "宣传",
+        "学校的音乐之夜"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "取消",
+          "hint": "贴海报是为了让更多人知道音乐之夜活动，advertise 表示公开宣传，不是取消。"
+        }
+      ]
+    }
+  ],
+  "bar": [
+    {
+      "en": "My friends met at a quiet bar near the river.",
+      "form": "bar",
+      "zh": "我的朋友们在河边一家安静的酒吧碰面。",
+      "pos": "n.",
+      "sense": "酒吧",
+      "chunks": [
+        "我的朋友们",
+        "在河边一家",
+        "安静的",
+        "酒吧",
+        "碰面"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "操场",
+          "hint": "bar 在这里指提供饮品和聊天的地方，也就是酒吧，不是室外的操场。"
+        }
+      ]
+    },
+    {
+      "en": "He put a chocolate bar into his school bag.",
+      "form": "bar",
+      "zh": "他把一根巧克力棒放进了书包里。",
+      "pos": "n.",
+      "sense": "棒",
+      "chunks": [
+        "他把一根",
+        "巧克力棒",
+        "放进了",
+        "书包里"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "矿泉水",
+          "hint": "bar 在这里指长条形的块状物，chocolate bar 是长条状的巧克力棒，不是矿泉水。"
+        }
+      ]
+    },
+    {
+      "en": "A fallen tree will bar the narrow mountain road.",
+      "form": "bar",
+      "zh": "一棵倒下的树将会阻挡那条狭窄的山路。",
+      "pos": "v.",
+      "sense": "阻挡",
+      "chunks": [
+        "一棵倒下的树",
+        "将会",
+        "阻挡",
+        "那条狭窄的山路"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "修好",
+          "hint": "大树倒在路中间会让车辆过不去，bar 作动词在这里指阻挡道路，不是修好路。"
+        }
+      ]
+    }
+  ],
+  "barrier": [
+    {
+      "en": "Workers placed a barrier around the deep hole.",
+      "form": "barrier",
+      "zh": "工人们在深坑周围设了一道障碍物。",
+      "pos": "n.",
+      "sense": "障碍物",
+      "chunks": [
+        "工人们",
+        "在深坑周围",
+        "设了一道",
+        "障碍物"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "楼梯",
+          "hint": "在深坑周围设置围挡是为了防止人掉下去，barrier 指起阻隔作用的障碍物，不是楼梯。"
+        }
+      ]
+    },
+    {
+      "en": "The wide river forms a natural barrier between the two towns.",
+      "form": "barrier",
+      "zh": "宽阔的河流在两座城镇之间形成了天然分界线。",
+      "pos": "n.",
+      "sense": "分界线",
+      "chunks": [
+        "宽阔的河流",
+        "在两座城镇之间",
+        "形成了天然",
+        "分界线"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "桥梁",
+          "hint": "桥梁是把两岸连在一起的通道，而这里宽阔的河流把两个城镇隔开，形成了天然分界线。"
+        }
+      ]
+    },
+    {
+      "en": "High ticket prices remain a barrier for young fans.",
+      "form": "barrier",
+      "zh": "高昂的票价对年轻粉丝来说仍然是一大阻力。",
+      "pos": "n.",
+      "sense": "阻力",
+      "chunks": [
+        "高昂的票价",
+        "对年轻粉丝来说",
+        "仍然是一大",
+        "阻力"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "鼓励",
+          "hint": "票价太高会让年轻人更难买票支持，barrier 在这里指阻碍行动的阻力，而不是鼓励。"
+        }
+      ]
+    }
+  ],
+  "barrel": [
+    {
+      "en": "We collect rainwater in a wooden barrel.",
+      "form": "barrel",
+      "zh": "我们用一个木桶收集雨水。",
+      "pos": "n.",
+      "sense": "桶",
+      "chunks": [
+        "我们",
+        "用一个木桶",
+        "收集",
+        "雨水"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "用一个塑料桶",
+          "hint": "题句明确说容器是木制的，塑料桶材质不同。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The bakery uses a barrel of oil each week.",
+      "form": "barrel",
+      "zh": "这家面包店每周用掉一桶油。",
+      "pos": "n.",
+      "sense": "一桶（的量）",
+      "chunks": [
+        "这家面包店",
+        "每周",
+        "用掉",
+        "一桶油"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一箱油",
+          "hint": "这里按桶计算每周用掉的油，一箱是另一种包装单位。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "bucket": [
+    {
+      "en": "He carried a bucket from the shed to the garden.",
+      "form": "bucket",
+      "zh": "他从工具棚提了个桶到花园里。",
+      "pos": "n.",
+      "sense": "（有提梁的）桶",
+      "chunks": [
+        "他",
+        "从工具棚",
+        "提了个桶",
+        "到花园里"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "提了个篮子",
+          "hint": "提着的是有提梁的桶，篮子是另一种容器。"
+        }
+      ]
+    },
+    {
+      "en": "This pool needs another bucket of water.",
+      "form": "bucket",
+      "zh": "这个水池还需要再加一桶水。",
+      "pos": "n.",
+      "sense": "一桶（的量）",
+      "chunks": [
+        "这个水池",
+        "还需要",
+        "再加",
+        "一桶水"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一杯水",
+          "hint": "题句说还需要整桶水，一杯水的量小得多。"
+        }
+      ]
+    }
+  ],
+  "bargain": [
+    {
+      "en": "At ten dollars, this jacket is a real bargain.",
+      "form": "bargain",
+      "zh": "这件夹克才十美元实在是个便宜货。",
+      "pos": "n.",
+      "sense": "便宜货",
+      "chunks": [
+        "这件夹克",
+        "才十美元",
+        "实在是",
+        "个便宜货"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "件奢侈品",
+          "hint": "这里强调夹克买得划算，奢侈品通常价格较高。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "You can bargain with sellers at this market.",
+      "form": "bargain",
+      "zh": "你在这个市场可以跟摊主讨价还价。",
+      "pos": "v.",
+      "sense": "讨价还价",
+      "chunks": [
+        "你",
+        "在这个市场",
+        "可以跟摊主",
+        "讨价还价"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "预订商品",
+          "hint": "这里说买卖双方可以商量价格，预订是先把商品订下来。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "gain": [
+    {
+      "en": "You can gain confidence by practising every day.",
+      "form": "gain",
+      "zh": "你可以通过每天练习获得自信。",
+      "pos": "v.",
+      "sense": "获得",
+      "chunks": [
+        "你",
+        "可以通过每天练习",
+        "获得",
+        "自信"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "失去",
+          "hint": "练习让人变得更自信，失去自信则会越来越没把握。"
+        }
+      ]
+    },
+    {
+      "en": "The report showed a gain in sales last month.",
+      "form": "gain",
+      "zh": "报告显示上个月销售额有所增加。",
+      "pos": "n.",
+      "sense": "增加",
+      "chunks": [
+        "报告显示",
+        "上个月",
+        "销售额",
+        "有所增加"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有所下降",
+          "hint": "题句说销售额比之前高，下降则表示卖得更少。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "embarrass": [
+    {
+      "en": "Don't embarrass him in front of his friends.",
+      "form": "embarrass",
+      "zh": "别当着他朋友的面让他难堪。",
+      "pos": "v.",
+      "sense": "使窘迫，使尴尬",
+      "chunks": [
+        "别",
+        "当着他朋友的面",
+        "让他",
+        "难堪"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "紧张",
+          "hint": "当众让他难堪会使他觉得丢脸，紧张侧重心里不安。"
+        }
+      ]
+    },
+    {
+      "en": "My father's jokes embarrass me at family dinners.",
+      "form": "embarrass",
+      "zh": "家庭聚餐时我爸的笑话会让我觉得尴尬。",
+      "pos": "v.",
+      "sense": "使尴尬",
+      "chunks": [
+        "家庭聚餐时",
+        "我爸的笑话",
+        "会让我",
+        "觉得尴尬"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "觉得好笑",
+          "hint": "爸爸的笑话让我感到窘迫，觉得好笑则意味着被逗乐了。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "deficient": [
+    {
+      "en": "Many people are deficient in vitamin D during winter.",
+      "form": "deficient",
+      "zh": "很多人在冬天缺乏维生素D。",
+      "pos": "adj.",
+      "sense": "缺乏的",
+      "chunks": [
+        "很多人",
+        "在冬天",
+        "缺乏",
+        "维生素D"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "需要补充",
+          "hint": "题句说体内已经缺少维生素D，需要补充只表示可能要额外摄入。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The report was deficient in detail and evidence.",
+      "form": "deficient",
+      "zh": "这份报告缺少细节和证据。",
+      "pos": "adj.",
+      "sense": "不足的",
+      "chunks": [
+        "这份报告",
+        "缺少",
+        "细节",
+        "和证据"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "补充了",
+          "hint": "报告的问题是细节和证据不足，补充表示已经添进去了。"
+        }
+      ]
+    }
+  ],
+  "artificial": [
+    {
+      "en": "Artificial snow covered the ski slope by morning.",
+      "form": "Artificial",
+      "zh": "到了早上人造雪已经盖住了滑雪坡。",
+      "pos": "adj.",
+      "sense": "人造的",
+      "chunks": [
+        "到了早上",
+        "人造雪",
+        "已经盖住了",
+        "滑雪坡"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "天然雪",
+          "hint": "滑雪坡上的雪由设备制造，天然雪则来自自然降雪。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "His smile looked artificial in the photo.",
+      "form": "artificial",
+      "zh": "照片上他的笑容看起来很假。",
+      "pos": "adj.",
+      "sense": "虚假的",
+      "chunks": [
+        "照片上",
+        "他的笑容",
+        "看起来",
+        "很假"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很自然",
+          "hint": "题句说笑容像是装出来的，自然的笑容显得真诚。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "proficient": [
+    {
+      "en": "After a year of lessons, Maya became proficient at swimming.",
+      "form": "proficient",
+      "zh": "上了一年课后玛雅已经能熟练地游泳了。",
+      "pos": "adj.",
+      "sense": "熟练的",
+      "chunks": [
+        "上了一年课后",
+        "玛雅",
+        "已经能",
+        "熟练地游泳了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "勉强游起来了",
+          "hint": "题句说玛雅已经游得很熟练，勉强游起来表示还不够熟练。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "He is proficient in French after years of practice.",
+      "form": "proficient",
+      "zh": "经过多年练习他已经精通法语了。",
+      "pos": "adj.",
+      "sense": "精通的",
+      "chunks": [
+        "经过多年练习",
+        "他",
+        "已经",
+        "精通法语了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "只会几句法语了",
+          "hint": "题句说他已熟练掌握法语，只会几句还处于入门阶段。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "efficient": [
+    {
+      "en": "Our new washing machine is more efficient.",
+      "form": "efficient",
+      "zh": "我们新买的洗衣机效率更高。",
+      "pos": "adj.",
+      "sense": "效率高的",
+      "chunks": [
+        "我们",
+        "新买的",
+        "洗衣机",
+        "效率更高"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "容量更大",
+          "hint": "题句强调洗衣机工作效率提高，容量大表示一次能放更多衣服。"
+        }
+      ]
+    },
+    {
+      "en": "An efficient assistant keeps our meetings on schedule.",
+      "form": "efficient",
+      "zh": "一位能干的助理让我们的会议都按时进行。",
+      "pos": "adj.",
+      "sense": "能干的",
+      "chunks": [
+        "一位能干的助理",
+        "让",
+        "我们的会议",
+        "都按时进行"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位新来的助理",
+          "hint": "题句强调助理擅长把事情安排妥当，新来的只说明入职时间。"
+        }
+      ]
+    }
+  ],
+  "sufficient": [
+    {
+      "en": "Do we have sufficient chairs for all the guests?",
+      "form": "sufficient",
+      "zh": "我们有足够的椅子给所有客人坐吗？",
+      "pos": "adj.",
+      "sense": "足够的",
+      "chunks": [
+        "我们",
+        "有",
+        "足够的椅子",
+        "给所有客人坐吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "折叠椅",
+          "hint": "题句关心椅子的数量够不够，折叠椅只是椅子的种类。"
+        }
+      ]
+    },
+    {
+      "en": "Two hours should be sufficient to finish the test.",
+      "form": "sufficient",
+      "zh": "两个小时应该足够做完这场测验了。",
+      "pos": "adj.",
+      "sense": "充足的",
+      "chunks": [
+        "两个小时",
+        "应该",
+        "足够",
+        "做完这场测验了"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "不够",
+          "hint": "题句预计两个小时能完成测验，不够则表示可能做不完。"
+        }
+      ]
+    }
+  ],
+  "superficial": [
+    {
+      "en": "His explanation was too superficial to help us.",
+      "form": "superficial",
+      "zh": "他的解释过于肤浅对我们没有帮助。",
+      "pos": "adj.",
+      "sense": "肤浅的",
+      "chunks": [
+        "他的解释",
+        "过于肤浅",
+        "对我们",
+        "没有帮助"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "过于专业",
+          "hint": "解释肤浅是缺少深度，过于专业则可能是专业细节太多。"
+        }
+      ]
+    },
+    {
+      "en": "The doctor said the burn was only superficial.",
+      "form": "superficial",
+      "zh": "医生说烫伤只伤到了皮肤表面。",
+      "pos": "adj.",
+      "sense": "表面的",
+      "chunks": [
+        "医生",
+        "说",
+        "烫伤",
+        "只伤到了皮肤表面"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "已经伤及深层皮肤",
+          "hint": "这里说伤得很浅，伤及深层皮肤则更严重。"
+        }
+      ]
+    }
+  ],
+  "shallow": [
+    {
+      "en": "Children can play in the shallow end of the pool.",
+      "form": "shallow",
+      "zh": "孩子们可以在泳池浅水区玩耍。",
+      "pos": "adj.",
+      "sense": "浅的",
+      "chunks": [
+        "孩子们",
+        "可以",
+        "在泳池浅水区",
+        "玩耍"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "在泳池深水区",
+          "hint": "浅水区水位较低，深水区的水更深。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We planted herbs in a shallow wooden box.",
+      "form": "shallow",
+      "zh": "我们在一个不深的木箱里种了香草。",
+      "pos": "adj.",
+      "sense": "浅的",
+      "chunks": [
+        "我们",
+        "在一个不深的木箱里",
+        "种了",
+        "香草"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在一个很深的木箱里",
+          "hint": "题句说木箱上下空间较浅，很深表示能够装下更高或更多的土。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "shadow": [
+    {
+      "en": "My shadow grew longer as the sun went down.",
+      "form": "shadow",
+      "zh": "太阳下山时我的影子变得更长了。",
+      "pos": "n.",
+      "sense": "影子",
+      "chunks": [
+        "太阳下山时",
+        "我的影子",
+        "变得",
+        "更长了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "我的头发",
+          "hint": "光照角度改变会拉长地面的影子，头发长度不会随日落立刻改变。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The scandal cast a shadow over his career.",
+      "form": "shadow",
+      "zh": "这桩丑闻给他的事业蒙上了阴影。",
+      "pos": "n.",
+      "sense": "影响",
+      "chunks": [
+        "这桩丑闻",
+        "给",
+        "他的事业",
+        "蒙上了阴影"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "带来了转机",
+          "hint": "丑闻给事业留下负面影响，带来转机意味着形势好转。"
+        }
+      ]
+    }
+  ],
+  "lower": [
+    {
+      "en": "The cups are on the lower shelf.",
+      "form": "lower",
+      "zh": "杯子放在架子的下层。",
+      "pos": "adj.",
+      "sense": "下面的",
+      "chunks": [
+        "杯子",
+        "放在",
+        "架子",
+        "的下层"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的上层",
+          "hint": "杯子放在位置较低的一层，上层在更高处。"
+        }
+      ]
+    },
+    {
+      "en": "This heater can lower our energy bills.",
+      "form": "lower",
+      "zh": "这台暖气能降低我们的能源开支。",
+      "pos": "v.",
+      "sense": "降低",
+      "chunks": [
+        "这台暖气",
+        "能",
+        "降低",
+        "我们的能源开支"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "显示",
+          "hint": "暖气可以让用能开销减少，显示开支只会让人看到费用。"
+        }
+      ]
+    }
+  ],
+  "swallow": [
+    {
+      "en": "A swallow built a nest above our door.",
+      "form": "swallow",
+      "zh": "一只燕子在我们家门上方搭了一个窝。",
+      "pos": "n.",
+      "sense": "燕子",
+      "chunks": [
+        "一只燕子",
+        "在我们家门上方",
+        "搭了",
+        "一个窝"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一只麻雀",
+          "hint": "题句说筑巢的是燕子，麻雀是另一种鸟。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Please swallow the tablet with a little water.",
+      "form": "swallow",
+      "zh": "请用一点水把药片吞下去。",
+      "pos": "v.",
+      "sense": "吞下",
+      "chunks": [
+        "请",
+        "用一点水",
+        "把药片",
+        "吞下去"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "含在嘴里",
+          "hint": "吞药是把药片咽下去，含住则让药片留在嘴里。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "hollow": [
+    {
+      "en": "We found a hollow at the foot of the hill.",
+      "form": "hollow",
+      "zh": "我们在山脚下找到一处洼地。",
+      "pos": "n.",
+      "sense": "洼地",
+      "chunks": [
+        "我们",
+        "在山脚下",
+        "找到",
+        "一处洼地"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一块平地",
+          "hint": "找到的地方比周围低，平地的地面没有明显下凹。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "This brick is hollow, so it weighs less.",
+      "form": "hollow",
+      "zh": "这块砖里面是空的所以更轻一些。",
+      "pos": "adj.",
+      "sense": "空的",
+      "chunks": [
+        "这块砖",
+        "里面是空的",
+        "所以",
+        "更轻一些"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "里面是实心的",
+          "hint": "砖里面的空腔减轻了重量，实心砖内部则填满了材料。"
+        }
+      ]
+    }
+  ],
+  "pillow": [
+    {
+      "en": "I put my phone under the pillow at night.",
+      "form": "pillow",
+      "zh": "我晚上把手机放在枕头下面。",
+      "pos": "n.",
+      "sense": "枕头",
+      "chunks": [
+        "我",
+        "晚上",
+        "把手机放在",
+        "枕头下面"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "被子下面",
+          "hint": "手机放在垫头的枕头下面，被子是盖在身上的。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The child pillowed her head on my arm.",
+      "form": "pillowed",
+      "zh": "那个孩子把头枕在我的胳膊上。",
+      "pos": "v.",
+      "sense": "枕着",
+      "chunks": [
+        "那个孩子",
+        "把头",
+        "枕在",
+        "我的胳膊上"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "埋在",
+          "hint": "题句说孩子把胳膊当枕头，埋着头往往是把脸藏起来。"
+        }
+      ]
+    }
+  ],
+  "pillar": [
+    {
+      "en": "A pillar at the entrance blocked our view.",
+      "form": "pillar",
+      "zh": "入口处的一根柱子挡住了我们的视线。",
+      "pos": "n.",
+      "sense": "柱子",
+      "chunks": [
+        "入口处",
+        "的一根柱子",
+        "挡住了",
+        "我们的视线"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的一扇门",
+          "hint": "挡住视线的是竖立的柱子，门是能开启或关闭的出入口部件。"
+        }
+      ]
+    },
+    {
+      "en": "She became a pillar of the local community.",
+      "form": "pillar",
+      "zh": "她成了当地社区的骨干。",
+      "pos": "n.",
+      "sense": "栋梁",
+      "chunks": [
+        "她",
+        "成了",
+        "当地社区",
+        "的骨干"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的访客",
+          "hint": "骨干长期在社区发挥重要作用，访客只是来拜访。"
+        }
+      ]
+    }
+  ],
+  "follow": [
+    {
+      "en": "The ducklings follow their mother across the road.",
+      "form": "follow",
+      "zh": "小鸭子们跟着妈妈过马路。",
+      "pos": "v.",
+      "sense": "跟随",
+      "chunks": [
+        "小鸭子们",
+        "跟着",
+        "妈妈",
+        "过马路"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "领着",
+          "hint": "小鸭走在妈妈身后，领着意味着它们走在前面带路。"
+        }
+      ]
+    },
+    {
+      "en": "Follow the recipe when you make the sauce.",
+      "form": "Follow",
+      "zh": "做酱汁时请按照食谱操作。",
+      "pos": "v.",
+      "sense": "遵循",
+      "chunks": [
+        "做酱汁时",
+        "请",
+        "按照",
+        "食谱操作"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "跳过",
+          "hint": "题句要求按食谱写的步骤做，跳过就没有照着食谱做。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "fellow": [
+    {
+      "en": "A friendly fellow helped me find my seat.",
+      "form": "fellow",
+      "zh": "一个友善的家伙帮我找到了我的座位。",
+      "pos": "n.",
+      "sense": "人，家伙",
+      "chunks": [
+        "一个友善的家伙",
+        "帮我",
+        "找到了",
+        "我的座位"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一个凶巴巴的家伙",
+          "hint": "带路的人态度友善，凶巴巴表示态度严厉或不友好。"
+        }
+      ]
+    },
+    {
+      "en": "She asked a fellow passenger to watch her bag.",
+      "form": "fellow",
+      "zh": "她请同车的一位乘客帮她看包。",
+      "pos": "adj.",
+      "sense": "同伴的",
+      "chunks": [
+        "她",
+        "请",
+        "同车的一位乘客",
+        "帮她看包"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "站台上的一位乘客",
+          "hint": "帮忙的人和她同乘一辆车，站台上的人还在站台上。"
+        }
+      ]
+    }
+  ],
+  "spy": [
+    {
+      "en": "The spy carried secret messages across the border.",
+      "form": "spy",
+      "zh": "那个间谍带着秘密消息越过了边境。",
+      "pos": "n.",
+      "sense": "间谍",
+      "chunks": [
+        "那个间谍",
+        "带着",
+        "秘密消息",
+        "越过了边境"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那个邮递员",
+          "hint": "携带秘密消息的人是间谍，邮递员负责投递邮件。"
+        }
+      ]
+    },
+    {
+      "en": "They paid him to spy on a rival company.",
+      "form": "spy",
+      "zh": "他们出钱让他暗中刺探一家对手公司的情报。",
+      "pos": "v.",
+      "sense": "从事间谍活动",
+      "chunks": [
+        "他们",
+        "出钱",
+        "让他",
+        "暗中刺探一家对手公司的情报"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "公开采访一家对手公司",
+          "hint": "刺探是秘密搜集情报，公开采访会表明来意。"
+        }
+      ]
+    }
+  ],
+  "aspect": [
+    {
+      "en": "Safety is the most important aspect of the job.",
+      "form": "aspect",
+      "zh": "在这项工作中安全是最重要的方面。",
+      "pos": "n.",
+      "sense": "方面",
+      "chunks": [
+        "在这项工作中",
+        "安全",
+        "是",
+        "最重要的方面"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "最容易忽视的方面",
+          "hint": "题句强调安全的重要性，易忽视描述的是人们关注得少。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The building has a plain aspect from the street.",
+      "form": "aspect",
+      "zh": "从街上看这栋楼的外观很朴素。",
+      "pos": "n.",
+      "sense": "外貌",
+      "chunks": [
+        "从街上看",
+        "这栋楼",
+        "的外观",
+        "很朴素"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "的内部",
+          "hint": "题句描述从街上看到的建筑外表，内部通常要进去才看得到。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "spin": [
+    {
+      "en": "The fan began to spin when I pressed the button.",
+      "form": "spin",
+      "zh": "我按下按钮时风扇开始转动。",
+      "pos": "v.",
+      "sense": "（使）快速旋转",
+      "chunks": [
+        "我",
+        "按下按钮时",
+        "风扇",
+        "开始转动"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "停止转动",
+          "hint": "按按钮后风扇开始运转，停止转动则是由动变静。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "My grandmother learned to spin wool as a child.",
+      "form": "spin",
+      "zh": "我奶奶小时候学会了纺毛线。",
+      "pos": "v.",
+      "sense": "纺纱",
+      "chunks": [
+        "我奶奶",
+        "小时候",
+        "学会了",
+        "纺毛线"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "织毛衣",
+          "hint": "这里把羊毛纺成线，织毛衣还要用成品毛线编织。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "suspect": [
+    {
+      "en": "I suspect the milk has gone bad.",
+      "form": "suspect",
+      "zh": "我怀疑牛奶已经坏了。",
+      "pos": "v.",
+      "sense": "怀疑",
+      "chunks": [
+        "我",
+        "怀疑",
+        "牛奶",
+        "已经坏了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "确认",
+          "hint": "题句只表示我觉得牛奶可能坏了，确认表示已经查明。"
+        }
+      ]
+    },
+    {
+      "en": "A suspect in the robbery was arrested yesterday.",
+      "form": "suspect",
+      "zh": "那起抢劫案的一名嫌疑人昨天被捕了。",
+      "pos": "n.",
+      "sense": "嫌疑分子",
+      "chunks": [
+        "那起抢劫案",
+        "的一名嫌疑人",
+        "昨天",
+        "被捕了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的一名目击者",
+          "hint": "被捕的是涉嫌参与抢劫的人，目击者只是看到案发经过。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "suspicious": [
+    {
+      "en": "We reported a suspicious package at the station.",
+      "form": "suspicious",
+      "zh": "我们报告了车站里的一个可疑包裹。",
+      "pos": "adj.",
+      "sense": "可疑的",
+      "chunks": [
+        "我们",
+        "报告了",
+        "车站里的",
+        "一个可疑包裹"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个破损包裹",
+          "hint": "可疑表示包裹的情况异常，破损只说明包装受损。"
+        }
+      ]
+    },
+    {
+      "en": "My cat is suspicious of anyone who visits.",
+      "form": "suspicious",
+      "zh": "只要有人来访我家的猫就会警觉起来。",
+      "pos": "adj.",
+      "sense": "猜疑的",
+      "chunks": [
+        "只要有人来访",
+        "我家的猫",
+        "就会",
+        "警觉起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "主动亲近对方",
+          "hint": "猫对陌生访客有戒心，主动亲近说明它乐意接触对方。"
+        }
+      ]
+    }
+  ],
+  "inspect": [
+    {
+      "en": "The mechanic will inspect the brakes tomorrow.",
+      "form": "inspect",
+      "zh": "修理工明天会检查刹车。",
+      "pos": "v.",
+      "sense": "检查",
+      "chunks": [
+        "修理工",
+        "明天",
+        "会检查",
+        "刹车"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "会更换",
+          "hint": "检查是看刹车是否有问题，更换是拆掉旧件并装上新件。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Please inspect the room before signing the form.",
+      "form": "inspect",
+      "zh": "签表格之前请检查一下房间。",
+      "pos": "v.",
+      "sense": "检查",
+      "chunks": [
+        "签表格之前",
+        "请",
+        "检查一下",
+        "房间"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "打扫一下",
+          "hint": "签表格前要查看房间情况，打扫则是清理卫生。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "check": [
+    {
+      "en": "Can you check the date on this ticket?",
+      "form": "check",
+      "zh": "你能核对一下这张票上的日期吗？",
+      "pos": "v.",
+      "sense": "检查，核对",
+      "chunks": [
+        "你能",
+        "核对一下",
+        "这张票上的",
+        "日期吗"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "改一下",
+          "hint": "这里只请对方确认日期，改日期会把原来的日期换掉。"
+        }
+      ]
+    },
+    {
+      "en": "Could we get the check, please?",
+      "form": "check",
+      "zh": "可以请您把账单拿来吗？",
+      "pos": "n.",
+      "sense": "结账单",
+      "chunks": [
+        "可以",
+        "请您",
+        "把账单",
+        "拿来吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "把菜单",
+          "hint": "账单用来结账，菜单是供客人点菜用的。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "cheque": [
+    {
+      "en": "This cheque is made out to my mother.",
+      "form": "cheque",
+      "zh": "这张支票上写的收款人是我母亲。",
+      "pos": "n.",
+      "sense": "支票",
+      "chunks": [
+        "这张支票",
+        "上写的",
+        "收款人",
+        "是我母亲"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这张汇款单",
+          "hint": "题句说的是开给母亲的支票，汇款单用来办理或记录转账。"
+        }
+      ]
+    },
+    {
+      "en": "Please sign the cheque before mailing it.",
+      "form": "cheque",
+      "zh": "寄出前请在支票上签字。",
+      "pos": "n.",
+      "sense": "支票",
+      "chunks": [
+        "寄出前",
+        "请",
+        "在支票上",
+        "签字"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "在信封上",
+          "hint": "这里要签的是支付用的支票，信封用来装寄出的东西。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "examine": [
+    {
+      "en": "The lawyer will examine the contract before we sign.",
+      "form": "examine",
+      "zh": "我们签字前律师会审查合同。",
+      "pos": "v.",
+      "sense": "审查",
+      "chunks": [
+        "我们签字前",
+        "律师",
+        "会审查",
+        "合同"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "会复印",
+          "hint": "律师要仔细看合同条款，复印只会做出副本。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The vet examined the dog's injured paw.",
+      "form": "examined",
+      "zh": "兽医仔细检查了那只狗受伤的爪子。",
+      "pos": "v.",
+      "sense": "（仔细地）检查",
+      "chunks": [
+        "兽医",
+        "仔细检查了",
+        "那只狗",
+        "受伤的爪子"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "包扎了",
+          "hint": "兽医查看爪子的伤势，包扎则是用敷料保护伤处。"
+        }
+      ]
+    }
+  ],
+  "monitor": [
+    {
+      "en": "The image on the monitor suddenly went black.",
+      "form": "monitor",
+      "zh": "显示屏上的画面突然变黑了。",
+      "pos": "n.",
+      "sense": "显示屏",
+      "chunks": [
+        "显示屏上",
+        "的画面",
+        "突然",
+        "变黑了"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "电视机上",
+          "hint": "题句说画面来自显示屏，电视机是另一种具体设备。"
+        }
+      ]
+    },
+    {
+      "en": "We monitor the temperature in the greenhouse daily.",
+      "form": "monitor",
+      "zh": "我们每天监测温室里的温度。",
+      "pos": "v.",
+      "sense": "监视，监测",
+      "chunks": [
+        "我们",
+        "每天",
+        "监测",
+        "温室里的温度"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "调高",
+          "hint": "监测是持续观察温度，调高是主动让温度上升。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "respect": [
+    {
+      "en": "Please respect her decision to leave the team.",
+      "form": "respect",
+      "zh": "请尊重她退出团队的决定。",
+      "pos": "v.",
+      "sense": "尊重",
+      "chunks": [
+        "请",
+        "尊重",
+        "她",
+        "退出团队的决定"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "重新考虑",
+          "hint": "这里请人接受她自己的决定，重新考虑则是把决定再想一遍。"
+        }
+      ]
+    },
+    {
+      "en": "The town showed its respect for the retiring teacher.",
+      "form": "respect",
+      "zh": "镇上的人向即将退休的老师表达了敬意。",
+      "pos": "n.",
+      "sense": "尊敬",
+      "chunks": [
+        "镇上的人",
+        "向",
+        "即将退休的老师",
+        "表达了敬意"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "表达了歉意",
+          "hint": "大家表达的是对老师的敬重，歉意表示觉得自己做错了事。"
+        }
+      ]
+    }
+  ],
+  "respective": [
+    {
+      "en": "The players returned to their respective clubs after training.",
+      "form": "respective",
+      "zh": "训练结束后球员们回到了各自的俱乐部。",
+      "pos": "adj.",
+      "sense": "各自的",
+      "chunks": [
+        "训练结束后",
+        "球员们",
+        "回到了",
+        "各自的俱乐部"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "同一家俱乐部",
+          "hint": "各自回去表示每名球员回所属俱乐部，同一家意味着大家去同一个俱乐部。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Both teams accepted responsibility for their respective mistakes.",
+      "form": "respective",
+      "zh": "两支队伍都为各自的错误承担了责任。",
+      "pos": "adj.",
+      "sense": "各自的",
+      "chunks": [
+        "两支队伍",
+        "都为",
+        "各自的错误",
+        "承担了责任"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "对方的错误",
+          "hint": "每支队伍为自己的错误负责，对方的错误由另一支队伍犯下。"
+        }
+      ]
+    }
+  ],
+  "prospect": [
+    {
+      "en": "The prospect of starting school made her nervous.",
+      "form": "prospect",
+      "zh": "一想到要开始上学她就紧张起来。",
+      "pos": "n.",
+      "sense": "预期，展望",
+      "chunks": [
+        "一想到",
+        "要开始上学",
+        "她",
+        "就紧张起来"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "要结束学业",
+          "hint": "她紧张是因为即将开始上学，结束学业意味着要离开学校。"
+        }
+      ]
+    },
+    {
+      "en": "There is little prospect of rain this week.",
+      "form": "prospect",
+      "zh": "这周下雨的可能性很小。",
+      "pos": "n.",
+      "sense": "预期",
+      "chunks": [
+        "这周",
+        "下雨",
+        "的可能性",
+        "很小"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很大",
+          "hint": "这里预计不太会下雨，可能性很大则表示大概会下。"
+        }
+      ]
+    }
+  ],
+  "speculate": [
+    {
+      "en": "We can only speculate about why he left.",
+      "form": "speculate",
+      "zh": "他为什么离开我们只能猜测。",
+      "pos": "v.",
+      "sense": "推测",
+      "chunks": [
+        "他为什么离开",
+        "我们",
+        "只能",
+        "猜测"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "隐瞒",
+          "hint": "我们不知道他离开的原因，只能根据线索猜，隐瞒则是知道后故意不说。"
+        }
+      ]
+    },
+    {
+      "en": "Some investors speculate in gold during uncertain times.",
+      "form": "speculate",
+      "zh": "形势不明朗时一些投资者会在黄金市场做投机交易。",
+      "pos": "v.",
+      "sense": "投机",
+      "chunks": [
+        "形势不明朗时",
+        "一些投资者",
+        "会在黄金市场",
+        "做投机交易"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "长期定投",
+          "hint": "投机交易意在靠价格变动获利，长期定投按固定计划持续买入。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "perspective": [
+    {
+      "en": "Living abroad changed her perspective on home.",
+      "form": "perspective",
+      "zh": "在国外生活改变了她对家乡的看法。",
+      "pos": "n.",
+      "sense": "看法，观点",
+      "chunks": [
+        "在国外生活",
+        "改变了",
+        "她",
+        "对家乡的看法"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "对家乡的记忆",
+          "hint": "改变的是她怎么看待家乡，记忆指她记得的往事。"
+        }
+      ]
+    },
+    {
+      "en": "Try to see it from your brother's perspective.",
+      "form": "perspective",
+      "zh": "试着从你哥哥的角度看这件事。",
+      "pos": "n.",
+      "sense": "看法，观点",
+      "chunks": [
+        "试着",
+        "从",
+        "你哥哥的角度",
+        "看这件事"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "你自己的角度",
+          "hint": "句子要求站在哥哥的角度想问题，从自己的角度则是按自己的感受来看。"
+        }
+      ]
+    }
+  ],
+  "standpoint": [
+    {
+      "en": "From a safety standpoint, the stairs need better lighting.",
+      "form": "standpoint",
+      "zh": "从安全角度看楼梯上需要更好的照明。",
+      "pos": "n.",
+      "sense": "观点",
+      "chunks": [
+        "从安全角度看",
+        "楼梯上",
+        "需要",
+        "更好的照明"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "从美观角度看",
+          "hint": "装好照明是为了让人上下楼更安全，美观是为了看起来更好。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "She defended her standpoint at the town meeting.",
+      "form": "standpoint",
+      "zh": "她在镇民大会上为自己的立场作了辩护。",
+      "pos": "n.",
+      "sense": "立场",
+      "chunks": [
+        "她",
+        "在镇民大会上",
+        "为自己的立场",
+        "作了辩护"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "为别人的立场",
+          "hint": "她为自己所持的立场辩护，为别人辩护则是在捍卫别人的看法。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "statement": [
+    {
+      "en": "The school issued a statement about the changes.",
+      "form": "statement",
+      "zh": "学校就有关变动发布了一份声明。",
+      "pos": "n.",
+      "sense": "声明",
+      "chunks": [
+        "学校",
+        "就有关变动",
+        "发布了",
+        "一份声明"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一份调查问卷",
+          "hint": "声明是公开说明情况，调查问卷用于向人收集意见。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The witness gave a statement to the police.",
+      "form": "statement",
+      "zh": "目击者向警方作了一份陈述。",
+      "pos": "n.",
+      "sense": "陈述",
+      "chunks": [
+        "目击者",
+        "向警方",
+        "作了",
+        "一份陈述"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一次投诉",
+          "hint": "陈述是把看到的事情说出来，投诉是向警方反映不满。"
+        }
+      ]
+    }
+  ],
+  "point": [
+    {
+      "en": "With ten seconds left, our team scored a point.",
+      "form": "point",
+      "zh": "还剩十秒时我们队拿到了一分。",
+      "pos": "n.",
+      "sense": "得分，点",
+      "chunks": [
+        "还剩十秒时",
+        "我们队",
+        "拿到",
+        "了一分"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "了两分",
+          "hint": "题句明说拿到一分，两分会改变得分。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Point to the house where you grew up.",
+      "form": "Point",
+      "zh": "请用手指出那栋你小时候住的房子。",
+      "pos": "v.",
+      "sense": "指",
+      "chunks": [
+        "请",
+        "用手指出",
+        "那栋",
+        "你小时候住的房子"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "用笔画出",
+          "hint": "题句请人用手指出哪栋房子，画出来则需要把房子的样子画下来。"
+        }
+      ]
+    }
+  ],
+  "notion": [
+    {
+      "en": "He rejected the notion that money brings happiness.",
+      "form": "notion",
+      "zh": "他不认同金钱能带来幸福这种观念。",
+      "pos": "n.",
+      "sense": "观念",
+      "chunks": [
+        "他",
+        "不认同",
+        "金钱能带来幸福",
+        "这种观念"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "这一事实",
+          "hint": "他反对的是一种看法，把它称为事实则预先认定了这个看法是真的。"
+        }
+      ]
+    },
+    {
+      "en": "I had no notion of how serious it was.",
+      "form": "notion",
+      "zh": "我完全不知道那件事有多严重。",
+      "pos": "n.",
+      "sense": "理解",
+      "chunks": [
+        "我",
+        "完全不知道",
+        "那件事",
+        "有多严重"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "早就知道",
+          "hint": "题句说我当时没有意识到事情的严重程度，早就知道的意思相反。"
+        }
+      ]
+    }
+  ],
+  "concept": [
+    {
+      "en": "The concept of time is hard for toddlers to grasp.",
+      "form": "concept",
+      "zh": "时间这个概念幼儿很难理解。",
+      "pos": "n.",
+      "sense": "概念",
+      "chunks": [
+        "时间",
+        "这个概念",
+        "幼儿",
+        "很难理解"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "距离",
+          "hint": "幼儿难懂的是时间这个概念，距离描述空间上的远近。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "They tested the concept of a library without shelves.",
+      "form": "concept",
+      "zh": "他们检验了开办无书架图书馆的构想。",
+      "pos": "n.",
+      "sense": "观念",
+      "chunks": [
+        "他们",
+        "检验了",
+        "开办无书架图书馆",
+        "的构想"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的经费预算",
+          "hint": "他们在检验这种图书馆设想能不能行得通，经费预算只涉及预计开支。"
+        }
+      ]
+    }
+  ],
+  "telescope": [
+    {
+      "en": "I saw Saturn's rings through a telescope.",
+      "form": "telescope",
+      "zh": "我用望远镜看到了土星的光环。",
+      "pos": "n.",
+      "sense": "望远镜",
+      "chunks": [
+        "我",
+        "用望远镜",
+        "看到了",
+        "土星的光环"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "用显微镜",
+          "hint": "观测遥远的土星要用望远镜，显微镜用来观察细小的近处物体。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The telescope on the roof belongs to our school.",
+      "form": "telescope",
+      "zh": "屋顶上的望远镜是我们学校的。",
+      "pos": "n.",
+      "sense": "望远镜",
+      "chunks": [
+        "屋顶上",
+        "的望远镜",
+        "是",
+        "我们学校的"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的摄像机",
+          "hint": "学校拥有的是观测远方的望远镜，摄像机主要用来拍摄影像。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "en": "We expect the train to arrive before noon.",
+      "form": "expect",
+      "zh": "我们预计火车会在中午前到站。",
+      "pos": "v.",
+      "sense": "预料",
+      "chunks": [
+        "我们",
+        "预计",
+        "火车",
+        "会在中午前到站"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "不相信",
+          "hint": "预计是认为会发生，不相信则是怀疑火车能否按时到站。"
+        }
+      ]
+    },
+    {
+      "en": "I expect a reply from the school soon.",
+      "form": "expect",
+      "zh": "我期待很快收到学校的回复。",
+      "pos": "v.",
+      "sense": "期待",
+      "chunks": [
+        "我",
+        "期待",
+        "很快",
+        "收到学校的回复"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "担心",
+          "hint": "题句表达对学校回信的期盼，担心则含有不安。"
+        }
+      ]
+    }
+  ],
+  "anticipate": [
+    {
+      "en": "We anticipate more orders and have hired extra staff.",
+      "form": "anticipate",
+      "zh": "我们预计订单会增加已经增聘了员工。",
+      "pos": "v.",
+      "sense": "预料，预计（并做准备）",
+      "chunks": [
+        "我们",
+        "预计订单会增加",
+        "已经",
+        "增聘了员工"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "担心订单会减少",
+          "hint": "预计订单增加所以事先补充人手，担心订单减少意味着预判的方向相反。"
+        }
+      ]
+    },
+    {
+      "en": "We eagerly anticipate your visit in July.",
+      "form": "anticipate",
+      "zh": "我们热切地盼望你七月来访。",
+      "pos": "v.",
+      "sense": "期望",
+      "chunks": [
+        "我们",
+        "热切地",
+        "盼望",
+        "你七月来访"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "欢迎",
+          "hint": "这里是提前表达对七月来访的期盼，欢迎侧重表示乐于接待对方。"
+        }
+      ]
+    }
+  ],
+  "participate": [
+    {
+      "en": "Anyone over sixteen can participate in the race.",
+      "form": "participate",
+      "zh": "年龄超过十六岁的人都可以参加这场比赛。",
+      "pos": "v.",
+      "sense": "参加",
+      "chunks": [
+        "年龄超过十六岁的人",
+        "都可以",
+        "参加",
+        "这场比赛"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "观看",
+          "hint": "有年龄门槛的是上场参赛，观看只是当观众。"
+        }
+      ]
+    },
+    {
+      "en": "Everyone should participate in the group discussion.",
+      "form": "participate",
+      "zh": "每个人都应该参与小组讨论。",
+      "pos": "v.",
+      "sense": "参与",
+      "chunks": [
+        "每个人",
+        "都应该",
+        "参与",
+        "小组讨论"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "主持",
+          "hint": "参与要求加入讨论，主持还负责安排讨论和引导发言。"
+        }
+      ]
+    }
+  ],
+  "antique": [
+    {
+      "en": "My aunt keeps a few antiques in the attic.",
+      "form": "antiques",
+      "zh": "我姑妈在阁楼里放了几件古董。",
+      "pos": "n.",
+      "sense": "古董",
+      "chunks": [
+        "我姑妈",
+        "在阁楼里",
+        "放了",
+        "几件古董"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "几件新家具",
+          "hint": "阁楼里放的是有年代的物件，新家具刚制作出来。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "An antique clock hung above the fireplace.",
+      "form": "antique",
+      "zh": "壁炉的上方挂着一座古老的钟。",
+      "pos": "adj.",
+      "sense": "古老的",
+      "chunks": [
+        "壁炉的",
+        "上方",
+        "挂着",
+        "一座古老的钟"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一座新买的钟",
+          "hint": "这里强调钟有年代，新买的只说明购买时间。"
+        }
+      ],
+      "alternatives": [
+        [
+          3,
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2898 @@
+{
+  "bitter": [
+    {
+      "en": "The tea tasted bitter without sugar.",
+      "form": "bitter",
+      "zh": "没加糖时这杯茶喝起来有点苦。",
+      "pos": "adj.",
+      "sense": "味苦的",
+      "chunks": [
+        "没加糖时",
+        "这杯茶",
+        "喝起来",
+        "有点苦"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有点酸",
+          "hint": "说的是茶不加糖会有苦味。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "They had a bitter argument about the bill.",
+      "form": "bitter",
+      "zh": "他们为了这笔账单发生了一场激烈的争吵。",
+      "pos": "adj.",
+      "sense": "激烈而不愉快的",
+      "chunks": [
+        "他们",
+        "为了这笔账单",
+        "发生了",
+        "一场激烈的争吵"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一次简短的交流",
+          "hint": "账单引发的是一场激烈而不愉快的争吵。"
+        }
+      ]
+    }
+  ],
+  "bit": [
+    {
+      "en": "Add a bit of salt to the soup.",
+      "form": "bit",
+      "zh": "请往汤里加上一点盐。",
+      "pos": "n.",
+      "sense": "一点",
+      "chunks": [
+        "请往",
+        "汤里",
+        "加上",
+        "一点盐"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一大把盐",
+          "hint": "这里只需要少量的盐。"
+        }
+      ]
+    },
+    {
+      "en": "I saved the best bit of the cake for you.",
+      "form": "bit",
+      "zh": "我给你留了蛋糕上最好吃的那一块。",
+      "pos": "n.",
+      "sense": "一部分",
+      "chunks": [
+        "我",
+        "给你",
+        "留了",
+        "蛋糕上最好吃的那一块"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一整个蛋糕",
+          "hint": "留的是蛋糕的一部分。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "misery": [
+    {
+      "en": "The loss of her dog brought her great misery.",
+      "form": "misery",
+      "zh": "爱犬离世让她陷入了极大的痛苦。",
+      "pos": "n.",
+      "sense": "痛苦",
+      "chunks": [
+        "爱犬离世",
+        "让她",
+        "陷入了",
+        "极大的痛苦"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "长久的平静",
+          "hint": "失去爱犬让她极为难过。"
+        }
+      ]
+    },
+    {
+      "en": "I remember the misery of that freezing hike.",
+      "form": "misery",
+      "zh": "我还记得那趟徒步时天寒地冻有多难受。",
+      "pos": "n.",
+      "sense": "痛苦",
+      "chunks": [
+        "我还记得",
+        "那趟徒步时",
+        "天寒地冻",
+        "有多难受"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有多惬意",
+          "hint": "说话的人还记得徒步受冻的痛苦。"
+        }
+      ]
+    }
+  ],
+  "hardship": [
+    {
+      "en": "They spoke openly about the hardship of losing work.",
+      "form": "hardship",
+      "zh": "他们坦率地谈起了失业后的艰辛。",
+      "pos": "n.",
+      "sense": "艰难，困苦",
+      "chunks": [
+        "他们",
+        "坦率地",
+        "谈起了",
+        "失业后的艰辛"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "失业后的新计划",
+          "hint": "谈的是失业带来的困苦。"
+        }
+      ]
+    },
+    {
+      "en": "Years of hardship left the family with little hope.",
+      "form": "hardship",
+      "zh": "多年的困苦让这个家庭几乎看不到希望。",
+      "pos": "n.",
+      "sense": "艰难，困苦",
+      "chunks": [
+        "多年的困苦",
+        "让这个家庭",
+        "几乎看不到",
+        "希望"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "几次小争吵",
+          "hint": "这家人经历了多年艰难生活。"
+        }
+      ]
+    }
+  ],
+  "distress": [
+    {
+      "en": "The child cried out in distress when he fell.",
+      "form": "distress",
+      "zh": "孩子跌倒后痛苦地大声哭喊起来。",
+      "pos": "n.",
+      "sense": "悲痛，痛苦",
+      "chunks": [
+        "孩子跌倒后",
+        "痛苦地",
+        "大声",
+        "哭喊起来"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "兴奋地",
+          "hint": "孩子摔倒后因为疼痛而哭喊。"
+        }
+      ]
+    },
+    {
+      "en": "The news may distress some of our readers.",
+      "form": "distress",
+      "zh": "这条消息可能会让部分读者感到难过。",
+      "pos": "v.",
+      "sense": "使痛苦，使悲伤",
+      "chunks": [
+        "这条消息",
+        "可能会",
+        "让部分读者",
+        "感到难过"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "感到振奋",
+          "hint": "这条消息可能让读者感到悲伤。"
+        }
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "en": "Lack of sleep can increase stress at work.",
+      "form": "stress",
+      "zh": "睡眠不足可能会增加工作时的压力。",
+      "pos": "n.",
+      "sense": "精神压力，紧张",
+      "chunks": [
+        "睡眠不足",
+        "可能会",
+        "增加",
+        "工作时的压力"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "工作时的乐趣",
+          "hint": "睡不够可能让人工作时更紧张。"
+        }
+      ]
+    },
+    {
+      "en": "Our teacher likes to stress the value of practice.",
+      "form": "stress",
+      "zh": "我们的老师喜欢强调练习的价值。",
+      "pos": "v.",
+      "sense": "强调",
+      "chunks": [
+        "我们的老师",
+        "喜欢",
+        "强调",
+        "练习的价值"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "质疑",
+          "hint": "老师反复说明练习的重要性。"
+        }
+      ]
+    }
+  ],
+  "hell": [
+    {
+      "en": "The long wait without news was hell for us.",
+      "form": "hell",
+      "zh": "迟迟等不到消息对我们来说简直是一种折磨。",
+      "pos": "n.",
+      "sense": "悲惨的境况",
+      "chunks": [
+        "迟迟等不到消息",
+        "对我们来说",
+        "简直是",
+        "一种折磨"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一种解脱",
+          "hint": "漫长的等待让我们备受煎熬。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "In the story, the wicked king goes to hell.",
+      "form": "hell",
+      "zh": "故事中那位恶毒的国王去了地狱。",
+      "pos": "n.",
+      "sense": "地狱",
+      "chunks": [
+        "故事中",
+        "那位恶毒的国王",
+        "去了",
+        "地狱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "天堂",
+          "hint": "故事写的是国王死后去了地狱。"
+        }
+      ]
+    }
+  ],
+  "poverty": [
+    {
+      "en": "Many children in this area live in poverty.",
+      "form": "poverty",
+      "zh": "这个地区有许多孩子生活在贫困之中。",
+      "pos": "n.",
+      "sense": "贫穷，贫困",
+      "chunks": [
+        "这个地区",
+        "有许多孩子",
+        "生活在",
+        "贫困之中"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "富裕家庭里",
+          "hint": "这里说的是许多孩子家境贫困。"
+        }
+      ]
+    },
+    {
+      "en": "After years of poverty, she could finally afford school.",
+      "form": "poverty",
+      "zh": "经过多年的贫困生活她终于付得起学费了。",
+      "pos": "n.",
+      "sense": "贫穷，贫困",
+      "chunks": [
+        "经过多年的贫困生活",
+        "她",
+        "终于付得起",
+        "学费了"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "经过多年的舒适生活",
+          "hint": "她过了很多年穷日子才负担得起学费。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "sorrow": [
+    {
+      "en": "He shared his sorrow with an old friend.",
+      "form": "sorrow",
+      "zh": "他把自己的悲伤说给一位老朋友听。",
+      "pos": "n.",
+      "sense": "悲伤",
+      "chunks": [
+        "他",
+        "把自己的悲伤",
+        "说给",
+        "一位老朋友听"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把自己的疑问",
+          "hint": "他向老朋友倾诉难过的心情。"
+        }
+      ]
+    },
+    {
+      "en": "She felt deep sorrow when the garden was destroyed.",
+      "form": "sorrow",
+      "zh": "得知花园被毁时她心里十分悲伤。",
+      "pos": "n.",
+      "sense": "悲伤",
+      "chunks": [
+        "得知花园被毁时",
+        "她",
+        "心里",
+        "十分悲伤"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "十分平静",
+          "hint": "花园被毁令她很伤心。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "painful": [
+    {
+      "en": "It was painful to walk on my injured foot.",
+      "form": "painful",
+      "zh": "我那只脚受了伤走路时疼得厉害。",
+      "pos": "adj.",
+      "sense": "痛苦的",
+      "chunks": [
+        "我那只脚受了伤",
+        "走路时",
+        "疼得",
+        "厉害"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "痒得",
+          "hint": "受伤的脚一走路就疼。"
+        }
+      ]
+    },
+    {
+      "en": "The goodbye was painful for both of us.",
+      "form": "painful",
+      "zh": "这次道别对我们俩来说都很难受。",
+      "pos": "adj.",
+      "sense": "痛苦的",
+      "chunks": [
+        "这次道别",
+        "对我们俩来说",
+        "都",
+        "很难受"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很轻松",
+          "hint": "两个人都因分别而难过。"
+        }
+      ]
+    }
+  ],
+  "tough": [
+    {
+      "en": "Finding a quiet place to study can be tough.",
+      "form": "tough",
+      "zh": "想找个安静的地方学习有时挺难。",
+      "pos": "adj.",
+      "sense": "艰难的",
+      "chunks": [
+        "想找个",
+        "安静的地方",
+        "学习",
+        "有时挺难"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有时挺容易",
+          "hint": "说的是找到安静的学习地点有难度。"
+        }
+      ]
+    },
+    {
+      "en": "The plant is tough enough to survive the winter.",
+      "form": "tough",
+      "zh": "这种植物生命力很强足以熬过冬天。",
+      "pos": "adj.",
+      "sense": "坚韧的",
+      "chunks": [
+        "这种植物",
+        "生命力很强",
+        "足以",
+        "熬过冬天"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "根系很浅",
+          "hint": "这种植物十分耐受，过得了冬。"
+        }
+      ]
+    }
+  ],
+  "rough": [
+    {
+      "en": "The rough path made my bike shake.",
+      "form": "rough",
+      "zh": "这条坑坑洼洼的小路把我的自行车颠得直晃。",
+      "pos": "adj.",
+      "sense": "不平的",
+      "chunks": [
+        "这条坑坑洼洼的小路",
+        "把",
+        "我的自行车",
+        "颠得直晃"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这条平坦的小路",
+          "hint": "车子晃是因为路面不平。"
+        }
+      ]
+    },
+    {
+      "en": "We drew a rough map of the campsite.",
+      "form": "rough",
+      "zh": "我们画了一张营地的简略地图。",
+      "pos": "adj.",
+      "sense": "粗略的",
+      "chunks": [
+        "我们",
+        "画了",
+        "一张营地的",
+        "简略地图"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "详细地图",
+          "hint": "画的是一张标出大致位置的地图。"
+        }
+      ]
+    }
+  ],
+  "harsh": [
+    {
+      "en": "Few crops grow in this harsh desert climate.",
+      "form": "harsh",
+      "zh": "在这种恶劣的沙漠气候下能生长的农作物很少。",
+      "pos": "adj.",
+      "sense": "恶劣的",
+      "chunks": [
+        "在这种恶劣的沙漠气候下",
+        "能生长的",
+        "农作物",
+        "很少"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "在这种温和的海洋气候下",
+          "hint": "沙漠的气候条件十分恶劣。"
+        }
+      ]
+    },
+    {
+      "en": "The judge introduced harsh penalties for repeat offenders.",
+      "form": "harsh",
+      "zh": "法官对屡次违法的人采用了严厉的处罚措施。",
+      "pos": "adj.",
+      "sense": "严酷的，残酷的",
+      "chunks": [
+        "法官",
+        "对屡次违法的人",
+        "采用了",
+        "严厉的处罚措施"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "轻微的处罚措施",
+          "hint": "处罚的力度很大。"
+        }
+      ]
+    }
+  ],
+  "cruel": [
+    {
+      "en": "It was cruel to laugh at his mistake.",
+      "form": "cruel",
+      "zh": "拿他的错误取笑他太刻薄了。",
+      "pos": "adj.",
+      "sense": "残酷的",
+      "chunks": [
+        "拿他的",
+        "错误",
+        "取笑他",
+        "太刻薄了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很好玩",
+          "hint": "取笑别人的错误会伤害对方。"
+        }
+      ]
+    },
+    {
+      "en": "The cruel owner kept the dog outside all winter.",
+      "form": "cruel",
+      "zh": "那位狠心的主人让狗一整个冬天都待在外面。",
+      "pos": "adj.",
+      "sense": "残忍的",
+      "chunks": [
+        "那位狠心的主人",
+        "让狗",
+        "一整个冬天",
+        "都待在外面"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那位体贴的主人",
+          "hint": "主人让狗整个冬天都在户外受冻。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "brutal": [
+    {
+      "en": "The prison guards launched a brutal attack.",
+      "form": "brutal",
+      "zh": "监狱里的看守发动了一场凶残的袭击。",
+      "pos": "adj.",
+      "sense": "凶残的",
+      "chunks": [
+        "监狱里的",
+        "看守",
+        "发动了",
+        "一场凶残的袭击"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一场突然的搜查",
+          "hint": "这里说的是凶残的暴力袭击。"
+        }
+      ]
+    },
+    {
+      "en": "His brutal reply left no room for hope.",
+      "form": "brutal",
+      "zh": "他那直截了当的回复一点儿希望都没留下。",
+      "pos": "adj.",
+      "sense": "直截了当的",
+      "chunks": [
+        "他那直截了当的回复",
+        "一点儿",
+        "希望",
+        "都没留下"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "他那含糊其辞的回复",
+          "hint": "他的答复非常直接，把希望彻底打消了。"
+        }
+      ]
+    }
+  ],
+  "stiff": [
+    {
+      "en": "My neck feels stiff after a long drive.",
+      "form": "stiff",
+      "zh": "开了很久的车后我觉得脖子有点僵硬。",
+      "pos": "adj.",
+      "sense": "僵硬的",
+      "chunks": [
+        "开了很久的车后",
+        "我觉得",
+        "脖子",
+        "有点僵硬"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有点发痒",
+          "hint": "开久了脖子发僵。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Beat the cream until it is stiff.",
+      "form": "stiff",
+      "zh": "把奶油打发到质地变稠为止。",
+      "pos": "adj.",
+      "sense": "稠的",
+      "chunks": [
+        "把奶油",
+        "打发到",
+        "质地",
+        "变稠为止"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "变稀为止",
+          "hint": "奶油打到能成形的稠度。"
+        }
+      ]
+    }
+  ],
+  "clumsy": [
+    {
+      "en": "The clumsy waiter dropped two plates at once.",
+      "form": "clumsy",
+      "zh": "那个笨手笨脚的服务员一下子摔了两个盘子。",
+      "pos": "adj.",
+      "sense": "笨拙的，不得体的",
+      "chunks": [
+        "那个笨手笨脚的服务员",
+        "一下子",
+        "摔了",
+        "两个盘子"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那个手脚麻利的服务员",
+          "hint": "这里形容服务员手脚笨拙。"
+        }
+      ]
+    },
+    {
+      "en": "His clumsy apology only made her angrier.",
+      "form": "clumsy",
+      "zh": "他那不得体的道歉反而让她更加生气。",
+      "pos": "adj.",
+      "sense": "笨拙的，不得体的",
+      "chunks": [
+        "他那不得体的道歉",
+        "反而",
+        "让她",
+        "更加生气"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "他那得体的道歉",
+          "hint": "道歉的方式不妥，反而让对方更生气。"
+        }
+      ]
+    }
+  ],
+  "flexible": [
+    {
+      "en": "Our manager is flexible about when we start.",
+      "form": "flexible",
+      "zh": "我们的经理对大家几点到岗处理得很灵活。",
+      "pos": "adj.",
+      "sense": "灵活的",
+      "chunks": [
+        "我们的经理",
+        "对大家几点到岗",
+        "处理得",
+        "很灵活"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很死板",
+          "hint": "经理允许大家灵活安排上班时间。"
+        }
+      ]
+    },
+    {
+      "en": "The dentist uses a thin, flexible tube.",
+      "form": "flexible",
+      "zh": "牙医用的是一根细细的可弯曲的管子。",
+      "pos": "adj.",
+      "sense": "可弯曲的",
+      "chunks": [
+        "牙医",
+        "用的是",
+        "一根细细的",
+        "可弯曲的管子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "硬管子",
+          "hint": "这根细管可以弯曲。"
+        }
+      ]
+    }
+  ],
+  "reflect": [
+    {
+      "en": "The windows reflect the afternoon sun.",
+      "form": "reflect",
+      "zh": "这些窗户会反射午后照来的阳光。",
+      "pos": "v.",
+      "sense": "反射",
+      "chunks": [
+        "这些窗户",
+        "会反射",
+        "午后照来的",
+        "阳光"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "会挡住",
+          "hint": "这里说的是玻璃把光线反射回来。"
+        }
+      ]
+    },
+    {
+      "en": "Take a moment to reflect on your choice.",
+      "form": "reflect",
+      "zh": "花一点时间静下来反思一下自己的选择。",
+      "pos": "v.",
+      "sense": "反省",
+      "chunks": [
+        "花一点时间",
+        "静下来",
+        "反思一下",
+        "自己的选择"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "和别人聊聊",
+          "hint": "这里请你回顾并思考自己的决定。"
+        }
+      ]
+    }
+  ],
+  "vulnerable": [
+    {
+      "en": "Young trees are vulnerable to damage from frost.",
+      "form": "vulnerable",
+      "zh": "幼树在结霜时很容易受损。",
+      "pos": "adj.",
+      "sense": "易受……伤害的",
+      "chunks": [
+        "幼树",
+        "在结霜时",
+        "很容易",
+        "受损"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "很难",
+          "hint": "霜冻容易伤害幼树。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "I felt vulnerable after sharing my fears with her.",
+      "form": "vulnerable",
+      "zh": "跟她说了自己的恐惧后我感觉自己很脆弱。",
+      "pos": "adj.",
+      "sense": "（身体上或感情上）脆弱的",
+      "chunks": [
+        "跟她说了自己的恐惧后",
+        "我",
+        "感觉自己",
+        "很脆弱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很自豪",
+          "hint": "袒露内心的恐惧后，觉得自己容易受伤。"
+        }
+      ]
+    }
+  ],
+  "tender": [
+    {
+      "en": "The meat was tender and easy to chew.",
+      "form": "tender",
+      "zh": "这块肉很软嫩嚼起来毫不费力。",
+      "pos": "adj.",
+      "sense": "柔软的",
+      "chunks": [
+        "这块肉",
+        "很软嫩",
+        "嚼起来",
+        "毫不费力"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "很硬",
+          "hint": "说的是肉的质地软嫩。"
+        }
+      ]
+    },
+    {
+      "en": "My ankle is still tender to the touch.",
+      "form": "tender",
+      "zh": "我的脚踝现在一碰还是会疼。",
+      "pos": "adj.",
+      "sense": "疼痛的",
+      "chunks": [
+        "我的脚踝",
+        "现在",
+        "一碰",
+        "还是会疼"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "还是会发痒",
+          "hint": "说的是碰到脚踝会疼。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "mild": [
+    {
+      "en": "We had a mild winter with very little snow.",
+      "form": "mild",
+      "zh": "我们过了一个很暖和的冬天雪也下得很少。",
+      "pos": "adj.",
+      "sense": "温暖的",
+      "chunks": [
+        "我们",
+        "过了一个",
+        "很暖和的冬天",
+        "雪也下得很少"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "很寒冷的冬天",
+          "hint": "这个冬天气温相对暖和。"
+        }
+      ]
+    },
+    {
+      "en": "She stayed home with a mild headache.",
+      "form": "mild",
+      "zh": "她因为有点头疼就待在了家里。",
+      "pos": "adj.",
+      "sense": "轻微的",
+      "chunks": [
+        "她",
+        "因为有点头疼",
+        "就",
+        "待在了家里"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "因为头疼得厉害",
+          "hint": "这里说的是轻微的头疼。"
+        }
+      ]
+    }
+  ],
+  "tremble": [
+    {
+      "en": "His hands tremble when he speaks in public.",
+      "form": "tremble",
+      "zh": "当众发言时他的手就会发抖。",
+      "pos": "v.",
+      "sense": "发抖",
+      "chunks": [
+        "当众发言时",
+        "他的手",
+        "就",
+        "会发抖"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "会发热",
+          "hint": "他当众讲话时手会颤抖。"
+        }
+      ]
+    },
+    {
+      "en": "The cups tremble whenever a train goes past.",
+      "form": "tremble",
+      "zh": "每次有火车经过那些杯子就会晃动。",
+      "pos": "v.",
+      "sense": "摇晃",
+      "chunks": [
+        "每次有火车经过",
+        "那些杯子",
+        "就",
+        "会晃动"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "会碎掉",
+          "hint": "火车经过时杯子会晃动。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "shiver": [
+    {
+      "en": "I shiver whenever the wind blows through that gap.",
+      "form": "shiver",
+      "zh": "每次风从那条缝吹进来我就会冻得发抖。",
+      "pos": "v.",
+      "sense": "发抖",
+      "chunks": [
+        "每次风从那条缝吹进来",
+        "我",
+        "就会",
+        "冻得发抖"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "热得冒汗",
+          "hint": "风吹进来时冷得发抖。"
+        }
+      ]
+    },
+    {
+      "en": "A shiver ran through me at the sound outside.",
+      "form": "shiver",
+      "zh": "一听见外面的响动我就打了个哆嗦。",
+      "pos": "n.",
+      "sense": "颤抖",
+      "chunks": [
+        "一听见外面的响动",
+        "我",
+        "就",
+        "打了个哆嗦"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "打了个哈欠",
+          "hint": "外面的响动让我身体一颤。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "quake": [
+    {
+      "en": "The kids quake with fear during thunderstorms.",
+      "form": "quake",
+      "zh": "一到雷雨天那些孩子就会吓得发抖。",
+      "pos": "v.",
+      "sense": "（因恐惧而）颤抖",
+      "chunks": [
+        "一到雷雨天",
+        "那些孩子",
+        "就会",
+        "吓得发抖"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "冷得发抖",
+          "hint": "孩子们发抖是因为怕打雷。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A small quake shook the village before dawn.",
+      "form": "quake",
+      "zh": "天亮前一场小地震让村子晃了起来。",
+      "pos": "n.",
+      "sense": "地震",
+      "chunks": [
+        "天亮前",
+        "一场小地震",
+        "让村子",
+        "晃了起来"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一阵小雨",
+          "hint": "村子晃动是因为发生了地震。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    }
+  ],
+  "despair": [
+    {
+      "en": "A feeling of despair swept over him after the call.",
+      "form": "despair",
+      "zh": "挂电话后一阵绝望涌上了他的心头。",
+      "pos": "n.",
+      "sense": "绝望",
+      "chunks": [
+        "挂电话后",
+        "一阵绝望",
+        "涌上了",
+        "他的心头"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一阵兴奋",
+          "hint": "电话之后涌上来的是绝望感。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "She began to despair after a week without news.",
+      "form": "despair",
+      "zh": "一周都没消息她开始感到绝望。",
+      "pos": "v.",
+      "sense": "绝望",
+      "chunks": [
+        "一周都没消息",
+        "她",
+        "开始",
+        "感到绝望"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有了信心",
+          "hint": "迟迟没有消息让她渐渐失去希望。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "compare": [
+    {
+      "en": "Please compare these two maps before we leave.",
+      "form": "compare",
+      "zh": "出发前请对比一下这两张地图。",
+      "pos": "v.",
+      "sense": "比较",
+      "chunks": [
+        "出发前",
+        "请",
+        "对比一下",
+        "这两张地图"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "收起来",
+          "hint": "出发前要看地图有什么异同。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "en": "People often compare her voice to a bell.",
+      "form": "compare",
+      "zh": "人们常把她的声音比作铃声。",
+      "pos": "v.",
+      "sense": "比作",
+      "chunks": [
+        "人们",
+        "常把",
+        "她的声音",
+        "比作铃声"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "误听成铃声",
+          "hint": "这是用铃声来形容她的声音。"
+        }
+      ]
+    }
+  ],
+  "mess": [
+    {
+      "en": "The kitchen was a mess after the party.",
+      "form": "mess",
+      "zh": "派对结束后厨房里变得一团糟。",
+      "pos": "n.",
+      "sense": "肮脏，杂乱",
+      "chunks": [
+        "派对结束后",
+        "厨房里",
+        "变得",
+        "一团糟"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "井井有条",
+          "hint": "派对后厨房十分凌乱。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "How did we get into this mess again?",
+      "form": "mess",
+      "zh": "我们怎么又陷入了这个困境？",
+      "pos": "n.",
+      "sense": "麻烦，困境",
+      "chunks": [
+        "我们",
+        "怎么",
+        "又陷入了",
+        "这个困境"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "这个圈套",
+          "hint": "说的是又遇到了难处理的局面。"
+        }
+      ]
+    }
+  ],
+  "fuss": [
+    {
+      "en": "Please don't make a fuss about one broken cup.",
+      "form": "fuss",
+      "zh": "请别为一个打碎的杯子这么大惊小怪。",
+      "pos": "n.",
+      "sense": "大惊小怪",
+      "chunks": [
+        "请",
+        "别为一个打碎的杯子",
+        "这么",
+        "大惊小怪"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "兴高采烈",
+          "hint": "打碎一个杯子用不着反应过度。"
+        }
+      ]
+    },
+    {
+      "en": "Dad tends to fuss over every tiny expense.",
+      "form": "fuss",
+      "zh": "爸爸总爱为每笔小开销瞎操心。",
+      "pos": "v.",
+      "sense": "瞎操心",
+      "chunks": [
+        "爸爸",
+        "总爱",
+        "为每笔小开销",
+        "瞎操心"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "列清单",
+          "hint": "爸爸连非常小的开销也操心。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "dilemma": [
+    {
+      "en": "The choice between work and school is a dilemma.",
+      "form": "dilemma",
+      "zh": "选工作还是继续上学实在让人左右为难。",
+      "pos": "n.",
+      "sense": "（进退两难的）窘境",
+      "chunks": [
+        "选工作",
+        "还是继续上学",
+        "实在",
+        "让人左右为难"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "让人无所谓",
+          "hint": "在工作和上学之间很难取舍。"
+        }
+      ]
+    },
+    {
+      "en": "She told her sister about her dilemma over dinner.",
+      "form": "dilemma",
+      "zh": "吃晚饭时她把自己的困境告诉了姐姐。",
+      "pos": "n.",
+      "sense": "困境",
+      "chunks": [
+        "吃晚饭时",
+        "她",
+        "把自己的困境",
+        "告诉了姐姐"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "把自己的好消息",
+          "hint": "她把目前难以抉择的处境说给姐姐听。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "chaos": [
+    {
+      "en": "The power cut threw the market into chaos.",
+      "form": "chaos",
+      "zh": "突然停电让市场陷入了混乱。",
+      "pos": "n.",
+      "sense": "混乱，混沌",
+      "chunks": [
+        "突然停电",
+        "让",
+        "市场",
+        "陷入了混乱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "恢复了秩序",
+          "hint": "失去供电使市场变乱。"
+        }
+      ]
+    },
+    {
+      "en": "There was chaos when the two classes switched rooms.",
+      "form": "chaos",
+      "zh": "两个班换教室时现场顿时一片混乱。",
+      "pos": "n.",
+      "sense": "混乱，混沌",
+      "chunks": [
+        "两个班换教室时",
+        "现场",
+        "顿时",
+        "一片混乱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "井然有序",
+          "hint": "两个班同时调换教室，现场秩序很乱。"
+        }
+      ]
+    }
+  ],
+  "disorder": [
+    {
+      "en": "The shelves fell, leaving the shop in disorder.",
+      "form": "disorder",
+      "zh": "货架倒了店里顿时一片混乱。",
+      "pos": "n.",
+      "sense": "混乱",
+      "chunks": [
+        "货架倒了",
+        "店里",
+        "顿时",
+        "一片混乱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一尘不染",
+          "hint": "货架倒下后店里乱了。"
+        }
+      ]
+    },
+    {
+      "en": "This sleep disorder keeps her awake at night.",
+      "form": "disorder",
+      "zh": "这种睡眠紊乱让她到了夜里还是睡不着。",
+      "pos": "n.",
+      "sense": "失调，紊乱",
+      "chunks": [
+        "这种睡眠紊乱",
+        "让她",
+        "到了夜里",
+        "还是睡不着"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这种轻微的感冒",
+          "hint": "她夜间睡不着是因为睡眠出了问题。"
+        }
+      ]
+    }
+  ],
+  "orderly": [
+    {
+      "en": "The passengers formed an orderly line at the gate.",
+      "form": "orderly",
+      "zh": "乘客们在登机口排成了整齐的一队。",
+      "pos": "adj.",
+      "sense": "有秩序的",
+      "chunks": [
+        "乘客们",
+        "在登机口",
+        "排成了",
+        "整齐的一队"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "松散的一群",
+          "hint": "乘客有秩序地排队。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "The desk looked orderly after I sorted the papers.",
+      "form": "orderly",
+      "zh": "我整理完文件后桌面看起来很整洁。",
+      "pos": "adj.",
+      "sense": "整洁的",
+      "chunks": [
+        "我整理完文件后",
+        "桌面",
+        "看起来",
+        "很整洁"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很杂乱",
+          "hint": "文件整理好后桌面整整齐齐。"
+        }
+      ]
+    }
+  ],
+  "desperate": [
+    {
+      "en": "They made a desperate attempt to stop the leak.",
+      "form": "desperate",
+      "zh": "他们为了堵住漏口拼命想办法。",
+      "pos": "adj.",
+      "sense": "拼命的，不顾一切的",
+      "chunks": [
+        "他们",
+        "为了",
+        "堵住漏口",
+        "拼命想办法"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "先停下来休息",
+          "hint": "他们竭尽全力想把漏口堵住。"
+        }
+      ]
+    },
+    {
+      "en": "The lost boy was desperate to see his parents.",
+      "form": "desperate",
+      "zh": "那个走丢的男孩迫切地想见到自己的父母。",
+      "pos": "adj.",
+      "sense": "渴望的",
+      "chunks": [
+        "那个走丢的男孩",
+        "迫切地",
+        "想见到",
+        "自己的父母"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "并不",
+          "hint": "走丢的孩子非常想见到爸妈。"
+        }
+      ]
+    }
+  ],
+  "accelerate": [
+    {
+      "en": "The bus began to accelerate on the open road.",
+      "form": "accelerate",
+      "zh": "到了开阔路段公交车开始加速。",
+      "pos": "v.",
+      "sense": "（使）加速，加快",
+      "chunks": [
+        "到了开阔路段",
+        "公交车",
+        "开始",
+        "加速"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "减速",
+          "hint": "车驶上开阔路段后提高了车速。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Warmer weather may accelerate the growth of weeds.",
+      "form": "accelerate",
+      "zh": "天气变暖可能会加快杂草的生长。",
+      "pos": "v.",
+      "sense": "（使）加速，加快",
+      "chunks": [
+        "天气变暖",
+        "可能会",
+        "加快",
+        "杂草的生长"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "抑制",
+          "hint": "天气暖起来后，杂草可能长得更快。"
+        }
+      ]
+    }
+  ],
+  "decelerate": [
+    {
+      "en": "The train began to decelerate near the bridge.",
+      "form": "decelerate",
+      "zh": "快到桥边时火车开始减速。",
+      "pos": "v.",
+      "sense": "减速，降低速度",
+      "chunks": [
+        "快到桥边时",
+        "火车",
+        "开始",
+        "减速"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "加速",
+          "hint": "列车靠近桥时放慢了车速。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Cyclists should decelerate before entering the sharp turn.",
+      "form": "decelerate",
+      "zh": "骑车的人应该在进入急弯前减速。",
+      "pos": "v.",
+      "sense": "减速，降低速度",
+      "chunks": [
+        "骑车的人",
+        "应该",
+        "在进入急弯前",
+        "减速"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "加速",
+          "hint": "过急弯之前应先把车速降下来。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "exaggerate": [
+    {
+      "en": "He tends to exaggerate the size of his fish.",
+      "form": "exaggerate",
+      "zh": "说起自己钓的鱼他总爱夸大鱼的大小。",
+      "pos": "v.",
+      "sense": "夸张，夸大",
+      "chunks": [
+        "说起自己钓的鱼",
+        "他",
+        "总爱",
+        "夸大鱼的大小"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "瞒着不提",
+          "hint": "他说钓到的鱼比实际更大。"
+        }
+      ]
+    },
+    {
+      "en": "Please don't exaggerate the damage to the door.",
+      "form": "exaggerate",
+      "zh": "请别夸大门的损坏程度。",
+      "pos": "v.",
+      "sense": "夸张，夸大",
+      "chunks": [
+        "请",
+        "别",
+        "夸大",
+        "门的损坏程度"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "隐瞒",
+          "hint": "这里请对方别把门损坏的情况说得更严重。"
+        }
+      ]
+    }
+  ],
+  "weaken": [
+    {
+      "en": "The rain may weaken the old stone wall.",
+      "form": "weaken",
+      "zh": "雨水可能会使这面旧石墙变得不那么牢固。",
+      "pos": "v.",
+      "sense": "削弱",
+      "chunks": [
+        "雨水",
+        "可能会",
+        "使这面旧石墙",
+        "变得不那么牢固"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "变得更加牢固",
+          "hint": "雨水可能让石墙的结构变弱。"
+        }
+      ]
+    },
+    {
+      "en": "The winds will weaken after midnight.",
+      "form": "weaken",
+      "zh": "午夜过后风势就会减弱。",
+      "pos": "v.",
+      "sense": "变弱",
+      "chunks": [
+        "午夜过后",
+        "风势",
+        "就会",
+        "减弱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "增强",
+          "hint": "午夜以后风会小下来。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "shortcoming": [
+    {
+      "en": "The main shortcoming of this lamp is its weight.",
+      "form": "shortcoming",
+      "zh": "这盏灯的主要缺点在于它的重量。",
+      "pos": "n.",
+      "sense": "缺点，缺陷",
+      "chunks": [
+        "这盏灯的",
+        "主要缺点",
+        "在于",
+        "它的重量"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "主要卖点",
+          "hint": "这里指出灯在重量方面有缺点。"
+        }
+      ]
+    },
+    {
+      "en": "We noticed a shortcoming in the new plan.",
+      "form": "shortcoming",
+      "zh": "我们发现新方案有一个缺陷。",
+      "pos": "n.",
+      "sense": "缺点，缺陷",
+      "chunks": [
+        "我们",
+        "发现",
+        "新方案有",
+        "一个缺陷"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个亮点",
+          "hint": "大家看出新方案有一处不足。"
+        }
+      ]
+    }
+  ],
+  "shortage": [
+    {
+      "en": "The town faced a water shortage last summer.",
+      "form": "shortage",
+      "zh": "去年夏天这个镇出现了供水短缺。",
+      "pos": "n.",
+      "sense": "短缺",
+      "chunks": [
+        "去年夏天",
+        "这个镇",
+        "出现了",
+        "供水短缺"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "供水过剩",
+          "hint": "镇上的水不够用。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A shortage of drivers led to fewer buses.",
+      "form": "shortage",
+      "zh": "司机不够导致公交车的班次减少了。",
+      "pos": "n.",
+      "sense": "缺少",
+      "chunks": [
+        "司机不够",
+        "导致",
+        "公交车的",
+        "班次减少了"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "乘客太少",
+          "hint": "车辆班次减少是因为司机不足。"
+        }
+      ]
+    }
+  ],
+  "advantage": [
+    {
+      "en": "Knowing the area gave her an advantage in the race.",
+      "form": "advantage",
+      "zh": "因为熟悉这片区域她在比赛中占了优势。",
+      "pos": "n.",
+      "sense": "优势",
+      "chunks": [
+        "因为熟悉这片区域",
+        "她",
+        "在比赛中",
+        "占了优势"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "吃了亏",
+          "hint": "熟悉地形让她在比赛中更占便宜。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "en": "The main advantage of this desk is its size.",
+      "form": "advantage",
+      "zh": "这张桌子的主要优点在于它的尺寸。",
+      "pos": "n.",
+      "sense": "优点",
+      "chunks": [
+        "这张桌子的",
+        "主要优点",
+        "在于",
+        "它的尺寸"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "主要缺点",
+          "hint": "这里把桌子的尺寸视为长处。"
+        }
+      ]
+    }
+  ],
+  "fault": [
+    {
+      "en": "The electrician found a fault in the old heater.",
+      "form": "fault",
+      "zh": "电工发现那台旧暖气出了故障。",
+      "pos": "n.",
+      "sense": "故障",
+      "chunks": [
+        "电工",
+        "发现",
+        "那台旧暖气",
+        "出了故障"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "正在运行",
+          "hint": "电工发现了供暖设备的问题。"
+        }
+      ]
+    },
+    {
+      "en": "She knew the broken window was her fault.",
+      "form": "fault",
+      "zh": "她心里清楚窗户破了是她的责任。",
+      "pos": "n.",
+      "sense": "责任",
+      "chunks": [
+        "她",
+        "心里清楚",
+        "窗户破了",
+        "是她的责任"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "与她无关",
+          "hint": "她清楚窗户破了该由自己负责。"
+        }
+      ]
+    }
+  ],
+  "setback": [
+    {
+      "en": "Losing our best player was a serious setback.",
+      "form": "setback",
+      "zh": "失去了最好的球员对我们来说是一次重大挫折。",
+      "pos": "n.",
+      "sense": "挫折",
+      "chunks": [
+        "失去了最好的球员",
+        "对我们来说",
+        "是",
+        "一次重大挫折"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一次难得的机会",
+          "hint": "最好的球员离开，队伍遭遇挫折。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A broken pipe was a setback for the builders.",
+      "form": "setback",
+      "zh": "一根水管破裂给施工人员造成了阻碍。",
+      "pos": "n.",
+      "sense": "阻碍",
+      "chunks": [
+        "一根水管破裂",
+        "给",
+        "施工人员",
+        "造成了阻碍"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "带来了便利",
+          "hint": "管道破裂使施工遇到阻碍。"
+        }
+      ]
+    }
+  ],
+  "obstacle": [
+    {
+      "en": "A fallen tree was the only obstacle on the path.",
+      "form": "obstacle",
+      "zh": "一棵倒下的树是小路上唯一的障碍。",
+      "pos": "n.",
+      "sense": "障碍",
+      "chunks": [
+        "一棵倒下的树",
+        "是",
+        "小路上",
+        "唯一的障碍"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "唯一的路标",
+          "hint": "横倒的树挡住了通道。"
+        }
+      ]
+    },
+    {
+      "en": "Fear of mistakes can be an obstacle to learning.",
+      "form": "obstacle",
+      "zh": "害怕犯错有时会成为学习的阻碍。",
+      "pos": "n.",
+      "sense": "阻碍",
+      "chunks": [
+        "害怕犯错",
+        "有时",
+        "会成为",
+        "学习的阻碍"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "学习的动力",
+          "hint": "怕出错可能妨碍学习。"
+        }
+      ]
+    }
+  ],
+  "hinder": [
+    {
+      "en": "Poor lighting can hinder your work at night.",
+      "form": "hinder",
+      "zh": "灯光太暗可能会妨碍你在夜里工作。",
+      "pos": "v.",
+      "sense": "妨碍",
+      "chunks": [
+        "灯光太暗",
+        "可能会",
+        "妨碍你",
+        "在夜里工作"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "迫使你",
+          "hint": "照明不足会让夜间工作更难。"
+        }
+      ]
+    },
+    {
+      "en": "Loose stones hinder progress up the hill.",
+      "form": "hinder",
+      "zh": "松动的石头阻碍了人们往山上走。",
+      "pos": "v.",
+      "sense": "阻碍",
+      "chunks": [
+        "松动的石头",
+        "阻碍了",
+        "人们",
+        "往山上走"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "帮助了",
+          "hint": "松动的石头会使上山变得困难。"
+        }
+      ]
+    }
+  ],
+  "restrain": [
+    {
+      "en": "Two nurses had to restrain the confused patient.",
+      "form": "restrain",
+      "zh": "两名护士不得不按住那个神志不清的病人。",
+      "pos": "v.",
+      "sense": "（尤指用武力）制止，阻止",
+      "chunks": [
+        "两名护士",
+        "不得不",
+        "按住",
+        "那个神志不清的病人"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "搀扶",
+          "hint": "护士需要按住病人，制止其动作。"
+        }
+      ]
+    },
+    {
+      "en": "Try to restrain your laughter during the speech.",
+      "form": "restrain",
+      "zh": "演讲期间请尽量忍住笑。",
+      "pos": "v.",
+      "sense": "约束，控制",
+      "chunks": [
+        "演讲期间",
+        "请",
+        "尽量",
+        "忍住笑"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "放声笑",
+          "hint": "讲话还在进行，要控制自己别笑出声。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "restrict": [
+    {
+      "en": "They restrict parking on this street after dark.",
+      "form": "restrict",
+      "zh": "天黑后他们会限制这条街上的停车。",
+      "pos": "v.",
+      "sense": "限制，限定（数量、范围等）",
+      "chunks": [
+        "天黑后",
+        "他们会",
+        "限制",
+        "这条街上的停车"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "鼓励",
+          "hint": "天黑后这条街停车受到限制。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "His injured shoulder will restrict his movement.",
+      "form": "restrict",
+      "zh": "肩膀受伤会让他活动起来受到限制。",
+      "pos": "v.",
+      "sense": "束缚",
+      "chunks": [
+        "肩膀受伤",
+        "会让他",
+        "活动起来",
+        "受到限制"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "更加灵活",
+          "hint": "肩部受伤会限制活动范围。"
+        }
+      ]
+    }
+  ],
+  "haste": [
+    {
+      "en": "In her haste, she left her keys behind.",
+      "form": "haste",
+      "zh": "她匆忙之中把钥匙落下了。",
+      "pos": "n.",
+      "sense": "匆忙，急忙",
+      "chunks": [
+        "她",
+        "匆忙之中",
+        "把钥匙",
+        "落下了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "走神的时候",
+          "hint": "她是因为太匆忙才落下钥匙。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We packed in haste before the storm arrived.",
+      "form": "haste",
+      "zh": "暴风雨到来前我们匆匆收拾好了行李。",
+      "pos": "n.",
+      "sense": "匆忙，急忙",
+      "chunks": [
+        "暴风雨到来前",
+        "我们",
+        "匆匆",
+        "收拾好了行李"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "慢悠悠地",
+          "hint": "来不及从容收拾，大家动作很快。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    }
+  ],
+  "hate": [
+    {
+      "en": "I hate waiting alone in a dark room.",
+      "form": "hate",
+      "zh": "我讨厌一个人在黑屋子里等。",
+      "pos": "v.",
+      "sense": "厌恶，讨厌，憎恶（某事物）",
+      "chunks": [
+        "我",
+        "讨厌",
+        "一个人",
+        "在黑屋子里等"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "喜欢",
+          "hint": "一个人在黑屋里等让说话人很反感。"
+        }
+      ]
+    },
+    {
+      "en": "His fear slowly turned into hate.",
+      "form": "hate",
+      "zh": "他的恐惧慢慢地变成了憎恨。",
+      "pos": "n.",
+      "sense": "憎恨",
+      "chunks": [
+        "他的恐惧",
+        "慢慢地",
+        "变成了",
+        "憎恨"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "敬意",
+          "hint": "恐惧逐渐发展成了恨意。"
+        }
+      ]
+    }
+  ],
+  "hatred": [
+    {
+      "en": "He never forgot his hatred of the bullies.",
+      "form": "hatred",
+      "zh": "他始终没有忘记自己对那些欺凌者的憎恨。",
+      "pos": "n.",
+      "sense": "憎恶，憎恨，仇恨",
+      "chunks": [
+        "他",
+        "始终没有忘记",
+        "自己对那些欺凌者的",
+        "憎恨"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "敬佩",
+          "hint": "他还记得自己对欺凌者的恨意。"
+        }
+      ]
+    },
+    {
+      "en": "Years of fighting filled the town with hatred.",
+      "form": "hatred",
+      "zh": "多年的争斗让整个小镇充满了仇恨。",
+      "pos": "n.",
+      "sense": "憎恶，憎恨，仇恨",
+      "chunks": [
+        "多年的争斗",
+        "让",
+        "整个小镇",
+        "充满了仇恨"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "充满了希望",
+          "hint": "连年争斗使镇上弥漫着仇恨。"
+        }
+      ]
+    }
+  ],
+  "harmony": [
+    {
+      "en": "The two neighbors lived in harmony for years.",
+      "form": "harmony",
+      "zh": "这两户邻居多年来一直和睦相处。",
+      "pos": "n.",
+      "sense": "和谐",
+      "chunks": [
+        "这两户邻居",
+        "多年来",
+        "一直",
+        "和睦相处"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "争吵不断",
+          "hint": "两家人多年来相处融洽。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The blue curtains are in harmony with the walls.",
+      "form": "harmony",
+      "zh": "蓝色的窗帘与墙面的颜色很协调。",
+      "pos": "n.",
+      "sense": "协调",
+      "chunks": [
+        "蓝色的窗帘",
+        "与",
+        "墙面的颜色",
+        "很协调"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很不搭",
+          "hint": "窗帘与墙面的配色相称。"
+        }
+      ]
+    }
+  ],
+  "coordinate": [
+    {
+      "en": "Can you coordinate the volunteers for Saturday?",
+      "form": "coordinate",
+      "zh": "你能为周六的活动协调一下志愿者吗？",
+      "pos": "v.",
+      "sense": "使协调",
+      "chunks": [
+        "你能",
+        "为周六的活动",
+        "协调一下",
+        "志愿者吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "解散",
+          "hint": "这里请对方安排志愿者之间的配合。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "These shoes coordinate well with your blue dress.",
+      "form": "coordinate",
+      "zh": "这双鞋跟你那条蓝裙子很搭。",
+      "pos": "v.",
+      "sense": "（衣服、家具等）搭配，协调",
+      "chunks": [
+        "这双鞋",
+        "跟",
+        "你那条蓝裙子",
+        "很搭"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "颜色一样",
+          "hint": "强调两件衣物配在一起协调。"
+        }
+      ]
+    }
+  ],
+  "classic": [
+    {
+      "en": "Forgetting your keys is a classic example of distraction.",
+      "form": "classic",
+      "zh": "忘带钥匙是注意力分散的典型例子。",
+      "pos": "adj.",
+      "sense": "典型的",
+      "chunks": [
+        "忘带钥匙",
+        "是",
+        "注意力分散的",
+        "典型例子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "罕见例子",
+          "hint": "忘带钥匙是很有代表性的走神情形。"
+        }
+      ]
+    },
+    {
+      "en": "My grandfather reads this classic every winter.",
+      "form": "classic",
+      "zh": "我爷爷每年冬天都会读这部经典作品。",
+      "pos": "n.",
+      "sense": "（书、电影或歌曲的）经典作品，杰作",
+      "chunks": [
+        "我爷爷",
+        "每年冬天",
+        "都会读",
+        "这部经典作品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "这本新书",
+          "hint": "他重读的是一部经典著作。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "classify": [
+    {
+      "en": "Scientists classify these birds by their calls.",
+      "form": "classify",
+      "zh": "科学家按照叫声对这些鸟进行分类。",
+      "pos": "v.",
+      "sense": "分类",
+      "chunks": [
+        "科学家",
+        "按照叫声",
+        "对这些鸟",
+        "进行分类"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "进行训练",
+          "hint": "科学家用叫声来区分不同类的鸟。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The city plans to classify this building as historic.",
+      "form": "classify",
+      "zh": "市政府打算把这栋楼列为历史建筑。",
+      "pos": "v.",
+      "sense": "归类",
+      "chunks": [
+        "市政府",
+        "打算",
+        "把这栋楼",
+        "列为历史建筑"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "改造成博物馆",
+          "hint": "市政府打算把楼划入历史建筑这一类。"
+        }
+      ]
+    }
+  ],
+  "middle-class": [
+    {
+      "en": "Many middle-class families live near the station.",
+      "form": "middle-class",
+      "zh": "许多中产家庭住在车站附近。",
+      "pos": "adj.",
+      "sense": "中产阶级的",
+      "chunks": [
+        "许多",
+        "中产家庭",
+        "住在",
+        "车站附近"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "低收入家庭",
+          "hint": "说的是中产阶层的家庭。"
+        }
+      ]
+    },
+    {
+      "en": "She grew up in a quiet middle-class neighborhood.",
+      "form": "middle-class",
+      "zh": "她是在一个安静的中产社区长大的。",
+      "pos": "adj.",
+      "sense": "中产阶级的",
+      "chunks": [
+        "她",
+        "是在",
+        "一个安静的中产社区",
+        "长大的"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一个热闹的商业区",
+          "hint": "她小时候住在中产居民聚居的社区。"
+        }
+      ]
+    }
+  ],
+  "layer": [
+    {
+      "en": "A thin layer of ice covered the steps.",
+      "form": "layer",
+      "zh": "一层薄冰覆盖了门前的台阶。",
+      "pos": "n.",
+      "sense": "层",
+      "chunks": [
+        "一层薄冰",
+        "覆盖了",
+        "门前的",
+        "台阶"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一层薄灰",
+          "hint": "台阶上覆盖的是一层冰。"
+        }
+      ]
+    },
+    {
+      "en": "She added another layer of paper to the box.",
+      "form": "layer",
+      "zh": "她给盒子又加了一层纸。",
+      "pos": "n.",
+      "sense": "层",
+      "chunks": [
+        "她",
+        "给盒子",
+        "又加了",
+        "一层纸"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一根绳子",
+          "hint": "她给盒子多加了一层纸。"
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "en": "We need to upgrade the software before Monday.",
+      "form": "upgrade",
+      "zh": "我们得在周一前给软件升级。",
+      "pos": "v.",
+      "sense": "（使机器、计算机系统等）升级",
+      "chunks": [
+        "我们得",
+        "在周一前",
+        "给软件",
+        "升级"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "做备份",
+          "hint": "软件要更新到更高版本。"
+        }
+      ]
+    },
+    {
+      "en": "The hotel will upgrade its rooms this spring.",
+      "form": "upgrade",
+      "zh": "这家酒店今年春天要改善客房条件。",
+      "pos": "v.",
+      "sense": "改进",
+      "chunks": [
+        "这家酒店",
+        "今年春天",
+        "要",
+        "改善客房条件"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "减少客房数量",
+          "hint": "酒店打算提高客房的品质。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "rank": [
+    {
+      "en": "She rose to the rank of captain last year.",
+      "form": "rank",
+      "zh": "去年她晋升到了上尉军衔。",
+      "pos": "n.",
+      "sense": "（尤指较高的）地位，级别",
+      "chunks": [
+        "去年",
+        "她",
+        "晋升到了",
+        "上尉军衔"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "上士军衔",
+          "hint": "她晋升后的军衔是上尉。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We rank the teams by total points.",
+      "form": "rank",
+      "zh": "我们按照总积分给各支队伍排名。",
+      "pos": "v.",
+      "sense": "把……分等级",
+      "chunks": [
+        "我们",
+        "按照总积分",
+        "给各支队伍",
+        "排名"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "发奖",
+          "hint": "总积分在这里用于确定各队的名次。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "degree": [
+    {
+      "en": "The soup cooled by one degree in a minute.",
+      "form": "degree",
+      "zh": "这碗汤在一分钟内降了一度。",
+      "pos": "n.",
+      "sense": "度数",
+      "chunks": [
+        "这碗汤",
+        "在一分钟内",
+        "降了",
+        "一度"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "十度",
+          "hint": "汤的温度只降低了一度。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "He earned a degree in history last year.",
+      "form": "degree",
+      "zh": "去年他拿到了历史学学位。",
+      "pos": "n.",
+      "sense": "（大学）学位",
+      "chunks": [
+        "去年",
+        "他",
+        "拿到了",
+        "历史学学位"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "历史竞赛奖",
+          "hint": "他获得的是大学授予的历史学学位。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    }
+  ],
+  "scale": [
+    {
+      "en": "They tested the new system on a small scale.",
+      "form": "scale",
+      "zh": "他们试用了新系统测试规模很小。",
+      "pos": "n.",
+      "sense": "规模",
+      "chunks": [
+        "他们",
+        "试用了",
+        "新系统",
+        "测试规模很小"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "测试规模很大",
+          "hint": "他们只在少量场景中试用系统。"
+        }
+      ]
+    },
+    {
+      "en": "Rate your pain on a scale from one to ten.",
+      "form": "scale",
+      "zh": "请按一到十分的标准给疼痛程度打分。",
+      "pos": "n.",
+      "sense": "等级",
+      "chunks": [
+        "请",
+        "按一到十分的标准",
+        "给疼痛程度",
+        "打分"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "按好坏二分的标准",
+          "hint": "疼痛程度要在一至十的量表上评分。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3227 @@
+{
+  "tutor": [
+    {
+      "en": "A private tutor comes to our house every Friday.",
+      "form": "tutor",
+      "zh": "每周五一位家庭教师都会来我们家。",
+      "pos": "n.",
+      "sense": "家庭教师，私人教师",
+      "chunks": [
+        "每周五",
+        "一位家庭教师",
+        "都会",
+        "来",
+        "我们家"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一位送货员",
+          "hint": "此人是来家里给学生上课的，送货员负责配送货物。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "I tutor two boys in math after school.",
+      "form": "tutor",
+      "zh": "放学后我给两个男孩辅导数学。",
+      "pos": "v.",
+      "sense": "指导",
+      "chunks": [
+        "放学后",
+        "我",
+        "给两个男孩",
+        "辅导数学"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "批改作文",
+          "hint": "我指导两个男孩学习数学，批改作文是另一件事。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "educator": [
+    {
+      "en": "As an educator, Nina helps adults learn to read.",
+      "form": "educator",
+      "zh": "身为教育工作者妮娜帮助成年人学习阅读。",
+      "pos": "n.",
+      "sense": "教育工作者",
+      "chunks": [
+        "身为教育工作者",
+        "妮娜",
+        "帮助成年人",
+        "学习阅读"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "身为图书管理员",
+          "hint": "妮娜直接教成人识字阅读，句中没有说她管理图书馆。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "An educator explained the new reading method to parents.",
+      "form": "educator",
+      "zh": "一位老师向家长讲解了那种新的阅读教学方法。",
+      "pos": "n.",
+      "sense": "教师",
+      "chunks": [
+        "一位老师",
+        "向家长",
+        "讲解了",
+        "那种新的",
+        "阅读教学方法"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位学生",
+          "hint": "向家长介绍方法的人从事教学，学生是接受教育的人。"
+        }
+      ]
+    }
+  ],
+  "academic": [
+    {
+      "en": "A visiting academic gave a talk on ancient maps.",
+      "form": "academic",
+      "zh": "一位来访学者做了一场关于古地图的讲座。",
+      "pos": "n.",
+      "sense": "大学教师，学者",
+      "chunks": [
+        "一位来访学者",
+        "做了",
+        "一场关于",
+        "古地图的",
+        "讲座"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位来访商人",
+          "hint": "讲者来自学术界，商人主要从事商业活动。"
+        }
+      ]
+    },
+    {
+      "en": "The school offers academic support to struggling students.",
+      "form": "academic",
+      "zh": "学校为学习吃力的学生提供学业辅导。",
+      "pos": "adj.",
+      "sense": "学业的，学术的",
+      "chunks": [
+        "学校",
+        "为学习吃力的",
+        "学生",
+        "提供",
+        "学业辅导"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "经济援助",
+          "hint": "学校帮学生解决学习困难，经济援助针对缺钱的情况。"
+        }
+      ]
+    }
+  ],
+  "academy": [
+    {
+      "en": "She studied acting at a drama academy in London.",
+      "form": "academy",
+      "zh": "她在伦敦的一所戏剧学院学习表演。",
+      "pos": "n.",
+      "sense": "（高等）专科院校",
+      "chunks": [
+        "她",
+        "在伦敦的",
+        "一所戏剧学院",
+        "学习",
+        "表演"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一家电影院",
+          "hint": "她是在专门的学校接受表演训练，电影院主要放映电影。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "The science academy published its findings on Friday.",
+      "form": "academy",
+      "zh": "星期五这家科学院公布了研究结果。",
+      "pos": "n.",
+      "sense": "研究院",
+      "chunks": [
+        "星期五",
+        "这家科学院",
+        "公布了",
+        "研究结果"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "这家新闻社",
+          "hint": "发布研究结果的是学术机构，新闻社主要采集和报道新闻。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "scholar": [
+    {
+      "en": "A local scholar studied the letters for years.",
+      "form": "scholar",
+      "zh": "一位当地学者花了好几年研究这些信件。",
+      "pos": "n.",
+      "sense": "学者",
+      "chunks": [
+        "一位当地学者",
+        "花了好几年",
+        "研究",
+        "这些信件"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位当地邮递员",
+          "hint": "这人多年研究信件内容，邮递员的职责是把信送到。"
+        }
+      ]
+    },
+    {
+      "en": "The college welcomed three new Rhodes scholars this year.",
+      "form": "scholars",
+      "zh": "今年这所学院迎来了三位新入学的罗德奖学金获得者。",
+      "pos": "n.",
+      "sense": "奖学金获得者",
+      "chunks": [
+        "今年",
+        "这所学院",
+        "迎来了",
+        "三位新入学的",
+        "罗德奖学金获得者"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "历史学者",
+          "hint": "罗德这一名称指资助项目，句中没有交代学生研究历史。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "seminar": [
+    {
+      "en": "Our seminar explored the causes of rising food prices.",
+      "form": "seminar",
+      "zh": "我们的研讨会探讨了食品价格上涨的原因。",
+      "pos": "n.",
+      "sense": "研讨会",
+      "chunks": [
+        "我们的研讨会",
+        "探讨了",
+        "食品价格",
+        "上涨的",
+        "原因"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "我们的新闻简报",
+          "hint": "与会者研究价格上涨的原因，新闻简报主要发布消息。"
+        }
+      ]
+    },
+    {
+      "en": "New teachers attended a seminar on classroom safety.",
+      "form": "seminar",
+      "zh": "新入职的老师参加了一个关于课堂安全的培训班。",
+      "pos": "n.",
+      "sense": "培训班",
+      "chunks": [
+        "新入职的老师",
+        "参加了",
+        "一个关于",
+        "课堂安全的",
+        "培训班"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "辩论赛",
+          "hint": "老师们去学习如何保障课堂安全，辩论赛要求选手就议题交锋。"
+        }
+      ]
+    }
+  ],
+  "forum": [
+    {
+      "en": "I found the answer on an online gardening forum.",
+      "form": "forum",
+      "zh": "我在网上的园艺论坛找到了答案。",
+      "pos": "n.",
+      "sense": "论坛",
+      "chunks": [
+        "我",
+        "在网上的",
+        "园艺论坛",
+        "找到了",
+        "答案"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "园艺用品商城",
+          "hint": "这里在讨论网站上找到了答案，商城用于选购商品。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Residents discussed bus routes at a public forum.",
+      "form": "forum",
+      "zh": "居民们在公开讨论会上讨论了公交线路。",
+      "pos": "n.",
+      "sense": "讨论会",
+      "chunks": [
+        "居民们",
+        "在公开讨论会上",
+        "讨论了",
+        "公交线路"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在新闻发布会上",
+          "hint": "居民能聚在一起交换看法，新闻发布会主要由组织者发布消息。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "tuition": [
+    {
+      "en": "She received private tuition in French before moving abroad.",
+      "form": "tuition",
+      "zh": "出国前她上过一对一的法语课。",
+      "pos": "n.",
+      "sense": "教学",
+      "chunks": [
+        "出国前",
+        "她",
+        "上过",
+        "一对一的",
+        "法语课"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "钢琴课",
+          "hint": "老师教她的是法语，钢琴课会教授乐器演奏。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "His summer job helped him pay his tuition.",
+      "form": "tuition",
+      "zh": "暑期打工让他有钱交学费。",
+      "pos": "n.",
+      "sense": "学费",
+      "chunks": [
+        "暑期打工",
+        "让他",
+        "有钱",
+        "交",
+        "学费"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "房租",
+          "hint": "他的收入用来交学校的学费，房租交给房东。"
+        }
+      ]
+    }
+  ],
+  "faculty": [
+    {
+      "en": "The faculty voted to change the exam date.",
+      "form": "faculty",
+      "zh": "全体教师投了票决定更改考试日期。",
+      "pos": "n.",
+      "sense": "全体教师",
+      "chunks": [
+        "全体教师",
+        "投了票",
+        "决定",
+        "更改",
+        "考试日期"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "全体学生",
+          "hint": "表决的是教学人员，学生是参加考试的一方。"
+        }
+      ]
+    },
+    {
+      "en": "She applied to the university's faculty of law.",
+      "form": "faculty",
+      "zh": "她向那所大学的法学院提交了申请。",
+      "pos": "n.",
+      "sense": "（高等院校的）系，院",
+      "chunks": [
+        "她",
+        "向",
+        "那所大学的",
+        "法学院",
+        "提交了申请"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "医学院",
+          "hint": "申请的院系教授法律，医学院教授医学。"
+        }
+      ]
+    }
+  ],
+  "dean": [
+    {
+      "en": "The dean of medicine opened the new teaching lab.",
+      "form": "dean",
+      "zh": "医学院院长为新建的教学实验室主持了启用仪式。",
+      "pos": "n.",
+      "sense": "（大学的）学院院长",
+      "chunks": [
+        "医学院",
+        "院长",
+        "为新建的",
+        "教学实验室",
+        "主持了启用仪式"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "学生代表",
+          "hint": "为实验室主持启用的是院长，学生代表来自学生群体。"
+        }
+      ]
+    },
+    {
+      "en": "Students asked the dean of arts about scholarship rules.",
+      "form": "dean",
+      "zh": "学生们向文学院院长询问了奖学金的规定。",
+      "pos": "n.",
+      "sense": "（大学的）学院院长",
+      "chunks": [
+        "学生们",
+        "向文学院院长",
+        "询问了",
+        "奖学金的",
+        "规定"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "向文学院同学",
+          "hint": "学生把问题提给学院负责人，同学只是同在这个学院读书的人。"
+        }
+      ]
+    }
+  ],
+  "expert": [
+    {
+      "en": "An expert checked whether the painting was real.",
+      "form": "expert",
+      "zh": "一位专家鉴定了这幅画是否为真迹。",
+      "pos": "n.",
+      "sense": "专家",
+      "chunks": [
+        "一位专家",
+        "鉴定了",
+        "这幅画",
+        "是否为真迹"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位游客",
+          "hint": "判断画作真伪的是有专门知识的人，游客通常只是参观。"
+        }
+      ]
+    },
+    {
+      "en": "We asked for expert advice before buying the house.",
+      "form": "expert",
+      "zh": "买房前我们征求了专家的意见。",
+      "pos": "adj.",
+      "sense": "专家的",
+      "chunks": [
+        "买房前",
+        "我们",
+        "征求了",
+        "专家的",
+        "意见"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "朋友的",
+          "hint": "他们特地请专业人士给意见，朋友提供的是个人看法。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "experiment": [
+    {
+      "en": "Our experiment showed that plants grow faster in sunlight.",
+      "form": "experiment",
+      "zh": "我们的实验表明植物在阳光下长得更快。",
+      "pos": "n.",
+      "sense": "实验",
+      "chunks": [
+        "我们的实验",
+        "表明",
+        "植物",
+        "在阳光下",
+        "长得更快"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "我们的猜测",
+          "hint": "有实际试验支持这个结果，猜测只是事先推想。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          1,
+          3,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Try to experiment with different amounts of sugar.",
+      "form": "experiment",
+      "zh": "做的时候请尝试用不同分量的糖。",
+      "pos": "v.",
+      "sense": "试用",
+      "chunks": [
+        "做的时候",
+        "请",
+        "尝试",
+        "用不同分量的糖"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "避免",
+          "hint": "这里要调整用糖量看看效果，按原配方就不会改变分量。"
+        }
+      ]
+    }
+  ],
+  "discipline": [
+    {
+      "en": "The coach insists on discipline during every practice.",
+      "form": "discipline",
+      "zh": "每次训练时教练都要求大家遵守纪律。",
+      "pos": "n.",
+      "sense": "纪律",
+      "chunks": [
+        "每次训练时",
+        "教练",
+        "都要求",
+        "大家",
+        "遵守纪律"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "自由活动",
+          "hint": "教练要求队员守训练规矩，自由活动让队员自行安排。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Chemistry is the discipline she chose to study.",
+      "form": "discipline",
+      "zh": "化学是她选择学习的学科。",
+      "pos": "n.",
+      "sense": "学科",
+      "chunks": [
+        "化学",
+        "是",
+        "她选择",
+        "学习的",
+        "学科"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "实验方法",
+          "hint": "化学是一整门学问，实验方法只是一种具体做法。"
+        }
+      ]
+    }
+  ],
+  "principal": [
+    {
+      "en": "The principal called my parents after the meeting.",
+      "form": "principal",
+      "zh": "会后校长给我父母打了电话。",
+      "pos": "n.",
+      "sense": "校长",
+      "chunks": [
+        "会后",
+        "校长",
+        "给我父母",
+        "打了电话"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "班长",
+          "hint": "打电话的是学校负责人，班长是班内的学生干部。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Lack of sleep was the principal cause of his mistakes.",
+      "form": "principal",
+      "zh": "睡眠不足是他出错的主要原因。",
+      "pos": "adj.",
+      "sense": "最重要的，主要的",
+      "chunks": [
+        "睡眠不足",
+        "是",
+        "他出错的",
+        "主要原因"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "次要原因",
+          "hint": "睡不够是最主要的成因，次要原因的影响排在后面。"
+        }
+      ]
+    }
+  ],
+  "principle": [
+    {
+      "en": "As a matter of principle, I never share passwords.",
+      "form": "principle",
+      "zh": "出于原则我从来不把密码告诉别人。",
+      "pos": "n.",
+      "sense": "法则，原则",
+      "chunks": [
+        "出于原则",
+        "我",
+        "从来",
+        "不把密码",
+        "告诉别人"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "出于习惯",
+          "hint": "说话人是按自己坚持的准则办事，习惯强调的是经常做什么。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "The same principle applies to both sides of the deal.",
+      "form": "principle",
+      "zh": "同一条原则适用于这笔交易的双方。",
+      "pos": "n.",
+      "sense": "法则，原则",
+      "chunks": [
+        "同一条原则",
+        "适用于",
+        "这笔交易的",
+        "双方"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "同一项优惠",
+          "hint": "买卖双方都遵循共同准则，优惠则是给出的价格好处。"
+        }
+      ]
+    }
+  ],
+  "theory": [
+    {
+      "en": "Einstein's theory changed how scientists understand gravity.",
+      "form": "theory",
+      "zh": "爱因斯坦的理论改变了科学家理解引力的方式。",
+      "pos": "n.",
+      "sense": "理论，原理",
+      "chunks": [
+        "爱因斯坦的",
+        "理论",
+        "改变了",
+        "科学家理解",
+        "引力的方式"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "实验器材",
+          "hint": "改变科学家观点的是一套理论，实验器材是用来做实验的工具。"
+        }
+      ]
+    },
+    {
+      "en": "The detective has a theory about the missing keys.",
+      "form": "theory",
+      "zh": "关于钥匙失踪这件事侦探有个推测。",
+      "pos": "n.",
+      "sense": "假设",
+      "chunks": [
+        "关于",
+        "钥匙失踪这件事",
+        "侦探",
+        "有个",
+        "推测"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "可靠证据",
+          "hint": "侦探提出一种可能的解释，句中没有说他掌握了可验证的证据。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "policy": [
+    {
+      "en": "The government announced a new policy on car imports.",
+      "form": "policy",
+      "zh": "政府公布了一项关于汽车进口的新政策。",
+      "pos": "n.",
+      "sense": "政策",
+      "chunks": [
+        "政府",
+        "公布了",
+        "一项关于",
+        "汽车进口的",
+        "新政策"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "新研究报告",
+          "hint": "政府公布的是影响汽车进口的规则，报告用来介绍分析和发现。"
+        }
+      ]
+    },
+    {
+      "en": "Our store has a policy of giving full refunds.",
+      "form": "policy",
+      "zh": "我们店的方针是全额退款。",
+      "pos": "n.",
+      "sense": "方针",
+      "chunks": [
+        "我们店",
+        "的方针",
+        "是",
+        "全额退款"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的临时决定",
+          "hint": "全额退款是店里实行的一贯准则，临时决定只应付眼前的情况。"
+        }
+      ]
+    }
+  ],
+  "political": [
+    {
+      "en": "She took part in political debates at university.",
+      "form": "political",
+      "zh": "上大学时她参加过政治辩论。",
+      "pos": "adj.",
+      "sense": "政治的",
+      "chunks": [
+        "上大学时",
+        "她",
+        "参加过",
+        "政治辩论"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "体育比赛",
+          "hint": "她参与讨论政治议题，体育比赛比的是运动成绩。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Their political views often differ, but they remain friends.",
+      "form": "political",
+      "zh": "他们的政治观点常常不同但他们仍是朋友。",
+      "pos": "adj.",
+      "sense": "政治的",
+      "chunks": [
+        "他们的",
+        "政治观点",
+        "常常不同",
+        "但他们",
+        "仍是朋友"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "饮食习惯",
+          "hint": "两人有时对公共事务的看法不同，句中没有提到他们吃什么。"
+        }
+      ]
+    }
+  ],
+  "prince": [
+    {
+      "en": "A young prince walked beside the king.",
+      "form": "prince",
+      "zh": "一位年轻的王子走在国王身旁。",
+      "pos": "n.",
+      "sense": "王子",
+      "chunks": [
+        "一位",
+        "年轻的王子",
+        "走在",
+        "国王",
+        "身旁"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "年轻的卫兵",
+          "hint": "与国王同行的人拥有王室头衔，卫兵负责护卫。"
+        }
+      ]
+    },
+    {
+      "en": "The prince gave his horse to a poor farmer.",
+      "form": "prince",
+      "zh": "王子把自己的马送给了一位贫穷的农夫。",
+      "pos": "n.",
+      "sense": "王子",
+      "chunks": [
+        "王子",
+        "把自己的",
+        "马",
+        "送给了",
+        "一位贫穷的农夫"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "国王",
+          "hint": "送马的是王子，国王的王室身份不同。"
+        }
+      ]
+    }
+  ],
+  "princess": [
+    {
+      "en": "The princess learned to ride at the age of six.",
+      "form": "princess",
+      "zh": "这位公主六岁时就学会了骑马。",
+      "pos": "n.",
+      "sense": "公主",
+      "chunks": [
+        "这位公主",
+        "六岁时",
+        "就",
+        "学会了",
+        "骑马"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这位女仆",
+          "hint": "学骑马的是王室成员，女仆为他人提供家务服务。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "The princess, married to the prince, visited the hospital.",
+      "form": "princess",
+      "zh": "这位嫁给王子的王妃到医院作了探访。",
+      "pos": "n.",
+      "sense": "王妃",
+      "chunks": [
+        "这位",
+        "嫁给王子的",
+        "王妃",
+        "到医院",
+        "作了探访"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "护士",
+          "hint": "来访者通过婚姻成为王室成员，护士是医疗职业。"
+        }
+      ]
+    }
+  ],
+  "palace": [
+    {
+      "en": "Tourists can visit the palace on Sunday mornings.",
+      "form": "palace",
+      "zh": "周日上午游客可以参观这座宫殿。",
+      "pos": "n.",
+      "sense": "宫，宫殿",
+      "chunks": [
+        "周日上午",
+        "游客",
+        "可以",
+        "参观",
+        "这座宫殿"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "这座剧院",
+          "hint": "参观的是王室的历史居所，剧院用于观看演出。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "The queen greeted guests outside her summer palace.",
+      "form": "palace",
+      "zh": "女王在她的避暑宫殿外迎接了来宾。",
+      "pos": "n.",
+      "sense": "宫，宫殿",
+      "chunks": [
+        "女王",
+        "在她的",
+        "避暑宫殿外",
+        "迎接了",
+        "来宾"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "市政厅外",
+          "hint": "地点是女王暑期居住的宫殿，市政厅是城市政府办公的地方。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "camp": [
+    {
+      "en": "The hikers returned to camp just before dark.",
+      "form": "camp",
+      "zh": "天快黑时徒步的人回到了营地。",
+      "pos": "n.",
+      "sense": "营地",
+      "chunks": [
+        "天快黑时",
+        "徒步的人",
+        "回到了",
+        "营地"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "车站",
+          "hint": "他们回到扎营的地方，车站是等车或上下车的地点。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We plan to camp by the lake tonight.",
+      "form": "camp",
+      "zh": "我们打算今晚在湖边露营。",
+      "pos": "v.",
+      "sense": "露营",
+      "chunks": [
+        "我们",
+        "打算",
+        "今晚",
+        "在湖边",
+        "露营"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "散步",
+          "hint": "他们打算在湖边搭营过夜，散步只是在附近走一走。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          1,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "campus": [
+    {
+      "en": "A shuttle takes students across campus every morning.",
+      "form": "campus",
+      "zh": "每天早上一辆班车载着学生穿过校园。",
+      "pos": "n.",
+      "sense": "校园",
+      "chunks": [
+        "每天早上",
+        "一辆班车",
+        "载着学生",
+        "穿过",
+        "校园"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "市中心",
+          "hint": "班车穿过学校的校区，市中心是城市的商业或行政中心。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "We had lunch on campus near the library.",
+      "form": "campus",
+      "zh": "我们在校园里靠近图书馆的地方吃了午饭。",
+      "pos": "n.",
+      "sense": "校园",
+      "chunks": [
+        "我们",
+        "在校园里",
+        "靠近图书馆的地方",
+        "吃了",
+        "午饭"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在火车站里",
+          "hint": "午饭是在校内吃的，句中没有提到去车站。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "campaign": [
+    {
+      "en": "The mayor launched a campaign to save water.",
+      "form": "campaign",
+      "zh": "市长发起了一场节约用水的活动。",
+      "pos": "n.",
+      "sense": "活动",
+      "chunks": [
+        "市长",
+        "发起了",
+        "一场",
+        "节约用水的",
+        "活动"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "推广瓶装水的",
+          "hint": "活动提倡少浪费水，推广瓶装水是鼓励购买某类商品。"
+        }
+      ]
+    },
+    {
+      "en": "Her campaign for safer roads lasted several months.",
+      "form": "campaign",
+      "zh": "她发起的道路安全宣传活动持续了好几个月。",
+      "pos": "n.",
+      "sense": "活动",
+      "chunks": [
+        "她发起的",
+        "道路安全宣传",
+        "活动",
+        "持续了",
+        "好几个月"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "展览",
+          "hint": "她为改善道路安全进行了有组织的倡议，展览主要陈列物品给人看。"
+        }
+      ]
+    }
+  ],
+  "champion": [
+    {
+      "en": "My cousin became the national swimming champion.",
+      "form": "champion",
+      "zh": "我的表亲成了全国游泳冠军。",
+      "pos": "n.",
+      "sense": "冠军",
+      "chunks": [
+        "我的",
+        "表亲",
+        "成了",
+        "全国游泳",
+        "冠军"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "裁判",
+          "hint": "表亲赢了比赛，裁判负责判定比赛情况。"
+        }
+      ]
+    },
+    {
+      "en": "The tennis champion signed my shirt after the match.",
+      "form": "champion",
+      "zh": "赛后那位网球冠军在我的衬衫上签了名。",
+      "pos": "n.",
+      "sense": "冠军",
+      "chunks": [
+        "赛后",
+        "那位网球冠军",
+        "在我的",
+        "衬衫上",
+        "签了名"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "那位网球教练",
+          "hint": "签名的是拿过冠军的选手，教练负责指导训练。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          0
+        ]
+      ]
+    }
+  ],
+  "dormitory": [
+    {
+      "en": "We shared a small dormitory room in college.",
+      "form": "dormitory",
+      "zh": "大学时我们合住在一间小小的宿舍里。",
+      "pos": "n.",
+      "sense": "宿舍",
+      "chunks": [
+        "大学时",
+        "我们",
+        "合住在",
+        "一间小小的",
+        "宿舍里"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "会议室里",
+          "hint": "我们共用的是学生居住的房间，会议室用于开会。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "The dormitory was quiet during the winter break.",
+      "form": "dormitory",
+      "zh": "寒假期间那栋宿舍楼里很安静。",
+      "pos": "n.",
+      "sense": "宿舍",
+      "chunks": [
+        "寒假期间",
+        "那栋宿舍楼",
+        "里",
+        "很安静"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "那栋办公楼",
+          "hint": "假期里学生住的楼安静下来，办公楼的主要用途是上班。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "graduate": [
+    {
+      "en": "The new graduate found a job at the library.",
+      "form": "graduate",
+      "zh": "这位刚毕业的大学生在图书馆找到了一份工作。",
+      "pos": "n.",
+      "sense": "大学毕业生",
+      "chunks": [
+        "这位",
+        "刚毕业的大学生",
+        "在图书馆",
+        "找到了",
+        "一份工作"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "刚入学的大学生",
+          "hint": "当事人已经完成大学学业，刚入学的学生才开始读大学。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "As a graduate in history, she works at a museum.",
+      "form": "graduate",
+      "zh": "她是历史专业的毕业生目前在博物馆工作。",
+      "pos": "n.",
+      "sense": "大学毕业生",
+      "chunks": [
+        "她",
+        "是历史专业的毕业生",
+        "目前",
+        "在博物馆",
+        "工作"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "是历史专业的在读生",
+          "hint": "她已完成历史专业的学业，在读生还在读这个专业。"
+        }
+      ]
+    }
+  ],
+  "undergraduate": [
+    {
+      "en": "As an undergraduate, I worked in the campus cafe.",
+      "form": "undergraduate",
+      "zh": "读本科时我在校园咖啡馆打工。",
+      "pos": "n.",
+      "sense": "本科生",
+      "chunks": [
+        "读本科时",
+        "我",
+        "在校园",
+        "咖啡馆",
+        "打工"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "读高中时",
+          "hint": "当时说话人正在大学攻读本科，高中在本科之前。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Every undergraduate can apply for a room here.",
+      "form": "undergraduate",
+      "zh": "每位本科生都可以在这里申请一个房间。",
+      "pos": "n.",
+      "sense": "本科生",
+      "chunks": [
+        "每位",
+        "本科生",
+        "都可以",
+        "在这里",
+        "申请一个房间"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "研究生",
+          "hint": "这项资格给攻读本科学位的学生，研究生读的是硕士或博士。"
+        }
+      ],
+      "alternatives": [
+        [
+          3,
+          0,
+          1,
+          2,
+          4
+        ]
+      ]
+    }
+  ],
+  "freshman": [
+    {
+      "en": "My roommate was also a freshman that year.",
+      "form": "freshman",
+      "zh": "那一年我的室友也是大一新生。",
+      "pos": "n.",
+      "sense": "（大学）一年级新生",
+      "chunks": [
+        "那一年",
+        "我的室友",
+        "也",
+        "是",
+        "大一新生"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "大二学生",
+          "hint": "室友当时刚上大学一年级，大二学生已经读完一年级。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Every freshman meets an adviser during the first week.",
+      "form": "freshman",
+      "zh": "开学第一周每位大一新生都会和学业导师见面。",
+      "pos": "n.",
+      "sense": "（大学）一年级新生",
+      "chunks": [
+        "开学第一周",
+        "每位大一新生",
+        "都会",
+        "和学业导师",
+        "见面"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "每位毕业生",
+          "hint": "这是给入学第一年的学生安排的会面，毕业生已完成学业。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "junior": [
+    {
+      "en": "The junior players trained on a smaller field.",
+      "form": "junior",
+      "zh": "年龄较小的队员们在一块较小的场地上训练。",
+      "pos": "adj.",
+      "sense": "年少的",
+      "chunks": [
+        "年龄较小的",
+        "队员们",
+        "在一块",
+        "较小的场地上",
+        "训练"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "年龄较大的",
+          "hint": "这些队员属于低龄组，年龄较大指高龄的一组。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          3,
+          0,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "As a junior, she took a year of chemistry.",
+      "form": "junior",
+      "zh": "读三年级时她上了一年的化学课。",
+      "pos": "n.",
+      "sense": "三年级学生",
+      "chunks": [
+        "读三年级时",
+        "她",
+        "上了",
+        "一年的",
+        "化学课"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "读四年级时",
+          "hint": "这里的年级是三年级，四年级晚一个学年。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "senior": [
+    {
+      "en": "A senior engineer checked our work before lunch.",
+      "form": "senior",
+      "zh": "午饭前一位高级工程师检查了我们的工作。",
+      "pos": "adj.",
+      "sense": "高级的",
+      "chunks": [
+        "午饭前",
+        "一位高级工程师",
+        "检查了",
+        "我们的工作"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一位实习工程师",
+          "hint": "检查工作的是资深工程师，实习工程师还处于培训阶段。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Every senior gets two tickets for the graduation ceremony.",
+      "form": "senior",
+      "zh": "每位毕业班学生都会领到两张毕业典礼的入场券。",
+      "pos": "n.",
+      "sense": "毕业班的学生",
+      "chunks": [
+        "每位毕业班学生",
+        "都会",
+        "领到",
+        "两张",
+        "毕业典礼的入场券"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "每位一年级学生",
+          "hint": "这是发给即将毕业的学生的票，一年级学生离毕业还早。"
+        }
+      ]
+    }
+  ],
+  "bachelor": [
+    {
+      "en": "My uncle remained a bachelor throughout his life.",
+      "form": "bachelor",
+      "zh": "我叔叔一辈子都是单身汉。",
+      "pos": "n.",
+      "sense": "单身汉",
+      "chunks": [
+        "我叔叔",
+        "一辈子",
+        "都",
+        "是单身汉"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有家室",
+          "hint": "他终身没有结婚，有家室则表示已有配偶和家庭。"
+        }
+      ]
+    },
+    {
+      "en": "He graduated as a bachelor of science last year.",
+      "form": "bachelor",
+      "zh": "去年他毕业了获得理学学士学位。",
+      "pos": "n.",
+      "sense": "学士",
+      "chunks": [
+        "去年",
+        "他",
+        "毕业了",
+        "获得",
+        "理学学士学位"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "理学硕士学位",
+          "hint": "获得的是本科学位，硕士学位属于研究生阶段。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "master": [
+    {
+      "en": "We bought a drawing by a master of portraiture.",
+      "form": "master",
+      "zh": "我们买下了一幅肖像画大师的素描。",
+      "pos": "n.",
+      "sense": "大师",
+      "chunks": [
+        "我们",
+        "买下了",
+        "一幅",
+        "肖像画大师的",
+        "素描"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "初学者的",
+          "hint": "作者在画肖像上造诣很深，初学者刚开始学习。"
+        }
+      ]
+    },
+    {
+      "en": "She practiced daily to master the difficult dance steps.",
+      "form": "master",
+      "zh": "为了掌握那些难跳的舞步她每天练习。",
+      "pos": "v.",
+      "sense": "掌握",
+      "chunks": [
+        "为了",
+        "掌握",
+        "那些难跳的舞步",
+        "她",
+        "每天练习"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "设计",
+          "hint": "她练习的是已有的舞步，设计则是编出新的动作。"
+        }
+      ],
+      "alternatives": [
+        [
+          3,
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "masterpiece": [
+    {
+      "en": "That small painting is the artist's greatest masterpiece.",
+      "form": "masterpiece",
+      "zh": "那幅小画是这位画家最出色的杰作。",
+      "pos": "n.",
+      "sense": "杰作",
+      "chunks": [
+        "那幅小画",
+        "是",
+        "这位画家",
+        "最出色的",
+        "杰作"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "习作",
+          "hint": "这幅画被评为最出色的成品，习作的主要用途是练习。"
+        }
+      ]
+    },
+    {
+      "en": "The museum displayed his masterpiece near the entrance.",
+      "form": "masterpiece",
+      "zh": "博物馆在入口附近展出了他的代表作。",
+      "pos": "n.",
+      "sense": "代表作",
+      "chunks": [
+        "博物馆",
+        "在入口附近",
+        "展出了",
+        "他的代表作"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "他的草稿",
+          "hint": "展出的是能代表他成就的作品，草稿是尚在构思或修改的版本。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "drop": [
+    {
+      "en": "Don't drop that cup on the kitchen floor.",
+      "form": "drop",
+      "zh": "别让那个杯子掉在厨房的地上。",
+      "pos": "v.",
+      "sense": "（意外地）落下",
+      "chunks": [
+        "别让",
+        "那个杯子",
+        "掉在",
+        "厨房的",
+        "地上"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "平放在",
+          "hint": "句子提醒小心失手让杯子掉下去，平放是有意摆放。"
+        }
+      ]
+    },
+    {
+      "en": "A drop of rain landed on my glasses.",
+      "form": "drop",
+      "zh": "一滴雨水落在了我的眼镜上。",
+      "pos": "n.",
+      "sense": "滴",
+      "chunks": [
+        "一滴",
+        "雨水",
+        "落在了",
+        "我的眼镜上"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一层",
+          "hint": "这里只落下一个小水滴，一层水会覆盖一定面积。"
+        }
+      ]
+    }
+  ],
+  "dropout": [
+    {
+      "en": "The school helped a dropout return to class.",
+      "form": "dropout",
+      "zh": "学校帮助一名辍学生回到了课堂。",
+      "pos": "n.",
+      "sense": "辍学者",
+      "chunks": [
+        "学校",
+        "帮助",
+        "一名辍学生",
+        "回到了",
+        "课堂"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一名毕业生",
+          "hint": "学校帮曾经中断学业的人接着上课，毕业生已经完成学业。"
+        }
+      ]
+    },
+    {
+      "en": "The program offers job training to every high-school dropout.",
+      "form": "dropout",
+      "zh": "这项计划给每位高中退学的学生提供职业培训。",
+      "pos": "n.",
+      "sense": "退学者",
+      "chunks": [
+        "这项计划",
+        "给每位",
+        "高中退学的学生",
+        "提供",
+        "职业培训"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "高中在读的学生",
+          "hint": "服务对象已经离开高中，在读的学生仍在学校上课。"
+        }
+      ]
+    }
+  ],
+  "nourish": [
+    {
+      "en": "This rich soil can nourish the young tomato plants.",
+      "form": "nourish",
+      "zh": "这片肥沃的土壤可以滋养那些幼小的番茄苗。",
+      "pos": "v.",
+      "sense": "滋养，养育，培养",
+      "chunks": [
+        "这片肥沃的土壤",
+        "可以",
+        "滋养",
+        "那些幼小的",
+        "番茄苗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "冻伤",
+          "hint": "肥土给番茄苗供给养分，冻伤需要低温。"
+        }
+      ]
+    },
+    {
+      "en": "Fairy tales can nourish a child's imagination.",
+      "form": "nourish",
+      "zh": "童话可以培养孩子的想象力。",
+      "pos": "v.",
+      "sense": "滋养，养育，培养",
+      "chunks": [
+        "童话",
+        "可以",
+        "培养",
+        "孩子的",
+        "想象力"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "限制",
+          "hint": "童话使孩子的想象力得到发展，限制会缩小想象的范围。"
+        }
+      ]
+    }
+  ],
+  "cultivate": [
+    {
+      "en": "Daily practice can cultivate patience in young musicians.",
+      "form": "cultivate",
+      "zh": "每天练习能培养年轻音乐人的耐心。",
+      "pos": "v.",
+      "sense": "培育，培养",
+      "chunks": [
+        "每天练习",
+        "能",
+        "培养",
+        "年轻音乐人的",
+        "耐心"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "消磨",
+          "hint": "反复练习帮助年轻人形成耐心，消磨会使耐心减少。"
+        }
+      ]
+    },
+    {
+      "en": "These farmers cultivate the land beside the river.",
+      "form": "cultivate",
+      "zh": "这些农民在河边的土地上耕作。",
+      "pos": "v.",
+      "sense": "开垦，耕作",
+      "chunks": [
+        "这些农民",
+        "在",
+        "河边的",
+        "土地上",
+        "耕作"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "野餐",
+          "hint": "他们翻耕土地从事农业，野餐是在户外吃饭。"
+        }
+      ]
+    }
+  ],
+  "rear": [
+    {
+      "en": "Please place the boxes at the rear of the truck.",
+      "form": "rear",
+      "zh": "请把这些箱子放到卡车的后部。",
+      "pos": "n.",
+      "sense": "后面，背部",
+      "chunks": [
+        "请把",
+        "这些箱子",
+        "放到",
+        "卡车的",
+        "后部"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "前部",
+          "hint": "箱子要放到卡车靠后的位置，前部在车头方向。"
+        }
+      ]
+    },
+    {
+      "en": "They reared three children in this small house.",
+      "form": "reared",
+      "zh": "他们在这所小屋里养大了三个孩子。",
+      "pos": "v.",
+      "sense": "抚养，栽培",
+      "chunks": [
+        "他们",
+        "在这所小屋里",
+        "养大了",
+        "三个孩子"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "收留了",
+          "hint": "句中说的是把孩子抚养长大，收留只表示给人安身之处。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "breed": [
+    {
+      "en": "My neighbors breed rabbits on their small farm.",
+      "form": "breed",
+      "zh": "我的邻居在自家的小农场里饲养兔子。",
+      "pos": "v.",
+      "sense": "饲养，繁殖",
+      "chunks": [
+        "我的邻居",
+        "在自家的",
+        "小农场里",
+        "饲养",
+        "兔子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "捕猎",
+          "hint": "邻居照料兔子并让兔子繁殖，捕猎则是追捕动物。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Unfair rules can breed anger among the players.",
+      "form": "breed",
+      "zh": "不公平的规则可能引发队员们的愤怒。",
+      "pos": "v.",
+      "sense": "培养，养育",
+      "chunks": [
+        "不公平的规则",
+        "可能",
+        "引发",
+        "队员们的",
+        "愤怒"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "平息",
+          "hint": "规定让队员生气，平息意味着让愤怒缓和。"
+        }
+      ]
+    }
+  ],
+  "intelligent": [
+    {
+      "en": "The intelligent dog quickly learned to open the gate.",
+      "form": "intelligent",
+      "zh": "那条聪明的狗很快就学会了开大门。",
+      "pos": "adj.",
+      "sense": "有才智的，聪明的",
+      "chunks": [
+        "那条聪明的",
+        "狗",
+        "很快",
+        "就学会了",
+        "开大门"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那条受伤的",
+          "hint": "快速学会开门表现出狗的聪明，句中没有提到它受了伤。"
+        }
+      ]
+    },
+    {
+      "en": "We need an intelligent person to solve this puzzle.",
+      "form": "intelligent",
+      "zh": "我们需要一个头脑灵活的人来解这道谜题。",
+      "pos": "adj.",
+      "sense": "有才智的，聪明的",
+      "chunks": [
+        "我们",
+        "需要",
+        "一个头脑灵活的人",
+        "来解",
+        "这道谜题"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一个力气很大的人",
+          "hint": "解谜需要灵活思考和推理，力气大小帮不上这个忙。"
+        }
+      ]
+    }
+  ],
+  "intellectual": [
+    {
+      "en": "Chess offers children an enjoyable intellectual challenge.",
+      "form": "intellectual",
+      "zh": "国际象棋给孩子们带来了有趣的智力挑战。",
+      "pos": "adj.",
+      "sense": "智力的",
+      "chunks": [
+        "国际象棋",
+        "给孩子们",
+        "带来了",
+        "有趣的",
+        "智力挑战"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "体能挑战",
+          "hint": "下棋需要动脑计算和判断，体能挑战侧重耐力或力量。"
+        }
+      ]
+    },
+    {
+      "en": "The intellectual wrote essays about freedom and education.",
+      "form": "intellectual",
+      "zh": "那位知识分子写了一些关于自由和教育的文章。",
+      "pos": "n.",
+      "sense": "知识分子",
+      "chunks": [
+        "那位知识分子",
+        "写了",
+        "一些关于",
+        "自由和教育的",
+        "文章"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那位运动员",
+          "hint": "句中介绍的是从事思想与写作的人，运动员的职业中心是训练和比赛。"
+        }
+      ]
+    }
+  ],
+  "sharp": [
+    {
+      "en": "Never leave sharp tools where children can reach them.",
+      "form": "sharp",
+      "zh": "千万别把锋利的工具放在孩子够得到的地方。",
+      "pos": "adj.",
+      "sense": "锋利的",
+      "chunks": [
+        "千万别",
+        "把锋利的",
+        "工具",
+        "放在",
+        "孩子够得到的地方"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把破损的",
+          "hint": "这里说工具边缘尖利，破损指工具已有损坏。"
+        }
+      ]
+    },
+    {
+      "en": "Take the sharp bend slowly on wet roads.",
+      "form": "sharp",
+      "zh": "路面湿滑时经过那个急弯要慢一点。",
+      "pos": "adj.",
+      "sense": "急转的",
+      "chunks": [
+        "路面湿滑时",
+        "经过",
+        "那个急弯",
+        "要",
+        "慢一点"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "那条直道",
+          "hint": "这里提醒在方向急转的弯道减速，直道没有这种急转。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "shape": [
+    {
+      "en": "The shadow had the shape of a bird.",
+      "form": "shape",
+      "zh": "那片影子的形状像一只鸟。",
+      "pos": "n.",
+      "sense": "形状",
+      "chunks": [
+        "那片",
+        "影子",
+        "的形状",
+        "像",
+        "一只鸟"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "的颜色",
+          "hint": "鸟是用来描述轮廓的，颜色需要用深浅或色名来描述。"
+        }
+      ]
+    },
+    {
+      "en": "The baker shaped the dough into small balls.",
+      "form": "shaped",
+      "zh": "面包师把面团揉成了一个个小球。",
+      "pos": "v.",
+      "sense": "形成，塑造",
+      "chunks": [
+        "面包师",
+        "把",
+        "面团",
+        "揉成了",
+        "一个个小球"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "切开了",
+          "hint": "这里把面团塑成了球形，切开只是将面团分成小块。"
+        }
+      ]
+    }
+  ],
+  "acknowledge": [
+    {
+      "en": "He had to acknowledge that his plan failed.",
+      "form": "acknowledge",
+      "zh": "他不得不承认自己的计划失败了。",
+      "pos": "v.",
+      "sense": "承认",
+      "chunks": [
+        "他",
+        "不得不",
+        "承认",
+        "自己的计划",
+        "失败了"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "假装",
+          "hint": "他接受了计划失败这个事实，假装则是在装作事实如此。"
+        }
+      ]
+    },
+    {
+      "en": "We acknowledge our neighbors for their generous support.",
+      "form": "acknowledge",
+      "zh": "邻居们给了我们慷慨的支持我们向他们致谢。",
+      "pos": "v.",
+      "sense": "致谢",
+      "chunks": [
+        "邻居们",
+        "给了我们",
+        "慷慨的支持",
+        "我们",
+        "向他们致谢"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "向他们道歉",
+          "hint": "这里对邻居提供的帮助表达感激，道歉用来承认过错。"
+        }
+      ],
+      "alternatives": [
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "pioneer": [
+    {
+      "en": "She was a pioneer in the study of deep seas.",
+      "form": "pioneer",
+      "zh": "她是深海研究领域的先驱。",
+      "pos": "n.",
+      "sense": "先驱",
+      "chunks": [
+        "她",
+        "是",
+        "深海研究",
+        "领域的",
+        "先驱"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "旁观者",
+          "hint": "她很早就亲自开展深海研究，旁观者只在一边观察。"
+        }
+      ]
+    },
+    {
+      "en": "Local doctors pioneered a safer way to store blood.",
+      "form": "pioneered",
+      "zh": "当地医生率先开发了一种更安全的储血方法。",
+      "pos": "v.",
+      "sense": "当开拓者，倡导",
+      "chunks": [
+        "当地医生",
+        "率先开发了",
+        "一种",
+        "更安全的",
+        "储血方法"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "从外地引进了",
+          "hint": "开发是从无到有地建立新做法，引进是采用别处已有的做法。"
+        }
+      ]
+    }
+  ],
+  "peer": [
+    {
+      "en": "Liam feels more relaxed when he studies with his peers.",
+      "form": "peers",
+      "zh": "和同龄人一起学习时利亚姆觉得更放松。",
+      "pos": "n.",
+      "sense": "同龄人",
+      "chunks": [
+        "和同龄人",
+        "一起",
+        "学习时",
+        "利亚姆",
+        "觉得更放松"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "和长辈",
+          "hint": "让他放松的是同他年龄相近的人，长辈年龄或辈分比他高。"
+        }
+      ],
+      "alternatives": [
+        [
+          3,
+          0,
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "She peered through the fog for signs of the ship.",
+      "form": "peered",
+      "zh": "她透过浓雾仔细张望想看到那艘船的踪影。",
+      "pos": "v.",
+      "sense": "仔细看，端详",
+      "chunks": [
+        "她",
+        "透过浓雾",
+        "仔细张望",
+        "想看到",
+        "那艘船的踪影"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "侧耳倾听",
+          "hint": "她要用眼睛在雾里找船，侧耳则是用耳朵听。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "compatible": [
+    {
+      "en": "This software is compatible with my old laptop.",
+      "form": "compatible",
+      "zh": "这款软件与我的旧笔记本电脑相兼容。",
+      "pos": "adj.",
+      "sense": "兼容的",
+      "chunks": [
+        "这款软件",
+        "与",
+        "我的旧笔记本电脑",
+        "相兼容"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "相冲突",
+          "hint": "这款软件可以在旧电脑上运行，冲突会妨碍软件或电脑正常运行。"
+        }
+      ]
+    },
+    {
+      "en": "The new roommates are compatible despite their different habits.",
+      "form": "compatible",
+      "zh": "尽管生活习惯不同这两位新室友还是相处融洽。",
+      "pos": "adj.",
+      "sense": "关系好的，和睦相处的",
+      "chunks": [
+        "尽管",
+        "生活习惯不同",
+        "这两位新室友",
+        "还是",
+        "相处融洽"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "相处不来",
+          "hint": "两人虽然习惯不同，却能和睦相处，相处不来说明他们合不来。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "curriculum": [
+    {
+      "en": "Our school added music to the primary curriculum.",
+      "form": "curriculum",
+      "zh": "我们学校把音乐加进了小学的课程安排。",
+      "pos": "n.",
+      "sense": "课程",
+      "chunks": [
+        "我们学校",
+        "把音乐",
+        "加进了",
+        "小学的",
+        "课程安排"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "期末成绩表",
+          "hint": "音乐被列入要教的内容，成绩表用来记录考核结果。"
+        }
+      ]
+    },
+    {
+      "en": "The curriculum for new nurses includes emergency care.",
+      "form": "curriculum",
+      "zh": "给新护士设置的课程包括急救护理。",
+      "pos": "n.",
+      "sense": "课程",
+      "chunks": [
+        "给新护士",
+        "设置的",
+        "课程",
+        "包括",
+        "急救护理"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "推荐书单",
+          "hint": "急救护理是护士要接受的培训内容，书单只列出推荐读物。"
+        }
+      ]
+    }
+  ],
+  "chemical": [
+    {
+      "en": "Never mix this chemical with water.",
+      "form": "chemical",
+      "zh": "千万别把这种化学品和水混在一起。",
+      "pos": "n.",
+      "sense": "化学品",
+      "chunks": [
+        "千万别",
+        "把这种",
+        "化学品",
+        "和水",
+        "混在一起"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "食用油",
+          "hint": "警告针对的是指定的化学品，句中没有说它是食用油。"
+        }
+      ]
+    },
+    {
+      "en": "Heat speeds up the chemical reaction in this test.",
+      "form": "chemical",
+      "zh": "在这次试验中加热加快了化学反应。",
+      "pos": "adj.",
+      "sense": "与化学有关的",
+      "chunks": [
+        "在这次试验中",
+        "加热",
+        "加快了",
+        "化学",
+        "反应"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "过敏",
+          "hint": "加热影响的是化学转化速度，过敏是生物体对外来物质的反应。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          0,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "geometry": [
+    {
+      "en": "We used geometry to work out the height of the tree.",
+      "form": "geometry",
+      "zh": "我们用几何知识算出了那棵树的高度。",
+      "pos": "n.",
+      "sense": "几何（学）",
+      "chunks": [
+        "我们",
+        "用",
+        "几何知识",
+        "算出了",
+        "那棵树的高度"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "历史知识",
+          "hint": "树高可以用图形和角度的关系计算，历史知识用于了解过去。"
+        }
+      ]
+    },
+    {
+      "en": "Geometry helped her draw the roof at the right angle.",
+      "form": "geometry",
+      "zh": "几何知识帮她用正确的角度画出了屋顶。",
+      "pos": "n.",
+      "sense": "几何（学）",
+      "chunks": [
+        "几何知识",
+        "帮她",
+        "用正确的角度",
+        "画出了",
+        "屋顶"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "色彩知识",
+          "hint": "这里要掌握的是角度和图形的关系，色彩知识用于选配颜色。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          1,
+          3,
+          2,
+          4
+        ]
+      ]
+    }
+  ],
+  "triangle": [
+    {
+      "en": "She drew a red triangle on the whiteboard.",
+      "form": "triangle",
+      "zh": "她在白板上画了一个红色的三角形。",
+      "pos": "n.",
+      "sense": "三角形",
+      "chunks": [
+        "她",
+        "在白板上",
+        "画了",
+        "一个红色的",
+        "三角形"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "正方形",
+          "hint": "画的是有三条边的图形，正方形有四条边。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "Fold the paper into a triangle before cutting it.",
+      "form": "triangle",
+      "zh": "先把纸折成三角形再剪。",
+      "pos": "n.",
+      "sense": "三角形",
+      "chunks": [
+        "先把",
+        "纸",
+        "折成",
+        "三角形",
+        "再剪"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "长方形",
+          "hint": "纸要折成三边形，长方形有四条边。"
+        }
+      ]
+    }
+  ],
+  "trifle": [
+    {
+      "en": "We should not argue over such a trifle.",
+      "form": "trifle",
+      "zh": "我们不该为这么点小事吵架。",
+      "pos": "n.",
+      "sense": "琐事",
+      "chunks": [
+        "我们",
+        "不该",
+        "为这么点小事",
+        "吵架"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "为原则问题",
+          "hint": "争吵是为一桩小事，原则问题关系到基本准则。"
+        }
+      ]
+    },
+    {
+      "en": "You should never trifle with another person's feelings.",
+      "form": "trifle",
+      "zh": "你绝不能随意玩弄别人的感情。",
+      "pos": "v.",
+      "sense": "怠慢，小看",
+      "chunks": [
+        "你",
+        "绝不能",
+        "随意玩弄",
+        "别人的",
+        "感情"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "认真对待",
+          "hint": "句子要求尊重他人的感受，认真对待正是带着重视的态度相处。"
+        }
+      ]
+    }
+  ],
+  "mathematics": [
+    {
+      "en": "Mathematics is her favorite subject at school.",
+      "form": "mathematics",
+      "zh": "在学校里数学是她最喜欢的科目。",
+      "pos": "n.",
+      "sense": "数学",
+      "chunks": [
+        "在学校里",
+        "数学",
+        "是",
+        "她最喜欢的",
+        "科目"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "物理",
+          "hint": "她最喜欢的是学习数量、图形等内容的数学，物理研究物质及运动等现象。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "We used basic mathematics to split the bill evenly.",
+      "form": "mathematics",
+      "zh": "我们用简单的计算把账单平摊了。",
+      "pos": "n.",
+      "sense": "计算",
+      "chunks": [
+        "我们",
+        "用",
+        "简单的计算",
+        "把账单",
+        "平摊了"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "随机抽签",
+          "hint": "大家算出各自要付的钱数，抽签会随机决定结果。"
+        }
+      ]
+    }
+  ],
+  "sociology": [
+    {
+      "en": "Our sociology class studied how neighborhoods change over time.",
+      "form": "sociology",
+      "zh": "我们在社会学课上研究了街区如何随时间变化。",
+      "pos": "n.",
+      "sense": "社会学",
+      "chunks": [
+        "我们在",
+        "社会学课上",
+        "研究了",
+        "街区如何",
+        "随时间变化"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "地理课上",
+          "hint": "这里把街区变化作为社会现象研究，地理课研究地点及空间关系。"
+        }
+      ]
+    },
+    {
+      "en": "Sociology helps us understand why communities form.",
+      "form": "sociology",
+      "zh": "社会学帮助我们理解社区为什么形成。",
+      "pos": "n.",
+      "sense": "社会学",
+      "chunks": [
+        "社会学",
+        "帮助我们",
+        "理解",
+        "社区",
+        "为什么形成"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "化学",
+          "hint": "这里要解释人为什么形成社区，化学研究物质及其变化。"
+        }
+      ]
+    }
+  ],
+  "psychology": [
+    {
+      "en": "She reads books about child psychology before bed.",
+      "form": "psychology",
+      "zh": "睡觉前她会读儿童心理学方面的书。",
+      "pos": "n.",
+      "sense": "心理学",
+      "chunks": [
+        "睡觉前",
+        "她",
+        "会读",
+        "儿童心理学",
+        "方面的书"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "儿童营养学",
+          "hint": "她读的书研究儿童心理，营养学关注吃什么和身体如何利用营养。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "The film explores the psychology of fear in crowds.",
+      "form": "psychology",
+      "zh": "这部影片探讨了人群中恐惧产生和传播的心理机制。",
+      "pos": "n.",
+      "sense": "心理学",
+      "chunks": [
+        "这部影片",
+        "探讨了",
+        "人群中恐惧",
+        "产生和传播的",
+        "心理机制"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "法律后果",
+          "hint": "影片探讨恐惧是怎么发生的，法律后果关心责任或处罚。"
+        }
+      ]
+    }
+  ],
+  "art": [
+    {
+      "en": "The museum displays local art in its main hall.",
+      "form": "art",
+      "zh": "博物馆在主展厅陈列本地的艺术作品。",
+      "pos": "n.",
+      "sense": "艺术",
+      "chunks": [
+        "博物馆",
+        "在主展厅",
+        "陈列",
+        "本地的",
+        "艺术作品"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "气象数据",
+          "hint": "展厅里展示的是本地艺术作品，气象数据记录天气观测结果。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "en": "My grandmother taught me the art of making dumplings.",
+      "form": "art",
+      "zh": "我奶奶教给了我怎么包饺子。",
+      "pos": "n.",
+      "sense": "技能",
+      "chunks": [
+        "我奶奶",
+        "教给了我",
+        "怎么",
+        "包",
+        "饺子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "煮",
+          "hint": "奶奶教的是把馅包进皮里的手艺，煮是把饺子放进水里做熟。"
+        }
+      ]
+    }
+  ],
+  "architecture": [
+    {
+      "en": "He studies architecture and hopes to design libraries.",
+      "form": "architecture",
+      "zh": "他学的是建筑学希望将来设计图书馆。",
+      "pos": "n.",
+      "sense": "建筑学",
+      "chunks": [
+        "他",
+        "学的是",
+        "建筑学",
+        "希望将来",
+        "设计图书馆"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "医学",
+          "hint": "这门学科学习怎样设计建筑，医学主要研究健康与疾病。"
+        }
+      ]
+    },
+    {
+      "en": "I admired the bold architecture of the new theater.",
+      "form": "architecture",
+      "zh": "我很欣赏新剧院大胆的建筑设计。",
+      "pos": "n.",
+      "sense": "建筑设计",
+      "chunks": [
+        "我",
+        "很欣赏",
+        "新剧院",
+        "大胆的",
+        "建筑设计"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "节目安排",
+          "hint": "说话人欣赏的是建筑本身的设计，节目安排说明有哪些演出。"
+        }
+      ]
+    }
+  ],
+  "architect": [
+    {
+      "en": "An architect drew plans for our new kitchen.",
+      "form": "architect",
+      "zh": "一位建筑师为我们的新厨房画了设计图。",
+      "pos": "n.",
+      "sense": "建筑师",
+      "chunks": [
+        "一位建筑师",
+        "为我们的",
+        "新厨房",
+        "画了",
+        "设计图"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位送货员",
+          "hint": "图纸由负责设计的人画，送货员只负责运送物品。"
+        }
+      ]
+    },
+    {
+      "en": "She was the chief architect of the school reform.",
+      "form": "architect",
+      "zh": "她是这次学校改革的主要设计者。",
+      "pos": "n.",
+      "sense": "创造者",
+      "chunks": [
+        "她",
+        "是",
+        "这次学校改革的",
+        "主要设计者"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "主要反对者",
+          "hint": "这是说她提出和制定改革方案，反对者则不赞成改革。"
+        }
+      ]
+    }
+  ],
+  "construct": [
+    {
+      "en": "Workers will construct a bridge across the river.",
+      "form": "construct",
+      "zh": "工人们将在河上建造一座桥。",
+      "pos": "v.",
+      "sense": "修建，建造",
+      "chunks": [
+        "工人们",
+        "将",
+        "在河上",
+        "建造",
+        "一座桥"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "拆除",
+          "hint": "原句说将修出一座桥，拆除会移走已经存在的桥。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          1,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "We must construct a budget for the school trip.",
+      "form": "construct",
+      "zh": "我们必须为学校的这次旅行编制预算。",
+      "pos": "v.",
+      "sense": "编制",
+      "chunks": [
+        "我们",
+        "必须",
+        "为学校的",
+        "这次旅行",
+        "编制预算"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "设计路线",
+          "hint": "预算用来规划支出，路线用来确定怎样走。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          3,
+          0,
+          1,
+          4
+        ]
+      ]
+    }
+  ],
+  "structure": [
+    {
+      "en": "The stone structure stood empty for many years.",
+      "form": "structure",
+      "zh": "那座石头建筑已经空置许多年。",
+      "pos": "n.",
+      "sense": "建筑物",
+      "chunks": [
+        "那座石头",
+        "建筑",
+        "已经",
+        "空置",
+        "许多年"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "雕像",
+          "hint": "这里说一栋楼多年无人使用，雕像没有供人居住或使用的内部空间。"
+        }
+      ]
+    },
+    {
+      "en": "We need to structure the lesson around one question.",
+      "form": "structure",
+      "zh": "我们要围绕一个问题来安排这堂课。",
+      "pos": "v.",
+      "sense": "组织，安排",
+      "chunks": [
+        "我们",
+        "要",
+        "围绕一个问题",
+        "来安排",
+        "这堂课"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "来评价",
+          "hint": "这个问题是组织课程的中心，评价指判断课的效果或质量。"
+        }
+      ]
+    }
+  ],
+  "infrastructure": [
+    {
+      "en": "The flood damaged much of the town's infrastructure.",
+      "form": "infrastructure",
+      "zh": "洪水损坏了镇上的许多基础设施。",
+      "pos": "n.",
+      "sense": "（国家或机构的）基础设施，基础建设",
+      "chunks": [
+        "洪水",
+        "损坏了",
+        "镇上的",
+        "许多",
+        "基础设施"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "家具",
+          "hint": "受灾的是镇上的公共设施，如道路或管线，家具用于室内生活。"
+        }
+      ]
+    },
+    {
+      "en": "Farms here depend on infrastructure that delivers clean water.",
+      "form": "infrastructure",
+      "zh": "这里的农场依赖输送洁净水的基础设施。",
+      "pos": "n.",
+      "sense": "（国家或机构的）基础设施，基础建设",
+      "chunks": [
+        "这里的",
+        "农场",
+        "依赖",
+        "输送洁净水的",
+        "基础设施"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "水质报告",
+          "hint": "农场依靠供水设施获得干净水，报告只能提供检测信息。"
+        }
+      ]
+    }
+  ]
+}

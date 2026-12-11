@@ -15,7 +15,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from config import AUDIO, AUDIO_BASE, DATA, LESSONS
+from config import AUDIO, AUDIO_BASE, CONTEXT, DATA, LESSONS
 
 VOICE_KEYS = ("ava", "andrew", "sonia", "ryan")
 
@@ -25,6 +25,23 @@ def supplemental_examples(lid):
     if path.exists():
         for examples in json.loads(path.read_text(encoding="utf-8"))["entries"].values():
             yield from examples
+
+
+def context_sentences(lid):
+    path = CONTEXT / f"{lid}.json"
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return list(dict.fromkeys(example["en"] for examples in data.values() for example in examples))
+
+
+def sentence_marks_ok(marks):
+    return isinstance(marks, list) and bool(marks) and all(
+        isinstance(mark, list) and len(mark) == 2
+        and type(mark[0]) in (int, float) and mark[0] >= 0
+        and isinstance(mark[1], str) and mark[1].strip()
+        for mark in marks
+    )
 
 
 def sentence_words(sentence):
@@ -47,13 +64,7 @@ def supplemental_audio(manifest, examples, voices=VOICE_KEYS):
         for voice in voices:
             sentence = manifest["s"].get(en, {}).get(voice, {})
             add(sentence.get("f"), f"例句 {en} [{voice}]")
-            marks = sentence.get("m")
-            if not isinstance(marks, list) or not marks or not all(
-                isinstance(mark, list) and len(mark) == 2
-                and type(mark[0]) in (int, float) and mark[0] >= 0
-                and isinstance(mark[1], str) and mark[1].strip()
-                for mark in marks
-            ):
+            if not sentence_marks_ok(sentence.get("m")):
                 missing.add(f"时间点 {en} [{voice}]")
             for word in sentence_words(en):
                 add(manifest["w"].get(word, {}).get(voice), f"单词 {word} [{voice}]")
@@ -100,6 +111,8 @@ def main(check_all, published_tree=None):
         w, s, z = keys_of(m)
         examples = list(supplemental_examples(lid))
         required, gaps = supplemental_audio(m, examples)
+        context_keys = {record["f"] for en in context_sentences(lid) for record in m["s"].get(en, {}).values()}
+        required.update(context_keys)
         for gap in gaps:
             print(f"[FAIL] {lid}：音频清单缺少{gap}")
         bad += bool(gaps)
@@ -110,6 +123,8 @@ def main(check_all, published_tree=None):
             offline_missing = [key for key in required if f"{key}.mp3" not in published]
             if examples and not gaps:
                 sample.append(m["s"][examples[0]["en"]][VOICE_KEYS[0]]["f"])
+            if context_keys:
+                sample.append(min(context_keys))
         else:
             sample.extend(sorted(required))
         sample = list(dict.fromkeys(sample))

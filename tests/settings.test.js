@@ -10,10 +10,12 @@ test("新用户默认学习量与已保存设置兼容", () => {
   const {S: fresh, MINUTE_OPTIONS} = load([]);
   assert.deepEqual([fresh.dailyMinutes, fresh.minNew, fresh.roundSize, fresh.learnStages, fresh.autoNext], [20, 5, 10, 1, true]);
   assert.deepEqual([fresh.examDate, fresh.targetDate], ["", ""]);
+  assert.equal(fresh.contextChunks, false);
   assert.deepEqual(Array.from(MINUTE_OPTIONS, ([n]) => n), [15, 20, 30, 45, 60]);
   const {S: saved} = load([["dailyMinutes", 90], ["minNew", 0], ["roundSize", 25], ["learnStages", 2], ["autoNext", false], ["examDate", "2027-06-12"], ["targetDate", "2027-05-15"], ["dailyCap", 120], ["learningMode", "quick"]]);
   assert.deepEqual([saved.dailyMinutes, saved.minNew, saved.roundSize, saved.learnStages, saved.autoNext], [90, 0, 25, 2, false]);
   assert.deepEqual([saved.examDate, saved.targetDate], ["2027-06-12", "2027-05-15"]);
+  assert.equal(load([["contextChunks", true]]).S.contextChunks, true);
 });
 
 test("设置页保留原分块结构与顺序，1/2/3 关联动显隐子开关并展示明日实时预览", () => {
@@ -42,6 +44,8 @@ test("设置页保留原分块结构与顺序，1/2/3 关联动显隐子开关�
   assert.deepEqual(idxs, [...idxs].sort((a, b) => a - b));
   assert.match(h1, /按当前设置，明日预计约 45 词（30 分钟：复习 20 · 新词 25）/);
   assert.doesNotMatch(h1, /新词听音关卡|新词拼写关卡|自由学新词一次学多少|1\.25 倍|90 分钟|settings-more/);
+  assert.match(h1, /句中语境理解（中文词块排序）/);
+  assert.match(renderWith({contextChunks: true}), /data-set="contextChunks"[^>]*checked/);
   const h2 = renderWith({learnStages: 2});
   assert.match(h2, /新词听音关卡/);
   assert.doesNotMatch(h2, /新词拼写关卡/);

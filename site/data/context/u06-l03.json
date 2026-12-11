@@ -1,0 +1,3734 @@
+{
+  "cause": [
+    {
+      "en": "A loose wire was the cause of the problem.",
+      "form": "cause",
+      "zh": "一根松动的电线是这个问题的起因。",
+      "pos": "n.",
+      "sense": "起因",
+      "chunks": [
+        "一根松动的电线",
+        "是",
+        "这个问题的",
+        "起因"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "解决办法",
+          "hint": "电线松动引发了故障。"
+        }
+      ]
+    },
+    {
+      "en": "The new timetable caused confusion among passengers.",
+      "form": "caused",
+      "zh": "新的时刻表让乘客们犯了糊涂。",
+      "pos": "v.",
+      "sense": "导致",
+      "chunks": [
+        "新的时刻表",
+        "让",
+        "乘客们",
+        "犯了糊涂"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "没让",
+          "hint": "时刻变更后，乘客搞不清该几点出发。"
+        }
+      ]
+    }
+  ],
+  "due": [
+    {
+      "en": "The flight is due to land at six.",
+      "form": "due",
+      "zh": "这趟航班预计在六点着陆。",
+      "pos": "adj.",
+      "sense": "预期的",
+      "chunks": [
+        "这趟航班",
+        "预计",
+        "在六点",
+        "着陆"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "最迟必须",
+          "hint": "六点是预计的降落时间。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The bus stopped running due to thick fog.",
+      "form": "due",
+      "zh": "由于大雾公交车已经停运了。",
+      "pos": "adj.",
+      "sense": "由于",
+      "chunks": [
+        "由于大雾",
+        "公交车",
+        "已经",
+        "停运了"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "尽管起了大雾",
+          "hint": "大雾是公交停运的原因。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "given": [
+    {
+      "en": "Given the cost, we decided to stay home.",
+      "form": "given",
+      "zh": "考虑到费用我们决定待在家里。",
+      "pos": "prep.",
+      "sense": "考虑到",
+      "chunks": [
+        "考虑到费用",
+        "我们",
+        "决定",
+        "待在家里"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "不考虑费用",
+          "hint": "出行的开支影响了留下来的决定。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Finish the paper within the given time.",
+      "form": "given",
+      "zh": "请在规定的时间内完成试卷。",
+      "pos": "adj.",
+      "sense": "规定的",
+      "chunks": [
+        "请在",
+        "规定的时间内",
+        "完成",
+        "试卷"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "自选的时间内",
+          "hint": "作答必须在划定的时限内完成。"
+        }
+      ]
+    }
+  ],
+  "ingredient": [
+    {
+      "en": "Garlic is the first ingredient in this recipe.",
+      "form": "ingredient",
+      "zh": "大蒜是这份食谱的第一种用料。",
+      "pos": "n.",
+      "sense": "材料",
+      "chunks": [
+        "大蒜",
+        "是",
+        "这份食谱的",
+        "第一种用料"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "第一道菜",
+          "hint": "食谱首先列出的一种原料是大蒜。"
+        }
+      ]
+    },
+    {
+      "en": "Patience is an important ingredient in good teaching.",
+      "form": "ingredient",
+      "zh": "耐心是教得好的一个重要因素。",
+      "pos": "n.",
+      "sense": "因素",
+      "chunks": [
+        "耐心",
+        "是",
+        "教得好",
+        "的一个重要因素"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的一个意外结果",
+          "hint": "要教得好，耐心很重要。"
+        }
+      ]
+    }
+  ],
+  "element": [
+    {
+      "en": "Humor is an important element in this play.",
+      "form": "element",
+      "zh": "幽默是这部戏里的重要要素。",
+      "pos": "n.",
+      "sense": "要素",
+      "chunks": [
+        "幽默",
+        "是",
+        "这部戏里的",
+        "重要要素"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "背景音乐",
+          "hint": "幽默是这部戏的重要组成部分。"
+        }
+      ]
+    },
+    {
+      "en": "She teaches the elements of design to beginners.",
+      "form": "elements",
+      "zh": "她向初学者讲授设计的基本原理。",
+      "pos": "n.",
+      "sense": "基本原理",
+      "chunks": [
+        "她",
+        "向初学者",
+        "讲授",
+        "设计的基本原理"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "设计界的最新动态",
+          "hint": "初学者先学设计的基本方法和原则。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "factor": [
+    {
+      "en": "Age was not a factor in the decision.",
+      "form": "factor",
+      "zh": "在这项决定中年龄并不是考虑的因素。",
+      "pos": "n.",
+      "sense": "因素",
+      "chunks": [
+        "在这项决定中",
+        "年龄",
+        "并不是",
+        "考虑的因素"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "公开的秘密",
+          "hint": "作决定时没有把年龄考虑进去。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Wind was the deciding factor in the race.",
+      "form": "factor",
+      "zh": "在这场比赛里风是决定性的因素。",
+      "pos": "n.",
+      "sense": "因素",
+      "chunks": [
+        "在这场比赛里",
+        "风",
+        "是",
+        "决定性的因素"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "所用的能源",
+          "hint": "风对比赛的结果起了决定作用。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "sake": [
+    {
+      "en": "For your own sake, get some rest tonight.",
+      "form": "sake",
+      "zh": "为你自己着想今晚请休息一会儿。",
+      "pos": "n.",
+      "sense": "为了……起见",
+      "chunks": [
+        "为你自己着想",
+        "今晚",
+        "请",
+        "休息一会儿"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "为我着想",
+          "hint": "休息对听话人自己有好处。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We kept the receipt for the sake of safety.",
+      "form": "sake",
+      "zh": "为了保险起见我们保留了收据。",
+      "pos": "n.",
+      "sense": "为了……起见",
+      "chunks": [
+        "为了保险起见",
+        "我们",
+        "保留了",
+        "收据"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "为了纪念这次购物",
+          "hint": "留收据是为了防止以后需要凭证。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "forgive": [
+    {
+      "en": "I hope you can forgive my rude reply.",
+      "form": "forgive",
+      "zh": "我希望你能原谅我无礼的答复。",
+      "pos": "v.",
+      "sense": "原谅",
+      "chunks": [
+        "我",
+        "希望你能",
+        "原谅",
+        "我无礼的答复"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "赞同",
+          "hint": "说话人承认自己无礼，希望对方宽恕。"
+        }
+      ]
+    },
+    {
+      "en": "The bank agreed to forgive part of the debt.",
+      "form": "forgive",
+      "zh": "银行同意免除部分债务。",
+      "pos": "v.",
+      "sense": "免除(债务)",
+      "chunks": [
+        "银行",
+        "同意",
+        "免除",
+        "部分债务"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "追加",
+          "hint": "银行允许债务人不再偿还部分欠款。"
+        }
+      ]
+    }
+  ],
+  "curse": [
+    {
+      "en": "He cursed the broken printer under his breath.",
+      "form": "cursed",
+      "zh": "他小声地咒骂着那台坏掉的打印机。",
+      "pos": "v.",
+      "sense": "咒骂",
+      "chunks": [
+        "他",
+        "小声地",
+        "咒骂着",
+        "那台坏掉的打印机"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "夸赞着",
+          "hint": "打印机坏了，他不满地低声骂它。"
+        }
+      ]
+    },
+    {
+      "en": "The witch put a curse on the castle.",
+      "form": "curse",
+      "zh": "女巫对着那座城堡施了诅咒。",
+      "pos": "n.",
+      "sense": "咒语",
+      "chunks": [
+        "女巫",
+        "对着",
+        "那座城堡",
+        "施了诅咒"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "唱起了歌",
+          "hint": "女巫用有恶意的咒语影响城堡。"
+        }
+      ]
+    }
+  ],
+  "scold": [
+    {
+      "en": "The coach scolded us for skipping practice.",
+      "form": "scolded",
+      "zh": "教练因为我们没去训练责骂了我们。",
+      "pos": "v.",
+      "sense": "责骂",
+      "chunks": [
+        "教练",
+        "因为我们没去训练",
+        "责骂了",
+        "我们"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "表扬了",
+          "hint": "教练对队员无故缺席训练表示不满。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Grandpa scolded the dog for chewing his shoe.",
+      "form": "scolded",
+      "zh": "小狗啃了爷爷的鞋爷爷就训斥了它一顿。",
+      "pos": "v.",
+      "sense": "训斥",
+      "chunks": [
+        "小狗啃了爷爷的鞋",
+        "爷爷",
+        "就训斥了",
+        "它一顿"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "就奖励了",
+          "hint": "爷爷因鞋被咬而训斥小狗。"
+        }
+      ]
+    }
+  ],
+  "accuse": [
+    {
+      "en": "The police accused him of stealing the car.",
+      "form": "accused",
+      "zh": "警方控告他偷了那辆车。",
+      "pos": "v.",
+      "sense": "控告",
+      "chunks": [
+        "警方",
+        "控告",
+        "他",
+        "偷了那辆车"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "听说",
+          "hint": "警方正式指控他盗车。"
+        }
+      ]
+    },
+    {
+      "en": "She accused her brother of taking all the credit.",
+      "form": "accused",
+      "zh": "她指责自己的哥哥抢走了所有功劳。",
+      "pos": "v.",
+      "sense": "谴责",
+      "chunks": [
+        "她",
+        "指责",
+        "自己的哥哥",
+        "抢走了所有功劳"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "恭喜",
+          "hint": "她责怪哥哥把功劳全归到自己头上。"
+        }
+      ]
+    }
+  ],
+  "excuse": [
+    {
+      "en": "Please excuse my handwriting on this card.",
+      "form": "excuse",
+      "zh": "请原谅我在这张卡片上写得不够工整。",
+      "pos": "v.",
+      "sense": "原谅",
+      "chunks": [
+        "请",
+        "原谅",
+        "我在这张卡片上",
+        "写得不够工整"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "指出",
+          "hint": "说话人希望收卡的人见谅。"
+        }
+      ]
+    },
+    {
+      "en": "He used the rain as an excuse to stay inside.",
+      "form": "excuse",
+      "zh": "他拿下雨当借口待在屋里。",
+      "pos": "n.",
+      "sense": "借口",
+      "chunks": [
+        "他",
+        "拿下雨",
+        "当借口",
+        "待在屋里"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "当作提醒",
+          "hint": "下雨被他说成不出门的理由。"
+        }
+      ]
+    }
+  ],
+  "quarrel": [
+    {
+      "en": "They often quarrel about who should wash dishes.",
+      "form": "quarrel",
+      "zh": "他们经常为该由谁洗碗争吵。",
+      "pos": "v. & n.",
+      "sense": "争吵",
+      "chunks": [
+        "他们",
+        "经常",
+        "为该由谁洗碗",
+        "争吵"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "投票",
+          "hint": "两人为分配洗碗任务发生争执。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A small quarrel spoiled their evening.",
+      "form": "quarrel",
+      "zh": "一场小争执就毁了他们的夜晚。",
+      "pos": "v. & n.",
+      "sense": "争吵",
+      "chunks": [
+        "一场小争执",
+        "就",
+        "毁了",
+        "他们的夜晚"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一场大雨",
+          "hint": "当晚过得不好，是因为两人吵了架。"
+        }
+      ]
+    }
+  ],
+  "insult": [
+    {
+      "en": "He insulted his host in front of everyone.",
+      "form": "insulted",
+      "zh": "他当着大家的面侮辱了招待他的人。",
+      "pos": "v.",
+      "sense": "侮辱",
+      "chunks": [
+        "他",
+        "当着大家的面",
+        "侮辱了",
+        "招待他的人"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "感谢了",
+          "hint": "他公开说了贬低主人的话。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "She took his joke as a personal insult.",
+      "form": "insult",
+      "zh": "她把他的玩笑视为对自己的冒犯。",
+      "pos": "n.",
+      "sense": "冒犯",
+      "chunks": [
+        "她",
+        "把他的玩笑",
+        "视为",
+        "对自己的冒犯"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "对自己的夸奖",
+          "hint": "她觉得那个玩笑伤害了自己。"
+        }
+      ]
+    }
+  ],
+  "consult": [
+    {
+      "en": "You should consult a lawyer before signing.",
+      "form": "consult",
+      "zh": "签字前你应该咨询律师。",
+      "pos": "v.",
+      "sense": "咨询",
+      "chunks": [
+        "签字前",
+        "你",
+        "应该",
+        "咨询律师"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "通知律师",
+          "hint": "签署前先请律师给专业意见。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We consulted the map before leaving the village.",
+      "form": "consulted",
+      "zh": "离开村子前我们查看了地图。",
+      "pos": "v.",
+      "sense": "查阅",
+      "chunks": [
+        "离开村子前",
+        "我们",
+        "查看了",
+        "地图"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "画好了",
+          "hint": "我们先看地图确认方向。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "blame": [
+    {
+      "en": "She blamed the cold weather for the poor harvest.",
+      "form": "blamed",
+      "zh": "她把收成不好归咎于寒冷的天气。",
+      "pos": "v.",
+      "sense": "责怪",
+      "chunks": [
+        "她",
+        "把收成不好",
+        "归咎于",
+        "寒冷的天气"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "种植方式不当",
+          "hint": "她认为低温造成了歉收。"
+        }
+      ]
+    },
+    {
+      "en": "He took the blame for the broken window.",
+      "form": "blame",
+      "zh": "窗户破了他承担了责任。",
+      "pos": "n.",
+      "sense": "责任",
+      "chunks": [
+        "窗户破了",
+        "他",
+        "承担了",
+        "责任"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "维修费用",
+          "hint": "他承认是自己该为窗户破裂负责。"
+        }
+      ]
+    }
+  ],
+  "tame": [
+    {
+      "en": "The trainer spent months trying to tame the horse.",
+      "form": "tame",
+      "zh": "驯马师花了几个月试着驯服那匹马。",
+      "pos": "v.",
+      "sense": "驯服",
+      "chunks": [
+        "驯马师",
+        "花了几个月",
+        "试着",
+        "驯服那匹马"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "卖掉那匹马",
+          "hint": "他花时间让这匹马习惯听从指挥。"
+        }
+      ]
+    },
+    {
+      "en": "The ducks at the park are quite tame.",
+      "form": "tame",
+      "zh": "公园里的鸭子在游人面前显得很温顺。",
+      "pos": "adj.",
+      "sense": "温顺的",
+      "chunks": [
+        "公园里的鸭子",
+        "在游人面前",
+        "显得",
+        "很温顺"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很凶猛",
+          "hint": "这些鸭子在人身边不会表现出攻击性。"
+        }
+      ]
+    }
+  ],
+  "melt": [
+    {
+      "en": "The butter melted before I added the eggs.",
+      "form": "melted",
+      "zh": "我加鸡蛋前黄油就已经化了。",
+      "pos": "v.",
+      "sense": "融化",
+      "chunks": [
+        "我加鸡蛋前",
+        "黄油",
+        "就已经",
+        "化了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "变硬了",
+          "hint": "鸡蛋下锅时，黄油已因受热变成液体。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The heat from his hand melted the ice.",
+      "form": "melted",
+      "zh": "他手上的热量让冰块融化了。",
+      "pos": "v.",
+      "sense": "融化",
+      "chunks": [
+        "他手上的",
+        "热量",
+        "让冰块",
+        "融化了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "结得更牢了",
+          "hint": "手把热传给冰，冰便变成水。"
+        }
+      ]
+    }
+  ],
+  "critic": [
+    {
+      "en": "The restaurant critic ordered the soup first.",
+      "form": "critic",
+      "zh": "这位餐馆评论家先点了一份汤。",
+      "pos": "n.",
+      "sense": "评论家",
+      "chunks": [
+        "这位餐馆评论家",
+        "先",
+        "点了",
+        "一份汤"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这位餐馆领班",
+          "hint": "点汤的是来评价餐馆的人。"
+        }
+      ]
+    },
+    {
+      "en": "A theater critic reviewed the play last night.",
+      "form": "critic",
+      "zh": "昨晚一位戏剧评论家点评了这出戏。",
+      "pos": "n.",
+      "sense": "评论家",
+      "chunks": [
+        "昨晚",
+        "一位戏剧评论家",
+        "点评了",
+        "这出戏"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一位灯光师",
+          "hint": "写评价的是专门评论演出的人。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "criticise": [
+    {
+      "en": "The paper criticised the mayor for cutting bus routes.",
+      "form": "criticised",
+      "zh": "这家报纸因市长削减公交线路批评了他。",
+      "pos": "v.",
+      "sense": "批评",
+      "chunks": [
+        "这家报纸",
+        "因市长削减公交线路",
+        "批评了",
+        "他"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "称赞了",
+          "hint": "报纸认为削减线路的做法有问题。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Customers criticised the shop's long checkout lines.",
+      "form": "criticised",
+      "zh": "顾客们对这家店的结账队伍太长提出了批评。",
+      "pos": "v.",
+      "sense": "批评",
+      "chunks": [
+        "顾客们",
+        "对这家店的",
+        "结账队伍太长",
+        "提出了批评"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "表示了赞同",
+          "hint": "结账等待太久让顾客不满。"
+        }
+      ]
+    }
+  ],
+  "criticism": [
+    {
+      "en": "She listened calmly to criticism of her design.",
+      "form": "criticism",
+      "zh": "她心平气和地听取了对她设计的批评。",
+      "pos": "n.",
+      "sense": "批评",
+      "chunks": [
+        "她",
+        "心平气和地",
+        "听取了",
+        "对她设计的批评"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "对她设计的赞美",
+          "hint": "她保持冷静，听取了对设计的负面意见。"
+        }
+      ]
+    },
+    {
+      "en": "The book includes criticism of several famous paintings.",
+      "form": "criticism",
+      "zh": "这本书收录了对几幅名画的评论。",
+      "pos": "n.",
+      "sense": "评论",
+      "chunks": [
+        "这本书",
+        "收录了",
+        "对几幅名画的",
+        "评论"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "复制品",
+          "hint": "书里讨论和评价了几幅名画。"
+        }
+      ]
+    }
+  ],
+  "critical": [
+    {
+      "en": "Good lighting is critical for this type of work.",
+      "form": "critical",
+      "zh": "对这类工作来说良好的照明是至关重要的。",
+      "pos": "adj.",
+      "sense": "关键的",
+      "chunks": [
+        "对这类工作来说",
+        "良好的照明",
+        "是",
+        "至关重要的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "无关紧要的",
+          "hint": "这类工作能否做好很依赖照明。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Three patients remain in critical condition after the crash.",
+      "form": "critical",
+      "zh": "事故发生后三名病人仍然病情危重。",
+      "pos": "adj.",
+      "sense": "严重的",
+      "chunks": [
+        "事故发生后",
+        "三名病人",
+        "仍然",
+        "病情危重"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "病情稳定",
+          "hint": "事故后这三位患者的状况依然很严重。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "criterion": [
+    {
+      "en": "Safety is our main criterion for choosing a site.",
+      "form": "criterion",
+      "zh": "我们在选址时把安全作为首要标准。",
+      "pos": "n.",
+      "sense": "标准",
+      "chunks": [
+        "我们在选址时",
+        "把安全",
+        "作为",
+        "首要标准"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "额外成本",
+          "hint": "我们的选址优先满足安全要求。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "This essay meets every criterion on the list.",
+      "form": "criterion",
+      "zh": "这篇文章满足了清单上的每一项标准。",
+      "pos": "n.",
+      "sense": "标准",
+      "chunks": [
+        "这篇文章",
+        "满足了",
+        "清单上的",
+        "每一项标准"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "每一项建议",
+          "hint": "文章符合清单上列出的所有评判标准。"
+        }
+      ]
+    }
+  ],
+  "assist": [
+    {
+      "en": "A nurse assisted the doctor during the operation.",
+      "form": "assisted",
+      "zh": "手术期间一名护士协助了医生。",
+      "pos": "v.",
+      "sense": "帮助",
+      "chunks": [
+        "手术期间",
+        "一名护士",
+        "协助了",
+        "医生"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "阻挠了",
+          "hint": "护士在手术过程中给医生提供帮助。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Volunteers assist visitors with the ticket machines.",
+      "form": "assist",
+      "zh": "志愿者帮助游客使用售票机。",
+      "pos": "v.",
+      "sense": "帮助",
+      "chunks": [
+        "志愿者",
+        "帮助",
+        "游客",
+        "使用售票机"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "禁止",
+          "hint": "志愿者给不会用机器的游客提供帮助。"
+        }
+      ]
+    }
+  ],
+  "resist": [
+    {
+      "en": "Several farmers resisted the new tax.",
+      "form": "resisted",
+      "zh": "有几名农民一起抵制了这项新税。",
+      "pos": "v.",
+      "sense": "抵制",
+      "chunks": [
+        "有几名农民",
+        "一起",
+        "抵制了",
+        "这项新税"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "倡议了",
+          "hint": "他们反对征收这项新税。"
+        }
+      ]
+    },
+    {
+      "en": "Thick gloves resist the cold better than thin ones.",
+      "form": "resist",
+      "zh": "与薄手套相比厚手套更能抵御寒冷。",
+      "pos": "v.",
+      "sense": "抵抗",
+      "chunks": [
+        "与薄手套相比",
+        "厚手套",
+        "更能",
+        "抵御寒冷"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "吸收水分",
+          "hint": "厚手套更能挡住寒气。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "insist": [
+    {
+      "en": "The child insisted that he had seen a fox.",
+      "form": "insisted",
+      "zh": "那个孩子坚称自己看到的是一只狐狸。",
+      "pos": "v.",
+      "sense": "坚称",
+      "chunks": [
+        "那个孩子",
+        "坚称",
+        "自己看到的",
+        "是一只狐狸"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "随口猜测",
+          "hint": "他很肯定自己看到的是一只狐狸。"
+        }
+      ]
+    },
+    {
+      "en": "We insist that everyone wear a seat belt.",
+      "form": "insist",
+      "zh": "我们坚决要求每个人都系好安全带。",
+      "pos": "v.",
+      "sense": "坚决要求",
+      "chunks": [
+        "我们",
+        "坚决要求",
+        "每个人",
+        "都系好安全带"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "随口建议",
+          "hint": "系好安全带是明确提出的硬性要求。"
+        }
+      ]
+    }
+  ],
+  "persist": [
+    {
+      "en": "She persisted despite several failed attempts.",
+      "form": "persisted",
+      "zh": "尽管试了几次都失败了她还是坚持了下去。",
+      "pos": "v.",
+      "sense": "坚持",
+      "chunks": [
+        "尽管试了几次都失败了",
+        "她",
+        "还是",
+        "坚持了下去"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "放弃了",
+          "hint": "好几次失败也没让她停下。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The smell persisted for days after the fire.",
+      "form": "persisted",
+      "zh": "火灾之后那股气味又持续了好几天。",
+      "pos": "v.",
+      "sense": "继续存在",
+      "chunks": [
+        "火灾之后",
+        "那股气味",
+        "又持续了",
+        "好几天"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "只持续了不到",
+          "hint": "火灭了以后，气味仍然留了好几天。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "consist": [
+    {
+      "en": "The box lunch consists of rice and vegetables.",
+      "form": "consists",
+      "zh": "这份盒饭是用米饭和蔬菜搭配而成的。",
+      "pos": "v.",
+      "sense": "由……组成",
+      "chunks": [
+        "这份盒饭",
+        "是",
+        "用米饭和蔬菜",
+        "搭配而成的"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "用面条和豆腐",
+          "hint": "盒饭里有米饭与蔬菜两部分。"
+        }
+      ]
+    },
+    {
+      "en": "The course consists of ten short lessons.",
+      "form": "consists",
+      "zh": "这门课一共由十节短课组成。",
+      "pos": "v.",
+      "sense": "构成",
+      "chunks": [
+        "这门课",
+        "一共",
+        "由十节短课",
+        "组成"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "由十次小测验",
+          "hint": "十节短课构成了这门课。"
+        }
+      ]
+    }
+  ],
+  "comprise": [
+    {
+      "en": "The collection comprises photos from five countries.",
+      "form": "comprises",
+      "zh": "这套收藏收录了来自五个国家的照片。",
+      "pos": "v.",
+      "sense": "包括",
+      "chunks": [
+        "这套收藏",
+        "收录了",
+        "来自五个国家的",
+        "照片"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "没有收录",
+          "hint": "这套收藏里有五个国家的照片。"
+        }
+      ]
+    },
+    {
+      "en": "Three small islands comprise the national park.",
+      "form": "comprise",
+      "zh": "这座国家公园是由三座小岛组成的。",
+      "pos": "v.",
+      "sense": "由……组成",
+      "chunks": [
+        "这座国家公园",
+        "是由",
+        "三座小岛",
+        "组成的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "围绕着的",
+          "hint": "公园的范围包括这三座小岛。"
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "en": "The guide praised our group for arriving early.",
+      "form": "praised",
+      "zh": "导游表扬了我们团到得早。",
+      "pos": "v. & n.",
+      "sense": "表扬",
+      "chunks": [
+        "导游",
+        "表扬了",
+        "我们团",
+        "到得早"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "批评了",
+          "hint": "导游认为团队提前到达值得肯定。"
+        }
+      ]
+    },
+    {
+      "en": "Her piano performance earned praise from the judges.",
+      "form": "praise",
+      "zh": "她的钢琴演奏赢得了评委们的赞扬。",
+      "pos": "v. & n.",
+      "sense": "赞美",
+      "chunks": [
+        "她的钢琴演奏",
+        "赢得了",
+        "评委们",
+        "的赞扬"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的批评",
+          "hint": "评委们对演奏表示了赞赏。"
+        }
+      ]
+    }
+  ],
+  "enterprise": [
+    {
+      "en": "The enterprise now employs over fifty people.",
+      "form": "enterprise",
+      "zh": "这家企业如今雇有五十多名员工。",
+      "pos": "n.",
+      "sense": "企业",
+      "chunks": [
+        "这家企业",
+        "如今",
+        "雇有",
+        "五十多名员工"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这所学校",
+          "hint": "用人单位是这家经营业务的企业。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Building the new library was a joint enterprise.",
+      "form": "enterprise",
+      "zh": "修建这座新图书馆是一项各方共同参与的事业。",
+      "pos": "n.",
+      "sense": "事业",
+      "chunks": [
+        "修建这座新图书馆",
+        "是",
+        "一项",
+        "各方共同参与的事业"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "完全由一方承担的事业",
+          "hint": "建馆是有关各方一起完成的。"
+        }
+      ]
+    }
+  ],
+  "entrepreneur": [
+    {
+      "en": "An entrepreneur started a bakery on our street.",
+      "form": "entrepreneur",
+      "zh": "一位企业家在我们这条街上开了一家面包店。",
+      "pos": "n.",
+      "sense": "企业家",
+      "chunks": [
+        "一位企业家",
+        "在我们这条街上",
+        "开了",
+        "一家面包店"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位检查员",
+          "hint": "开店的是经营自己生意的人。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The entrepreneur hired her first employee in June.",
+      "form": "entrepreneur",
+      "zh": "六月这位企业家聘用了自己的第一位员工。",
+      "pos": "n.",
+      "sense": "企业家",
+      "chunks": [
+        "六月",
+        "这位企业家",
+        "聘用了",
+        "自己的第一位员工"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "这位审计员",
+          "hint": "创业者聘请了她公司的第一名员工。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "corporation": [
+    {
+      "en": "The corporation moved its headquarters to Boston.",
+      "form": "corporation",
+      "zh": "这家公司把总部搬到了波士顿。",
+      "pos": "n.",
+      "sense": "公司",
+      "chunks": [
+        "这家公司",
+        "把总部",
+        "搬到了",
+        "波士顿"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这所学校",
+          "hint": "搬去波士顿的是企业总部。"
+        }
+      ]
+    },
+    {
+      "en": "He left the corporation to start his own business.",
+      "form": "corporation",
+      "zh": "他离开了这家公司去自己创业。",
+      "pos": "n.",
+      "sense": "公司",
+      "chunks": [
+        "他",
+        "离开了",
+        "这家公司",
+        "去自己创业"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "这所大学",
+          "hint": "他辞去企业的工作，接着自己做生意。"
+        }
+      ]
+    }
+  ],
+  "empire": [
+    {
+      "en": "The empire once ruled much of the region.",
+      "form": "empire",
+      "zh": "这个帝国曾经统治该地区的大部分。",
+      "pos": "n.",
+      "sense": "帝国",
+      "chunks": [
+        "这个帝国",
+        "曾经",
+        "统治",
+        "该地区的大部分"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这个村庄",
+          "hint": "该政权过去统治了很广阔的区域。"
+        }
+      ]
+    },
+    {
+      "en": "She owns a vast fashion empire.",
+      "form": "empire",
+      "zh": "她拥有一家庞大的时尚企业。",
+      "pos": "n.",
+      "sense": "大企业",
+      "chunks": [
+        "她",
+        "拥有",
+        "一家庞大的",
+        "时尚企业"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "时装小店",
+          "hint": "她拥有规模很大的时尚商业集团。"
+        }
+      ]
+    }
+  ],
+  "accompany": [
+    {
+      "en": "A nurse accompanied him to the exam room.",
+      "form": "accompanied",
+      "zh": "一名护士陪着他去了检查室。",
+      "pos": "v.",
+      "sense": "陪伴",
+      "chunks": [
+        "一名护士",
+        "陪着",
+        "他",
+        "去了检查室"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "拦住了",
+          "hint": "护士和他一起去了检查室。"
+        }
+      ]
+    },
+    {
+      "en": "Fresh bread accompanied every meal at the inn.",
+      "form": "accompanied",
+      "zh": "那家旅馆的每一餐都配有新鲜面包。",
+      "pos": "v.",
+      "sense": "伴随",
+      "chunks": [
+        "那家旅馆的",
+        "每一餐",
+        "都配有",
+        "新鲜面包"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "都不供应",
+          "hint": "每顿饭都同时提供新鲜面包。"
+        }
+      ]
+    }
+  ],
+  "manage": [
+    {
+      "en": "She manages two stores in the city center.",
+      "form": "manages",
+      "zh": "她在市中心管理着两家店铺。",
+      "pos": "v.",
+      "sense": "管理",
+      "chunks": [
+        "她",
+        "在市中心",
+        "管理着",
+        "两家店铺"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "租下了",
+          "hint": "这两家店的运营都由她负责。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "He managed to fix the clock before dinner.",
+      "form": "managed",
+      "zh": "晚饭前他总算把钟修好了。",
+      "pos": "v.",
+      "sense": "完成",
+      "chunks": [
+        "晚饭前",
+        "他",
+        "总算",
+        "把钟修好了"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "勉强答应",
+          "hint": "他遇到困难但最终完成了维修。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "chair": [
+    {
+      "en": "The committee chose a new chair on Monday.",
+      "form": "chair",
+      "zh": "周一委员会选出一位新主席。",
+      "pos": "n.",
+      "sense": "主席",
+      "chunks": [
+        "周一",
+        "委员会",
+        "选出",
+        "一位新主席"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一位新秘书",
+          "hint": "新当选的人负责主持委员会。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Could you chair the discussion tomorrow morning?",
+      "form": "chair",
+      "zh": "你能在明天上午主持一下这场讨论吗？",
+      "pos": "v.",
+      "sense": "主持",
+      "chunks": [
+        "你能",
+        "在明天上午",
+        "主持一下",
+        "这场讨论吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "旁听一下",
+          "hint": "这里请对方负责组织讨论的进行。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "president": [
+    {
+      "en": "The president addressed the country this evening.",
+      "form": "president",
+      "zh": "今晚总统向全国民众发表了讲话。",
+      "pos": "n.",
+      "sense": "总统",
+      "chunks": [
+        "今晚",
+        "总统",
+        "向全国民众",
+        "发表了讲话"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "校长",
+          "hint": "向本国公众发言的是国家总统。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The university president welcomed students on their first day.",
+      "form": "president",
+      "zh": "大学校长在开学第一天向学生们表示欢迎。",
+      "pos": "n.",
+      "sense": "(大学)校长",
+      "chunks": [
+        "大学校长",
+        "在开学第一天",
+        "向学生们",
+        "表示欢迎"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "学生会主席",
+          "hint": "负责欢迎学生的是大学的校长。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "harness": [
+    {
+      "en": "The village harnesses the wind to produce electricity.",
+      "form": "harnesses",
+      "zh": "这个村庄利用风力发电。",
+      "pos": "v.",
+      "sense": "利用",
+      "chunks": [
+        "这个村庄",
+        "利用",
+        "风力",
+        "发电"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "抵挡",
+          "hint": "风力成为村庄的发电来源。"
+        }
+      ]
+    },
+    {
+      "en": "The farmer put a harness on the horse.",
+      "form": "harness",
+      "zh": "农夫给那匹马套上了挽具。",
+      "pos": "n.",
+      "sense": "马具",
+      "chunks": [
+        "农夫",
+        "给那匹马",
+        "套上了",
+        "挽具"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "雨布",
+          "hint": "农夫套的是用来驾驭马匹的带具。"
+        }
+      ]
+    }
+  ],
+  "control": [
+    {
+      "en": "This switch controls the lights in the hall.",
+      "form": "controls",
+      "zh": "这个开关负责控制大厅里的灯。",
+      "pos": "v.",
+      "sense": "控制",
+      "chunks": [
+        "这个开关",
+        "负责",
+        "控制",
+        "大厅里的灯"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "显示",
+          "hint": "通过它可以打开或关掉大厅的灯。"
+        }
+      ]
+    },
+    {
+      "en": "She lost control of the bike on the hill.",
+      "form": "control",
+      "zh": "在坡上她没能控制住自行车。",
+      "pos": "n.",
+      "sense": "控制(或操纵)能力",
+      "chunks": [
+        "在坡上",
+        "她",
+        "没能",
+        "控制住自行车"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "看清自行车",
+          "hint": "她没能稳住自行车的行驶状态。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "compete": [
+    {
+      "en": "Six runners will compete in Sunday's final.",
+      "form": "compete",
+      "zh": "六名跑步选手将参加周日的决赛。",
+      "pos": "v.",
+      "sense": "参加比赛",
+      "chunks": [
+        "六名跑步选手",
+        "将",
+        "参加",
+        "周日的决赛"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "观看",
+          "hint": "这六人会在决赛中上场。"
+        }
+      ]
+    },
+    {
+      "en": "Small stores compete with supermarkets on price.",
+      "form": "compete",
+      "zh": "小商店和超市在价格上展开竞争。",
+      "pos": "v.",
+      "sense": "竞争",
+      "chunks": [
+        "小商店",
+        "和超市",
+        "在价格上",
+        "展开竞争"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "取得一致",
+          "hint": "两者争取提供更有吸引力的价格。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "competition": [
+    {
+      "en": "The singing competition starts at seven tonight.",
+      "form": "competition",
+      "zh": "这场歌唱比赛将于今晚七点开始。",
+      "pos": "n.",
+      "sense": "比赛",
+      "chunks": [
+        "这场歌唱比赛",
+        "将于",
+        "今晚七点",
+        "开始"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这场唱歌排练",
+          "hint": "参赛者将在同一场比赛中比拼唱功。"
+        }
+      ]
+    },
+    {
+      "en": "New cafes brought more competition to the street.",
+      "form": "competition",
+      "zh": "新开的咖啡馆给这条街的店家带来了更多竞争。",
+      "pos": "n.",
+      "sense": "竞争",
+      "chunks": [
+        "新开的咖啡馆",
+        "给这条街的店家",
+        "带来了",
+        "更多竞争"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "更多合作",
+          "hint": "咖啡馆增多，争夺顾客的商家也更多。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "competent": [
+    {
+      "en": "We need a competent person to handle these repairs.",
+      "form": "competent",
+      "zh": "我们需要一个有能力的人来处理这些维修工作。",
+      "pos": "adj.",
+      "sense": "有能力的",
+      "chunks": [
+        "我们",
+        "需要一个有能力的人",
+        "来处理",
+        "这些维修工作"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "需要一个不懂维修的人",
+          "hint": "这项工作需要交给有足够维修能力的人。"
+        }
+      ]
+    },
+    {
+      "en": "Everyone trusted her as a competent manager.",
+      "form": "competent",
+      "zh": "大家都很信任她认为她是一名称职的经理。",
+      "pos": "adj.",
+      "sense": "称职的",
+      "chunks": [
+        "大家",
+        "都很信任她",
+        "认为她是",
+        "一名称职的经理"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一名失职的经理",
+          "hint": "同事认为她具备做好经理工作的能力。"
+        }
+      ]
+    }
+  ],
+  "complete": [
+    {
+      "en": "Please complete the survey before you leave.",
+      "form": "complete",
+      "zh": "离开之前请填完问卷。",
+      "pos": "v.",
+      "sense": "填写(表格)",
+      "chunks": [
+        "离开之前",
+        "请",
+        "填完",
+        "问卷"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "检查",
+          "hint": "离开前需要把问卷的答案都填好。"
+        }
+      ]
+    },
+    {
+      "en": "Our holiday was a complete success.",
+      "form": "complete",
+      "zh": "我们的假期过得非常顺利堪称圆满。",
+      "pos": "adj.",
+      "sense": "彻底的",
+      "chunks": [
+        "我们的假期",
+        "过得",
+        "非常顺利",
+        "堪称圆满"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "着实遗憾",
+          "hint": "这次假期各方面都很成功。"
+        }
+      ]
+    }
+  ],
+  "versus": [
+    {
+      "en": "It's our school versus theirs in the next round.",
+      "form": "versus",
+      "zh": "在下一轮比赛中我们学校将对阵他们学校。",
+      "pos": "prep.",
+      "sense": "对抗",
+      "chunks": [
+        "在下一轮比赛中",
+        "我们学校",
+        "将对阵",
+        "他们学校"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "将联手",
+          "hint": "接下来两所学校是比赛对手。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The chart shows costs versus benefits for each option.",
+      "form": "versus",
+      "zh": "这张图表逐个对比了各方案的成本和收益。",
+      "pos": "prep.",
+      "sense": "与……相对",
+      "chunks": [
+        "这张图表",
+        "逐个",
+        "对比了",
+        "各方案的成本和收益"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "相加得出了",
+          "hint": "图表把各方案的代价和收益放在一起比较。"
+        }
+      ]
+    }
+  ],
+  "crisis": [
+    {
+      "en": "The company survived a serious cash crisis.",
+      "form": "crisis",
+      "zh": "这家公司撑过了一场严重的现金危机。",
+      "pos": "n.",
+      "sense": "危机",
+      "chunks": [
+        "这家公司",
+        "撑过了",
+        "一场严重的",
+        "现金危机"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "销售旺季",
+          "hint": "公司在现金短缺的严峻局面下存活下来。"
+        }
+      ]
+    },
+    {
+      "en": "She stayed calm during the family crisis.",
+      "form": "crisis",
+      "zh": "在家里遇到危机时她仍然保持冷静。",
+      "pos": "n.",
+      "sense": "危急关头",
+      "chunks": [
+        "在家里遇到危机时",
+        "她",
+        "仍然",
+        "保持冷静"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "在家里办庆典时",
+          "hint": "当时家里处境艰难，她依旧冷静。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "finance": [
+    {
+      "en": "The city will finance repairs to the bridge.",
+      "form": "finance",
+      "zh": "市政府将为桥梁维修提供资金。",
+      "pos": "v.",
+      "sense": "提供资金",
+      "chunks": [
+        "市政府",
+        "将为",
+        "桥梁维修",
+        "提供资金"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "安排工期",
+          "hint": "市政府负责出钱修桥。"
+        }
+      ]
+    },
+    {
+      "en": "The business needs finance to buy new equipment.",
+      "form": "finance",
+      "zh": "这家企业需要有一笔资金来购买新设备。",
+      "pos": "n.",
+      "sense": "资金",
+      "chunks": [
+        "这家企业",
+        "需要",
+        "有一笔资金",
+        "来购买新设备"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "有一份清单",
+          "hint": "购买新设备还缺钱。"
+        }
+      ]
+    }
+  ],
+  "funding": [
+    {
+      "en": "The art class lost its funding last year.",
+      "form": "funding",
+      "zh": "去年这门美术课失去了经费。",
+      "pos": "n.",
+      "sense": "资金",
+      "chunks": [
+        "去年",
+        "这门美术课",
+        "失去了",
+        "经费"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "教室",
+          "hint": "这门课原来的经费来源没了。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The shelter needs more funding before winter.",
+      "form": "funding",
+      "zh": "入冬前这家收容所还需要更多经费。",
+      "pos": "n.",
+      "sense": "资金",
+      "chunks": [
+        "入冬前",
+        "这家收容所",
+        "还需要",
+        "更多经费"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "更多登记表",
+          "hint": "收容所需要筹到更多钱来过冬。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "commerce": [
+    {
+      "en": "The port was once a center of commerce.",
+      "form": "commerce",
+      "zh": "这座港口曾经是商业中心。",
+      "pos": "n.",
+      "sense": "商业",
+      "chunks": [
+        "这座港口",
+        "曾经",
+        "是",
+        "商业中心"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "科研中心",
+          "hint": "这个港口过去以商品交易为中心。"
+        }
+      ]
+    },
+    {
+      "en": "Better roads helped commerce between the two regions.",
+      "form": "commerce",
+      "zh": "条件更好的公路促进了这两个地区之间的贸易。",
+      "pos": "n.",
+      "sense": "贸易",
+      "chunks": [
+        "条件更好的公路",
+        "促进了",
+        "这两个地区之间的",
+        "贸易"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "人口迁移",
+          "hint": "道路改善便利了两地的买卖往来。"
+        }
+      ]
+    }
+  ],
+  "commodity": [
+    {
+      "en": "Oil is an important commodity on world markets.",
+      "form": "commodity",
+      "zh": "石油是国际市场上的重要商品。",
+      "pos": "n.",
+      "sense": "商品",
+      "chunks": [
+        "石油",
+        "是",
+        "国际市场上的",
+        "重要商品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "主要运输工具",
+          "hint": "许多国家在国际市场买卖石油。"
+        }
+      ]
+    },
+    {
+      "en": "Time became a precious commodity during the move.",
+      "form": "commodity",
+      "zh": "搬家期间时间成了一种宝贵资源。",
+      "pos": "n.",
+      "sense": "有用的东西",
+      "chunks": [
+        "搬家期间",
+        "时间",
+        "成了",
+        "一种宝贵资源"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一种多余的负担",
+          "hint": "忙着搬家时，可用的时间十分珍贵。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "goods": [
+    {
+      "en": "The truck delivered goods to three stores.",
+      "form": "goods",
+      "zh": "那辆货车把商品送到了三家店铺。",
+      "pos": "n.",
+      "sense": "商品",
+      "chunks": [
+        "那辆货车",
+        "把商品",
+        "送到了",
+        "三家店铺"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把乘客",
+          "hint": "这趟车装运的是卖给顾客的货物。"
+        }
+      ]
+    },
+    {
+      "en": "Customers can return damaged goods within thirty days.",
+      "form": "goods",
+      "zh": "顾客可以在三十天内退回受损商品。",
+      "pos": "n.",
+      "sense": "商品",
+      "chunks": [
+        "顾客",
+        "可以",
+        "在三十天内",
+        "退回受损商品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "换购新商品",
+          "hint": "政策允许三十天内把损坏的商品退回。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "merchant": [
+    {
+      "en": "The merchant set up a stall at the market.",
+      "form": "merchant",
+      "zh": "那位商人在市场里支起了一个摊位。",
+      "pos": "n.",
+      "sense": "商人",
+      "chunks": [
+        "那位商人",
+        "在市场里",
+        "支起了",
+        "一个摊位"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那位顾客",
+          "hint": "摆摊的是卖东西做生意的人。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A cloth merchant paid for the town clock.",
+      "form": "merchant",
+      "zh": "镇上的那座钟是由一位布商出钱买的。",
+      "pos": "n.",
+      "sense": "商人",
+      "chunks": [
+        "镇上的那座钟",
+        "是由",
+        "一位布商",
+        "出钱买的"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一位裁缝",
+          "hint": "买钟的钱来自做布匹生意的人。"
+        }
+      ]
+    }
+  ],
+  "stock": [
+    {
+      "en": "The shop keeps spare batteries in stock.",
+      "form": "stock",
+      "zh": "这家店一直备有备用电池的库存。",
+      "pos": "n.",
+      "sense": "库存",
+      "chunks": [
+        "这家店",
+        "一直",
+        "备有",
+        "备用电池的库存"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "备用电池的宣传页",
+          "hint": "店里有电池现货。"
+        }
+      ]
+    },
+    {
+      "en": "This store stocks uniforms in several sizes.",
+      "form": "stocks",
+      "zh": "这家店备有好几种尺码的制服。",
+      "pos": "v.",
+      "sense": "存货",
+      "chunks": [
+        "这家店",
+        "备有",
+        "好几种尺码的",
+        "制服"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "订做",
+          "hint": "店里现成备了多种尺码的制服。"
+        }
+      ]
+    }
+  ],
+  "storage": [
+    {
+      "en": "We use the garage for bike storage.",
+      "form": "storage",
+      "zh": "我们用车库来存放自行车。",
+      "pos": "n.",
+      "sense": "贮存",
+      "chunks": [
+        "我们",
+        "用车库",
+        "来存放",
+        "自行车"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "来维修",
+          "hint": "车库是自行车停放和收纳的地方。"
+        }
+      ]
+    },
+    {
+      "en": "This bed has extra storage under it.",
+      "form": "storage",
+      "zh": "这张床下面有额外的储物空间。",
+      "pos": "n.",
+      "sense": "贮藏(空间)",
+      "chunks": [
+        "这张床",
+        "下面",
+        "有额外的",
+        "储物空间"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "活动空间",
+          "hint": "床下还可以放其他物品。"
+        }
+      ]
+    }
+  ],
+  "trade": [
+    {
+      "en": "Trade between the islands grew after the bridge opened.",
+      "form": "trade",
+      "zh": "桥通车后岛屿之间的贸易有所增长。",
+      "pos": "n.",
+      "sense": "贸易",
+      "chunks": [
+        "桥通车后",
+        "岛屿之间的贸易",
+        "有所",
+        "增长"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "岛屿之间的距离",
+          "hint": "桥让岛与岛之间做生意更便利。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The village trades with towns along the river.",
+      "form": "trades",
+      "zh": "这个村子和沿河的其他城镇做生意。",
+      "pos": "v.",
+      "sense": "从事贸易",
+      "chunks": [
+        "这个村子",
+        "和沿河的",
+        "其他城镇",
+        "做生意"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "比赛",
+          "hint": "村民与附近城镇进行买卖。"
+        }
+      ]
+    }
+  ],
+  "trademark": [
+    {
+      "en": "The company renewed its trademark last spring.",
+      "form": "trademark",
+      "zh": "去年春天这家公司续展了自己的商标。",
+      "pos": "n.",
+      "sense": "商标",
+      "chunks": [
+        "去年春天",
+        "这家公司",
+        "续展了",
+        "自己的商标"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "自己的营业执照",
+          "hint": "公司续的是商品标志的注册有效期。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Her bright scarves became her trademark.",
+      "form": "trademark",
+      "zh": "鲜艳的围巾后来成了她的个人标志。",
+      "pos": "n.",
+      "sense": "标志",
+      "chunks": [
+        "鲜艳的围巾",
+        "后来",
+        "成了",
+        "她的个人标志"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "她的负担",
+          "hint": "颜色鲜艳的围巾是让人一下认出她的特征。"
+        }
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "en": "Repairs took half of our annual budget.",
+      "form": "budget",
+      "zh": "做维修用掉了我们年度预算的一半。",
+      "pos": "n.",
+      "sense": "预算",
+      "chunks": [
+        "做维修",
+        "用掉了",
+        "我们年度预算",
+        "的一半"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "我们现有材料",
+          "hint": "维修支出占了全年计划用款的一半。"
+        }
+      ]
+    },
+    {
+      "en": "We budgeted for food but forgot parking.",
+      "form": "budgeted",
+      "zh": "我们为伙食做了预算却忘了停车费。",
+      "pos": "v.",
+      "sense": "做预算",
+      "chunks": [
+        "我们",
+        "为伙食",
+        "做了预算",
+        "却忘了停车费"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "垫了钱",
+          "hint": "我们事先估算了吃饭的费用，但漏算了停车。"
+        }
+      ]
+    }
+  ],
+  "gadget": [
+    {
+      "en": "My kitchen gadget opens jars with one hand.",
+      "form": "gadget",
+      "zh": "我的厨房小工具能让人单手打开罐子。",
+      "pos": "n.",
+      "sense": "小装置",
+      "chunks": [
+        "我的厨房小工具",
+        "能让人",
+        "单手",
+        "打开罐子"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "我的菜谱",
+          "hint": "这种装置可以辅助开罐。"
+        }
+      ]
+    },
+    {
+      "en": "Tom keeps a little gadget for finding his keys.",
+      "form": "gadget",
+      "zh": "汤姆备着一个小玩意用来找钥匙。",
+      "pos": "n.",
+      "sense": "小玩意",
+      "chunks": [
+        "汤姆",
+        "备着",
+        "一个小玩意",
+        "用来找钥匙"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一张便签",
+          "hint": "这里指用来寻物的小设备。"
+        }
+      ]
+    }
+  ],
+  "target": [
+    {
+      "en": "The arrow missed the target by several inches.",
+      "form": "target",
+      "zh": "那支箭没有打中靶子偏了好几英寸。",
+      "pos": "n.",
+      "sense": "(射击的)靶子",
+      "chunks": [
+        "那支箭",
+        "没有打中",
+        "靶子",
+        "偏了好几英寸"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "树干",
+          "hint": "箭偏离了原先瞄准的靶子。"
+        }
+      ]
+    },
+    {
+      "en": "The campaign targets new parents in the city.",
+      "form": "targets",
+      "zh": "这项活动把市里的新手父母作为目标群体。",
+      "pos": "v.",
+      "sense": "瞄准",
+      "chunks": [
+        "这项活动",
+        "把",
+        "市里的新手父母",
+        "作为目标群体"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "排除在外",
+          "hint": "活动主要想接触的人是市里的新手父母。"
+        }
+      ]
+    }
+  ],
+  "destination": [
+    {
+      "en": "The bus reached its destination before noon.",
+      "form": "destination",
+      "zh": "这辆公交车在中午前到达了终点。",
+      "pos": "n.",
+      "sense": "终点",
+      "chunks": [
+        "这辆公交车",
+        "在中午前",
+        "到达了",
+        "终点"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "中途站",
+          "hint": "车辆走完了全程。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We chose a quiet island as our holiday destination.",
+      "form": "destination",
+      "zh": "我们选了一座安静的小岛作为度假目的地。",
+      "pos": "n.",
+      "sense": "目的地",
+      "chunks": [
+        "我们",
+        "选了",
+        "一座安静的小岛",
+        "作为度假目的地"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "作为转机地点",
+          "hint": "小岛是此次度假要去的地方。"
+        }
+      ]
+    }
+  ],
+  "revenue": [
+    {
+      "en": "Advertising brings in most of the website's revenue.",
+      "form": "revenue",
+      "zh": "这个网站的大部分收入都来自广告。",
+      "pos": "n.",
+      "sense": "收入",
+      "chunks": [
+        "这个网站的",
+        "大部分收入",
+        "都来自",
+        "广告"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "大部分开支",
+          "hint": "广告给网站带来主要进账。"
+        }
+      ]
+    },
+    {
+      "en": "The city uses tax revenue to repair roads.",
+      "form": "revenue",
+      "zh": "市政府动用税收来维修道路。",
+      "pos": "n.",
+      "sense": "(政府的)税收",
+      "chunks": [
+        "市政府",
+        "动用",
+        "税收",
+        "来维修道路"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "私人捐款",
+          "hint": "这里用于修路的是政府征收的税款。"
+        }
+      ]
+    }
+  ],
+  "avenue": [
+    {
+      "en": "We turned left onto a wide avenue.",
+      "form": "avenue",
+      "zh": "我们向左拐走上了一条宽阔的大街。",
+      "pos": "n.",
+      "sense": "大街",
+      "chunks": [
+        "我们",
+        "向左拐",
+        "走上了",
+        "一条宽阔的大街"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一条狭窄的小巷",
+          "hint": "转弯后进入的是一条宽街。"
+        }
+      ]
+    },
+    {
+      "en": "The website offers another avenue for customer feedback.",
+      "form": "avenue",
+      "zh": "这个网站为顾客反馈提供了另一条途径。",
+      "pos": "n.",
+      "sense": "途径",
+      "chunks": [
+        "这个网站",
+        "为顾客反馈",
+        "提供了",
+        "另一条途径"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "另一项限制",
+          "hint": "顾客多了一个渠道可以提出意见。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "income": [
+    {
+      "en": "Rent takes a third of my monthly income.",
+      "form": "income",
+      "zh": "房租占了我每月收入的三分之一。",
+      "pos": "n.",
+      "sense": "收入",
+      "chunks": [
+        "房租",
+        "占了",
+        "我每月收入",
+        "的三分之一"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "我每年收入",
+          "hint": "这里用房租和每月进账作比较。"
+        }
+      ]
+    },
+    {
+      "en": "Her income fell when she started working fewer hours.",
+      "form": "income",
+      "zh": "她开始减少工作时间后她的收入就下降了。",
+      "pos": "n.",
+      "sense": "收入",
+      "chunks": [
+        "她开始减少工作时间后",
+        "她的收入",
+        "就",
+        "下降了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "她的支出",
+          "hint": "少上班后，她挣到的钱变少了。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "gross": [
+    {
+      "en": "His gross pay is three thousand dollars a month.",
+      "form": "gross",
+      "zh": "他的税前工资每月是三千美元。",
+      "pos": "adj.",
+      "sense": "总的",
+      "chunks": [
+        "他的税前工资",
+        "每月",
+        "是",
+        "三千美元"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "他的实发工资",
+          "hint": "这里给出的是扣税前的金额。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The restaurant grossed half a million dollars last year.",
+      "form": "grossed",
+      "zh": "去年这家餐馆的总收入是五十万美元。",
+      "pos": "v.",
+      "sense": "总收入为",
+      "chunks": [
+        "去年",
+        "这家餐馆",
+        "的总收入",
+        "是五十万美元"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "的净利润",
+          "hint": "这是尚未扣除成本的餐馆总进账。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "economy": [
+    {
+      "en": "The local economy depends heavily on fishing.",
+      "form": "economy",
+      "zh": "当地的经济在很大程度上依靠渔业。",
+      "pos": "n.",
+      "sense": "经济",
+      "chunks": [
+        "当地的经济",
+        "在很大程度上",
+        "依靠",
+        "渔业"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "当地的教育体系",
+          "hint": "渔业是当地经济的重要支柱。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The report compares five small European economies.",
+      "form": "economies",
+      "zh": "这份报告比较了五个规模较小的欧洲经济体。",
+      "pos": "n.",
+      "sense": "(就经济体制而言)国家",
+      "chunks": [
+        "这份报告",
+        "比较了",
+        "五个规模较小的",
+        "欧洲经济体"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "欧洲城市",
+          "hint": "报告按经济体比较了五个欧洲国家。"
+        }
+      ]
+    }
+  ],
+  "economics": [
+    {
+      "en": "She chose economics as her main subject at college.",
+      "form": "economics",
+      "zh": "在大学里她选了经济学作为主修专业。",
+      "pos": "n.",
+      "sense": "经济学",
+      "chunks": [
+        "在大学里",
+        "她",
+        "选了经济学",
+        "作为主修专业"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "选了历史学",
+          "hint": "她主要学习经济学这门学科。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The economics of the project look better now.",
+      "form": "economics",
+      "zh": "现在看来这个项目的经济情况比之前好。",
+      "pos": "n.",
+      "sense": "经济情况",
+      "chunks": [
+        "现在看来",
+        "这个项目",
+        "的经济情况",
+        "比之前好"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "的施工进度",
+          "hint": "这里说的是项目的收支前景有所改善。"
+        }
+      ]
+    }
+  ],
+  "economist": [
+    {
+      "en": "The economist warned that prices might rise again.",
+      "form": "economist",
+      "zh": "这位经济学家提醒人们物价可能还会上涨。",
+      "pos": "n.",
+      "sense": "经济学家",
+      "chunks": [
+        "这位经济学家",
+        "提醒人们",
+        "物价",
+        "可能还会上涨"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这位语言学家",
+          "hint": "分析物价走势的是研究经济的人。"
+        }
+      ]
+    },
+    {
+      "en": "The bank hired an economist to study local wages.",
+      "form": "economist",
+      "zh": "银行聘请了一位经济学家来研究当地工资水平。",
+      "pos": "n.",
+      "sense": "经济学家",
+      "chunks": [
+        "银行",
+        "聘请了",
+        "一位经济学家",
+        "来研究当地工资水平"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一位翻译",
+          "hint": "研究工资水平需要经济领域的专业人员。"
+        }
+      ]
+    }
+  ],
+  "economical": [
+    {
+      "en": "Our new car is more economical on long trips.",
+      "form": "economical",
+      "zh": "我们的新车跑长途时更省油。",
+      "pos": "adj.",
+      "sense": "节约的",
+      "chunks": [
+        "我们的新车",
+        "跑长途时",
+        "更",
+        "省油"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "耗油",
+          "hint": "这辆车长途行驶时消耗的燃油更少。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Her economical style leaves out unnecessary details.",
+      "form": "economical",
+      "zh": "她的简洁文风会省去不必要的细节。",
+      "pos": "adj.",
+      "sense": "简洁的",
+      "chunks": [
+        "她的简洁文风",
+        "会",
+        "省去",
+        "不必要的细节"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "她的繁复文风",
+          "hint": "这种写法力求精练，不堆砌细节。"
+        }
+      ]
+    }
+  ],
+  "scientific": [
+    {
+      "en": "The theory is based on scientific evidence.",
+      "form": "scientific",
+      "zh": "这项理论是以科学证据为依据的。",
+      "pos": "adj.",
+      "sense": "科学(上)的",
+      "chunks": [
+        "这项理论",
+        "是",
+        "以科学证据",
+        "为依据的"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "以个人猜测",
+          "hint": "支持理论的是通过研究获得的证据。"
+        }
+      ]
+    },
+    {
+      "en": "He took a scientific approach to improving his serve.",
+      "form": "scientific",
+      "zh": "为了改进发球他采用了细致严谨的方法。",
+      "pos": "adj.",
+      "sense": "细致严谨的",
+      "chunks": [
+        "为了改进发球",
+        "他",
+        "采用了",
+        "细致严谨的方法"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "随意试试的方法",
+          "hint": "他有条理地研究怎样发得更好。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "evil": [
+    {
+      "en": "The book's hero refused to serve an evil ruler.",
+      "form": "evil",
+      "zh": "书里的主人公拒绝为邪恶的统治者效力。",
+      "pos": "adj.",
+      "sense": "邪恶的",
+      "chunks": [
+        "书里的主人公",
+        "拒绝",
+        "为邪恶的统治者",
+        "效力"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "为善良的统治者",
+          "hint": "主人公拒绝给坏统治者做事。"
+        }
+      ]
+    },
+    {
+      "en": "The play explores the nature of human evil.",
+      "form": "evil",
+      "zh": "这出戏探讨了人性中的邪恶。",
+      "pos": "n.",
+      "sense": "邪恶",
+      "chunks": [
+        "这出戏",
+        "探讨了",
+        "人性中的",
+        "邪恶"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "善良",
+          "hint": "这部剧关注人为什么会做恶事。"
+        }
+      ]
+    }
+  ],
+  "produce": [
+    {
+      "en": "The factory produces one hundred bikes a day.",
+      "form": "produces",
+      "zh": "这家工厂每天生产一百辆自行车。",
+      "pos": "v.",
+      "sense": "生产",
+      "chunks": [
+        "这家工厂",
+        "每天",
+        "生产",
+        "一百辆自行车"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "维修",
+          "hint": "这些车由工厂制造出来。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We buy local produce at the Sunday market.",
+      "form": "produce",
+      "zh": "我们在周日集市上买本地农产品。",
+      "pos": "n.",
+      "sense": "农产品",
+      "chunks": [
+        "我们",
+        "在周日集市上",
+        "买",
+        "本地农产品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "进口食品",
+          "hint": "集市上卖的是当地种出来的东西。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "productivity": [
+    {
+      "en": "Better lighting improved productivity in the workshop.",
+      "form": "productivity",
+      "zh": "更好的照明提高了这个车间的生产率。",
+      "pos": "n.",
+      "sense": "生产率",
+      "chunks": [
+        "更好的照明",
+        "提高了",
+        "这个车间",
+        "的生产率"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的电费",
+          "hint": "灯光改善后，同样时间内完成的工作更多了。"
+        }
+      ]
+    },
+    {
+      "en": "We measured productivity before and after the change.",
+      "form": "productivity",
+      "zh": "我们在调整前后都测了生产率。",
+      "pos": "n.",
+      "sense": "生产率",
+      "chunks": [
+        "我们",
+        "在调整前后",
+        "都测了",
+        "生产率"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "室内温度",
+          "hint": "记录的是单位时间内的产出。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "industry": [
+    {
+      "en": "The film industry employs thousands in this city.",
+      "form": "industry",
+      "zh": "电影行业在这座城市雇用了数千人。",
+      "pos": "n.",
+      "sense": "行业",
+      "chunks": [
+        "电影行业",
+        "在这座城市",
+        "雇用了",
+        "数千人"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "旅游行业",
+          "hint": "工作机会来自电影行业。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Her industry impressed everyone on the team.",
+      "form": "industry",
+      "zh": "她的勤奋给队里的每个人留下了深刻印象。",
+      "pos": "n.",
+      "sense": "勤奋",
+      "chunks": [
+        "她的勤奋",
+        "给",
+        "队里的每个人",
+        "留下了深刻印象"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "她的急躁",
+          "hint": "她一直努力工作，队友都看在眼里。"
+        }
+      ]
+    }
+  ],
+  "manipulate": [
+    {
+      "en": "She learned to manipulate the tools with one hand.",
+      "form": "manipulate",
+      "zh": "她学会了用一只手熟练操作这些工具。",
+      "pos": "v.",
+      "sense": "(熟练地)操作",
+      "chunks": [
+        "她",
+        "学会了",
+        "用一只手",
+        "熟练操作这些工具"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "整理这些工具",
+          "hint": "她练到能单手使用这些工具。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "His story was meant to manipulate our emotions.",
+      "form": "manipulate",
+      "zh": "他说这个故事是为了操纵我们的情绪。",
+      "pos": "v.",
+      "sense": "操纵",
+      "chunks": [
+        "他说这个故事",
+        "是为了",
+        "操纵",
+        "我们的情绪"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "照顾",
+          "hint": "他故意讲这个故事以控制听众的感受。"
+        }
+      ]
+    }
+  ],
+  "operate": [
+    {
+      "en": "The machine can operate without anyone nearby.",
+      "form": "operate",
+      "zh": "即使附近没有人这台机器也能运行。",
+      "pos": "v.",
+      "sense": "运转",
+      "chunks": [
+        "即使附近没有人",
+        "这台机器",
+        "也能",
+        "运行"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "检修",
+          "hint": "无人值守时机器也可以工作。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Only trained staff can operate this lift.",
+      "form": "operate",
+      "zh": "只有受过培训的人员才可以操作这台升降机。",
+      "pos": "v.",
+      "sense": "操作",
+      "chunks": [
+        "只有",
+        "受过培训的人员",
+        "才可以",
+        "操作这台升降机"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "乘坐这台升降机",
+          "hint": "工作人员须接受过培训才能控制升降机运行。"
+        }
+      ]
+    }
+  ],
+  "cooperate": [
+    {
+      "en": "The neighbors cooperated to clear snow from the road.",
+      "form": "cooperated",
+      "zh": "邻居们通力合作清除了路上的积雪。",
+      "pos": "v.",
+      "sense": "合作",
+      "chunks": [
+        "邻居们",
+        "通力合作",
+        "清除了",
+        "路上的积雪"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "分头商量",
+          "hint": "邻居们一起动手把雪清掉。"
+        }
+      ]
+    },
+    {
+      "en": "Both schools will cooperate on the sports festival.",
+      "form": "cooperate",
+      "zh": "两所学校将会协作筹办这次体育节。",
+      "pos": "v.",
+      "sense": "协作",
+      "chunks": [
+        "两所学校",
+        "将会",
+        "协作筹办",
+        "这次体育节"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "各自筹办",
+          "hint": "这次活动由两所学校一起办。"
+        }
+      ]
+    }
+  ],
+  "collaborate": [
+    {
+      "en": "The two writers collaborated on a short novel.",
+      "form": "collaborated",
+      "zh": "两位作家合作写了一部短篇小说。",
+      "pos": "v.",
+      "sense": "合作",
+      "chunks": [
+        "两位作家",
+        "合作",
+        "写了",
+        "一部短篇小说"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "分别",
+          "hint": "这部小说是他们一起写的。"
+        }
+      ]
+    },
+    {
+      "en": "Students collaborate online to design a new poster.",
+      "form": "collaborate",
+      "zh": "学生们在网上协作设计一张新海报。",
+      "pos": "v.",
+      "sense": "协作",
+      "chunks": [
+        "学生们",
+        "在网上协作",
+        "设计",
+        "一张新海报"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "各自在线上",
+          "hint": "大家通过网络一起完成海报设计。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ]
+}

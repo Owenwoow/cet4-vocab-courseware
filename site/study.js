@@ -12,7 +12,8 @@
      evening:<日期> = 晚间独立任务（items 按卡片 life 保存首次及补测，finished 完成，skipped 跳过）；browse:<日期> = 被动浏览
      drill:<范围> = 巩固做到一半的进度（同一天有效，做完记 0），字段见 progSave
      recap:<日期> = 中途抽空的当日词单轮换，drill:recap-* 保存当日练习断点
-     set:<名字> = 设置（app.js 的 DEFAULTS）；这里用到学习新词、复习的几项：dailyMinutes minNew targetDate learnStages learnSize autoSay autoEx autoNext slowMode quizListen quizSpell roundSize drillMode drillOrder practiceType
+     set:<名字> = 设置（app.js 的 DEFAULTS）；这里用到学习新词、复习的几项：dailyMinutes minNew targetDate learnStages learnSize autoSay autoEx autoNext slowMode quizListen quizSpell contextChunks roundSize drillMode drillOrder practiceType
+     context:<课id>:<词> = 最近提交的词块测试句原文，下次换一句
      （学习新词页的词群速览 = 右下角「群」打开课文页同款浮层，见 lpSrc；速览本身不存学习数据）
      vocab:<原形> = 生词本：{w 原形, x 点到的写法, m 释义, p 音标, k 出处课id, e 出处词条（空 = 没有例句，如扩展词）,
                 at 加入日期, o 加入时刻, bk 书中位置 [课id, 词条序号, 是否扩展词], ph 1 = 例句里标出的词组（w 是词组原形，x 是句中写法、拆开的用「 … 」连）} + 复习卡字段 a s d l r n t（移出记 0）。
@@ -297,7 +298,8 @@ const Study = (() => {
       fetchJSON(`data/notes/${id}.json`).catch(() => ({sents: {}})),
       fetchJSON(`data/video/${id}.json`).catch(() => null),   // 讲解视频跳转（规则见 video.js），没有这一课的数据就是 null
       fetchJSON(`data/examples/${id}.json`).catch(() => null),
-    ]).then(([les, aud, rt, gl, nt, vd, ex]) => {
+      BOOK?.contextLessons?.includes(id) ? fetchJSON(`data/context/${id}.json`).catch(() => null) : null,
+    ]).then(([les, aud, rt, gl, nt, vd, ex, context]) => {
       const by = new Map(), ext = new Map(), map = new Map();   // map：查词用，和 app.js 的 WORDMAP 一样
       for (const g of les.groups) for (const e of g.entries) {
         e.root = rt.words?.[e.word]; if (!by.has(e.word)) by.set(e.word, {e, g});
@@ -305,7 +307,7 @@ const Study = (() => {
         map.set(e.word, {word: e.word, senses: e.prons.flatMap(p => p.senses), ipa: e.prons.map(p => p.ipa).join(" "), no: e.no, entry: e, ext: false});
         for (const x of e.ext || []) if (!map.has(x.word)) map.set(x.word, {word: x.word, senses: x.senses, ipa: x.ipa, no: e.no, entry: e, ext: true});
       }
-      const data = {les, aud, by, ext, map, gloss: gl.words || {}, exampleGloss: gl.examples || {}, notes: {sents: nt.sents || {}}, video: vd, examples: ex?.entries || {}};   // notes：例句词组与语法解析（书外补充）
+      const data = {les, aud, by, ext, map, gloss: gl.words || {}, exampleGloss: gl.examples || {}, notes: {sents: nt.sents || {}}, video: vd, examples: ex?.entries || {}, context};   // notes：例句词组与语法解析（书外补充）
       lessonData.set(id, data);
       return data;
     }).catch(err => { cache.delete(id); throw err; }));   // 失败的不缓存，下次重试
@@ -1156,8 +1158,9 @@ const Study = (() => {
         allAvailable: nextPlan.items.length === nextPlan.available && nextNew === (nextPlan.remaining || 0)}};
   }
   const WINDOW = 8, HIST = 30, AUTO_MS = 1500;      // 学新词同时在背最多 8 个；「上一个」最多回看 30 个；答对后自动下一题停 1.5 秒（复习每轮几个见 roundN）
-  const KIND_NO = {mean: 0, listen: 1, cloze: 2, reverse: 2, spell: 3, flip: 4};
-  const KIND_NAME = {study: "新词", mean: "看词选义", listen: "听音选义", cloze: "例句填空", reverse: "看义选词", spell: "拼写", flip: "翻卡自评"};
+  const KIND_NO = {mean: 0, listen: 1, cloze: 2, chunks: 2, reverse: 2, spell: 3, flip: 4};
+  const KIND_NAME = {study: "新词", mean: "看词选义", listen: "听音选义", cloze: "例句填空", chunks: "中文词块排序", reverse: "看义选词", spell: "拼写", flip: "翻卡自评"};
+  const skillFor = kind => kind === "mean" || kind === "reverse" ? "recognition" : ["cloze", "chunks"].includes(kind) ? "context" : kind;
   const ORDERS = [["course", "课件顺序"], ["alpha", "字母顺序"], ["freq", "重要性"], ["random", "随机"]];
   const MODES = [["quiz", "智能出题"], ["flip", "翻卡自评"]];
   const PRACTICES = [["meaning", "词义回忆"], ["recognition", "看词选义"], ["reverse", "看义选词"], ["listen", "听音"], ["spell", "拼写"], ["context", "语境"]];
@@ -1221,6 +1224,9 @@ const Study = (() => {
   }
   /* 词组卡：生词本里原形含空格的（含以前从逐词释义划选的短语），或从例句词组加进来的（ph） */
   const isPh = x => !!(x.vocab && x.card && SRS.isPhrase(x.card));
+  const contextKey = x => `context:${x.lid}:${x.word}`;
+  const contextRows = x => ContextQuiz.available(lessonData.get(x.lid)?.context, x.word,
+    S.contextChunks === true && !isPh(x) && !x.e.gloss && !x.e.extOf);
   const fakeEntry = (word, m, ipa = "") => ({word, prons: [{ipa, senses: Vocab.senses(m)}]});
   /* 词组卡的干扰项候选：phs = 这一轮涉及的课的 notes 里所有词组 + 生词本里别的词组；vbs = 生词本里的单词 */
   async function buildPhrasePool(items) {
@@ -1269,16 +1275,18 @@ const Study = (() => {
     if (ty === SRS.TYPE.CONTEXT) return clozeOf(x) && SRS.reviews(x.card) % 2 === 0 ? "cloze" : "reverse";
     return ["mean", "listen", null, "spell", "flip"][ty];
   }
-  /* 学习新词第 st+1 关出什么：看词选义 → 听音选义（关掉听音题时看义选词）→ 拼写（关掉拼写或含空格的词条用看义选词；听音也关掉时有例句就出例句填空，免得两关一样）；
-     词组卡每关都是看词组选义 */
   function learnKind(x, st) {
-    if (isPh(x) || st === 0) return "mean";
-    if (st === 1) return S.quizListen ? "listen" : "reverse";
-    if (S.quizSpell && !/\s/.test(x.word)) return "spell";
-    return !S.quizListen && clozeOf(x) ? "cloze" : "reverse";
+    return ContextQuiz.learnKind(st, D.stages, {enabled: S.contextChunks === true, hasContext: !!contextRows(x).length,
+      phrase: isPh(x), listen: S.quizListen, spell: S.quizSpell && !/\s/.test(x.word), hasCloze: !!clozeOf(x)});
   }
   function makeQ(x, kind) {
     const q = {x, kind, state: "ask", t0: 0};
+    if (kind === "chunks") {
+      const saved = (D.rc?.current || D.st.get(x.word))?.chunkDraft;
+      q.chunks = ContextQuiz.create(contextRows(x), Sync.get(contextKey(x), ""), saved);
+      if (q.chunks) return q;
+      q.kind = kind = "mean";
+    }
     if (kind === "mean" || kind === "listen" || kind === "cloze" || kind === "reverse") {
       const cs = shuffle([{e: x.e, tag: null}, ...(isPh(x) ? phraseDistractors(x) : distractors(x))]);
       q.es = cs.map(c => c.e); q.tags = cs.map(c => c.tag);
@@ -1444,6 +1452,7 @@ const Study = (() => {
     if (!D.learn) D.kind.set(x.word, kind);
     D.q = makeQ(x, kind);
     if (D.learn) D.q.lst = (D.st.get(x.word) || {}).stage || 0;   // 出题时在第几关（答完 stage 已加一，标签仍按出题时的显示）
+    if (D.q.chunks) saveChunkDraft(D.q);
     showCard();
   }
 
@@ -1588,7 +1597,7 @@ const Study = (() => {
   const RECALL_LABEL = {independent: "想起来了", effort: "想得费劲", hinted: "提示后想起", failed: "没想起来", legacy: "旧版选择成绩", chopped: "人工斩词"};
   function nextRecall() {
     stopAll();
-    if (D.rc.d !== T()) { stopMeetLayout?.(); D.q = null; view().innerHTML = `<p class="empty">已进入新的学习日，请${btn("#/", "回首页")}重新开始；已记成绩保留。</p>`; return; }
+    if (D.rc.d !== T()) { stopCardLayout(); D.q = null; view().innerHTML = `<p class="empty">已进入新的学习日，请${btn("#/", "回首页")}重新开始；已记成绩保留。</p>`; return; }
     if (D.daily) {
       const status = planStatus(), rows = status.rows.filter(row => D.rc.w.includes(row.word));
       if (rows.some(row => row.waived)) { startDrill("due"); return; }
@@ -1610,10 +1619,12 @@ const Study = (() => {
     D.clock = Date.now();
     const p = c.retry ? D.rc.active[x.word] : null;
     const kind = p ? Recall.pickRetryKind(p.step, p.lastKind, {hasMean: !!meanText(x.e),
-      isPhrase: isPh(x), allowListen: allowRecapListen(), hasCloze: !!clozeOf(x), seed: wordSeed(x.word + "|" + p.tries)}) : "recall";
+      isPhrase: isPh(x), allowListen: allowRecapListen(), hasContext: !!contextRows(x).length,
+      contextUsed: Recall.usedContext(p), seed: wordSeed(x.word + "|" + p.tries)}) : "recall";
     D.q = makeQ(x, kind);
     if (D.q.opts && D.q.opts.length < 4) D.q = makeQ(x, "recall");
-    progSave();
+    if (D.q.chunks) saveChunkDraft(D.q);
+    else progSave();
     showRecall();
     if (D.q.kind === "recall" || D.q.kind === "listen" || D.q.kind === "mean" && S.autoSay) sayWord(x);
   }
@@ -1624,6 +1635,79 @@ const Study = (() => {
     <span>已首答 ${s.completed}/${s.total}${s.activeCount ? ` · 待消化 ${s.activeCount}` : ""}</span>
     <a href="#/" class="dx" title="退出并保存">${D.daily ? "今天到这里" : "✕"}</a></div>`;
   const continueButton = '<wa-button variant="brand" data-next="1">继续 <kbd>空格</kbd></wa-button>';
+  const unknownButton = '<wa-button appearance="outlined" data-opt="-1">不认识 <kbd>0</kbd></wa-button>';
+  const chunkOps = q => unknownButton + `<wa-button variant="brand" data-chunk-check="1"${q.chunks.draft.selected.length ? "" : " disabled"}>检查 <kbd>↵</kbd></wa-button>`;
+
+  function saveChunkDraft(q) {
+    const {en, order, selected} = q.chunks.draft;
+    const draft = {en, order: order.slice(), selected: selected.slice()};
+    if (D.rc) D.rc.current.chunkDraft = draft;
+    else D.st.set(q.x.word, {...D.st.get(q.x.word), chunkDraft: draft});
+    progSave();
+  }
+  const chunkButtons = ({choices, draft}) => draft.selected.map(i =>
+    `<button type="button" class="qchunk" data-chunk="${i}" aria-label="退回 ${esc(choices[i])}">${esc(choices[i])}</button>`).join("");
+  function chunkPrompt(q, done) {
+    const {row, choices, draft} = q.chunks;
+    const [before, target, after] = ContextQuiz.splitSentence(row.en, row.form);
+    const sentence = `<div class="qsent chunk-sentence"><button type="button" class="spk" data-chunk-say="1" aria-label="朗读例句" title="朗读例句（R）">🔊</button><span lang="en">${esc(before)}<mark>${esc(target)}</mark>${esc(after)}</span></div>`;
+    if (done) return sentence;
+    return sentence + `<p class="note qhint">按中文语序点选词块</p>
+      <div class="chunk-answer" role="group" aria-label="作答区">${chunkButtons(q.chunks)}</div>
+      <div class="chunk-pool" role="group" aria-label="候选词块">${draft.order.map(i => {
+        const used = draft.selected.includes(i);
+        return `<button type="button" class="qchunk" data-chunk="${i}"${used ? ' disabled aria-hidden="true"' : ""}>${esc(choices[i])}</button>`;
+      }).join("")}</div>`;
+  }
+  function chunkFeedback(q) {
+    const {row, choices, draft} = q.chunks, {ok, distractors} = q.chunkResult;
+    const start = row.chunks.slice(0, row.target).join("").length;
+    const end = start + row.chunks[row.target].length;
+    return `<div class="chunk-feedback">
+      ${!ok && q.pick !== -1 ? `<p class="note">你的排序：${draft.selected.map(i => esc(choices[i])).join(" · ")}</p>` : ""}
+      <div class="dzh">${esc(row.zh.slice(0, start))}<mark>${esc(row.zh.slice(start, end))}</mark>${esc(row.zh.slice(end))}</div>
+      <p class="note"><b>${esc(row.form)}</b> 在本句中是「${esc(row.sense)}」。</p>
+      ${distractors.map(d => `<p class="note chunk-distractor"><b>「${esc(d.text)}」</b>：${esc(d.hint)}</p>`).join("")}
+    </div>`;
+  }
+  function sayChunk(q) {
+    readSent(view().querySelector(".chunk-sentence"), q.chunks.row.en, null, rate(), q.x.aud);
+  }
+  function changeChunk(q, id, fromKeyboard = false) {
+    const draft = q.chunks.draft, used = draft.selected.includes(id);
+    if (!ContextQuiz.toggle(q.chunks, id)) return;
+    const root = view();
+    const answer = root.querySelector(".chunk-answer");
+    answer.innerHTML = chunkButtons(q.chunks);
+    const option = root.querySelector(`.chunk-pool [data-chunk="${id}"]`);
+    option.disabled = !used;
+    if (used) option.removeAttribute("aria-hidden");
+    else option.setAttribute("aria-hidden", "true");
+    const check = root.querySelector("[data-chunk-check]");
+    check.toggleAttribute("disabled", !draft.selected.length);
+    if (fromKeyboard) {
+      const focus = used ? option : root.querySelector(".chunk-pool .qchunk:not(:disabled)") || check;
+      focus.focus({preventScroll: true});
+    }
+    saveChunkDraft(q);
+  }
+  function submitChunk(q, unknown = false) {
+    if (q.state !== "ask" || (!unknown && !q.chunks.draft.selected.length)) return;
+    if (D.rc) answerRetry(unknown ? -1 : 0);
+    else answer(unknown ? -1 : 0);
+  }
+  function chunkClick(q, t, fromKeyboard) {
+    if (!q.chunks) return false;
+    if (t.closest("[data-chunk-say]")) { sayChunk(q); return true; }
+    if (D.back || q.state !== "ask") return false;
+    const block = t.closest("[data-chunk]");
+    if (block) { changeChunk(q, +block.dataset.chunk, fromKeyboard); return true; }
+    const opt = t.closest("[data-opt]");
+    if (t.closest("[data-chunk-check]") || opt?.dataset.opt === "-1") {
+      submitChunk(q, !!opt); return true;
+    }
+    return false;
+  }
   function showRecall() {
     const q = D.rc.current, x = D.q.x, s = Recall.summary(D.rc);
     const retry = D.rc.active[x.word] || D.rc.retry[x.word];
@@ -1633,12 +1717,13 @@ const Study = (() => {
       const done = !!q.answered, card = D.q, ok = q.answered === "independent";
       const stubborn = !!D.rc.retry[x.word]?.stubborn, passedAll = !!D.rc.retry[x.word]?.passed;
       const meta = `<div class="dmeta">${x.nb ? vocabMeta(x) : `${lesTitle(x.lid)} · 词群 ${x.grp.no} ${esc(x.grp.title)}`} · <b class="qk">${KIND_NAME[card.kind]}</b> · <b class="again">${step}</b></div>`;
-      const retryVerdict = !done ? "" : `<div class="qverdict ${ok ? "ok" : "bad"}">${card.conf ? confHTML(x, card.conf) : stubborn ? "已达 3 次上限，列入今日顽固词" : passedAll ? "✓ 本轮已记住" : ok ? "✓ 第 1/2 步通过，稍后再确认" : card.pick === -1 ? "✗ 不认识，再看一遍词卡" : "✗ 答错了，再记一下"}</div>`;
-      const feedback = done ? `${retryVerdict}${card.conf ? cmpHTML(card.conf.e) : ""}${backHTML(x)}` : "";
+      const retryVerdict = !done ? "" : `<div class="qverdict ${ok ? "ok" : "bad"}"${card.chunks ? ' tabindex="-1"' : ""}>${card.conf ? confHTML(x, card.conf) : stubborn ? "已达 3 次上限，列入今日顽固词" : passedAll ? "✓ 本轮已记住" : ok ? "✓ 第 1/2 步通过，稍后再确认" : card.pick === -1 ? "✗ 不认识，再看一遍词卡" : "✗ 答错了，再记一下"}</div>`;
+      const feedback = done ? `${retryVerdict}${card.conf ? cmpHTML(card.conf.e) : ""}
+        ${card.chunks ? chunkFeedback(card) + wordHead(x, true) : ""}${feedbackCard(backHTML(x))}` : "";
       put(`<div class="drill quiz recall${done ? (ok ? " right" : " wrong") : ""}">${recallBar(s, step)}<div class="dcard${done ? "" : " locked"}">
-        ${meta}${choicePrompt(card, done)}${choiceOptions(card, done)}${feedback}</div>
-        <div class="dops">${done ? continueButton : '<wa-button appearance="outlined" data-opt="-1">不认识 <kbd>0</kbd></wa-button>' + retryChop}</div></div>`);
-      if (done) { focusMemoInput(); hydrateMemoMeans(); }
+        ${meta}${card.chunks ? chunkPrompt(card, done) : choicePrompt(card, done) + choiceOptions(card, done)}${feedback}</div>
+        <div class="dops${card.chunks ? " chunk-ops" : ""}">${done ? continueButton : (card.chunks ? chunkOps(card) : unknownButton) + retryChop}</div></div>`);
+    if (done) { focusMemoInput(); hydrateMemoMeans(); }
       return;
     }
     // 沿用原词卡，英文例句保持明文，中文答案区（含译文）一次遮盖；视频入口揭晓后再显示，稳定保留三个评分按钮。
@@ -1717,7 +1802,8 @@ const Study = (() => {
     if (record.retry) return [];
     const at = Date.now(), terminal = D.rc.retry[x.word], p = D.rc.active[x.word];
     return [[SRS.taskKey(T(), c.life), {...record, d: T(), word: x.word, life: c.life, retryWanted: true,
-      ...(terminal ? {retry: {...terminal, at}} : {retryProgress: {step: p.step, tries: p.tries, lastKind: p.lastKind, at}})}]];
+      ...(terminal ? {retry: {...terminal, at}} : {retryProgress: {step: p.step, tries: p.tries, lastKind: p.lastKind,
+        ...(Recall.usedContext(p) ? {contextUsed: true} : {}), at}})}]];
   }
   function answerRetry(pick, recalled = false) {
     if (D.rc.d !== T()) { nextRecall(); return; }
@@ -1725,21 +1811,28 @@ const Study = (() => {
     if (!current?.retry || current.answered) return;
     if (D.daily && dailyPlan().id !== D.plan.id || x.card && (c?.life !== D.rc.refs[x.word] || known.has(x.word))) { startDrill(D.sc); return; }
     const saved = c && taskRecord(c.life), progress = D.rc.active[x.word], remote = saved?.retryProgress;
-    if (saved?.retry || remote && (remote.tries > progress.tries || remote.tries === progress.tries &&
-      (remote.step > progress.step || remote.step === progress.step && remote.lastKind !== progress.lastKind))) {
+    if (saved?.retry || Recall.retryAhead(remote, progress) || q.chunks && Recall.usedContext(remote) && !Recall.usedContext(progress)) {
       D.rc = Recall.restoreDaily(D.rc, {[x.word]: saved});
       nextRecall();
       return;
     }
-    const ok = q.kind === "recall" ? recalled : pick === q.ans;
+    if (q.chunks) q.chunkResult = ContextQuiz.grade(q.chunks, pick === -1);
+    const ok = q.chunks ? q.chunkResult.ok : q.kind === "recall" ? recalled : pick === q.ans;
     q.step = progress.step + 1;
     q.pick = pick;
     q.conf = !ok && q.tags?.[pick] ? {tag: q.tags[pick], e: q.es[pick]} : null;
     D.rc = Recall.answerRetry(D.rc, ok, q.kind);
     q.state = "done";
     stopAll();
-    progSave(retryPairs(x, c));
+    const pairs = retryPairs(x, c);
+    if (q.chunks) {
+      const pair = [contextKey(x), q.chunks.row.en];
+      if (D.save) pairs.push(pair);
+      else Sync.set(...pair);
+    }
+    progSave(pairs);
     showRecall();
+    if (q.chunks) view().querySelector(".qverdict")?.focus({preventScroll: true});
   }
   function answerRecall(result) {
     if (D.rc.d !== T()) { nextRecall(); return; }
@@ -1787,7 +1880,7 @@ const Study = (() => {
     D.q.state = "done"; progSave(pairs); next();
   }
   function endRecall() {
-    stopMeetLayout?.();
+    stopCardLayout();
     const s = Recall.summary(D.rc), pairs = [];
     if (D.sc === "today" && !D.practice && nightRecord().v !== 2) pairs.push([nightKey(), {...nightRecord(), finished: true, skipped: false}]);
     if (D.save) Sync.setMany([...pairs, [progKey(D.progressScope), 0]]);
@@ -1859,9 +1952,48 @@ const Study = (() => {
   }
   const lpToggle = () => (peekOpen() ? closePeek() : openPeek(lpSrc()));
   const meetChoices = new WeakMap();   // 同一张卡揭晓或评分重绘后仍保留手动展开状态
-  let stopMeetLayout;
+  let stopMeetLayout, stopFeedbackLayout;
+  const stopCardLayout = () => { stopMeetLayout?.(); stopFeedbackLayout?.(); };
+  const feedbackCard = html => `<div class="feedback-fold"><div class="feedback-clip" id="feedback-card" tabindex="-1">
+    <div class="feedback-content">${html}</div></div><button type="button" class="feedback-expand" data-feedback-expand="1" aria-controls="feedback-card" aria-expanded="false" hidden>展开全部 <span aria-hidden="true">⌄</span></button></div>`;
+  function watchFeedback(q) {
+    const fold = view().querySelector(".feedback-fold");
+    if (!fold) return;
+    const clip = fold.querySelector(".feedback-clip"), content = fold.querySelector(".feedback-content");
+    const button = fold.querySelector("[data-feedback-expand]");
+    function fit() {
+      const height = Math.round(Math.max(200, Math.min(320, (window.visualViewport?.height || window.innerHeight) * .36)));
+      const collapsed = !q.feedbackExpanded && !D.memoEdit && content.offsetHeight - height >= 36;
+      fold.style.setProperty("--feedback-height", `${height}px`);
+      fold.classList.toggle("is-folded", collapsed);
+      button.hidden = !collapsed;
+    }
+    function expand(animate) {
+      if (!fold.classList.contains("is-folded")) return;
+      const from = clip.offsetHeight;
+      q.feedbackExpanded = true;
+      button.setAttribute("aria-expanded", "true");
+      fit();
+      if (animate) {
+        clip.focus({preventScroll: true});
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          clip.animate?.([{maxHeight: `${from}px`, overflow: "hidden"},
+            {maxHeight: `${content.offsetHeight}px`, overflow: "hidden"}], {duration: 210, easing: "ease-out"});
+        }
+      }
+    }
+    button.addEventListener("click", () => expand(true));
+    content.addEventListener("focusin", e => {
+      if (e.target.getBoundingClientRect().bottom > clip.getBoundingClientRect().bottom - 20) expand(false);
+    });
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
+    observer?.observe(content);
+    const viewport = window.visualViewport || window;
+    viewport.addEventListener("resize", fit);
+    stopFeedbackLayout = () => { observer?.disconnect(); viewport.removeEventListener("resize", fit); stopFeedbackLayout = null; };
+    fit();
+  }
   function watchMeetLayout() {
-    stopMeetLayout?.();
     const toggle = view().querySelector(".meet-toggle");
     if (!toggle) return;
     const question = curQ(), title = toggle.previousElementSibling, example = $("#meet-example");
@@ -1882,7 +2014,7 @@ const Study = (() => {
       const crowded = Math.ceil(content + insets) > (viewport?.height ?? window.innerHeight);
       toggle.hidden = !crowded;
       title.hidden = crowded;
-      showExample(!crowded || meetChoices.get(question) === true || example.contains(document.activeElement));
+      showExample(!crowded || question.feedbackExpanded || meetChoices.get(question) === true || example.contains(document.activeElement));
     }
     toggle.addEventListener("click", () => {
       const open = example.hidden;
@@ -1899,8 +2031,10 @@ const Study = (() => {
   }
   /* 写进页面：学习新词加一个「群」按钮；速览开着时（如答对自动下一题）跟着换到新的这一题 */
   function put(html) {
+    stopCardLayout();
     view().innerHTML = html + (D.learn ? `<div class="fabs"><button class="fab" id="lpFab" title="词群速览：本群导图和词表（M）">群</button></div>` : "");
     watchMeetLayout();
+    watchFeedback(curQ());
     if (D.learn && peekOpen()) openPeek(lpSrc());
   }
 
@@ -1951,19 +2085,22 @@ const Study = (() => {
     }
     const done = q.state === "done", ok = done && q.r !== "f" && !q.conf;
     let body = "";
-    if (q.opts) body = choicePrompt(q, done);
+    if (q.chunks) body = chunkPrompt(q, done);
+    else if (q.opts) body = choicePrompt(q, done);
     else if (q.kind === "spell") body = `<div class="qmean">${esc(meanText(x.e))}</div>
       ${done ? `<div class="spres ${q.r === "g" ? "ok" : "bad"}">${q.r === "g" ? "✓ 拼对了" : `${q.input ? `你写的：<s>${esc(q.input)}</s>` : "没写"}${q.r === "m" ? " · 差一个字母，算模糊" : ""}`}</div>${wordHead(x, true)}`
         : `<button class="spk" data-say="1" title="再听（R）">🔊</button><div class="spellbox"><input id="spell" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(x.word[0] + " _".repeat(Math.max(0, x.word.length - 1)))}"></div>`}`;
-    const verdict = done && q.kind !== "spell" ? `<div class="qverdict ${ok ? "ok" : "bad"}">${q.conf ? confHTML(x, q.conf) : q.r === "g" ? "✓ 答对了" : q.r === "m" ? q.contextStudy ? "✓ 使用完整例句帮助后完成" : "✓ 答对了，但想得有点久（记为模糊）" : q.pick === -1 ? "✗ 不认识" : "✗ 答错了"}</div>` : "";
+    const verdict = done && q.kind !== "spell" ? `<div class="qverdict ${ok ? "ok" : "bad"}"${q.chunks ? ' tabindex="-1"' : ""}>${q.conf ? confHTML(x, q.conf) : q.r === "g" ? "✓ 答对了" : q.r === "m" ? q.contextStudy ? "✓ 使用完整例句帮助后完成" : "✓ 答对了，但想得有点久（记为模糊）" : q.pick === -1 ? "✗ 不认识" : "✗ 答错了"}</div>` : "";
     const opts = choiceOptions(q, done);
     const ops = past ? pastOps : done
       ? `${prevBtn}<wa-button variant="brand" data-next="1">继续 <kbd>空格</kbd></wa-button>`
       : q.kind === "spell" ? `${prevBtn}<wa-button appearance="outlined" data-opt="-1">不会 <kbd>Esc</kbd></wa-button><wa-button variant="brand" data-spell="1">提交 <kbd>Enter</kbd></wa-button>${chopBtn(x)}`
+      : q.chunks ? chunkOps(q)
       : `${prevBtn}<wa-button appearance="outlined" data-opt="-1">不认识 <kbd>0</kbd></wa-button>${chopBtn(x)}`;
     const confPrompt = done && q.conf && !past && D.memoEdit?.word !== x.word
       ? `<div class="dmemo-conf"><span>记一下怎么区分 <b>${esc(x.word)}</b> 和 <b>${esc(q.conf.e.word)}</b>？</span><button type="button" class="dmemo-btn" data-memo-open="${esc(x.word)}" data-memo-link="${esc(q.conf.e.word)}" data-memo-src="confuse">✎ 写区分记法</button></div>` : "";
-    put(`<div class="drill quiz${done ? (ok ? " right" : " wrong") : ""}${past ? " past" : ""}">${bar}<div class="dcard${done || past || q.contextStudy ? "" : " locked"}">${meta}${body}${opts}${verdict}${done && q.conf ? cmpHTML(q.conf.e) : ""}${confPrompt}${done || q.contextStudy ? backHTML(x, {past}) : ""}</div><div class="dops">${ops}</div></div>`);
+    const feedback = done ? feedbackCard(backHTML(x, {past})) : q.contextStudy ? backHTML(x, {past}) : "";
+    put(`<div class="drill quiz${done ? (ok ? " right" : " wrong") : ""}${past ? " past" : ""}">${bar}<div class="dcard${done || past || q.contextStudy ? "" : " locked"}">${meta}${body}${opts}${verdict}${done && q.chunks ? chunkFeedback(q) + wordHead(x, true) : ""}${done && q.conf ? cmpHTML(q.conf.e) : ""}${confPrompt}${feedback}</div><div class="dops${q.chunks ? " chunk-ops" : ""}">${ops}</div></div>`);
     if (done || q.contextStudy) { focusMemoInput(); hydrateMemoMeans(); }
     if (!done) {
       q.t0 = Date.now();                               // 从回看回来重新计时
@@ -1993,7 +2130,7 @@ const Study = (() => {
   function dailyNewExpired() {
     const expired = (D?.dailyNew && D.plan.d !== T()) || (D?.extraNew && D.day && D.day !== T());
     if (!expired) return false;
-    stopMeetLayout?.(); D.q = null;
+    stopCardLayout(); D.q = null;
     view().innerHTML = `<p class="empty">已进入新的学习日，请${btn("#/", "回首页")}重新开始；已学词卡已保留。</p>`;
     return true;
   }
@@ -2007,7 +2144,12 @@ const Study = (() => {
     if (dailyNewExpired()) return;
     const x = q.x, ms = Date.now() - q.t0;
     addWordClock(x.word, ms);
-    if (q.kind === "spell") { q.input = input || ""; q.r = i === -1 || !q.input.trim() ? "f" : SRS.gradeSpell(q.input, x.word); }
+    if (q.chunks) {
+      q.pick = i;
+      q.chunkResult = ContextQuiz.grade(q.chunks, i === -1);
+      q.r = q.chunkResult.ok ? "g" : "f";
+      stopAll();
+    } else if (q.kind === "spell") { q.input = input || ""; q.r = i === -1 || !q.input.trim() ? "f" : SRS.gradeSpell(q.input, x.word); }
     else {
       q.pick = i;
       const tag = i >= 0 && i !== q.ans ? q.tags[i] : null;   // 选中易混的干扰项：算混淆，记模糊，不按忘了重来
@@ -2015,11 +2157,13 @@ const Study = (() => {
       if (q.contextStudy && q.r === "g") q.r = "m";
     }
     q.state = "done";                                // 答对答错都展开完整卡片，按「继续」再走
-    settle(x, q.r, q.kind, !!q.conf);
+    const context = q.chunks ? [[contextKey(x), q.chunks.row.en]] : [];
+    settle(x, q.r, q.kind, !!q.conf, context);
     if (q.es) noteConf(x, q);
     showCard();
-    if (q.r !== "f" && q.kind !== "mean") sayWord(x);
-    if (S.autoNext && q.r === "g" && !q.conf) armAuto(q);
+    if (q.chunks) view().querySelector(".qverdict")?.focus({preventScroll: true});
+    if (!q.chunks && q.r !== "f" && q.kind !== "mean") sayWord(x);
+    if (!q.chunks && S.autoNext && q.r === "g" && !q.conf) armAuto(q);
   }
   /* 答对后自动下一题：停 AUTO_MS 再走；期间按任意键、点页面就停在这张卡（stopAuto） */
   function armAuto(q) {
@@ -2069,7 +2213,7 @@ const Study = (() => {
         : SRS.freshCard(t, newId());
       let u = {...base, k: x.lid, g: x.grp.no, f: x.e.freq, o: x.e.no, p: t, pAt: Date.now()};
       for (const [kind, r] of Object.entries(s.skills || {})) {
-        const ability = kind === "mean" || kind === "reverse" ? "recognition" : kind === "cloze" ? "context" : kind;
+        const ability = skillFor(kind);
         u = SRS.rateSkill(u, ability, r, t, {id: `${D.attemptId}:${x.word}:learn:${kind}`, key: x.word});
       }
       pairs.push([key, u]);
@@ -2091,13 +2235,14 @@ const Study = (() => {
     next();
   }
   /* 记成绩、排队：复习只记第一遍；学新词 D.stages 关都过（或错满 3 次后再对一次）才过关 */
-  function settle(x, r, kind, conf = false) {
+  function settle(x, r, kind, conf = false, extra = []) {
     const ok = r !== "f" && !conf;                   // 混淆：成绩记模糊，但这一轮还要再答对一次
     D.queue.shift();
     let pairs = [];
     if (!D.rated.has(x.word)) { D.rated.set(x.word, r); D.res[r]++; if (!D.learn) pairs = record(x, r, kind, conf); }
     if (D.learn) {
       const s = D.st.get(x.word) || {stage: 0, err: 0};
+      delete s.chunkDraft;
       s.skills = {...s.skills};
       if (!s.skills[kind] && KIND_NO[kind] !== undefined && kind !== "flip") s.skills[kind] = r;
       if (ok) s.stage++; else { s.stage = 0; if (!conf) s.err++; }   // 混淆不算错次数
@@ -2106,7 +2251,7 @@ const Study = (() => {
       else reinsert(x);
     } else if (ok) { D.passed++; D.done.add(x.word); }
     else reinsert(x);
-    progSave(pairs);
+    progSave([...pairs, ...extra]);
   }
   /* 对比复习：混淆的词记进卡片 cf，下次出这个词的选择题固定放进干扰项；带着它答对就删掉 */
   function noteConf(x, q) {
@@ -2153,7 +2298,7 @@ const Study = (() => {
       if (!c) continue;
       let u = {...c, p: t};
       for (const [kind, r] of Object.entries(s.skills || {})) {
-        const ability = kind === "mean" || kind === "reverse" ? "recognition" : kind === "cloze" ? "context" : kind;
+        const ability = skillFor(kind);
         u = SRS.rateSkill(u, ability, r, t, {id: `${D.attemptId}:${w}:learn:${kind}`, key: w});
       }
       pairs.push([key, u]);
@@ -2188,7 +2333,7 @@ const Study = (() => {
   }
   function endDrill() {
     if (D.rc) { endRecall(); return; }
-    stopMeetLayout?.();
+    stopCardLayout();
     const {g, m, f} = D.res;
     if (D.save) progClear(D.progressScope || D.sc);
     if (D.dailyNew) {
@@ -2399,7 +2544,7 @@ const Study = (() => {
   function isStudy(h) { return h === "" || h === "#" || h === "#/" || /^#\/(drill|list|week|log|notes)(\/|$|\?)/.test(h); }
   /* y：回到这个页面时接着上次滚到的位置（app.js 按地址记），新打开为 0 */
   async function render(h, y = 0) {
-    stopMeetLayout?.();
+    stopCardLayout();
     if (D?.recap && D.hash !== h) { stopNightPlayback(); D = null; }
     const m = h.match(/^#\/(drill|list|week|log|notes)(?:\/([^?]+))?(?:\?.*)?$/);
     if (!m || m[1] !== "log") W = null;   // 离开记录页，没保存的勾选作废
@@ -2429,9 +2574,22 @@ const Study = (() => {
   }
 
   /* ---------- 交互 ---------- */
+  function chunkKey(q, e) {
+    if (!q.chunks) return false;
+    if (/^r$/i.test(e.key)) { sayChunk(q); return true; }
+    if (q.state !== "ask") return false;
+    if (e.key === "0") submitChunk(q, true);
+    else if (e.key === "Backspace") {
+      const last = q.chunks.draft.selected.at(-1);
+      if (last !== undefined) changeChunk(q, last, !!e.target.closest?.(".qchunk"));
+    } else if (e.key === "Enter") submitChunk(q);
+    else return e.key === " ";
+    e.preventDefault();
+    return true;
+  }
   function drillKey(e) {
     if (D?.recap && D.hash === location.hash) { recapKey(e); return; }
-    if (e.target.closest?.(".meet-toggle")) return;
+    if (e.target.closest?.(".meet-toggle, [data-feedback-expand]")) return;
     const tid = e.target?.id;
     if (tid === "memoText" || tid === "memoLinks") {
       if (e.key === "Escape") { e.preventDefault(); cancelMemoEdit(); }
@@ -2446,9 +2604,11 @@ const Study = (() => {
     if (!D || !D.q || !/^#\/drill\/./.test(location.hash) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (stopAuto()) { e.preventDefault(); return; }  // 答对后正等着自动下一题：按任意键只是停在这张卡
     const q = D.q;
+    if ((e.key === " " || e.key === "Enter") && e.target.closest?.("button, wa-button, a") && (q.chunks || e.target.closest?.(".feedback-fold"))) return;
     if (D.rc) {
       const c = D.rc.current;
       if (e.target.closest?.("input,select,textarea")) return;
+      if (chunkKey(q, e)) return;
       const covered = e.target.closest?.("[data-recall-cover]");
       if (covered && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revealRecall(); return; }
       if ((e.key === "n" || e.key === "N") && (c.revealed || c.answered)) { e.preventDefault(); openMemoEdit(q.x); return; }
@@ -2473,9 +2633,10 @@ const Study = (() => {
     if (e.key === "ArrowLeft") { goBack(); return; }
     if (D.back) {                                    // 回看中：只能翻页、听读音
       if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); goFwd(); }
-      else if (e.key === "r" || e.key === "R") sayWord(curQ().x);
+      else if (e.key === "r" || e.key === "R") { const past = curQ(); past.chunks ? sayChunk(past) : sayWord(past.x); }
       return;
     }
+    if (chunkKey(q, e)) return;
     const backShown = q.kind === "study" || q.state === "done" || q.contextStudy || (q.kind === "flip" && q.flipped);
     if ((e.key === "n" || e.key === "N") && backShown) { e.preventDefault(); openMemoEdit(q.x, q.conf ? {link: q.conf.e.word, src: "confuse"} : {}); return; }
     if (e.key === "r" || e.key === "R") { sayQ(q); return; }
@@ -2535,6 +2696,7 @@ const Study = (() => {
       const mo = t.closest("[data-memo-open]"); if (mo && x && !D.back) { openMemoEdit(x, {link: mo.dataset.memoLink || "", src: mo.dataset.memoSrc || "back"}); return; }
       if (t.closest("[data-memo-save]")) { saveMemoEdit(); return; }
       if (t.closest("[data-memo-cancel]")) { cancelMemoEdit(); return; }
+      if (chunkClick(curQ(), t, e.detail === 0)) return;
       if (D.rc) { recallClick(t); return; }
       if (t.closest("[data-context-study]")) { q.contextStudy = true; showCard(); return; }
       if (t.closest("[data-restart]")) {

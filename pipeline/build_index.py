@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-from config import DATA, LESSONS, PAGES, lesson_id
+from config import CONTEXT, DATA, LESSONS, PAGES, lesson_id
 
 TOC = json.loads((Path(__file__).parent / "toc.json").read_text(encoding="utf-8"))
 
@@ -16,7 +16,7 @@ TOC = json.loads((Path(__file__).parent / "toc.json").read_text(encoding="utf-8"
 def main():
     # 原书页图只在本地有（不进仓库、不部署），网页据此决定显不显示「看原书」
     has_pages = PAGES.exists() and any(PAGES.glob("*.jpg"))
-    book = {"title": TOC["title"], "hasPages": has_pages, "parts": [], "search": {}}
+    book = {"title": TOC["title"], "hasPages": has_pages, "contextLessons": [], "parts": [], "search": {}}
     mismatch = False
     for part in TOC["parts"]:
         p = {"no": part["no"], "title": part["title"], "units": []}
@@ -30,6 +30,8 @@ def main():
                 f = LESSONS / f"{lid}.json"
                 item = {"no": i + 1, "id": lid, "page": start, "ready": f.exists()}
                 if f.exists():
+                    if (CONTEXT / f.name).is_file():
+                        book["contextLessons"].append(lid)
                     d = json.loads(f.read_text(encoding="utf-8"))
                     entries = [(g, e) for g in d["groups"] for e in g["entries"]]
                     item["count"] = len(entries)

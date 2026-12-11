@@ -20,7 +20,7 @@ const DEFAULTS = {voice: "ava", rate: 1, mask: false, hideKnown: false, scope: "
      learnStages 每个新词过几关（1 看词选义 / 2 + 听音选义 / 3 + 拼写）；learnSize 保留兼容旧同步；
      autoEx 学新词词卡读完单词接着读例句；autoNext 答对（记得）后 1.5 秒自动下一题；slowMode 想得久算模糊；
      quizListen、quizSpell 出不出听音、拼写题；roundSize 每轮词数（0 = 不限） */
-  learnStages: 1, learnSize: 1, autoEx: false, autoNext: true, slowMode: "std", quizListen: true, quizSpell: true, roundSize: 10, practiceType: "meaning"};
+  learnStages: 1, learnSize: 1, autoEx: false, autoNext: true, slowMode: "std", quizListen: true, quizSpell: true, contextChunks: false, roundSize: 10, practiceType: "meaning"};
 const NUM_SETS = ["rate", "dailyMinutes", "minNew", "learnStages", "learnSize", "roundSize"];   // 设置页按钮上的值是字符串，这几个存成数字
 const MINUTE_OPTIONS = [15, 20, 30, 45, 60].map(n => [n, n + " 分钟"]);
 const S = {...DEFAULTS};
@@ -230,7 +230,7 @@ function playFile(key, onEnd, r = rate(), aud) {
 }
 function speakTTS(text, lang, onEnd) {
   stopAll();
-  if (!synth) { onEnd && onEnd(); return; }
+  if (!synth || typeof SpeechSynthesisUtterance !== "function") { onEnd && onEnd(); return; }
   const u = new SpeechSynthesisUtterance(text);
   if (lang === "en" && sysVoice) { u.voice = sysVoice; u.lang = sysVoice.lang; } else u.lang = lang === "zh" ? "zh-CN" : "en-US";
   u.rate = lang === "en" ? (rate() < 1 ? 0.7 : 0.95) : 1;
@@ -859,12 +859,15 @@ function renderSettings() {
         ${seg("roundSize", [[10, "10"], [15, "15"], [20, "20"], [0, "不限"]])}</div>
       <div class="row"><span><label for="settingsTargetDate"><b>首轮过完目标日</b></label><small>选填；想在某天前过完第一轮可填，系统会自动调节每天新词量</small></span><input id="settingsTargetDate" type="date" data-set="targetDate" value="${esc(S.targetDate)}"></div>
       <div class="row"><span><label for="settingsExamDate"><b>考试日期</b></label><small>选填，用于首页倒计时和考前复习安排</small></span><input id="settingsExamDate" type="date" data-set="examDate" value="${esc(S.examDate)}"></div>
+      ${sw("contextChunks", "句中语境理解（中文词块排序）", "有极简测试句时，回炉和新词最后一关会加入词块排序。默认关闭。")}
     </section>
     <section class="panel"><h2>新词闯关</h2>
       <div class="row"><span><b>每个新词过几关</b><small>先看词卡再考几关；1 关最快，后续靠复习巩固</small></span>
         ${seg("learnStages", [[1, "1 关"], [2, "2 关"], [3, "3 关"]])}</div>
-      ${stages >= 2 ? sw("quizListen", "新词听音关卡", "关闭后第 2 关改为看义选词") : ""}
-      ${stages >= 3 ? sw("quizSpell", "新词拼写关卡", "关闭后第 3 关改为看义选词或语境填空") : ""}
+      ${stages >= 2 ? sw("quizListen", "新词听音关卡", S.contextChunks && stages === 2
+        ? "没有测试句时，关闭听音可改为看义选词" : "关闭后第 2 关改为看义选词") : ""}
+      ${stages >= 3 ? sw("quizSpell", "新词拼写关卡", S.contextChunks
+        ? "关闭句中语境理解后可使用拼写关卡" : "关闭后第 3 关改为看义选词或语境填空") : ""}
       ${sw("autoEx", "新词自动读例句", "看新词卡时顺带自动朗读例句")}
       ${sw("autoNext", "答对后自动下一题", "选择题和拼写答对后短暂停顿并自动继续")}
     </section>

@@ -1,0 +1,3315 @@
+{
+  "species": [
+    {
+      "en": "Scientists found a new species of frog.",
+      "form": "species",
+      "zh": "科学家发现了一个新的青蛙物种。",
+      "pos": "n.",
+      "sense": "物种",
+      "chunks": [
+        "科学家",
+        "发现了一个",
+        "新的青蛙",
+        "物种"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "化石",
+          "hint": "化石是古生物留下的遗迹，这句话说的是科学家发现了新的青蛙种类（物种）。"
+        }
+      ]
+    },
+    {
+      "en": "These two flowers belong to the same species.",
+      "form": "species",
+      "zh": "这两种花属于同一个种类。",
+      "pos": "n.",
+      "sense": "种类",
+      "chunks": [
+        "这两种花",
+        "属于",
+        "同一个",
+        "种类"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "季节",
+          "hint": "季节指春夏秋冬等时期，这句话说这两种花属于同一类别（种类）。"
+        }
+      ]
+    }
+  ],
+  "creature": [
+    {
+      "en": "A whale is a huge sea creature.",
+      "form": "creature",
+      "zh": "鲸鱼是一种巨大的海洋生物。",
+      "pos": "n.",
+      "sense": "生物",
+      "chunks": [
+        "鲸鱼是",
+        "一种巨大的",
+        "海洋",
+        "生物"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "植物",
+          "hint": "植物通常指草木花卉，鲸鱼是生活在海里的动物或生物。"
+        }
+      ]
+    },
+    {
+      "en": "This gentle creature only comes out at night.",
+      "form": "creature",
+      "zh": "这种温顺的动物只在夜间出来活动。",
+      "pos": "n.",
+      "sense": "动物",
+      "chunks": [
+        "这种温顺的",
+        "动物",
+        "只在夜间",
+        "出来活动"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "机器",
+          "hint": "机器是人造设备，不会自己觅食活动，这里指一种温顺的动物。"
+        }
+      ]
+    }
+  ],
+  "creation": [
+    {
+      "en": "The creation of a new game takes hard work.",
+      "form": "creation",
+      "zh": "一款新游戏的创造需要辛勤付出。",
+      "pos": "n.",
+      "sense": "创造",
+      "chunks": [
+        "一款新游戏的",
+        "创造",
+        "需要",
+        "辛勤付出"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "取消",
+          "hint": "取消是把计划停掉，这里说把一款新游戏做出来的过程，也就是创造。"
+        }
+      ]
+    },
+    {
+      "en": "This wooden toy is her latest creation.",
+      "form": "creation",
+      "zh": "这个木头玩具是她最新的作品。",
+      "pos": "n.",
+      "sense": "作品",
+      "chunks": [
+        "这个木头玩具",
+        "是她",
+        "最新的",
+        "作品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "工具",
+          "hint": "工具用来干活，而这个木头玩具是她亲手做出来的成果，也就是作品。"
+        }
+      ]
+    },
+    {
+      "en": "People wondered how all of creation began.",
+      "form": "creation",
+      "zh": "人们曾好奇整个世界是如何开始的。",
+      "pos": "n.",
+      "sense": "世界",
+      "chunks": [
+        "人们",
+        "曾好奇",
+        "整个",
+        "世界",
+        "是如何开始的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "天气",
+          "hint": "天气指每天的阴晴冷暖，这里说的是万物与整个世界的起源。"
+        }
+      ]
+    }
+  ],
+  "concrete": [
+    {
+      "en": "Please give me a concrete plan for tomorrow.",
+      "form": "concrete",
+      "zh": "请给我一个具体的明日计划。",
+      "pos": "adj.",
+      "sense": "具体的",
+      "chunks": [
+        "请给我一个",
+        "具体的",
+        "明日",
+        "计划"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "模糊的",
+          "hint": "模糊的是不清楚、不明确，而这里需要的是可照着执行的具体的计划。"
+        }
+      ]
+    },
+    {
+      "en": "We need concrete help, not just kind words.",
+      "form": "concrete",
+      "zh": "我们需要实在的帮助，而不只是好听的话。",
+      "pos": "adj.",
+      "sense": "实在的",
+      "chunks": [
+        "我们需要",
+        "实在的",
+        "帮助，",
+        "而不只是",
+        "好听的话"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "空洞的",
+          "hint": "空洞的是只有嘴上说说、没有实际用处，这里要的是真正能落地的实在的帮助。"
+        }
+      ]
+    },
+    {
+      "en": "Workers used concrete to build the wide road.",
+      "form": "concrete",
+      "zh": "工人们用混凝土修筑了这条宽阔的马路。",
+      "pos": "n.",
+      "sense": "混凝土",
+      "chunks": [
+        "工人们",
+        "用",
+        "混凝土",
+        "修筑了",
+        "这条宽阔的马路"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "棉花",
+          "hint": "棉花软而轻，不能用来铺马路，工人们铺路用的是坚硬的混凝土。"
+        }
+      ]
+    }
+  ],
+  "clay": [
+    {
+      "en": "The children made small cups out of soft clay.",
+      "form": "clay",
+      "zh": "孩子们用柔软的黏土做成了小杯子。",
+      "pos": "n.",
+      "sense": "黏土",
+      "chunks": [
+        "孩子们",
+        "用柔软的",
+        "黏土",
+        "做成了",
+        "小杯子"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "面粉",
+          "hint": "面粉是做面食的食材，这里孩子们捏小杯子用的是柔软的黏土。"
+        }
+      ]
+    },
+    {
+      "en": "This bowl is made from red clay.",
+      "form": "clay",
+      "zh": "这只碗是用红色的陶土烧制而成的。",
+      "pos": "n.",
+      "sense": "陶土",
+      "chunks": [
+        "这只碗",
+        "是用红色的",
+        "陶土",
+        "烧制而成的"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "木头",
+          "hint": "木头是树木的木材，不用来烧制瓷碗或陶碗，这里指的是红色的陶土。"
+        }
+      ]
+    },
+    {
+      "en": "The soul stays young even when our clay grows old.",
+      "form": "clay",
+      "zh": "即使我们的肉体渐渐老去，心灵依然年轻。",
+      "pos": "n.",
+      "sense": "肉体",
+      "chunks": [
+        "即使我们的",
+        "肉体",
+        "渐渐老去，",
+        "心灵",
+        "依然年轻"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "房屋",
+          "hint": "房屋是居住的建筑，这里与“心灵”相对，指人的肉体。"
+        }
+      ]
+    }
+  ],
+  "human": [
+    {
+      "en": "Even a smart robot cannot replace a real human.",
+      "form": "human",
+      "zh": "再聪明的机器人也无法取代真正的人。",
+      "pos": "n.",
+      "sense": "人",
+      "chunks": [
+        "再聪明的机器人",
+        "也无法取代",
+        "真正的",
+        "人"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "树木",
+          "hint": "树木是植物，这句话将机器人与真实的人作比较。"
+        }
+      ]
+    },
+    {
+      "en": "I heard a human voice outside the quiet tent.",
+      "form": "human",
+      "zh": "我在安静的帐篷外听到了人的声音。",
+      "pos": "adj.",
+      "sense": "人的",
+      "chunks": [
+        "我在安静的帐篷外",
+        "听到了",
+        "人的",
+        "声音"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "动物的",
+          "hint": "这里强调在野外帐篷外听到的是人类发出的说话声，也就是人的声音。"
+        }
+      ]
+    },
+    {
+      "en": "The human brain is faster than any small computer.",
+      "form": "human",
+      "zh": "人的大脑比任何小电脑都要快。",
+      "pos": "adj.",
+      "sense": "人的",
+      "chunks": [
+        "人的",
+        "大脑",
+        "比任何小电脑",
+        "都要快"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "机器的",
+          "hint": "机器有芯片但没有大脑，这里把人的大脑和电脑作比较。"
+        }
+      ]
+    }
+  ],
+  "humble": [
+    {
+      "en": "People like her because of her humble manner.",
+      "form": "humble",
+      "zh": "人们喜欢她是因为她谦逊的举止。",
+      "pos": "adj.",
+      "sense": "谦逊的",
+      "chunks": [
+        "人们喜欢她",
+        "是因为她",
+        "谦逊的",
+        "举止"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "骄傲的",
+          "hint": "骄傲的是自满、看不起别人，而她讨人喜欢是因为不张扬、谦逊的举止。"
+        }
+      ]
+    },
+    {
+      "en": "He grew up in a very humble family.",
+      "form": "humble",
+      "zh": "他自幼生活在一个地位卑微的家庭里。",
+      "pos": "adj.",
+      "sense": "卑微的",
+      "chunks": [
+        "他自幼生活在一个",
+        "地位",
+        "卑微的",
+        "家庭里"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "富贵的",
+          "hint": "富贵的是既有钱又有地位，这里说他早年出身并不显赫，也就是卑微的。"
+        }
+      ]
+    },
+    {
+      "en": "Do not try to humble others just to win.",
+      "form": "humble",
+      "zh": "不要为了赢就去贬低别人。",
+      "pos": "v.",
+      "sense": "贬低",
+      "chunks": [
+        "不要",
+        "为了赢",
+        "就去",
+        "贬低",
+        "别人"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "赞美",
+          "hint": "赞美是夸奖别人，这句话提醒人不要为了取胜而去贬低他人。"
+        }
+      ]
+    }
+  ],
+  "humour": [
+    {
+      "en": "Her stories are always full of gentle humour.",
+      "form": "humour",
+      "zh": "她的故事里总是充满温和的幽默。",
+      "pos": "n.",
+      "sense": "幽默",
+      "chunks": [
+        "她的故事里",
+        "总是充满",
+        "温和的",
+        "幽默"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "怒火",
+          "hint": "怒火是生气的样子，而她的故事温和有趣，充满幽默。"
+        }
+      ]
+    },
+    {
+      "en": "Good humour helps us stay calm on hard days.",
+      "form": "humour",
+      "zh": "良好的幽默感能帮我们在难熬的日子里保持冷静。",
+      "pos": "n.",
+      "sense": "幽默感",
+      "chunks": [
+        "良好的",
+        "幽默感",
+        "能帮我们在难熬的日子里",
+        "保持冷静"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "耐心",
+          "hint": "耐心是沉得住气、不急躁，这里说的是用风趣乐观的幽默感化解难熬的日子。"
+        }
+      ]
+    }
+  ],
+  "moist": [
+    {
+      "en": "Fresh bread should be soft and moist inside.",
+      "form": "moist",
+      "zh": "新鲜面包里面应该是松软湿润的。",
+      "pos": "adj.",
+      "sense": "湿润的",
+      "chunks": [
+        "新鲜面包",
+        "里面应该是",
+        "松软",
+        "湿润的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "坚硬的",
+          "hint": "坚硬的是咬不动、干巴巴的，新鲜面包内部应该是带点水分、湿润的。"
+        }
+      ]
+    },
+    {
+      "en": "Wipe the dusty table with a moist cloth.",
+      "form": "moist",
+      "zh": "用一块微湿的抹布擦掉桌上的灰尘。",
+      "pos": "adj.",
+      "sense": "微湿的",
+      "chunks": [
+        "用一块",
+        "微湿的",
+        "抹布",
+        "擦掉桌上的灰尘"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "干燥的",
+          "hint": "干燥的布完全没有水，擦灰尘通常需要用带一点水分、微湿的抹布。"
+        }
+      ]
+    }
+  ],
+  "render": [
+    {
+      "en": "Heavy snow will render the mountain road unsafe.",
+      "form": "render",
+      "zh": "大雪会使得这条山路变得危险。",
+      "pos": "v.",
+      "sense": "使得",
+      "chunks": [
+        "大雪",
+        "会",
+        "使得",
+        "这条山路",
+        "变得危险"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "避免",
+          "hint": "避免是躲开、防止发生，这里说大雪造成山路危险的结果，也就是使得山路变得危险。"
+        }
+      ]
+    },
+    {
+      "en": "Nurses render quick help to hurt travelers.",
+      "form": "render",
+      "zh": "护士们向受伤的旅客提供及时的帮助。",
+      "pos": "v.",
+      "sense": "提供",
+      "chunks": [
+        "护士们",
+        "向受伤的旅客",
+        "提供",
+        "及时的帮助"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "拒绝",
+          "hint": "拒绝是不答应、不给，而护士们是在向受伤旅客提供帮助。"
+        }
+      ]
+    },
+    {
+      "en": "She will render an old folk song tonight.",
+      "form": "render",
+      "zh": "她今晚将表演一首古老的民谣。",
+      "pos": "v.",
+      "sense": "表演",
+      "chunks": [
+        "她今晚",
+        "将",
+        "表演",
+        "一首古老的民谣"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "忘记",
+          "hint": "忘记是记不起来，这里说的是她今晚要在台上演唱或表演一首民谣。"
+        }
+      ]
+    }
+  ],
+  "chill": [
+    {
+      "en": "The soup on the table is already chill.",
+      "form": "chill",
+      "zh": "桌上的那碗汤已经是冷的。",
+      "pos": "adj.",
+      "sense": "冷的",
+      "chunks": [
+        "桌上的",
+        "那碗汤",
+        "已经是",
+        "冷的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "滚烫的",
+          "hint": "滚烫的是温度很高、会烫嘴，而这里说汤已经凉了，是冷的。"
+        }
+      ]
+    },
+    {
+      "en": "There was a sharp chill in the winter air.",
+      "form": "chill",
+      "zh": "冬天的空气里带着一阵刺骨的寒冷。",
+      "pos": "n.",
+      "sense": "寒冷",
+      "chunks": [
+        "冬天的空气里",
+        "带着",
+        "一阵刺骨的",
+        "寒冷"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "暖意",
+          "hint": "暖意让人觉得温暖舒适，而冬天空气里让人打颤的是寒冷。"
+        }
+      ]
+    },
+    {
+      "en": "The strange sound sent a chill down his back.",
+      "form": "chill",
+      "zh": "那阵奇怪的声音让他脊背发凉，感到一阵害怕。",
+      "pos": "n.",
+      "sense": "害怕",
+      "chunks": [
+        "那阵奇怪的声音",
+        "让他",
+        "脊背发凉，",
+        "感到一阵",
+        "害怕"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "兴奋",
+          "hint": "兴奋是高兴激动的情绪，而怪声音让人背脊发凉，感到的是害怕。"
+        }
+      ]
+    }
+  ],
+  "damp": [
+    {
+      "en": "My shoes are still damp after walking in the rain.",
+      "form": "damp",
+      "zh": "在雨里走过之后，我的鞋子现在还是潮湿的。",
+      "pos": "adj.",
+      "sense": "潮湿的",
+      "chunks": [
+        "在雨里走过之后，",
+        "我的鞋子",
+        "现在还是",
+        "潮湿的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "干爽的",
+          "hint": "干爽的是完全没有水汽，在雨里走完后鞋子还会沾着水，是潮湿的。"
+        }
+      ]
+    },
+    {
+      "en": "Old books do not keep well in heavy damp.",
+      "form": "damp",
+      "zh": "旧书在很重的潮湿环境里不好保存。",
+      "pos": "n.",
+      "sense": "潮湿",
+      "chunks": [
+        "旧书",
+        "在很重的",
+        "潮湿",
+        "环境里",
+        "不好保存"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "阳光",
+          "hint": "阳光是干燥明亮的光照，而旧书受潮发霉是因为空气里有潮湿。"
+        }
+      ]
+    },
+    {
+      "en": "The morning mist damped the grass by the lake.",
+      "form": "damped",
+      "zh": "清晨的薄雾悄悄把湖边的青草打湿了。",
+      "pos": "v.",
+      "sense": "使潮湿",
+      "chunks": [
+        "清晨的薄雾",
+        "悄悄",
+        "把湖边的青草",
+        "打湿了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "晒干了",
+          "hint": "晒干是把水分去掉，而清晨的薄雾带有水汽，会把青草打湿（使潮湿）。"
+        }
+      ]
+    }
+  ],
+  "damage": [
+    {
+      "en": "Too much sweet food can damage your teeth.",
+      "form": "damage",
+      "zh": "吃太多甜食会损害你的牙齿。",
+      "pos": "v.",
+      "sense": "损害",
+      "chunks": [
+        "吃太多甜食",
+        "会",
+        "损害",
+        "你的牙齿"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "保护",
+          "hint": "保护是让牙齿不受伤害，而吃太多甜食会伤到牙齿，也就是损害牙齿。"
+        }
+      ]
+    },
+    {
+      "en": "Strong winds damaged several small boats last night.",
+      "form": "damaged",
+      "zh": "昨晚大风毁坏了几艘小船。",
+      "pos": "v.",
+      "sense": "毁坏",
+      "chunks": [
+        "昨晚",
+        "大风",
+        "毁坏了",
+        "几艘小船"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "修好了",
+          "hint": "修好是把坏掉的东西弄好，而大风把小船吹坏了，是毁坏。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The hail caused serious damage to the apples.",
+      "form": "damage",
+      "zh": "冰雹对苹果造成了严重的损害。",
+      "pos": "n.",
+      "sense": "损害",
+      "chunks": [
+        "冰雹",
+        "对苹果",
+        "造成了",
+        "严重的",
+        "损害"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "帮助",
+          "hint": "帮助是有益处的，冰雹砸坏了果树上的苹果，带来的是损害。"
+        }
+      ]
+    }
+  ],
+  "cottage": [
+    {
+      "en": "They stayed in a warm wooden cottage by the river.",
+      "form": "cottage",
+      "zh": "他们住进了河边的一间温暖的木头小屋。",
+      "pos": "n.",
+      "sense": "小屋",
+      "chunks": [
+        "他们住进了",
+        "河边的",
+        "一间温暖的",
+        "木头",
+        "小屋"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "大楼",
+          "hint": "大楼通常指高大宽敞的楼房，这里指河边小巧温馨的木头小屋。"
+        }
+      ]
+    },
+    {
+      "en": "We rented a small cottage in the quiet village.",
+      "form": "cottage",
+      "zh": "我们在安静的村子里租下了一间小小的村舍。",
+      "pos": "n.",
+      "sense": "村舍",
+      "chunks": [
+        "我们在安静的村子里",
+        "租下了",
+        "一间小小的",
+        "村舍"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "医院",
+          "hint": "医院是看病的地方，他们在村子里租下来度假或居住的小房子叫村舍。"
+        }
+      ]
+    }
+  ],
+  "lodge": [
+    {
+      "en": "Two college students lodge in my aunt's spare room.",
+      "form": "lodge",
+      "zh": "两名大学生租住在我姑妈的空房间里。",
+      "pos": "v.",
+      "sense": "租住",
+      "chunks": [
+        "两名大学生",
+        "租住",
+        "在我姑妈的",
+        "空房间里"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "打扫",
+          "hint": "打扫是清理房间卫生，这里说两位大学生暂住并付房租住在姑妈家，也就是租住。"
+        }
+      ]
+    },
+    {
+      "en": "The tired guest decided to lodge a complaint.",
+      "form": "lodge",
+      "zh": "疲惫的客人决定正式提出一项投诉。",
+      "pos": "v.",
+      "sense": "正式提出",
+      "chunks": [
+        "疲惫的客人",
+        "决定",
+        "正式提出",
+        "一项投诉"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "撤回",
+          "hint": "撤回是把已经说过的投诉收回去，而这里客人是因为不满而正式提出投诉。"
+        }
+      ]
+    },
+    {
+      "en": "The hikers met at the mountain lodge before dark.",
+      "form": "lodge",
+      "zh": "徒步者们天黑前在山上的乡间小屋会合了。",
+      "pos": "n.",
+      "sense": "乡间小屋",
+      "chunks": [
+        "徒步者们",
+        "天黑前",
+        "在山上的",
+        "乡间小屋",
+        "会合了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "超市",
+          "hint": "超市是买日用品的商店，山里供登山或郊游者歇脚的小房子是乡间小屋。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "individual": [
+    {
+      "en": "Each cup comes in its own individual box.",
+      "form": "individual",
+      "zh": "每个杯子都装在各自单独的盒子里。",
+      "pos": "adj.",
+      "sense": "单独的",
+      "chunks": [
+        "每个杯子",
+        "都装在",
+        "各自",
+        "单独的",
+        "盒子里"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "合用的",
+          "hint": "合用的是大家共用的大盒子，这里强调每个杯子都有自己独立的小盒，即单独的。"
+        }
+      ]
+    },
+    {
+      "en": "The coach gave individual advice to every runner.",
+      "form": "individual",
+      "zh": "教练给每位跑者提供了个别的指导。",
+      "pos": "adj.",
+      "sense": "个别的",
+      "chunks": [
+        "教练",
+        "给每位跑者",
+        "提供了",
+        "个别的",
+        "指导"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "公开的",
+          "hint": "公开的是面向大家一起讲的，这里教练是针对每个人不同情况分别给建议，即个别的。"
+        }
+      ]
+    },
+    {
+      "en": "Each individual in this team plays an important role.",
+      "form": "individual",
+      "zh": "这个团队里的每个个体都起着重要作用。",
+      "pos": "n.",
+      "sense": "个体",
+      "chunks": [
+        "这个团队里的",
+        "每个",
+        "个体",
+        "都起着",
+        "重要作用"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "部门",
+          "hint": "部门是由多人组成的团队单位，这里指团队里面的每一个单独的人（个体）。"
+        }
+      ]
+    }
+  ],
+  "divide": [
+    {
+      "en": "Let us divide the cake equally among four kids.",
+      "form": "divide",
+      "zh": "让我们把这块蛋糕平均分配给四个孩子。",
+      "pos": "v.",
+      "sense": "分配",
+      "chunks": [
+        "让我们",
+        "把这块蛋糕",
+        "平均",
+        "分配",
+        "给四个孩子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "隐藏",
+          "hint": "隐藏是藏起来不让人看到，这里是要把一块蛋糕切成几份分给孩子们（分配）。"
+        }
+      ]
+    },
+    {
+      "en": "We should divide the cost of this long trip.",
+      "form": "divide",
+      "zh": "我们应该共同分担这次长途旅行的费用。",
+      "pos": "v.",
+      "sense": "分担",
+      "chunks": [
+        "我们应该",
+        "共同",
+        "分担",
+        "这次长途旅行的费用"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "增加",
+          "hint": "增加是让花销变多，这里说的是大家一起出钱承担这笔路费，也就是分担。"
+        }
+      ]
+    },
+    {
+      "en": "There is a deep divide between the two views.",
+      "form": "divide",
+      "zh": "这两种观点之间存在着很深的分歧。",
+      "pos": "n.",
+      "sense": "分歧",
+      "chunks": [
+        "这两种观点",
+        "之间",
+        "存在着",
+        "很深的",
+        "分歧"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "共识",
+          "hint": "共识是大家意见一致，而这里说两种观点差距很大、难以统一，也就是分歧。"
+        }
+      ]
+    }
+  ],
+  "personal": [
+    {
+      "en": "This is my personal opinion, not the team's rule.",
+      "form": "personal",
+      "zh": "这是我个人的看法，不是团队的规定。",
+      "pos": "adj.",
+      "sense": "个人的",
+      "chunks": [
+        "这是我",
+        "个人的",
+        "看法，",
+        "不是团队的规定"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "集体的",
+          "hint": "集体的是大家共同商定的，这里强调这只是我自己的想法，也就是个人的。"
+        }
+      ]
+    },
+    {
+      "en": "Kind words are important in daily personal relations.",
+      "form": "personal",
+      "zh": "友善的话语在日常人际的交往中很重要。",
+      "pos": "adj.",
+      "sense": "人际的",
+      "chunks": [
+        "友善的话语",
+        "在日常",
+        "人际的",
+        "交往中",
+        "很重要"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "书面的",
+          "hint": "书面的是写在纸上的文字往来，这里说的是人与人之间平时相处的人际交往。"
+        }
+      ]
+    },
+    {
+      "en": "Each painting shows the artist's personal style.",
+      "form": "personal",
+      "zh": "每幅画都展现了画家个性的风格。",
+      "pos": "adj.",
+      "sense": "个性的",
+      "chunks": [
+        "每幅画",
+        "都展现了",
+        "画家",
+        "个性的",
+        "风格"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "统一的",
+          "hint": "统一的是大家都画得一个样，这里说每幅画都有画家自己独特的、个性的风格。"
+        }
+      ]
+    }
+  ],
+  "private": [
+    {
+      "en": "This small lake is private land, so no fishing.",
+      "form": "private",
+      "zh": "这片小湖属于私有的土地，禁止钓鱼。",
+      "pos": "adj.",
+      "sense": "私有的",
+      "chunks": [
+        "这片小湖",
+        "属于",
+        "私有的",
+        "土地，",
+        "禁止钓鱼"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "公共的",
+          "hint": "公共的是大家都能去用的，这里明确写着禁止钓鱼，说明这片地归个人所有，是私有的。"
+        }
+      ]
+    },
+    {
+      "en": "I want to talk to you about a private matter.",
+      "form": "private",
+      "zh": "我想和你聊聊一件私人的事情。",
+      "pos": "adj.",
+      "sense": "私人的",
+      "chunks": [
+        "我想",
+        "和你聊聊",
+        "一件",
+        "私人的",
+        "事情"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "公开的",
+          "hint": "公开的是可以随便当众讨论的，而这里想单独找人聊，说明是不便外传的私人的事。"
+        }
+      ]
+    }
+  ],
+  "gender": [
+    {
+      "en": "This job is open to people of any gender.",
+      "form": "gender",
+      "zh": "这份工作面向任何性别的人开放。",
+      "pos": "n.",
+      "sense": "性别",
+      "chunks": [
+        "这份工作",
+        "面向",
+        "任何",
+        "性别",
+        "的人开放"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "年龄",
+          "hint": "年龄指岁数大小，而这里说的是不分男女、任何性别的人都可以应聘。"
+        }
+      ]
+    },
+    {
+      "en": "The form asks for your age, city, and gender.",
+      "form": "gender",
+      "zh": "这张表格要求填写你的年龄、城市和性别。",
+      "pos": "n.",
+      "sense": "性别",
+      "chunks": [
+        "这张表格",
+        "要求填写",
+        "你的年龄、城市和",
+        "性别"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "职业",
+          "hint": "职业是从事的工作，表格里和年龄、城市并列填写的个人基本属性是性别。"
+        }
+      ]
+    }
+  ],
+  "male": [
+    {
+      "en": "A male voice answered the phone.",
+      "form": "male",
+      "zh": "一个男性的声音接听了电话。",
+      "pos": "adj.",
+      "sense": "男性的",
+      "chunks": [
+        "一个",
+        "男性的",
+        "声音",
+        "接听了",
+        "电话"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "女性的",
+          "hint": "女性的指女方，这里 male 表示电话那头传来的声音属于男性。"
+        }
+      ]
+    },
+    {
+      "en": "Only one male entered the room.",
+      "form": "male",
+      "zh": "只有一名男子走进了房间。",
+      "pos": "n.",
+      "sense": "男子",
+      "chunks": [
+        "只有",
+        "一名",
+        "男子",
+        "走进了",
+        "房间"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "女子",
+          "hint": "女子指女性，而 male 作名词在这里指进入房间的成年男子。"
+        }
+      ]
+    }
+  ],
+  "female": [
+    {
+      "en": "The meeting needs more female voices.",
+      "form": "female",
+      "zh": "这场会议需要更多女性的声音。",
+      "pos": "adj.",
+      "sense": "女性的",
+      "chunks": [
+        "这场会议",
+        "需要",
+        "更多",
+        "女性的",
+        "声音"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "男性的",
+          "hint": "男性的指男方，而 female 在这里指需要更多来自女性的声音。"
+        }
+      ]
+    },
+    {
+      "en": "A young female asked for the manager.",
+      "form": "female",
+      "zh": "一位年轻的女子要求见经理。",
+      "pos": "n.",
+      "sense": "女子",
+      "chunks": [
+        "一位",
+        "年轻的",
+        "女子",
+        "要求见",
+        "经理"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "男子",
+          "hint": "男子指男性，而 female 作名词在这里指来找经理的一位女子。"
+        }
+      ]
+    }
+  ],
+  "main": [
+    {
+      "en": "Cost is the main concern for most buyers.",
+      "form": "main",
+      "zh": "成本是大多数买家主要的顾虑。",
+      "pos": "adj.",
+      "sense": "主要的",
+      "chunks": [
+        "成本",
+        "是大多数",
+        "买家",
+        "主要的",
+        "顾虑"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "次要的",
+          "hint": "次要的指不太重要的，而 main 在这里指买东西时最核心、主要的顾虑。"
+        }
+      ]
+    },
+    {
+      "en": "Workers fixed the leaking water main.",
+      "form": "main",
+      "zh": "工人们修好了漏水的供水总管道。",
+      "pos": "n.",
+      "sense": "总管道",
+      "chunks": [
+        "工人们",
+        "修好了",
+        "漏水的",
+        "供水",
+        "总管道"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "水龙头",
+          "hint": "水龙头只是家里的末端出水口，而 water main 指主干的供水总管道。"
+        }
+      ]
+    },
+    {
+      "en": "Safety is the main thing on this trip.",
+      "form": "main",
+      "zh": "在这次旅行中安全才是最重要的事情。",
+      "pos": "adj.",
+      "sense": "最重要的",
+      "chunks": [
+        "在这次旅行中",
+        "安全",
+        "才是",
+        "最重要的",
+        "事情"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "多余的",
+          "hint": "多余的指不必要的，这里 main 表示旅途中排在第一位、最重要的事。"
+        }
+      ]
+    }
+  ],
+  "remain": [
+    {
+      "en": "Please remain quiet inside the reading room.",
+      "form": "remain",
+      "zh": "在阅览室里请保持安静。",
+      "pos": "v.",
+      "sense": "保持",
+      "chunks": [
+        "在阅览室里",
+        "请",
+        "保持",
+        "安静"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "打破",
+          "hint": "打破安静是发出响动，而 remain 在这里指继续维持、保持安静的状态。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "They will remain in Beijing until Friday.",
+      "form": "remain",
+      "zh": "他们将在北京停留到周五。",
+      "pos": "v.",
+      "sense": "停留",
+      "chunks": [
+        "他们",
+        "将在北京",
+        "停留",
+        "到周五"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "离开",
+          "hint": "离开是动身走开，而 remain 指待在原来的地方一直停留到周五。"
+        }
+      ]
+    },
+    {
+      "en": "Two empty seats remain in the back row.",
+      "form": "remain",
+      "zh": "后排还剩下两个空座位。",
+      "pos": "v.",
+      "sense": "剩下",
+      "chunks": [
+        "后排",
+        "还",
+        "剩下",
+        "两个",
+        "空座位"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "增加",
+          "hint": "增加是数量变多，而 remain 在这里指坐满一部分后还剩下几个空位。"
+        }
+      ]
+    }
+  ],
+  "inherit": [
+    {
+      "en": "He will inherit his grandfather's old farm.",
+      "form": "inherit",
+      "zh": "他将会继承爷爷的老农场。",
+      "pos": "v.",
+      "sense": "继承",
+      "chunks": [
+        "他",
+        "将会",
+        "继承",
+        "爷爷的",
+        "老农场"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "买下",
+          "hint": "买下需要花钱购买，而 inherit 指作为后代直接继承长辈留下的农场。"
+        }
+      ]
+    },
+    {
+      "en": "The twins inherit their blue eyes from their dad.",
+      "form": "inherit",
+      "zh": "这对双胞胎从爸爸那里经遗传获得一双蓝眼睛。",
+      "pos": "v.",
+      "sense": "经遗传获得",
+      "chunks": [
+        "这对双胞胎",
+        "从爸爸那里",
+        "经遗传获得",
+        "一双",
+        "蓝眼睛"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "学会",
+          "hint": "学会是后天练习得到的本领，而 inherit 指从父母基因里遗传下来的长相特征。"
+        }
+      ]
+    },
+    {
+      "en": "Mia will inherit the team captain role next term.",
+      "form": "inherit",
+      "zh": "米娅下学期将接替队长一职。",
+      "pos": "v.",
+      "sense": "接替",
+      "chunks": [
+        "米娅",
+        "下学期",
+        "将",
+        "接替",
+        "队长一职"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "辞去",
+          "hint": "辞去是不再担任，而 inherit 在这里指从上一任手里接替这个位置。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "heritage": [
+    {
+      "en": "We must protect the town's rich cultural heritage.",
+      "form": "heritage",
+      "zh": "我们必须保护这座古镇丰富的文化遗产。",
+      "pos": "n.",
+      "sense": "遗产",
+      "chunks": [
+        "我们",
+        "必须保护",
+        "这座古镇",
+        "丰富的文化",
+        "遗产"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "风景",
+          "hint": "风景指自然景色，而 heritage 指古镇代代流传下来的文化与历史遗产。"
+        }
+      ]
+    },
+    {
+      "en": "This museum keeps our city's shared heritage alive.",
+      "form": "heritage",
+      "zh": "这座博物馆让全城共同的遗产延续下来。",
+      "pos": "n.",
+      "sense": "遗产",
+      "chunks": [
+        "这座博物馆",
+        "让全城",
+        "共同的",
+        "遗产",
+        "延续下来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "债务",
+          "hint": "债务是欠下的钱款，而 heritage 指城市长期积淀下来的历史传统与遗产。"
+        }
+      ]
+    }
+  ],
+  "major": [
+    {
+      "en": "She played a major role in the school play.",
+      "form": "major",
+      "zh": "她在校园话剧中扮演了一个重要的角色。",
+      "pos": "adj.",
+      "sense": "重要的",
+      "chunks": [
+        "她在",
+        "校园话剧中",
+        "扮演了",
+        "一个",
+        "重要的",
+        "角色"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "微小的",
+          "hint": "微小的表示不起眼，而 major 在这里指戏份很重、很关键的重要角色。"
+        }
+      ]
+    },
+    {
+      "en": "History is his favorite major at college.",
+      "form": "major",
+      "zh": "历史是他在大学里最喜欢的主修课程。",
+      "pos": "n.",
+      "sense": "主修课程",
+      "chunks": [
+        "历史",
+        "是他在大学里",
+        "最喜欢的",
+        "主修课程"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "社团",
+          "hint": "社团是课外兴趣小组，而 major 作名词指大学里专门攻读的主修课程。"
+        }
+      ]
+    },
+    {
+      "en": "My cousin plans to major in math next year.",
+      "form": "major",
+      "zh": "我表哥明年打算主修数学。",
+      "pos": "v.",
+      "sense": "主修",
+      "chunks": [
+        "我表哥",
+        "明年",
+        "打算",
+        "主修",
+        "数学"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "放弃",
+          "hint": "放弃是不再学下去，而 major in 表示把数学作为专业来主修。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "mainstream": [
+    {
+      "en": "This style quickly moved into the fashion mainstream.",
+      "form": "mainstream",
+      "zh": "这种风格很快进入了时尚界的主流。",
+      "pos": "n.",
+      "sense": "主流",
+      "chunks": [
+        "这种风格",
+        "很快",
+        "进入了",
+        "时尚界的",
+        "主流"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "边缘",
+          "hint": "边缘指少有人关注的角落，而 mainstream 指被大多数人接受的主流。"
+        }
+      ]
+    },
+    {
+      "en": "His new idea goes against the mainstream.",
+      "form": "mainstream",
+      "zh": "他的新想法与主流思想背道而驰。",
+      "pos": "n.",
+      "sense": "主流思想",
+      "chunks": [
+        "他的新想法",
+        "与",
+        "主流思想",
+        "背道而驰"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "偏见",
+          "hint": "偏见是片面的看法，而 mainstream 指社会上占主导地位的主流思想。"
+        }
+      ]
+    }
+  ],
+  "stream": [
+    {
+      "en": "The children walked along the clear stream.",
+      "form": "stream",
+      "zh": "孩子们沿着清澈的溪流往前走。",
+      "pos": "n.",
+      "sense": "溪流",
+      "chunks": [
+        "孩子们",
+        "沿着",
+        "清澈的",
+        "溪流",
+        "往前走"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "公路",
+          "hint": "公路是铺好的车行道路，而 stream 在这里指山野间清澈的小溪流。"
+        }
+      ]
+    },
+    {
+      "en": "Fans began to stream out of the hall.",
+      "form": "stream",
+      "zh": "观众们开始从大厅里涌出。",
+      "pos": "v.",
+      "sense": "涌出",
+      "chunks": [
+        "观众们",
+        "开始",
+        "从大厅里",
+        "涌出"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "躲进",
+          "hint": "躲进是往里藏起来，而 stream out 指人群像流水一样接连不断地涌出。"
+        }
+      ]
+    },
+    {
+      "en": "Clear spring water streams down the rocks.",
+      "form": "streams",
+      "zh": "清澈的泉水顺着岩石持续流动。",
+      "pos": "v.",
+      "sense": "流动",
+      "chunks": [
+        "清澈的泉水",
+        "顺着岩石",
+        "持续",
+        "流动"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "结冰",
+          "hint": "结冰会冻住不动，而 stream 在这里指泉水顺着石头表面不停地流动。"
+        }
+      ]
+    }
+  ],
+  "canal": [
+    {
+      "en": "Small boats carry fresh fruit along the canal.",
+      "form": "canal",
+      "zh": "小船沿着运河运送新鲜水果。",
+      "pos": "n.",
+      "sense": "运河",
+      "chunks": [
+        "小船",
+        "沿着",
+        "运河",
+        "运送",
+        "新鲜水果"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "铁路",
+          "hint": "铁路是铺给火车走的轨道，而 canal 指人工开凿出来行船的运河。"
+        }
+      ]
+    },
+    {
+      "en": "We walked beside the quiet canal after dinner.",
+      "form": "canal",
+      "zh": "晚饭后我们沿着安静的运河散步。",
+      "pos": "n.",
+      "sense": "运河",
+      "chunks": [
+        "晚饭后",
+        "我们",
+        "沿着",
+        "安静的",
+        "运河",
+        "散步"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "山谷",
+          "hint": "山谷是两座山之间的低洼地带，而 canal 指人工修建的河道、运河。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ]
+      ]
+    }
+  ],
+  "scream": [
+    {
+      "en": "The child began to scream at the spider.",
+      "form": "scream",
+      "zh": "那个孩子看到蜘蛛就开始尖叫。",
+      "pos": "n. & v.",
+      "sense": "尖叫",
+      "chunks": [
+        "那个孩子",
+        "看到蜘蛛",
+        "就开始",
+        "尖叫"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "微笑",
+          "hint": "微笑是开心的神情，而 scream 指受到惊吓时发出高声的尖叫。"
+        }
+      ]
+    },
+    {
+      "en": "We heard a sudden scream from the yard.",
+      "form": "scream",
+      "zh": "我们听到院子里传来一声突然的喊叫。",
+      "pos": "n. & v.",
+      "sense": "喊叫",
+      "chunks": [
+        "我们",
+        "听到院子里",
+        "传来",
+        "一声突然的",
+        "喊叫"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "耳语",
+          "hint": "耳语是极小声地说话，而 scream 指突然传来的大声喊叫。"
+        }
+      ]
+    }
+  ],
+  "cream": [
+    {
+      "en": "She put fresh cream on top of the cake.",
+      "form": "cream",
+      "zh": "她把新鲜奶油涂在了蛋糕顶部。",
+      "pos": "n.",
+      "sense": "奶油",
+      "chunks": [
+        "她把",
+        "新鲜",
+        "奶油",
+        "涂在了",
+        "蛋糕顶部"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "辣椒",
+          "hint": "辣椒是辛辣的调料，而 cream 是涂在甜品或蛋糕上面的乳白奶油。"
+        }
+      ]
+    },
+    {
+      "en": "They painted the living room walls soft cream.",
+      "form": "cream",
+      "zh": "他们把客厅的墙壁刷成了柔和的奶油色。",
+      "pos": "n.",
+      "sense": "奶油色",
+      "chunks": [
+        "他们把",
+        "客厅的墙壁",
+        "刷成了",
+        "柔和的",
+        "奶油色"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "墨绿色",
+          "hint": "墨绿色是深沉的绿颜色，而 cream 表示颜色时指浅淡柔和的奶油色。"
+        }
+      ]
+    }
+  ],
+  "dairy": [
+    {
+      "en": "The school bus passes a small dairy every morning.",
+      "form": "dairy",
+      "zh": "校车每天早上都会经过一家小乳品场。",
+      "pos": "n.",
+      "sense": "乳品场",
+      "chunks": [
+        "校车",
+        "每天早上",
+        "都会经过",
+        "一家小",
+        "乳品场"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "面包房",
+          "hint": "面包房主要烤面包卖点心，而 dairy 在这里指专门生产牛奶的乳品场。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Check the cold shelf for fresh dairy.",
+      "form": "dairy",
+      "zh": "去冷藏柜看看有没有新鲜的乳制品。",
+      "pos": "n.",
+      "sense": "乳制品",
+      "chunks": [
+        "去冷藏柜",
+        "看看",
+        "有没有",
+        "新鲜的",
+        "乳制品"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "海鲜",
+          "hint": "海鲜指鱼虾等水产品，而 dairy 指牛奶、酸奶和奶酪这类乳制品。"
+        }
+      ]
+    },
+    {
+      "en": "Local dairy sales grew fast last year.",
+      "form": "dairy",
+      "zh": "当地乳品的销量去年增长很快。",
+      "pos": "adj.",
+      "sense": "乳品的",
+      "chunks": [
+        "当地",
+        "乳品的",
+        "销量",
+        "去年",
+        "增长很快"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "海鲜的",
+          "hint": "海鲜的指水产类，而 dairy 在这里修饰销量，表示奶制品、乳品的。"
+        }
+      ]
+    }
+  ],
+  "butter": [
+    {
+      "en": "Melt some butter in a warm pan first.",
+      "form": "butter",
+      "zh": "先在温热的锅里融化一点黄油。",
+      "pos": "n.",
+      "sense": "黄油",
+      "chunks": [
+        "先在",
+        "温热的锅里",
+        "融化",
+        "一点",
+        "黄油"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "盐巴",
+          "hint": "盐巴是咸味调料颗粒，而 butter 是在热锅里会慢慢融化的黄油。"
+        }
+      ]
+    },
+    {
+      "en": "Do not forget to butter the pan first.",
+      "form": "butter",
+      "zh": "别忘了先给烤盘涂上黄油。",
+      "pos": "v.",
+      "sense": "涂黄油于",
+      "chunks": [
+        "别忘了",
+        "先给",
+        "烤盘",
+        "涂上黄油"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "洗干净",
+          "hint": "洗干净是用清水清洗，而 butter 作动词指在烤盘表面涂上一层黄油。"
+        }
+      ]
+    }
+  ],
+  "steam": [
+    {
+      "en": "Thick steam filled the small bathroom quickly.",
+      "form": "steam",
+      "zh": "浓浓的蒸汽很快就充满了小浴室。",
+      "pos": "n.",
+      "sense": "蒸汽",
+      "chunks": [
+        "浓浓的",
+        "蒸汽",
+        "很快就",
+        "充满了",
+        "小浴室"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "灰尘",
+          "hint": "灰尘是干燥的小颗粒，而 steam 是热水遇到空气后冒出的白色水汽、蒸汽。"
+        }
+      ]
+    },
+    {
+      "en": "We usually steam fresh vegetables for dinner.",
+      "form": "steam",
+      "zh": "我们晚饭通常会蒸新鲜蔬菜。",
+      "pos": "v.",
+      "sense": "蒸",
+      "chunks": [
+        "我们",
+        "晚饭",
+        "通常会",
+        "蒸",
+        "新鲜蔬菜"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "油炸",
+          "hint": "油炸要用热油煎炸，而 steam 指利用热蒸汽把食物蒸熟。"
+        }
+      ]
+    },
+    {
+      "en": "The kids still have lots of steam left.",
+      "form": "steam",
+      "zh": "孩子们现在还有很多精力。",
+      "pos": "n.",
+      "sense": "精力",
+      "chunks": [
+        "孩子们",
+        "现在",
+        "还有",
+        "很多",
+        "精力"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "烦恼",
+          "hint": "烦恼是让人发愁的事，而 steam 在这里用来比喻充沛的体力和精力。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "vapour": [
+    {
+      "en": "The hot shower filled the mirror with vapour.",
+      "form": "vapour",
+      "zh": "热水澡让镜子上蒙满了水蒸气。",
+      "pos": "n.",
+      "sense": "水蒸气",
+      "chunks": [
+        "热水澡",
+        "让镜子上",
+        "蒙满了",
+        "水蒸气"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "灰垢",
+          "hint": "灰垢是脏污杂质，而 vapour 指热水散发出来并附在镜面上的水蒸气。"
+        }
+      ]
+    },
+    {
+      "en": "A faint vapour rose off the wet road.",
+      "form": "vapour",
+      "zh": "湿漉漉的路面上升起了一层淡淡的蒸气。",
+      "pos": "n.",
+      "sense": "蒸气",
+      "chunks": [
+        "湿漉漉的路面上",
+        "升起了",
+        "一层",
+        "淡淡的",
+        "蒸气"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "落叶",
+          "hint": "落叶是掉在地面上的树叶，而 vapour 指从潮湿路面飘散出来的蒸气。"
+        }
+      ]
+    }
+  ],
+  "appear": [
+    {
+      "en": "This error message can appear on your screen.",
+      "form": "appear",
+      "zh": "这条报错信息可能会在你的屏幕上出现。",
+      "pos": "v.",
+      "sense": "出现",
+      "chunks": [
+        "这条报错信息",
+        "可能会",
+        "在你的屏幕上",
+        "出现"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "消失",
+          "hint": "消失是看不见了，而 appear 在这里指报错提示弹出来显示、出现在屏幕上。"
+        }
+      ]
+    },
+    {
+      "en": "You appear much happier after the holiday.",
+      "form": "appear",
+      "zh": "假期过后你显得开心多了。",
+      "pos": "v.",
+      "sense": "显得",
+      "chunks": [
+        "假期过后",
+        "你",
+        "显得",
+        "开心多了"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "伪装",
+          "hint": "伪装是故意装出来，而 appear 在这里指整个人看起来、显得更开心。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "They appear to know the answer already.",
+      "form": "appear",
+      "zh": "他们似乎早就知道答案了。",
+      "pos": "v.",
+      "sense": "似乎",
+      "chunks": [
+        "他们",
+        "似乎",
+        "早就知道",
+        "答案了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "拒绝",
+          "hint": "拒绝是不愿意接受，而 appear to 在这里表示从表现看似乎已经知道了。"
+        }
+      ]
+    }
+  ],
+  "appearance": [
+    {
+      "en": "The actor changed his appearance for the new film.",
+      "form": "appearance",
+      "zh": "那位演员为了新电影改变了自己的外貌。",
+      "pos": "n.",
+      "sense": "外貌",
+      "chunks": [
+        "那位演员",
+        "为了新电影",
+        "改变了",
+        "自己的",
+        "外貌"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "性格",
+          "hint": "性格是内在的脾气习惯，而 appearance 在这里指外在长相、外貌。"
+        }
+      ]
+    },
+    {
+      "en": "The phone has a clean and modern appearance.",
+      "form": "appearance",
+      "zh": "这款手机拥有简洁又现代的外观。",
+      "pos": "n.",
+      "sense": "外观",
+      "chunks": [
+        "这款手机",
+        "拥有",
+        "简洁又现代的",
+        "外观"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "重量",
+          "hint": "重量指物体有多沉，而 appearance 在这里指手机看起来的造型和外观。"
+        }
+      ]
+    },
+    {
+      "en": "Her sudden appearance surprised everyone at the party.",
+      "form": "appearance",
+      "zh": "她突然的到来让派对上的每个人都很惊喜。",
+      "pos": "n.",
+      "sense": "到来",
+      "chunks": [
+        "她",
+        "突然的",
+        "到来",
+        "让派对上的每个人",
+        "都很惊喜"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "离开",
+          "hint": "离开是走出聚会现场，而 appearance 在这里指人突然现身、到来。"
+        }
+      ]
+    }
+  ],
+  "vanish": [
+    {
+      "en": "The rabbit can vanish from the stage in seconds.",
+      "form": "vanish",
+      "zh": "那只兔子几秒内就能从舞台上突然消失。",
+      "pos": "v.",
+      "sense": "突然消失",
+      "chunks": [
+        "那只兔子",
+        "几秒内就能",
+        "从舞台上",
+        "突然消失"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "出现",
+          "hint": "出现是露面让人看到，而 vanish 指像变魔术一样一眨眼就突然消失。"
+        }
+      ]
+    },
+    {
+      "en": "The thick fog will vanish once the sun rises.",
+      "form": "vanish",
+      "zh": "太阳一出来浓雾就会突然消失。",
+      "pos": "v.",
+      "sense": "突然消失",
+      "chunks": [
+        "太阳一出来",
+        "浓雾",
+        "就会",
+        "突然消失"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "聚集",
+          "hint": "聚集是越聚越厚，而 vanish 指浓雾很快散尽、突然消失不见。"
+        }
+      ]
+    }
+  ],
+  "emerge": [
+    {
+      "en": "A rainbow began to emerge after the rain.",
+      "form": "emerge",
+      "zh": "大雨过后一道彩虹开始出现。",
+      "pos": "v.",
+      "sense": "出现",
+      "chunks": [
+        "大雨过后",
+        "一道彩虹",
+        "开始",
+        "出现"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "躲藏",
+          "hint": "躲藏是藏起来不露面，而 emerge 在这里指雨停之后显露、出现。"
+        }
+      ]
+    },
+    {
+      "en": "Old memories often emerge when we hear that song.",
+      "form": "emerge",
+      "zh": "听到那首歌时旧日回忆常常在脑海中浮现。",
+      "pos": "v.",
+      "sense": "浮现",
+      "chunks": [
+        "听到那首歌时",
+        "旧日回忆",
+        "常常",
+        "在脑海中",
+        "浮现"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "消散",
+          "hint": "消散是慢慢忘掉，而 emerge 在这里指从前的记忆重新在脑海里浮现。"
+        }
+      ]
+    },
+    {
+      "en": "Small book clubs slowly emerge across the city.",
+      "form": "emerge",
+      "zh": "小型读书会在全城逐渐兴起。",
+      "pos": "v.",
+      "sense": "兴起",
+      "chunks": [
+        "小型读书会",
+        "在全城",
+        "逐渐",
+        "兴起"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "解散",
+          "hint": "解散是停止活动并散掉，而 emerge 在这里指新的团体慢慢发展并兴起。"
+        }
+      ]
+    }
+  ],
+  "emergency": [
+    {
+      "en": "Always keep some cash at home for an emergency.",
+      "form": "emergency",
+      "zh": "家里要常备一些现金以防紧急情况。",
+      "pos": "n.",
+      "sense": "紧急情况",
+      "chunks": [
+        "家里",
+        "要常备",
+        "一些现金",
+        "以防",
+        "紧急情况"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "日常开销",
+          "hint": "日常开销是平时每天花的钱，这里说的是突然遇到意外时的紧急情况。"
+        }
+      ]
+    },
+    {
+      "en": "True friends always show up in an emergency.",
+      "form": "emergency",
+      "zh": "真正的朋友总会在非常时刻出现。",
+      "pos": "n.",
+      "sense": "非常时刻",
+      "chunks": [
+        "真正的朋友",
+        "总会在",
+        "非常时刻",
+        "出现"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "闲暇时间",
+          "hint": "闲暇时间指空闲的时候，这里指的是需要立刻应对的危急时刻。"
+        }
+      ]
+    }
+  ],
+  "urge": [
+    {
+      "en": "Mom always urges us to eat breakfast on time.",
+      "form": "urges",
+      "zh": "妈妈总是催促我们按时吃早饭。",
+      "pos": "v.",
+      "sense": "催促",
+      "chunks": [
+        "妈妈",
+        "总是",
+        "催促",
+        "我们",
+        "按时吃早饭"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "阻止",
+          "hint": "阻止是不让别人去做，而 urge 在这里指不停地催着大家快点去吃早饭。"
+        }
+      ]
+    },
+    {
+      "en": "Local parents urge the school to add more books.",
+      "form": "urge",
+      "zh": "当地家长强烈要求学校多添置一些图书。",
+      "pos": "v.",
+      "sense": "强烈要求",
+      "chunks": [
+        "当地家长",
+        "强烈要求",
+        "学校",
+        "多添置",
+        "一些图书"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "拒绝",
+          "hint": "拒绝是不答应别人的请求，句子说的是家长们迫切希望学校增加图书。"
+        }
+      ]
+    },
+    {
+      "en": "Our coach often urges the team to keep trying.",
+      "form": "urges",
+      "zh": "我们的教练经常鼓励队员们继续努力。",
+      "pos": "v.",
+      "sense": "鼓励",
+      "chunks": [
+        "我们的教练",
+        "经常",
+        "鼓励",
+        "队员们",
+        "继续努力"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "责怪",
+          "hint": "责怪是批评别人做错了事，这里指教练激励大家不要放弃。"
+        }
+      ]
+    }
+  ],
+  "marine": [
+    {
+      "en": "The film shows the beauty of marine nature.",
+      "form": "marine",
+      "zh": "这部电影展示了海洋的自然风光。",
+      "pos": "adj.",
+      "sense": "海洋的",
+      "chunks": [
+        "这部电影",
+        "展示了",
+        "海洋的",
+        "自然风光"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "沙漠的",
+          "hint": "沙漠的指干燥缺水的陆地环境，而 marine 指与大海相关的。"
+        }
+      ]
+    },
+    {
+      "en": "The market sells many kinds of marine goods.",
+      "form": "marine",
+      "zh": "这个市场出售各种海产的货物。",
+      "pos": "adj.",
+      "sense": "海产的",
+      "chunks": [
+        "这个市场",
+        "出售各种",
+        "海产的",
+        "货物"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "山区的",
+          "hint": "山区的物品来自大山里，而 marine 指来自大海的产品。"
+        }
+      ]
+    }
+  ],
+  "bacteria": [
+    {
+      "en": "Good bacteria in yogurt help keep our stomachs healthy.",
+      "form": "bacteria",
+      "zh": "酸奶里的有益细菌有助于保持肠胃健康。",
+      "pos": "n.",
+      "sense": "细菌",
+      "chunks": [
+        "酸奶里的",
+        "有益",
+        "细菌",
+        "有助于保持",
+        "肠胃健康"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "维生素",
+          "hint": "维生素是营养成分，而这里说的是酸奶里帮助肠胃的有益微生物细菌。"
+        }
+      ]
+    },
+    {
+      "en": "Hot water can kill most bacteria on kitchen knives.",
+      "form": "bacteria",
+      "zh": "热水可以杀灭菜刀上的大多数细菌。",
+      "pos": "n.",
+      "sense": "细菌",
+      "chunks": [
+        "热水",
+        "可以杀灭",
+        "菜刀上的",
+        "大多数",
+        "细菌"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "灰尘",
+          "hint": "灰尘是看得见的尘土，而热水消毒针对的是看不见的微小细菌。"
+        }
+      ]
+    }
+  ],
+  "virus": [
+    {
+      "en": "A strong virus made half the class stay home.",
+      "form": "virus",
+      "zh": "一种厉害的病毒让班里一半人只能待在家里。",
+      "pos": "n.",
+      "sense": "病毒",
+      "chunks": [
+        "一种厉害的",
+        "病毒",
+        "让班里一半人",
+        "只能待在家里"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "伤疤",
+          "hint": "伤疤是伤口愈合后的痕迹，这里说的是让人传染生病的病毒。"
+        }
+      ]
+    },
+    {
+      "en": "Bad habits can act as a virus in teams.",
+      "form": "virus",
+      "zh": "坏习惯在团队里会带来有害影响。",
+      "pos": "n.",
+      "sense": "有害影响",
+      "chunks": [
+        "坏习惯",
+        "在团队里",
+        "会带来",
+        "有害影响"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "积极作用",
+          "hint": "积极作用是好结果，而 virus 在比喻用法里指的是会扩散的坏风气或有害影响。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "germ": [
+    {
+      "en": "Cover your mouth to stop germs from spreading.",
+      "form": "germs",
+      "zh": "捂住嘴巴防止病菌四处传播。",
+      "pos": "n.",
+      "sense": "病菌",
+      "chunks": [
+        "捂住嘴巴",
+        "防止",
+        "病菌",
+        "四处传播"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "香气",
+          "hint": "香气是好闻的气味，捂嘴是为了阻挡会传染生病的病菌。"
+        }
+      ]
+    },
+    {
+      "en": "Every drop of pond water holds many tiny germs.",
+      "form": "germs",
+      "zh": "每一滴池塘水里都含有许多微小的微生物。",
+      "pos": "n.",
+      "sense": "微生物",
+      "chunks": [
+        "每一滴",
+        "池塘水里",
+        "都含有",
+        "许多微小的",
+        "微生物"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "石子",
+          "hint": "石子是小石头，而一滴水里肉眼看不见的微小生命体叫微生物。"
+        }
+      ]
+    }
+  ],
+  "immune": [
+    {
+      "en": "Healthy kids are often immune to mild winter colds.",
+      "form": "immune",
+      "zh": "健康的孩子对冬季轻度感冒往往是有免疫力的。",
+      "pos": "adj.",
+      "sense": "有免疫力的",
+      "chunks": [
+        "健康的孩子",
+        "对冬季轻度感冒",
+        "往往是",
+        "有免疫力的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "容易感染的",
+          "hint": "容易感染的意思恰恰相反，immune 表示身体有抵抗力、不容易被传染。"
+        }
+      ]
+    },
+    {
+      "en": "Small family shops are immune from this new fee.",
+      "form": "immune",
+      "zh": "小型家庭店铺在这次新收费上属于豁免的范围。",
+      "pos": "adj.",
+      "sense": "豁免的",
+      "chunks": [
+        "小型家庭店铺",
+        "在这次新收费上",
+        "属于",
+        "豁免的",
+        "范围"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "必缴的",
+          "hint": "必缴的是必须交钱，而 immune from 表示不受这项收费约束、可以豁免。"
+        }
+      ]
+    }
+  ],
+  "balance": [
+    {
+      "en": "A good diet helps balance your daily energy.",
+      "form": "balance",
+      "zh": "健康饮食有助于平衡你每天的精力。",
+      "pos": "v.",
+      "sense": "平衡",
+      "chunks": [
+        "健康饮食",
+        "有助于",
+        "平衡",
+        "你每天的精力"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "消耗",
+          "hint": "消耗是把东西用光，而这里指通过饮食让每天的精力保持均衡稳定。"
+        }
+      ]
+    },
+    {
+      "en": "Good shoes help riders find balance on wet roads.",
+      "form": "balance",
+      "zh": "好鞋子能帮骑行者在湿滑路面上找到平衡。",
+      "pos": "n.",
+      "sense": "平衡",
+      "chunks": [
+        "好鞋子",
+        "能帮骑行者",
+        "在湿滑路面上",
+        "找到",
+        "平衡"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "方向",
+          "hint": "方向指往哪边走，而湿滑路面最需要的是稳住身体不摔倒的平衡。"
+        }
+      ]
+    }
+  ],
+  "parallel": [
+    {
+      "en": "Please draw two clean parallels across the white page.",
+      "form": "parallels",
+      "zh": "请在白纸上画出两条干净利落的平行线。",
+      "pos": "n.",
+      "sense": "平行线",
+      "chunks": [
+        "请在白纸上",
+        "画出",
+        "两条干净利落的",
+        "平行线"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "曲线",
+          "hint": "曲线是弯弯曲曲的线，而 parallel 在几何画图里指方向一致、不相交的平行线。"
+        }
+      ]
+    },
+    {
+      "en": "The new bike path runs parallel to the river.",
+      "form": "parallel",
+      "zh": "这条新自行车道与那条河保持平行的方向。",
+      "pos": "adj.",
+      "sense": "平行的",
+      "chunks": [
+        "这条新自行车道",
+        "与那条河",
+        "保持",
+        "平行的",
+        "方向"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "垂直的",
+          "hint": "垂直的是交叉成直角的方向，这里说的是自行车道顺着河岸并排延伸。"
+        }
+      ]
+    },
+    {
+      "en": "Few young singers can parallel her clear voice.",
+      "form": "parallel",
+      "zh": "很少有年轻歌手能够比得上她清亮的嗓音。",
+      "pos": "v.",
+      "sense": "比得上",
+      "chunks": [
+        "很少有年轻歌手",
+        "能够",
+        "比得上",
+        "她清亮的嗓音"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "模仿",
+          "hint": "模仿是照着别人的样子学，而 parallel 在这里表示水平和她相当、能与她媲美。"
+        }
+      ]
+    }
+  ],
+  "paradox": [
+    {
+      "en": "Our teacher shared a funny paradox in math class.",
+      "form": "paradox",
+      "zh": "老师在数学课上分享了一个有趣的悖论。",
+      "pos": "n.",
+      "sense": "悖论",
+      "chunks": [
+        "老师在数学课上",
+        "分享了",
+        "一个有趣的",
+        "悖论"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "公式",
+          "hint": "公式是用来计算的固定规则，而悖论指的是表面看似自相矛盾的逻辑问题。"
+        }
+      ]
+    },
+    {
+      "en": "My quiet but bold uncle is a real paradox.",
+      "form": "paradox",
+      "zh": "我那位安静又大胆的叔叔真是一个十足的矛盾的人。",
+      "pos": "n.",
+      "sense": "矛盾的人",
+      "chunks": [
+        "我那位安静又大胆的叔叔",
+        "真是一个",
+        "十足的",
+        "矛盾的人"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "普通人",
+          "hint": "普通人指平凡常见的人，而这里强调叔叔性格里安静与大胆并存、显得自相矛盾。"
+        }
+      ]
+    }
+  ],
+  "parade": [
+    {
+      "en": "Children waved small flags during the spring parade.",
+      "form": "parade",
+      "zh": "孩子们在春季游行期间挥舞着小旗子。",
+      "pos": "n.",
+      "sense": "游行",
+      "chunks": [
+        "孩子们",
+        "在春季",
+        "游行",
+        "期间",
+        "挥舞着小旗子"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "考试",
+          "hint": "考试是测试知识，而挥舞小旗子参加的是街头热闹的庆祝游行。"
+        }
+      ]
+    },
+    {
+      "en": "He loves to parade his new watch at school.",
+      "form": "parade",
+      "zh": "他很喜欢在学校里炫耀他的新手表。",
+      "pos": "v.",
+      "sense": "炫耀",
+      "chunks": [
+        "他",
+        "很喜欢",
+        "在学校里",
+        "炫耀",
+        "他的新手表"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "修理",
+          "hint": "修理是把坏了的东西修好，这里说的是他故意把新手表拿出来在同学面前显摆。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "Thousands of people watched the national day parade.",
+      "form": "parade",
+      "zh": "数千名群众观看了这场国庆阅兵。",
+      "pos": "n.",
+      "sense": "阅兵",
+      "chunks": [
+        "数千名群众",
+        "观看了",
+        "这场",
+        "国庆",
+        "阅兵"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "比赛",
+          "hint": "比赛是分出胜负的竞技活动，国庆庆典上展示队伍风采的仪式是阅兵。"
+        }
+      ]
+    }
+  ],
+  "march": [
+    {
+      "en": "The band will march down Main Street at noon.",
+      "form": "march",
+      "zh": "乐队将在中午沿着主街整齐地行进。",
+      "pos": "v.",
+      "sense": "行进",
+      "chunks": [
+        "乐队",
+        "将在中午",
+        "沿着主街",
+        "整齐地",
+        "行进"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "休息",
+          "hint": "休息是停下来歇息，这里说的是乐队一边演奏一边沿着街道列队前行。"
+        }
+      ]
+    },
+    {
+      "en": "Spring flowers begin to open early in March.",
+      "form": "March",
+      "zh": "春天的花朵每到三月就早早开始绽放。",
+      "pos": "n.",
+      "sense": "三月",
+      "chunks": [
+        "春天的花朵",
+        "每到",
+        "三月",
+        "就早早",
+        "开始绽放"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "秋天",
+          "hint": "秋天是落叶的季节，而 March 指的是春暖花开的公历三月。"
+        }
+      ]
+    },
+    {
+      "en": "Workers joined a peaceful march for higher pay.",
+      "form": "march",
+      "zh": "工人们参加了一场争取加薪的和平示威游行。",
+      "pos": "n.",
+      "sense": "示威游行",
+      "chunks": [
+        "工人们",
+        "参加了一场",
+        "争取加薪的",
+        "和平",
+        "示威游行"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "聚餐",
+          "hint": "聚餐是一起吃饭聊天，工人们走上街头表达诉求的活动是示威游行。"
+        }
+      ]
+    }
+  ],
+  "bug": [
+    {
+      "en": "I found a tiny bug inside this red apple.",
+      "form": "bug",
+      "zh": "我在这颗红苹果里发现了一只微小的虫子。",
+      "pos": "n.",
+      "sense": "虫子",
+      "chunks": [
+        "我在这颗红苹果里",
+        "发现了一只",
+        "微小的",
+        "虫子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "种子",
+          "hint": "种子是苹果核里的植物胚芽，而这里说的是钻进果肉里会动的小虫子。"
+        }
+      ]
+    },
+    {
+      "en": "Half the office caught a stomach bug last week.",
+      "form": "bug",
+      "zh": "上周办公室里一半人都染上了肠胃小病。",
+      "pos": "n.",
+      "sense": "小病",
+      "chunks": [
+        "上周",
+        "办公室里一半人",
+        "都染上了",
+        "肠胃",
+        "小病"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "奖杯",
+          "hint": "奖杯是比赛获胜的奖品，bug 在口语里常指容易传染的轻微肠胃或感冒小病。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "en": "A minor bug caused the game app to freeze.",
+      "form": "bug",
+      "zh": "一个轻微的计算机故障导致这款游戏软件卡住了。",
+      "pos": "n.",
+      "sense": "计算机故障",
+      "chunks": [
+        "一个轻微的",
+        "计算机故障",
+        "导致这款游戏软件",
+        "卡住了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "广告",
+          "hint": "广告是推广产品的弹窗内容，软件突然卡死通常是程序代码里的计算机故障引起的。"
+        }
+      ]
+    }
+  ],
+  "insect": [
+    {
+      "en": "Bees and ants are two common kinds of insects.",
+      "form": "insects",
+      "zh": "蜜蜂和蚂蚁是两种非常常见的昆虫。",
+      "pos": "n.",
+      "sense": "昆虫",
+      "chunks": [
+        "蜜蜂和蚂蚁",
+        "是两种",
+        "非常常见的",
+        "昆虫"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "鸟类",
+          "hint": "鸟类有羽毛和翅膀，而蜜蜂和蚂蚁都属于六条腿的小型昆虫。"
+        }
+      ]
+    },
+    {
+      "en": "Bright lights at night always attract many flying insects.",
+      "form": "insects",
+      "zh": "夜晚明亮的灯光总是会吸引来许多会飞的昆虫。",
+      "pos": "n.",
+      "sense": "昆虫",
+      "chunks": [
+        "夜晚明亮的灯光",
+        "总是会",
+        "吸引来",
+        "许多会飞的",
+        "昆虫"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "鱼群",
+          "hint": "鱼群生活在水里，晚上围着灯光乱飞的是趋光的昆虫。"
+        }
+      ]
+    }
+  ],
+  "worm": [
+    {
+      "en": "The hungry bird pulled a worm from the grass.",
+      "form": "worm",
+      "zh": "那只饥饿的小鸟从草丛里叼出了一条蠕虫。",
+      "pos": "n.",
+      "sense": "蠕虫",
+      "chunks": [
+        "那只饥饿的小鸟",
+        "从草丛里",
+        "叼出了一条",
+        "蠕虫"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "树枝",
+          "hint": "树枝是植物枝条，饥饿的小鸟从草丛里叼出来吃的是细长的蠕虫。"
+        }
+      ]
+    },
+    {
+      "en": "My grandfather uses small worms when he goes fishing.",
+      "form": "worms",
+      "zh": "我爷爷去钓鱼时会用上小小的蠕虫。",
+      "pos": "n.",
+      "sense": "蠕虫",
+      "chunks": [
+        "我爷爷",
+        "去钓鱼时",
+        "会用上",
+        "小小的",
+        "蠕虫"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "网球",
+          "hint": "网球是打球用的物品，钓鱼时挂在鱼钩上当鱼饵的是蠕虫。"
+        }
+      ]
+    }
+  ],
+  "wooden": [
+    {
+      "en": "Grandma keeps her old letters in a wooden box.",
+      "form": "wooden",
+      "zh": "奶奶把旧信放在一个木制的盒子里。",
+      "pos": "adj.",
+      "sense": "木制的",
+      "chunks": [
+        "奶奶把旧信",
+        "放在一个",
+        "木制的",
+        "盒子里"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "塑料的",
+          "hint": "塑料的是人工合成材料做的，这里说的是由天然木头做成的盒子。"
+        }
+      ]
+    },
+    {
+      "en": "His wooden smile made the family photo look stiff.",
+      "form": "wooden",
+      "zh": "他那副呆板的笑容让这张全家福显得很僵硬。",
+      "pos": "adj.",
+      "sense": "呆板的",
+      "chunks": [
+        "他那副",
+        "呆板的",
+        "笑容",
+        "让这张全家福",
+        "显得很僵硬"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "灿烂的",
+          "hint": "灿烂的笑容自然又开心，而 wooden 形容像木头一样僵硬、不自然的表情。"
+        }
+      ]
+    }
+  ],
+  "timber": [
+    {
+      "en": "Trucks carry fresh timber down from the northern hills.",
+      "form": "timber",
+      "zh": "卡车把新鲜的木材从北面的山里运下来。",
+      "pos": "n.",
+      "sense": "木材",
+      "chunks": [
+        "卡车",
+        "把新鲜的",
+        "木材",
+        "从北面的山里",
+        "运下来"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "煤炭",
+          "hint": "煤炭是从地下挖出来的黑色矿石燃料，从山林里砍伐运下山的是建筑用木材。"
+        }
+      ]
+    },
+    {
+      "en": "Thick oak timbers hold up the old barn roof.",
+      "form": "timbers",
+      "zh": "粗壮的橡木大木料撑起了这座旧谷仓的屋顶。",
+      "pos": "n.",
+      "sense": "大木料",
+      "chunks": [
+        "粗壮的橡木",
+        "大木料",
+        "撑起了",
+        "这座旧谷仓的",
+        "屋顶"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "玻璃窗",
+          "hint": "玻璃窗用来透光，支撑起厚重谷仓屋顶的是粗大结实的木料梁柱。"
+        }
+      ]
+    }
+  ],
+  "chase": [
+    {
+      "en": "Two playful cats like to chase butterflies outside.",
+      "form": "chase",
+      "zh": "两只爱玩的小猫喜欢在屋外追赶翩翩飞舞的蝴蝶。",
+      "pos": "v.",
+      "sense": "追赶",
+      "chunks": [
+        "两只爱玩的小猫",
+        "喜欢在屋外",
+        "追赶",
+        "翩翩飞舞的蝴蝶"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "躲避",
+          "hint": "躲避是害怕而逃开，贪玩的小猫是兴奋地追在蝴蝶后面跑。"
+        }
+      ]
+    },
+    {
+      "en": "Many young writers chase fame instead of quiet work.",
+      "form": "chase",
+      "zh": "许多年轻作者一心努力获取名气而非安静创作。",
+      "pos": "v.",
+      "sense": "努力获取",
+      "chunks": [
+        "许多年轻作者",
+        "一心",
+        "努力获取",
+        "名气",
+        "而非安静创作"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "放弃",
+          "hint": "放弃是不再想要了，而 chase 在这里表示拼命去追逐、争取名声。"
+        }
+      ]
+    },
+    {
+      "en": "The farmer waved his hat to chase birds away.",
+      "form": "chase",
+      "zh": "农夫挥动帽子把田里的鸟儿赶走。",
+      "pos": "v.",
+      "sense": "赶走",
+      "chunks": [
+        "农夫",
+        "挥动帽子",
+        "把田里的鸟儿",
+        "赶走"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "喂养",
+          "hint": "喂养是给鸟儿吃的，农夫挥帽子是为了把偷吃庄稼的鸟吓跑赶走。"
+        }
+      ]
+    }
+  ],
+  "purchase": [
+    {
+      "en": "You can purchase train tickets online before the trip.",
+      "form": "purchase",
+      "zh": "你可以在出发前在网上购买火车票。",
+      "pos": "v.",
+      "sense": "购买",
+      "chunks": [
+        "你可以在出发前",
+        "在网上",
+        "购买",
+        "火车票"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "退掉",
+          "hint": "退掉是把不要的票退回去，句子说的是出发前先买好火车票。"
+        }
+      ]
+    },
+    {
+      "en": "Our school will purchase new desks for every room.",
+      "form": "purchase",
+      "zh": "我们学校将为每间教室采购一批新课桌。",
+      "pos": "v.",
+      "sense": "采购",
+      "chunks": [
+        "我们学校",
+        "将为每间教室",
+        "采购",
+        "一批新课桌"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "维修",
+          "hint": "维修是修补旧课桌，而 purchase 指花钱批量买进新课桌。"
+        }
+      ]
+    }
+  ],
+  "pursue": [
+    {
+      "en": "She moved to Paris to pursue her music dream.",
+      "form": "pursue",
+      "zh": "她搬去巴黎为了追求自己的音乐梦想。",
+      "pos": "v.",
+      "sense": "追求",
+      "chunks": [
+        "她搬去巴黎",
+        "为了",
+        "追求",
+        "自己的音乐梦想"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "遗忘",
+          "hint": "遗忘是慢慢记不得了，她专程搬到巴黎是为了努力实现自己的音乐梦想。"
+        }
+      ]
+    },
+    {
+      "en": "He plans to pursue medical research after college.",
+      "form": "pursue",
+      "zh": "他打算大学毕业后致力于医学研究。",
+      "pos": "v.",
+      "sense": "致力于",
+      "chunks": [
+        "他打算",
+        "大学毕业后",
+        "致力于",
+        "医学研究"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "停止",
+          "hint": "停止是不再继续做了，这里指他毕业后要投入精力专心研究医学。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The new manager will pursue a fairer pay policy.",
+      "form": "pursue",
+      "zh": "新任经理将会贯彻更公平的薪酬政策。",
+      "pos": "v.",
+      "sense": "贯彻",
+      "chunks": [
+        "新任经理",
+        "将会",
+        "贯彻",
+        "更公平的薪酬政策"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "取消",
+          "hint": "取消是废除不实行了，而 pursue 在政策搭配里表示坚持推进并落实。"
+        }
+      ]
+    }
+  ]
+}

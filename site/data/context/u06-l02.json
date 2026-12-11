@@ -1,0 +1,3230 @@
+{
+  "press": [
+    {
+      "en": "The press waited outside the courthouse for hours.",
+      "form": "press",
+      "zh": "记者们在法院外等了好几个小时。",
+      "pos": "n.",
+      "sense": "记者",
+      "chunks": [
+        "记者们",
+        "在法院外",
+        "等了",
+        "好几个小时"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "律师们",
+          "hint": "守在法院外的是新闻媒体记者，律师提供法律服务。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Press the wet towel against the stain.",
+      "form": "Press",
+      "zh": "把湿毛巾压在那块污渍上面。",
+      "pos": "v.",
+      "sense": "按，压",
+      "chunks": [
+        "把湿毛巾",
+        "压在",
+        "那块污渍",
+        "上面"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "盖到",
+          "hint": "这里要用手向下施力，盖到污渍上只要把它遮住。"
+        }
+      ]
+    }
+  ],
+  "pressure": [
+    {
+      "en": "This pump cannot handle such high water pressure.",
+      "form": "pressure",
+      "zh": "这台水泵无法承受这么高的水压。",
+      "pos": "n.",
+      "sense": "压力",
+      "chunks": [
+        "这台水泵",
+        "无法",
+        "承受",
+        "这么高的水压"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "这么高的水温",
+          "hint": "水压是水对设备施加的压力，水温衡量水的冷热。"
+        }
+      ]
+    },
+    {
+      "en": "She felt pressure to answer the question quickly.",
+      "form": "pressure",
+      "zh": "她觉得自己必须赶快回答问题因而感到紧张。",
+      "pos": "n.",
+      "sense": "紧张",
+      "chunks": [
+        "她",
+        "觉得自己",
+        "必须赶快回答问题",
+        "因而感到紧张"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "因而感到兴奋",
+          "hint": "急着回答带来心理负担，兴奋则偏重激动。"
+        }
+      ]
+    }
+  ],
+  "depress": [
+    {
+      "en": "Being alone on holidays can depress him.",
+      "form": "depress",
+      "zh": "假期里独自一人会让他感到沮丧。",
+      "pos": "v.",
+      "sense": "使沮丧",
+      "chunks": [
+        "假期里",
+        "独自一人",
+        "会让他",
+        "感到沮丧"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "感到轻松",
+          "hint": "独自过节让他情绪低落，轻松说明他没有这种负担。"
+        }
+      ]
+    },
+    {
+      "en": "Higher fuel costs could depress demand for flights.",
+      "form": "depress",
+      "zh": "更高的燃油成本可能抑制乘飞机的需求。",
+      "pos": "v.",
+      "sense": "使萧条",
+      "chunks": [
+        "更高的燃油成本",
+        "可能",
+        "抑制",
+        "乘飞机的需求"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "刺激",
+          "hint": "燃油成本上升可能压低航班需求，刺激需求则会让需求变大。"
+        }
+      ]
+    }
+  ],
+  "repress": [
+    {
+      "en": "She tried to repress her anger during dinner.",
+      "form": "repress",
+      "zh": "吃晚饭时她努力压住自己的怒火。",
+      "pos": "v.",
+      "sense": "抑制（感情）",
+      "chunks": [
+        "吃晚饭时",
+        "她",
+        "努力",
+        "压住自己的怒火"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "说出自己的不满",
+          "hint": "她尽力不让怒气表现出来，说出不满则是在表达情绪。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "He learned to repress his sadness as a child.",
+      "form": "repress",
+      "zh": "他小时候学会了把难过压在心里。",
+      "pos": "v.",
+      "sense": "抑制（感情）",
+      "chunks": [
+        "他",
+        "小时候",
+        "学会了",
+        "把难过压在心里"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "说出心里的难过",
+          "hint": "他学会把悲伤藏起来，说出来则是把感受告诉别人。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "suppress": [
+    {
+      "en": "I could barely suppress my tears at the funeral.",
+      "form": "suppress",
+      "zh": "我在葬礼上几乎忍不住眼泪。",
+      "pos": "v.",
+      "sense": "忍住（眼泪等）",
+      "chunks": [
+        "我",
+        "在葬礼上",
+        "几乎",
+        "忍不住眼泪"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "说不出话",
+          "hint": "题句说的是眼泪快要掉下来，说不出话是没能开口。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "She covered her mouth to suppress a laugh.",
+      "form": "suppress",
+      "zh": "她捂住嘴想要忍住笑声。",
+      "pos": "v.",
+      "sense": "忍住（眼泪等）",
+      "chunks": [
+        "她",
+        "捂住嘴",
+        "想要",
+        "忍住笑声"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "掩住咳嗽声",
+          "hint": "她捂嘴是为了不笑出声，咳嗽声来自咳嗽这个动作。"
+        }
+      ]
+    }
+  ],
+  "impress": [
+    {
+      "en": "You don't need expensive clothes to impress me.",
+      "form": "impress",
+      "zh": "即使不穿昂贵的衣服你也能给我留下深刻印象。",
+      "pos": "v.",
+      "sense": "留下印象",
+      "chunks": [
+        "即使不穿昂贵的衣服",
+        "你",
+        "也能",
+        "给我留下深刻印象"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "认出我",
+          "hint": "题句说给我留下好印象不需要靠昂贵的衣服，认出我只表示知道我是谁。"
+        }
+      ]
+    },
+    {
+      "en": "The dancers impressed us with their balance.",
+      "form": "impressed",
+      "zh": "舞者们凭着出色的平衡能力给我们留下了深刻印象。",
+      "pos": "v.",
+      "sense": "留下印象",
+      "chunks": [
+        "舞者们",
+        "凭着出色的平衡能力",
+        "给我们",
+        "留下了深刻印象"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "做了一个示范",
+          "hint": "留下深刻印象是观众的感受，做示范是给人看怎么完成动作。"
+        }
+      ]
+    }
+  ],
+  "remind": [
+    {
+      "en": "Remind your brother to bring his umbrella.",
+      "form": "Remind",
+      "zh": "记得提醒你弟弟带上雨伞。",
+      "pos": "v.",
+      "sense": "提醒",
+      "chunks": [
+        "记得",
+        "提醒",
+        "你弟弟",
+        "带上雨伞"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "命令",
+          "hint": "提醒是怕他忘记带伞，命令是要求他必须带。"
+        }
+      ]
+    },
+    {
+      "en": "The smell of bread reminds me of childhood.",
+      "form": "reminds",
+      "zh": "面包的香味让我想起了童年。",
+      "pos": "v.",
+      "sense": "使想起",
+      "chunks": [
+        "面包",
+        "的香味",
+        "让我",
+        "想起了童年"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "忘记了童年",
+          "hint": "香味唤起了童年的记忆，忘记则会失去这些记忆。"
+        }
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "en": "The maker recalled the toys over safety concerns.",
+      "form": "recalled",
+      "zh": "由于担忧安全问题厂商召回了这些玩具。",
+      "pos": "v.",
+      "sense": "召回（残损货品等）",
+      "chunks": [
+        "由于担忧安全问题",
+        "厂商",
+        "召回了",
+        "这些玩具"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "重新出售了",
+          "hint": "召回是把已售出的玩具收回，重新出售会把它们再卖给顾客。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "I can still recall our first day at school.",
+      "form": "recall",
+      "zh": "我仍然能想起我们上学的第一天。",
+      "pos": "v.",
+      "sense": "回忆起",
+      "chunks": [
+        "我",
+        "仍然能",
+        "想起",
+        "我们上学的第一天"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "想象",
+          "hint": "上学第一天真实发生过，这里说记得那天的事，想象可以凭空构思。"
+        }
+      ]
+    }
+  ],
+  "monument": [
+    {
+      "en": "The city built a monument to the rescue workers.",
+      "form": "monument",
+      "zh": "这座城市为救援人员建了一座纪念碑。",
+      "pos": "n.",
+      "sense": "纪念碑（或馆、堂、像等）",
+      "chunks": [
+        "这座城市",
+        "为救援人员",
+        "建了",
+        "一座纪念碑"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一间休息室",
+          "hint": "纪念碑用于纪念这些救援人员，休息室是供人休息的地方。"
+        }
+      ]
+    },
+    {
+      "en": "Tourists often visit the monument on the hill.",
+      "form": "monument",
+      "zh": "游客常常参观山上的遗迹。",
+      "pos": "n.",
+      "sense": "历史遗迹",
+      "chunks": [
+        "游客",
+        "常常",
+        "参观",
+        "山上的遗迹"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "山上的新酒店",
+          "hint": "历史遗迹是过去留下来的建筑或场所，新酒店是近期建成的。"
+        }
+      ]
+    }
+  ],
+  "memorial": [
+    {
+      "en": "They laid flowers beside the memorial.",
+      "form": "memorial",
+      "zh": "他们在纪念碑旁献上了鲜花。",
+      "pos": "n.",
+      "sense": "纪念碑",
+      "chunks": [
+        "他们",
+        "在纪念碑旁",
+        "献上了",
+        "鲜花"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在停车场旁",
+          "hint": "献花的地点是用于纪念的碑旁，停车场是停放车辆的地方。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We attended a memorial service for our teacher.",
+      "form": "memorial",
+      "zh": "我们参加了为老师举行的追悼仪式。",
+      "pos": "adj.",
+      "sense": "纪念的，悼念的",
+      "chunks": [
+        "我们",
+        "参加了",
+        "为老师举行的",
+        "追悼仪式"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "退休仪式",
+          "hint": "追悼仪式悼念已去世的人，退休仪式为即将退休的人送别。"
+        }
+      ]
+    }
+  ],
+  "memo": [
+    {
+      "en": "I wrote a memo about the new office hours.",
+      "form": "memo",
+      "zh": "我就新的办公时间写了一份备忘录。",
+      "pos": "n.",
+      "sense": "备忘录",
+      "chunks": [
+        "我",
+        "就新的办公时间",
+        "写了",
+        "一份备忘录"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一份请假条",
+          "hint": "备忘录记录办公安排，请假条用于申请暂时离岗。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The memo asks everyone to lock the back door.",
+      "form": "memo",
+      "zh": "这份备忘录提醒大家锁好后门。",
+      "pos": "n.",
+      "sense": "备忘录",
+      "chunks": [
+        "这份备忘录",
+        "提醒大家",
+        "锁好",
+        "后门"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这份菜单",
+          "hint": "这里用书面记录提醒大家锁门，菜单是用来列出菜品的。"
+        }
+      ]
+    }
+  ],
+  "express": [
+    {
+      "en": "She expressed concern about the delay.",
+      "form": "expressed",
+      "zh": "她对延误表达了担忧。",
+      "pos": "v.",
+      "sense": "表示，表达，表露",
+      "chunks": [
+        "她",
+        "对延误",
+        "表达了",
+        "担忧"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "掩饰了",
+          "hint": "表达担忧是说出自己的担心，掩饰则是把担心藏起来。"
+        }
+      ]
+    },
+    {
+      "en": "We sent the keys by express delivery.",
+      "form": "express",
+      "zh": "我们通过快递寄出了钥匙。",
+      "pos": "adj.",
+      "sense": "快递的",
+      "chunks": [
+        "我们",
+        "通过快递",
+        "寄出了",
+        "钥匙"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "通过普通信件",
+          "hint": "这里用的是快递服务，普通信件通常走普通邮递。"
+        }
+      ]
+    }
+  ],
+  "expressway": [
+    {
+      "en": "We took the expressway to the airport.",
+      "form": "expressway",
+      "zh": "我们沿着高速公路开车去了机场。",
+      "pos": "n.",
+      "sense": "（美国）高速公路",
+      "chunks": [
+        "我们",
+        "沿着高速公路",
+        "开车",
+        "去了机场"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "沿着乡间小路",
+          "hint": "去机场走的是供汽车快速通行的公路，乡间小路规模较小。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Trucks use this expressway to reach the port.",
+      "form": "expressway",
+      "zh": "卡车经由这条高速公路开往港口。",
+      "pos": "n.",
+      "sense": "（美国）高速公路",
+      "chunks": [
+        "卡车",
+        "经由这条高速公路",
+        "开往",
+        "港口"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "经由市中心街道",
+          "hint": "卡车去港口走的是高速公路，市中心街道服务城市内部交通。"
+        }
+      ]
+    }
+  ],
+  "freeway": [
+    {
+      "en": "We left the freeway at the next exit.",
+      "form": "freeway",
+      "zh": "我们从下一个出口驶离了高速公路。",
+      "pos": "n.",
+      "sense": "（美国）高速公路",
+      "chunks": [
+        "我们",
+        "从下一个出口",
+        "驶离了",
+        "高速公路"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "地下停车场",
+          "hint": "这里驶离的是有出入口的高速公路，地下停车场主要用来停车。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A long line of cars blocked the freeway.",
+      "form": "freeway",
+      "zh": "一长串汽车堵住了高速公路。",
+      "pos": "n.",
+      "sense": "（美国）高速公路",
+      "chunks": [
+        "一长串",
+        "汽车",
+        "堵住了",
+        "高速公路"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "小区道路",
+          "hint": "汽车堵的是高速公路，小区道路则供住户和访客进出。"
+        }
+      ]
+    }
+  ],
+  "motorway": [
+    {
+      "en": "We stopped for coffee just off the motorway.",
+      "form": "motorway",
+      "zh": "我们在高速公路出口附近停下来喝咖啡。",
+      "pos": "n.",
+      "sense": "（英国）高速公路",
+      "chunks": [
+        "我们",
+        "在高速公路出口附近",
+        "停下来",
+        "喝咖啡"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在火车站附近",
+          "hint": "停车的地方靠近高速出口，火车站是上下火车的地方。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Our village is ten minutes from the motorway.",
+      "form": "motorway",
+      "zh": "我们村离高速公路只有十分钟的路程。",
+      "pos": "n.",
+      "sense": "（英国）高速公路",
+      "chunks": [
+        "我们村",
+        "离高速公路",
+        "只有",
+        "十分钟的路程"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "离汽车站",
+          "hint": "题句衡量村子离高速公路有多远，汽车站是乘车或换车的站点。"
+        }
+      ]
+    }
+  ],
+  "highway": [
+    {
+      "en": "The highway connects two towns in the mountains.",
+      "form": "highway",
+      "zh": "这条公路把山里的两个小镇连在一起。",
+      "pos": "n.",
+      "sense": "公路，大路",
+      "chunks": [
+        "这条公路",
+        "把",
+        "山里的两个小镇",
+        "连在一起"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这条铁路",
+          "hint": "连接两地的是供车辆通行的公路，铁路供列车行驶。"
+        }
+      ]
+    },
+    {
+      "en": "Our hotel stands just off the main highway.",
+      "form": "highway",
+      "zh": "我们的酒店就在主要公路附近。",
+      "pos": "n.",
+      "sense": "公路，大路",
+      "chunks": [
+        "我们的酒店",
+        "就在",
+        "主要公路",
+        "附近"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "主要航线",
+          "hint": "这里说酒店靠近陆上的干线公路，航线是飞行或航行的路线。"
+        }
+      ]
+    }
+  ],
+  "bypass": [
+    {
+      "en": "We took the bypass to avoid town traffic.",
+      "form": "bypass",
+      "zh": "我们走了绕城公路以避开镇上的车流。",
+      "pos": "n.",
+      "sense": "（绕过城市的）旁路，旁道",
+      "chunks": [
+        "我们",
+        "走了绕城公路",
+        "以避开",
+        "镇上的车流"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "走了镇中心的大街",
+          "hint": "绕城公路让车辆不必开进镇里，镇中心的大街仍在车流中。"
+        }
+      ]
+    },
+    {
+      "en": "You can bypass the city on this route.",
+      "form": "bypass",
+      "zh": "走这条路线你就能绕过市区。",
+      "pos": "v.",
+      "sense": "绕过，避开",
+      "chunks": [
+        "走这条路线",
+        "你",
+        "就能",
+        "绕过市区"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "穿过市区",
+          "hint": "绕行不用经过市区，穿行则要从市区里面通过。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "sideways": [
+    {
+      "en": "Turn sideways to fit through the narrow opening.",
+      "form": "sideways",
+      "zh": "请侧着身子穿过狭窄的洞口。",
+      "pos": "adv.",
+      "sense": "侧着",
+      "chunks": [
+        "请",
+        "侧着身子",
+        "穿过",
+        "狭窄的洞口"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "面朝前方",
+          "hint": "侧着身体可以缩小通过时占用的宽度，面朝前方则正面对着洞口。"
+        }
+      ]
+    },
+    {
+      "en": "She tilted the box sideways to read the label.",
+      "form": "sideways",
+      "zh": "她把盒子向一侧倾斜以便看标签。",
+      "pos": "adv.",
+      "sense": "斜向一边地",
+      "chunks": [
+        "她",
+        "把盒子",
+        "向一侧倾斜",
+        "以便看标签"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "向上举起",
+          "hint": "她把盒子歪向一侧，向上举则是抬高盒子。"
+        }
+      ]
+    }
+  ],
+  "vertical": [
+    {
+      "en": "The climbers faced a nearly vertical rock wall.",
+      "form": "vertical",
+      "zh": "攀登者面对着一面几乎垂直的岩壁。",
+      "pos": "adj.",
+      "sense": "垂直的，直立的",
+      "chunks": [
+        "攀登者",
+        "面对着",
+        "一面几乎垂直的",
+        "岩壁"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一面明显倾斜的",
+          "hint": "几乎垂直表示岩壁接近直上直下，明显倾斜表示偏离直立较多。"
+        }
+      ]
+    },
+    {
+      "en": "The jacket has a vertical pocket on the chest.",
+      "form": "vertical",
+      "zh": "这件夹克的胸前有一个竖向口袋。",
+      "pos": "adj.",
+      "sense": "纵向的",
+      "chunks": [
+        "这件夹克",
+        "的胸前",
+        "有",
+        "一个竖向口袋"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个横向口袋",
+          "hint": "口袋是竖向设计，横向则沿左右方向排列。"
+        }
+      ]
+    }
+  ],
+  "justice": [
+    {
+      "en": "They fought for justice after years of unfair treatment.",
+      "form": "justice",
+      "zh": "多年受到不公对待后他们为公正而斗争。",
+      "pos": "n.",
+      "sense": "公平，公正",
+      "chunks": [
+        "多年受到不公对待后",
+        "他们",
+        "为公正",
+        "而斗争"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "为升职",
+          "hint": "他们想纠正多年受到的不公，升职是取得更高的职务。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The justice wrote a short opinion on the case.",
+      "form": "justice",
+      "zh": "这位法官就此案撰写了一份简短意见。",
+      "pos": "n.",
+      "sense": "法官",
+      "chunks": [
+        "这位法官",
+        "就此案",
+        "撰写了",
+        "一份简短意见"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这位记者",
+          "hint": "司法意见由法官写成，记者则负责报道。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "justify": [
+    {
+      "en": "Can you justify spending so much on one chair?",
+      "form": "justify",
+      "zh": "你能说明为什么花这么多钱买一把椅子是合理的吗？",
+      "pos": "v.",
+      "sense": "证明……是正当的",
+      "chunks": [
+        "你能",
+        "说明",
+        "为什么花这么多钱",
+        "买一把椅子是合理的吗"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "记下",
+          "hint": "这里要求给理由证明花这笔钱合理，记下只是把话写下来。"
+        }
+      ]
+    },
+    {
+      "en": "Good results do not justify treating people badly.",
+      "form": "justify",
+      "zh": "取得好成绩并不能让亏待别人变得合理。",
+      "pos": "v.",
+      "sense": "证明……是正当的",
+      "chunks": [
+        "取得好成绩",
+        "并不能",
+        "让亏待别人",
+        "变得合理"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "不被人发现",
+          "hint": "这里说好成绩不能让亏待别人变得正当，不被发现则是旁人没察觉这件事。"
+        }
+      ]
+    }
+  ],
+  "court": [
+    {
+      "en": "She told the court exactly what she had seen.",
+      "form": "court",
+      "zh": "她向法庭如实讲述了自己所见的情况。",
+      "pos": "n.",
+      "sense": "法院，法庭",
+      "chunks": [
+        "她",
+        "向法庭",
+        "如实讲述了",
+        "自己所见的情况"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "向媒体",
+          "hint": "她把所见告诉了法庭，向媒体讲述则是接受采访或对外发布。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "We booked a tennis court for an hour.",
+      "form": "court",
+      "zh": "我们预订了一小时的网球场使用时间。",
+      "pos": "n.",
+      "sense": "球场",
+      "chunks": [
+        "我们",
+        "预订了",
+        "一小时的",
+        "网球场使用时间"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "网球训练课",
+          "hint": "这里订的是打网球的场地，训练课还会有教练指导。"
+        }
+      ]
+    }
+  ],
+  "jury": [
+    {
+      "en": "The jury listened carefully to both lawyers.",
+      "form": "jury",
+      "zh": "陪审团认真听取了双方律师的陈述。",
+      "pos": "n.",
+      "sense": "陪审团",
+      "chunks": [
+        "陪审团",
+        "认真",
+        "听取了",
+        "双方律师的陈述"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "证人",
+          "hint": "陪审团听取双方意见以便判断，证人负责讲述所知情况。"
+        }
+      ]
+    },
+    {
+      "en": "The jury chose a young singer as the winner.",
+      "form": "jury",
+      "zh": "评审团选定一位年轻歌手为获胜者。",
+      "pos": "n.",
+      "sense": "（竞赛或展览的）评判委员会",
+      "chunks": [
+        "评审团",
+        "选定",
+        "一位年轻歌手",
+        "为获胜者"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "观众",
+          "hint": "有权按竞赛规则评选的是评审团，观众则是观看表演的人。"
+        }
+      ]
+    }
+  ],
+  "trial": [
+    {
+      "en": "The company is running a trial of the new software.",
+      "form": "trial",
+      "zh": "这家公司正在试用这款新软件。",
+      "pos": "n.",
+      "sense": "试验，试用",
+      "chunks": [
+        "这家公司",
+        "正在",
+        "试用",
+        "这款新软件"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "正式发布",
+          "hint": "试用是检验软件是否合用，正式发布则是把成品推出。"
+        }
+      ]
+    },
+    {
+      "en": "Two witnesses gave evidence at the trial.",
+      "form": "trial",
+      "zh": "两名证人在审判中提供了证词。",
+      "pos": "n.",
+      "sense": "审判",
+      "chunks": [
+        "两名证人",
+        "在审判中",
+        "提供了",
+        "证词"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在招聘会上",
+          "hint": "证词是在审理案件时提供的，招聘会用于招人。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "arrest": [
+    {
+      "en": "Police can arrest drivers who refuse to stop.",
+      "form": "arrest",
+      "zh": "警方可以逮捕拒绝停车的司机。",
+      "pos": "v.",
+      "sense": "逮捕",
+      "chunks": [
+        "警方",
+        "可以",
+        "逮捕",
+        "拒绝停车的司机"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "放行",
+          "hint": "逮捕会控制司机的人身自由，放行则是让司机继续走。"
+        }
+      ]
+    },
+    {
+      "en": "The arrest made the evening news.",
+      "form": "arrest",
+      "zh": "这次逮捕行动上了晚间新闻。",
+      "pos": "n.",
+      "sense": "逮捕，拘留",
+      "chunks": [
+        "这次",
+        "逮捕行动",
+        "上了",
+        "晚间新闻"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "搜查行动",
+          "hint": "报道说有人被警方逮捕，搜查则是寻找证据或物品。"
+        }
+      ]
+    }
+  ],
+  "crime": [
+    {
+      "en": "Street crime has fallen since last year.",
+      "form": "crime",
+      "zh": "自去年以来街头犯罪活动已经有所减少。",
+      "pos": "n.",
+      "sense": "犯罪活动，不法行为",
+      "chunks": [
+        "自去年以来",
+        "街头犯罪活动",
+        "已经",
+        "有所减少"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "街头商业活动",
+          "hint": "题句统计的是街头发生的违法活动，街头商业活动包括摆摊等买卖。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Stealing that bicycle was his first crime.",
+      "form": "crime",
+      "zh": "偷那辆自行车是他犯下的第一桩罪行。",
+      "pos": "n.",
+      "sense": "罪行",
+      "chunks": [
+        "偷那辆自行车",
+        "是",
+        "他",
+        "犯下的第一桩罪行"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "犯下的最后一桩罪行",
+          "hint": "这里强调这是他第一次犯罪，最后一桩强调此后再也没犯。"
+        }
+      ]
+    }
+  ],
+  "discrimination": [
+    {
+      "en": "The survey found age discrimination in hiring.",
+      "form": "discrimination",
+      "zh": "调查发现招聘中存在年龄歧视。",
+      "pos": "n.",
+      "sense": "歧视",
+      "chunks": [
+        "调查",
+        "发现",
+        "招聘中",
+        "存在年龄歧视"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "存在年龄限制",
+          "hint": "年龄歧视是因年龄受到不公平对待，年龄限制只描述一项年龄门槛。"
+        }
+      ]
+    },
+    {
+      "en": "They spoke out against discrimination in sports.",
+      "form": "discrimination",
+      "zh": "他们公开发声反对体育界的歧视。",
+      "pos": "n.",
+      "sense": "歧视",
+      "chunks": [
+        "他们",
+        "公开发声",
+        "反对",
+        "体育界的歧视"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "体育界的浪费",
+          "hint": "他们反对不公平地对待某些群体，浪费是白白消耗资源。"
+        }
+      ]
+    }
+  ],
+  "oblige": [
+    {
+      "en": "The lease obliges tenants to pay for repairs.",
+      "form": "obliges",
+      "zh": "租约要求房客承担维修费用。",
+      "pos": "v.",
+      "sense": "（以法律、义务等）强迫，迫使",
+      "chunks": [
+        "租约",
+        "要求",
+        "房客",
+        "承担维修费用"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "允许",
+          "hint": "租约规定房客必须付维修费，允许仅表示付费是被许可的。"
+        }
+      ]
+    },
+    {
+      "en": "The law will oblige shops to show all prices.",
+      "form": "oblige",
+      "zh": "法律将强制商店标出所有价格。",
+      "pos": "v.",
+      "sense": "（以法律、义务等）强迫，迫使",
+      "chunks": [
+        "法律",
+        "将强制",
+        "商店",
+        "标出所有价格"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "将鼓励",
+          "hint": "强制意味着商店必须照办，鼓励意味着希望照办但仍可自行决定。"
+        }
+      ]
+    }
+  ],
+  "responsible": [
+    {
+      "en": "Who is responsible for locking the office tonight?",
+      "form": "responsible",
+      "zh": "今晚谁负责给办公室上锁？",
+      "pos": "adj.",
+      "sense": "有责任的",
+      "chunks": [
+        "今晚",
+        "谁",
+        "负责",
+        "给办公室上锁"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "忘了",
+          "hint": "问题问谁承担锁门的责任，忘了则是在问谁没有记得做。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Parents are responsible for their children's safety.",
+      "form": "responsible",
+      "zh": "父母有责任保障孩子的安全。",
+      "pos": "adj.",
+      "sense": "承担义务的",
+      "chunks": [
+        "父母",
+        "有责任",
+        "保障",
+        "孩子的安全"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "有条件",
+          "hint": "题句强调父母有这个义务，有条件则表示具备相应资源或能力。"
+        }
+      ]
+    }
+  ],
+  "duty": [
+    {
+      "en": "It is my duty to report this problem.",
+      "form": "duty",
+      "zh": "向上报告这个问题是我的职责。",
+      "pos": "n.",
+      "sense": "责任",
+      "chunks": [
+        "向上报告",
+        "这个问题",
+        "是",
+        "我的职责"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "我的习惯",
+          "hint": "报告问题是职责要求，习惯是平日经常做的事。"
+        }
+      ]
+    },
+    {
+      "en": "The nurse goes on duty at seven each morning.",
+      "form": "duty",
+      "zh": "这位护士每天早上七点开始值班。",
+      "pos": "n.",
+      "sense": "上班",
+      "chunks": [
+        "这位护士",
+        "每天早上七点",
+        "开始",
+        "值班"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "休息",
+          "hint": "到了这个时间护士开始工作，休息则是暂停工作。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "charge": [
+    {
+      "en": "There is a small charge for parking here.",
+      "form": "charge",
+      "zh": "在这里停车需要付一点停车费。",
+      "pos": "n.",
+      "sense": "收费",
+      "chunks": [
+        "在这里",
+        "停车",
+        "需要",
+        "付一点停车费"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "提前预约",
+          "hint": "题句提醒停车要付费，预约是预先订位置或时段。"
+        }
+      ]
+    },
+    {
+      "en": "She forgot to charge her phone last night.",
+      "form": "charge",
+      "zh": "她昨晚忘了给手机充电。",
+      "pos": "v.",
+      "sense": "充电",
+      "chunks": [
+        "她",
+        "昨晚",
+        "忘了",
+        "给手机充电"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "给手机关机",
+          "hint": "充电是补充电池电量，关机是让手机停止运行。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "discharge": [
+    {
+      "en": "The doctor approved her discharge from hospital on Friday.",
+      "form": "discharge",
+      "zh": "医生在星期五批准她出院。",
+      "pos": "n.",
+      "sense": "出院",
+      "chunks": [
+        "医生",
+        "在星期五",
+        "批准她",
+        "出院"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "转院",
+          "hint": "出院是离开医院结束这次住院，转院则是换到另一家医院。"
+        }
+      ]
+    },
+    {
+      "en": "The court discharged him after hearing the evidence.",
+      "form": "discharged",
+      "zh": "法庭听取证据后将他释放了。",
+      "pos": "v.",
+      "sense": "释放",
+      "chunks": [
+        "法庭",
+        "听取证据后",
+        "将他",
+        "释放了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "收押了",
+          "hint": "获释后不再被拘押，收押则会把人关起来。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "en": "We need legal advice before signing the lease.",
+      "form": "legal",
+      "zh": "签租约前我们需要法律方面的建议。",
+      "pos": "adj.",
+      "sense": "与法律有关的",
+      "chunks": [
+        "签租约前",
+        "我们",
+        "需要",
+        "法律方面的建议"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "装修方面的建议",
+          "hint": "签合同前要了解法律上的权利和义务，装修建议涉及怎么改造房屋。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "It is legal to park here after six.",
+      "form": "legal",
+      "zh": "六点以后在这里停车是合法的。",
+      "pos": "adj.",
+      "sense": "合法的",
+      "chunks": [
+        "六点以后",
+        "在这里",
+        "停车",
+        "是合法的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "是免费的",
+          "hint": "题句说六点后允许停车，免费只说明不用付钱。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          2,
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "legislation": [
+    {
+      "en": "Parliament will vote on the proposed legislation tomorrow.",
+      "form": "legislation",
+      "zh": "议会明天将对拟议的立法进行表决。",
+      "pos": "n.",
+      "sense": "立法",
+      "chunks": [
+        "议会",
+        "明天",
+        "将对拟议的立法",
+        "进行表决"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "将对已生效的法规",
+          "hint": "拟议立法还在审议中，已生效的法规目前已经有法律效力。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Current legislation requires all children to attend school.",
+      "form": "legislation",
+      "zh": "现行法律要求所有孩子上学。",
+      "pos": "n.",
+      "sense": "法律",
+      "chunks": [
+        "现行法律",
+        "要求",
+        "所有孩子",
+        "上学"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "学校的建议",
+          "hint": "现行法律规定了必须履行的义务，学校的建议没有相同的法律效力。"
+        }
+      ]
+    }
+  ],
+  "item": [
+    {
+      "en": "The biggest item on our budget is rent.",
+      "form": "item",
+      "zh": "我们的预算中最大的一项是房租。",
+      "pos": "n.",
+      "sense": "项目",
+      "chunks": [
+        "我们的预算中",
+        "最大的一项",
+        "是",
+        "房租"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "最小的一项",
+          "hint": "房租是最大的预算项目，最小的一项金额最低。"
+        }
+      ]
+    },
+    {
+      "en": "Please return the item in its original box.",
+      "form": "item",
+      "zh": "请用原来的盒子退回这件商品。",
+      "pos": "n.",
+      "sense": "一件商品（或物品）",
+      "chunks": [
+        "请",
+        "用原来的盒子",
+        "退回",
+        "这件商品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "这张收据",
+          "hint": "这里要退的是买来的物品，收据只是购买凭证。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "clause": [
+    {
+      "en": "This clause allows tenants to keep small pets.",
+      "form": "clause",
+      "zh": "这项条款允许房客养小型宠物。",
+      "pos": "n.",
+      "sense": "条款",
+      "chunks": [
+        "这项条款",
+        "允许",
+        "房客",
+        "养小型宠物"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这项建议",
+          "hint": "合同中的条款明确双方约定，建议只是给人参考。"
+        }
+      ]
+    },
+    {
+      "en": "Underline the clause that begins with because.",
+      "form": "clause",
+      "zh": "给以 because 开头的从句画上底线。",
+      "pos": "n.",
+      "sense": "从句",
+      "chunks": [
+        "给",
+        "以 because 开头的",
+        "从句",
+        "画上底线"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "单词",
+          "hint": "从句是一组有语法结构的词，单词只是一个词。"
+        }
+      ]
+    }
+  ],
+  "draft": [
+    {
+      "en": "I found two errors in the draft report.",
+      "form": "draft",
+      "zh": "我在报告草稿里发现了两个错误。",
+      "pos": "n.",
+      "sense": "草稿",
+      "chunks": [
+        "我",
+        "在报告草稿里",
+        "发现了",
+        "两个错误"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在报告终稿里",
+          "hint": "出错的是尚可修改的初稿，终稿则是最后定下来的版本。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Could you draft a reply to this email?",
+      "form": "draft",
+      "zh": "你能给这封邮件起草一份回复吗？",
+      "pos": "v.",
+      "sense": "起草",
+      "chunks": [
+        "你能",
+        "给这封邮件",
+        "起草",
+        "一份回复吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "找出",
+          "hint": "起草是新写一份回复，找出则是找到已存在的回复。"
+        }
+      ]
+    }
+  ],
+  "drift": [
+    {
+      "en": "The empty boat began to drift downstream.",
+      "form": "drift",
+      "zh": "那艘空船开始顺着水流往下漂。",
+      "pos": "v.",
+      "sense": "漂流",
+      "chunks": [
+        "那艘空船",
+        "开始",
+        "顺着水流",
+        "往下漂"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "往下沉",
+          "hint": "漂流时船浮在水上随水移动，下沉则是进入水面以下。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Clouds drift across the valley every afternoon.",
+      "form": "drift",
+      "zh": "每天下午云朵都会飘过山谷。",
+      "pos": "v.",
+      "sense": "漂流",
+      "chunks": [
+        "每天下午",
+        "云朵",
+        "都会",
+        "飘过山谷"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "笼罩山谷",
+          "hint": "题句描写云从山谷上方缓慢飘过，笼罩强调把山谷遮住。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "en": "Water flows out of the tank through this pipe.",
+      "form": "flows",
+      "zh": "水顺着这根管子从水箱里流出来。",
+      "pos": "v. & n.",
+      "sense": "流动",
+      "chunks": [
+        "水",
+        "顺着这根管子",
+        "从水箱里",
+        "流出来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "流进去",
+          "hint": "水流的方向是出水箱，流进去则是进入水箱。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The fence slows the flow of people into the hall.",
+      "form": "flow",
+      "zh": "围栏减缓了进入大厅的人流。",
+      "pos": "v. & n.",
+      "sense": "流动",
+      "chunks": [
+        "围栏",
+        "减缓了",
+        "进入大厅",
+        "的人流"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的气流",
+          "hint": "这里减缓的是进入大厅的人群，气流是空气的流动。"
+        }
+      ]
+    }
+  ],
+  "float": [
+    {
+      "en": "The leaves float on the surface of the pond.",
+      "form": "float",
+      "zh": "树叶漂浮在池塘的水面上。",
+      "pos": "v.",
+      "sense": "漂浮",
+      "chunks": [
+        "树叶",
+        "漂浮在",
+        "池塘的",
+        "水面上"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "沉落在",
+          "hint": "树叶留在池塘水面上，沉落描述的是下沉。"
+        }
+      ]
+    },
+    {
+      "en": "I watched a balloon float above the houses.",
+      "form": "float",
+      "zh": "我看见一个气球飘在房屋上方。",
+      "pos": "v.",
+      "sense": "浮动",
+      "chunks": [
+        "我",
+        "看见",
+        "一个气球",
+        "飘在房屋上方"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "落在房屋屋顶上",
+          "hint": "气球还在房屋上空飘，落在屋顶表示它碰到了屋顶并停下。"
+        }
+      ]
+    }
+  ],
+  "valid": [
+    {
+      "en": "Is your passport still valid for travel?",
+      "form": "valid",
+      "zh": "你的护照现在还能作为有效旅行证件吗？",
+      "pos": "adj.",
+      "sense": "（法律上）有效的",
+      "chunks": [
+        "你的护照",
+        "现在",
+        "还能",
+        "作为有效旅行证件吗"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "用于买机票吗",
+          "hint": "题句问护照是否仍可作为有效旅行证件，买机票只是订票环节。"
+        }
+      ]
+    },
+    {
+      "en": "That's a valid concern about the new schedule.",
+      "form": "valid",
+      "zh": "你对新日程有这样的顾虑很合理。",
+      "pos": "adj.",
+      "sense": "合理的",
+      "chunks": [
+        "你",
+        "对新日程",
+        "有这样的顾虑",
+        "很合理"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很多余",
+          "hint": "句子认可这个担心有道理，很多余则表示没有必要担心。"
+        }
+      ]
+    }
+  ],
+  "validate": [
+    {
+      "en": "This second test helped validate our first result.",
+      "form": "validate",
+      "zh": "第二次测试帮助我们确认了第一次的结果。",
+      "pos": "v.",
+      "sense": "证明，确认",
+      "chunks": [
+        "第二次测试",
+        "帮助我们",
+        "确认了",
+        "第一次的结果"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "推翻了",
+          "hint": "再次测试支持第一次的结果，推翻表示第一次的结果站不住脚。"
+        }
+      ]
+    },
+    {
+      "en": "Ask staff to validate your parking ticket before leaving.",
+      "form": "validate",
+      "zh": "离开前请工作人员给停车票盖章让它生效。",
+      "pos": "v.",
+      "sense": "使生效",
+      "chunks": [
+        "离开前",
+        "请工作人员",
+        "给停车票盖章",
+        "让它生效"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "让它作废",
+          "hint": "工作人员办理手续后停车票才生效，作废则会取消票的效力。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "appeal": [
+    {
+      "en": "The family decided to appeal against the ruling.",
+      "form": "appeal",
+      "zh": "这家人决定对裁决提起上诉。",
+      "pos": "v.",
+      "sense": "上诉",
+      "chunks": [
+        "这家人",
+        "决定",
+        "对裁决",
+        "提起上诉"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "表示接受",
+          "hint": "提起上诉是请上级法院重新审理，表示接受则是同意裁决。"
+        }
+      ]
+    },
+    {
+      "en": "Bright colours appeal to young children.",
+      "form": "appeal",
+      "zh": "鲜艳的颜色对小孩子很有吸引力。",
+      "pos": "v.",
+      "sense": "有吸引力",
+      "chunks": [
+        "鲜艳的",
+        "颜色",
+        "对小孩子",
+        "很有吸引力"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很有威慑力",
+          "hint": "有吸引力会引起孩子兴趣，有威慑力会让孩子害怕。"
+        }
+      ]
+    }
+  ],
+  "beg": [
+    {
+      "en": "I had to beg my friend to stay.",
+      "form": "beg",
+      "zh": "我不得不恳求朋友留下来。",
+      "pos": "v.",
+      "sense": "恳求，请求",
+      "chunks": [
+        "我",
+        "不得不",
+        "恳求",
+        "朋友留下来"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "命令",
+          "hint": "恳求希望对方答应，命令则是要求对方必须照做。"
+        }
+      ]
+    },
+    {
+      "en": "He used to beg for food outside the market.",
+      "form": "beg",
+      "zh": "他过去常常在市场外乞讨食物。",
+      "pos": "v.",
+      "sense": "乞求",
+      "chunks": [
+        "他",
+        "过去常常",
+        "在市场外",
+        "乞讨食物"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "购买食物",
+          "hint": "乞讨是求人施舍，购买则是付钱取得食物。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "surrender": [
+    {
+      "en": "The soldiers agreed to surrender at dawn.",
+      "form": "surrender",
+      "zh": "士兵们同意在黎明时投降。",
+      "pos": "v.",
+      "sense": "投降，自首",
+      "chunks": [
+        "士兵们",
+        "同意",
+        "在黎明时",
+        "投降"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "撤退",
+          "hint": "投降是向对方停止抵抗，撤退是离开当前阵地。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Visitors must surrender their passes at the exit.",
+      "form": "surrender",
+      "zh": "访客必须在出口处交回通行证。",
+      "pos": "v.",
+      "sense": "交出",
+      "chunks": [
+        "访客",
+        "必须",
+        "在出口处",
+        "交回通行证"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "出示通行证",
+          "hint": "交回后通行证留给管理方，出示之后仍可带走。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "condemn": [
+    {
+      "en": "Both parties condemned the attack in a joint statement.",
+      "form": "condemned",
+      "zh": "双方在一份联合声明中谴责了这次袭击。",
+      "pos": "v.",
+      "sense": "指责，谴责",
+      "chunks": [
+        "双方",
+        "在一份联合声明中",
+        "谴责了",
+        "这次袭击"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "否认了",
+          "hint": "谴责是认定袭击应受批评，否认则是声称袭击没发生。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Losing that bus route would condemn us to isolation.",
+      "form": "condemn",
+      "zh": "失去那条公交线路会让我们陷入与外界隔绝的处境。",
+      "pos": "v.",
+      "sense": "使陷入",
+      "chunks": [
+        "失去那条公交线路",
+        "会让我们",
+        "陷入",
+        "与外界隔绝的处境"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "摆脱",
+          "hint": "失去交通会造成隔绝，摆脱隔绝则是恢复与外界来往。"
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "en": "Please verify the total before paying the bill.",
+      "form": "verify",
+      "zh": "付账之前请核对一下总额。",
+      "pos": "v.",
+      "sense": "核实",
+      "chunks": [
+        "付账之前",
+        "请",
+        "核对一下",
+        "总额"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "修改一下",
+          "hint": "核对是看看总额算得对不对，修改会改变写下的数字。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "This photo verifies that the parcel arrived safely.",
+      "form": "verifies",
+      "zh": "这张照片证明包裹已经安全送达。",
+      "pos": "v.",
+      "sense": "证明",
+      "chunks": [
+        "这张照片",
+        "证明",
+        "包裹",
+        "已经安全送达"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "暗示",
+          "hint": "照片用于证明包裹已经送到，暗示只是提供不确定的线索。"
+        }
+      ]
+    }
+  ],
+  "witness": [
+    {
+      "en": "A witness described the robbery to the police.",
+      "form": "witness",
+      "zh": "一位目击者向警方描述了抢劫经过。",
+      "pos": "n.",
+      "sense": "目击者",
+      "chunks": [
+        "一位目击者",
+        "向警方",
+        "描述了",
+        "抢劫经过"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位嫌疑人",
+          "hint": "向警方描述情况的人亲眼看到了事件，嫌疑人则是涉嫌参与的人。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "I never thought I would witness such a change.",
+      "form": "witness",
+      "zh": "我从没想过自己会见证如此大的变化。",
+      "pos": "v.",
+      "sense": "见证",
+      "chunks": [
+        "我",
+        "从没想过",
+        "自己会",
+        "见证如此大的变化"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "阻止如此大的变化",
+          "hint": "见证是亲历并看到变化，阻止是设法不让变化发生。"
+        }
+      ]
+    }
+  ],
+  "bystander": [
+    {
+      "en": "A bystander caught the child's hat as it fell.",
+      "form": "bystander",
+      "zh": "孩子的帽子掉落时一位旁观者伸手接住了它。",
+      "pos": "n.",
+      "sense": "旁观者",
+      "chunks": [
+        "孩子的帽子掉落时",
+        "一位旁观者",
+        "伸手",
+        "接住了它"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "孩子的妈妈",
+          "hint": "接住帽子的是当时站在旁边的人，妈妈是孩子的家长。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A bystander asked what the crowd was watching.",
+      "form": "bystander",
+      "zh": "一位旁观者问人群在看什么。",
+      "pos": "n.",
+      "sense": "旁观者",
+      "chunks": [
+        "一位旁观者",
+        "问",
+        "人群",
+        "在看什么"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一位主持人",
+          "hint": "问话的人在场边旁观，主持人负责组织或引导活动。"
+        }
+      ]
+    }
+  ],
+  "torture": [
+    {
+      "en": "Waiting for the test results was pure torture.",
+      "form": "torture",
+      "zh": "等待检查结果简直是一种折磨。",
+      "pos": "n.",
+      "sense": "折磨",
+      "chunks": [
+        "等待",
+        "检查结果",
+        "简直是",
+        "一种折磨"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一种享受",
+          "hint": "等结果的人十分煎熬，享受意味着心情愉快。"
+        }
+      ]
+    },
+    {
+      "en": "The thought of my mistake continued to torture me.",
+      "form": "torture",
+      "zh": "想到自己的错误依然让我很痛苦。",
+      "pos": "v.",
+      "sense": "折磨，使痛苦",
+      "chunks": [
+        "想到自己的错误",
+        "依然",
+        "让我",
+        "很痛苦"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很安心",
+          "hint": "回想犯错仍让人难受，安心表示心里踏实。"
+        }
+      ]
+    }
+  ],
+  "victim": [
+    {
+      "en": "The victim of the theft called the police.",
+      "form": "victim",
+      "zh": "那起盗窃案的受害者打电话报了警。",
+      "pos": "n.",
+      "sense": "受害者",
+      "chunks": [
+        "那起盗窃案",
+        "的受害者",
+        "打电话",
+        "报了警"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的目击者",
+          "hint": "报警的人因盗窃受到损失，目击者只是看到了事件。"
+        }
+      ]
+    },
+    {
+      "en": "Our old photos fell victim to a leaking roof.",
+      "form": "victim",
+      "zh": "我们的旧照片因为屋顶漏水而遭了殃。",
+      "pos": "n.",
+      "sense": "牺牲品",
+      "chunks": [
+        "我们的旧照片",
+        "因为屋顶漏水",
+        "而",
+        "遭了殃"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "被保存了下来",
+          "hint": "漏水使旧照片受损，保存下来表示照片得以保留。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "sacrifice": [
+    {
+      "en": "Giving up weekends was a big sacrifice for her.",
+      "form": "sacrifice",
+      "zh": "对她来说放弃周末休息是很大的牺牲。",
+      "pos": "n.",
+      "sense": "牺牲",
+      "chunks": [
+        "对她来说",
+        "放弃周末休息",
+        "是",
+        "很大的牺牲"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很小的让步",
+          "hint": "题句说放弃周末付出的代价很大，小让步只会带来轻微损失。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "I won't sacrifice sleep to finish this game.",
+      "form": "sacrifice",
+      "zh": "我不会为了打完这局游戏牺牲睡眠。",
+      "pos": "v.",
+      "sense": "牺牲",
+      "chunks": [
+        "我",
+        "不会",
+        "为了打完这局游戏",
+        "牺牲睡眠"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "取消约会",
+          "hint": "这里说不愿少睡，取消约会则会影响和别人见面的安排。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "jail": [
+    {
+      "en": "He spent the night in jail after his arrest.",
+      "form": "jail",
+      "zh": "被捕后他在监狱里过了一夜。",
+      "pos": "n.",
+      "sense": "监狱",
+      "chunks": [
+        "被捕后",
+        "他",
+        "在监狱里",
+        "过了一夜"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "在医院里",
+          "hint": "被捕后他被关在监狱，医院则是看病和治疗的地方。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The judge jailed him for stealing a car.",
+      "form": "jailed",
+      "zh": "法官因他偷车判他入狱。",
+      "pos": "v.",
+      "sense": "监禁",
+      "chunks": [
+        "法官",
+        "因他偷车",
+        "判他",
+        "入狱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "赔钱",
+          "hint": "法官判他服监禁刑，赔钱则意味着缴付赔偿。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "prison": [
+    {
+      "en": "Her brother works as a guard at the prison.",
+      "form": "prison",
+      "zh": "她哥哥在监狱担任看守。",
+      "pos": "n.",
+      "sense": "监狱",
+      "chunks": [
+        "她哥哥",
+        "在监狱",
+        "担任",
+        "看守"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在博物馆",
+          "hint": "这里工作的地点是关押人员的监狱，博物馆用来收藏或展出物品。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The prison offers classes for people learning to read.",
+      "form": "prison",
+      "zh": "这所监狱提供供人学习阅读的课程。",
+      "pos": "n.",
+      "sense": "监狱",
+      "chunks": [
+        "这所监狱",
+        "提供",
+        "供人学习阅读的",
+        "课程"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这所学校",
+          "hint": "开设课程的是监狱，学校是专门提供教育的机构。"
+        }
+      ]
+    }
+  ],
+  "punish": [
+    {
+      "en": "The league may punish players who break its rules.",
+      "form": "punish",
+      "zh": "联赛可能会处罚违规球员。",
+      "pos": "v.",
+      "sense": "处罚",
+      "chunks": [
+        "联赛",
+        "可能会",
+        "处罚",
+        "违规球员"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "奖励",
+          "hint": "球员违反规则可能受罚，奖励是给球员好处。"
+        }
+      ]
+    },
+    {
+      "en": "My parents never punished me for asking questions.",
+      "form": "punished",
+      "zh": "我父母从没因为我问问题就惩罚我。",
+      "pos": "v.",
+      "sense": "惩罚",
+      "chunks": [
+        "我父母",
+        "从没",
+        "因为我问问题",
+        "就惩罚我"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "就表扬我",
+          "hint": "这里说明提问不会招来惩罚，表扬是正面肯定。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "penalty": [
+    {
+      "en": "The penalty for late payment is twenty dollars.",
+      "form": "penalty",
+      "zh": "逾期付款的罚金是二十美元。",
+      "pos": "n.",
+      "sense": "处罚，惩罚",
+      "chunks": [
+        "逾期付款",
+        "的罚金",
+        "是",
+        "二十美元"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的手续费",
+          "hint": "罚金是因为没有按时付款而收取的，手续费通常是办理服务的费用。"
+        }
+      ]
+    },
+    {
+      "en": "Working at night comes with a social penalty.",
+      "form": "penalty",
+      "zh": "上夜班会给社交生活带来不利影响。",
+      "pos": "n.",
+      "sense": "不利",
+      "chunks": [
+        "上夜班",
+        "会",
+        "给社交生活",
+        "带来不利影响"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "带来额外好处",
+          "hint": "上夜班不便与亲友相聚，有额外好处则意味着从中受益。"
+        }
+      ]
+    }
+  ],
+  "guilt": [
+    {
+      "en": "She carried the guilt of leaving her friend behind.",
+      "form": "guilt",
+      "zh": "她因为丢下了朋友一直感到内疚。",
+      "pos": "n.",
+      "sense": "内疚",
+      "chunks": [
+        "她",
+        "因为丢下了朋友",
+        "一直",
+        "感到内疚"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "感到骄傲",
+          "hint": "她为丢下朋友而自责，骄傲则是觉得这样做值得肯定。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The police lacked evidence to prove his guilt.",
+      "form": "guilt",
+      "zh": "警方缺乏证据来证明他犯了罪。",
+      "pos": "n.",
+      "sense": "犯罪",
+      "chunks": [
+        "警方",
+        "缺乏证据",
+        "来证明",
+        "他犯了罪"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "他没有犯罪",
+          "hint": "警方缺少的是证明有罪的证据，证明没有犯罪则是相反的目标。"
+        }
+      ]
+    }
+  ],
+  "apologise": [
+    {
+      "en": "You should apologise for arriving so late.",
+      "form": "apologise",
+      "zh": "你应该为来得这么晚道歉。",
+      "pos": "v.",
+      "sense": "道歉",
+      "chunks": [
+        "你",
+        "应该",
+        "为来得这么晚",
+        "道歉"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "说明情况",
+          "hint": "道歉是为迟到表达歉意，说明情况只需讲清迟到的原因。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "I called to apologise for losing your book.",
+      "form": "apologise",
+      "zh": "我打电话是想为弄丢你的书道歉。",
+      "pos": "v.",
+      "sense": "道歉",
+      "chunks": [
+        "我",
+        "打电话",
+        "是想",
+        "为弄丢你的书道歉"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "问你能不能借书",
+          "hint": "电话是为弄丢借来的书表达歉意，借书是另一个请求。"
+        }
+      ]
+    }
+  ],
+  "sin": [
+    {
+      "en": "He believed that lying was a serious sin.",
+      "form": "sin",
+      "zh": "他认为说谎是个严重的过错。",
+      "pos": "n.",
+      "sense": "过错",
+      "chunks": [
+        "他",
+        "认为",
+        "说谎",
+        "是个严重的过错"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "是个无心的失误",
+          "hint": "严重过错表示说谎在道德上很不应该，无心的失误说明没有故意做错。"
+        }
+      ]
+    },
+    {
+      "en": "In his faith, people sin when they steal.",
+      "form": "sin",
+      "zh": "按他的信仰人们偷东西就是犯戒。",
+      "pos": "v.",
+      "sense": "犯戒律",
+      "chunks": [
+        "按他的信仰",
+        "人们",
+        "偷东西",
+        "就是犯戒"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "就是守戒",
+          "hint": "在这一信仰里偷东西违反戒律，守戒则是遵从戒律。"
+        }
+      ]
+    }
+  ],
+  "kneel": [
+    {
+      "en": "Kneel beside the bed to find your keys.",
+      "form": "Kneel",
+      "zh": "请跪在床边找找你的钥匙。",
+      "pos": "v.",
+      "sense": "跪下",
+      "chunks": [
+        "请",
+        "跪在床边",
+        "找找",
+        "你的钥匙"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "站在床边",
+          "hint": "寻钥匙时要屈膝跪下来，站着则保持直立。"
+        }
+      ]
+    },
+    {
+      "en": "We had to kneel to get through the gap.",
+      "form": "kneel",
+      "zh": "我们得跪下来才能穿过缝隙。",
+      "pos": "v.",
+      "sense": "跪下",
+      "chunks": [
+        "我们",
+        "得",
+        "跪下来",
+        "才能穿过缝隙"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "踮起脚",
+          "hint": "只有降低身体才能穿过去，踮脚会把身体抬高。"
+        }
+      ]
+    }
+  ],
+  "mud": [
+    {
+      "en": "There was thick mud on both of my boots.",
+      "form": "mud",
+      "zh": "我的两只靴子上面都沾了厚厚一层泥。",
+      "pos": "n.",
+      "sense": "泥，泥浆",
+      "chunks": [
+        "我的两只靴子",
+        "上面",
+        "都沾了",
+        "厚厚一层泥"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "厚厚一层雪",
+          "hint": "靴子上沾的是湿泥，雪是由冰晶组成的降水。"
+        }
+      ]
+    },
+    {
+      "en": "The dog tracked mud into the kitchen.",
+      "form": "mud",
+      "zh": "那只狗把脚上的湿泥带进了厨房。",
+      "pos": "n.",
+      "sense": "泥，泥浆",
+      "chunks": [
+        "那只狗",
+        "把",
+        "脚上的湿泥",
+        "带进了厨房"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "脚上的雪",
+          "hint": "狗脚上沾的是湿泥，踩到雪则会带来雪或融化的水。"
+        }
+      ]
+    }
+  ],
+  "dignity": [
+    {
+      "en": "She faced the bad news with quiet dignity.",
+      "form": "dignity",
+      "zh": "她面对这个坏消息依然沉着而庄重。",
+      "pos": "n.",
+      "sense": "庄重",
+      "chunks": [
+        "她",
+        "面对这个坏消息",
+        "依然",
+        "沉着而庄重"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "惊慌失措",
+          "hint": "题句说她镇定而得体地面对坏消息，惊慌失措则是不知道该怎么办。"
+        }
+      ]
+    },
+    {
+      "en": "Every worker deserves to be treated with dignity.",
+      "form": "dignity",
+      "zh": "每一位劳动者都值得受到尊重。",
+      "pos": "n.",
+      "sense": "尊严",
+      "chunks": [
+        "每一位劳动者",
+        "都值得",
+        "受到",
+        "尊重"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "同情",
+          "hint": "受到尊重能保有尊严，同情是对他人的遭遇感到怜悯。"
+        }
+      ]
+    }
+  ],
+  "innocent": [
+    {
+      "en": "The police let him go because he was innocent.",
+      "form": "innocent",
+      "zh": "警方放他走了因为他是清白的。",
+      "pos": "adj.",
+      "sense": "清白的，无罪的",
+      "chunks": [
+        "警方",
+        "放他走了",
+        "因为",
+        "他是清白的"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "他主动认错了",
+          "hint": "获释的原因是他没有犯案，主动认错则表示承认自己犯了错。"
+        }
+      ]
+    },
+    {
+      "en": "It was an innocent question from a curious child.",
+      "form": "innocent",
+      "zh": "一个好奇的孩子问了一个天真的问题。",
+      "pos": "adj.",
+      "sense": "天真的",
+      "chunks": [
+        "一个好奇的孩子",
+        "问了",
+        "一个",
+        "天真的问题"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个刻意刁难的问题",
+          "hint": "天真的提问来自单纯的好奇，刻意刁难是故意给人出难题。"
+        }
+      ]
+    }
+  ],
+  "decent": [
+    {
+      "en": "Wear something decent to the graduation ceremony.",
+      "form": "decent",
+      "zh": "参加毕业典礼请穿得体的衣服。",
+      "pos": "adj.",
+      "sense": "得体的，体面的",
+      "chunks": [
+        "参加毕业典礼",
+        "请",
+        "穿",
+        "得体的衣服"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "随便什么衣服",
+          "hint": "题句要求服装适合正式场合，随便什么衣服则没有这样的讲究。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A decent person would return the lost wallet.",
+      "form": "decent",
+      "zh": "正派的人会把捡到的钱包还回去。",
+      "pos": "adj.",
+      "sense": "正派的",
+      "chunks": [
+        "正派的人",
+        "会",
+        "把捡到的钱包",
+        "还回去"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "粗心的人",
+          "hint": "这里说为人诚实会归还失物，粗心描述的是做事不够仔细。"
+        }
+      ]
+    }
+  ],
+  "incentive": [
+    {
+      "en": "The prize gave us an incentive to practise harder.",
+      "form": "incentive",
+      "zh": "这个奖项激励我们更加努力练习。",
+      "pos": "n.",
+      "sense": "刺激，激励",
+      "chunks": [
+        "这个奖项",
+        "激励我们",
+        "更加努力",
+        "练习"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "迫使我们",
+          "hint": "奖项让人更愿意练习，迫使强调人在压力之下别无选择。"
+        }
+      ]
+    },
+    {
+      "en": "Free parking is an incentive to take this job.",
+      "form": "incentive",
+      "zh": "免费停车是应聘这份工作的一个诱因。",
+      "pos": "n.",
+      "sense": "动机",
+      "chunks": [
+        "免费停车",
+        "是",
+        "应聘这份工作",
+        "的一个诱因"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的一个障碍",
+          "hint": "免费停车会增加想做这份工作的意愿，障碍则会阻碍应聘。"
+        }
+      ]
+    }
+  ],
+  "execute": [
+    {
+      "en": "The team executed the new design exactly as planned.",
+      "form": "executed",
+      "zh": "团队完全按照计划落实了新设计。",
+      "pos": "v.",
+      "sense": "执行",
+      "chunks": [
+        "团队",
+        "完全按照计划",
+        "落实了",
+        "新设计"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "修改了",
+          "hint": "团队按计划把新设计付诸实施，修改则改动原有设计。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The king ordered his guards to execute the prisoner.",
+      "form": "execute",
+      "zh": "国王命令他的卫兵处死囚犯。",
+      "pos": "v.",
+      "sense": "处死",
+      "chunks": [
+        "国王",
+        "命令",
+        "他的卫兵",
+        "处死囚犯"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "释放囚犯",
+          "hint": "命令要求处死囚犯，释放则是让囚犯离开拘禁场所。"
+        }
+      ]
+    }
+  ],
+  "loophole": [
+    {
+      "en": "The landlord found a loophole in the rental agreement.",
+      "form": "loophole",
+      "zh": "房东在租赁协议里发现了一个漏洞。",
+      "pos": "n.",
+      "sense": "（法律、合同等的）漏洞",
+      "chunks": [
+        "房东",
+        "在租赁协议里",
+        "发现了",
+        "一个漏洞"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一条重复的条款",
+          "hint": "漏洞可以被用来绕过约定，重复条款只是同一规定出现不止一次。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A tax loophole saved the company thousands of dollars.",
+      "form": "loophole",
+      "zh": "税法中有个漏洞让这家公司省下了数千美元。",
+      "pos": "n.",
+      "sense": "（法律、合同等的）漏洞",
+      "chunks": [
+        "税法中有个漏洞",
+        "让这家公司",
+        "省下了",
+        "数千美元"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "税费普遍下调",
+          "hint": "省下税款是因为规则中有空子，普遍减税源于正式调低税负。"
+        }
+      ]
+    }
+  ]
+}

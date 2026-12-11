@@ -7,6 +7,7 @@ from urllib.parse import urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
+FALLBACK_QUERY = 'fixture=chunks-fallback'
 MODES = {
     'onboarding': ('新用户首次引导（功能介绍与学习安排）', '#/'),
     'home': ('今日首页（复习+自动新词）', '#/'),
@@ -20,6 +21,11 @@ MODES = {
     'strengthen': ('首答已完成（回顾入口与待巩固词）', '#/'),
     'strengthen-done': ('旧巩固记录兼容（今日词表）', '#/list/recap'),
     'recall-window': ('回炉小窗（15 词，前 5 词先消化）', '#/drill/due'),
+    'retry-light': ('默认回炉（两步四选一）', '#/drill/due'),
+    'retry-chunks': ('进阶回炉（签证词块 · 两种语序）', '#/drill/due'),
+    'learn-chunks': ('新词闯关（签证词块）', '#/drill/learn'),
+    'chunks-fallback': ('进阶回炉（无测试句时降级）', '#/drill/due'),
+    'feedback-fold': ('长词卡反馈（渐隐与展开全部）', '#/drill/all?practice=recognition'),
     'recap-home': ('今日回顾入口与词表（12 词，含顽固词和新词）', '#/'),
     'recap-quick': ('抽空快刷（分批轮换 12 词）', '#/drill/recap-quick'),
     'recap-night': ('睡前回顾（重点、全部、连播磨耳朵）', '#/drill/recap-night'),
@@ -49,6 +55,12 @@ def entries(many=False, mode=''):
     if mode in limits:
         spec = [('u07-l01', [])]
         many = True
+    elif mode in ('retry-light', 'retry-chunks', 'learn-chunks'):
+        spec = [('u07-l01', ['visa'])]
+    elif mode == 'chunks-fallback':
+        spec = [('u08-l01', ['dose'])]
+    elif mode == 'feedback-fold':
+        spec = [('u07-l01', ['specific'])]
     elif mode in ('memo-confuse', 'memo-back'):
         spec = [('u08-l01', ['dental', 'dentist'])]
     elif mode == 'memo':
@@ -74,16 +86,25 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Content-Security-Policy', "connect-src 'self' http://127.0.0.1:8766 http://localhost:8766 https://cdn.jsdelivr.net")
         super().end_headers()
 
-    def html(self, body):
+    def body(self, body, content_type):
         content = body.encode('utf-8')
         self.send_response(200)
-        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(content)))
         self.end_headers()
         self.wfile.write(content)
 
+    def html(self, body):
+        self.body(body, 'text/html; charset=utf-8')
+
     def do_GET(self):
         url = urlparse(self.path)
+        if url.path == '/data/book.json' and urlparse(self.headers.get('Referer', '')).query == FALLBACK_QUERY:
+            # 全书已有题库。为降级情景单独提供排除一课的索引。
+            book = json.loads((SITE / 'data' / 'book.json').read_text(encoding='utf-8'))
+            book['contextLessons'] = [lid for lid in book['contextLessons'] if lid != 'u08-l01']
+            self.body(json.dumps(book, ensure_ascii=False), 'application/json; charset=utf-8')
+            return
         if url.path == '/sync.js':
             source = (SITE / 'sync.js').read_text(encoding='utf-8')
             original = 'const P = "lx:sync:", FILE ='
@@ -110,9 +131,10 @@ class Handler(SimpleHTTPRequestHandler):
             seed = '[]'
             if mode not in ('onboarding', 'practice-mobile', 'wrap', 'light-day'):
                 seed = json.dumps(entries(mode in ('backlog', 'complete'), mode), ensure_ascii=False).replace('<', '\\u003c')
-            need_book = mode in ('wrap', 'full-done', 'complete', 'strengthen', 'strengthen-done', 'settings', 'empty', 'target-gap')
+            need_book = mode in ('wrap', 'full-done', 'complete', 'strengthen', 'strengthen-done', 'settings', 'empty', 'target-gap', 'learn-chunks')
             book_json = (SITE / 'data' / 'book.json').read_text(encoding='utf-8').replace('<', '\\u003c') if need_book else 'null'
-            destination = json.dumps(MODES[mode][1])
+            route = MODES[mode][1]
+            destination = json.dumps(f'/?{FALLBACK_QUERY}{route}' if mode == 'chunks-fallback' else '/' + route)
             self.html('''<!doctype html><meta charset="utf-8"><title>准备测试数据</title><p>正在准备演示数据…</p><script src="/srs.js"></script><script>
             const items = ''' + seed + ''', mode = ''' + json.dumps(mode) + ''', book = ''' + book_json + ''', day = SRS.today(), previous = SRS.add(day,-1), now = Date.now(), doc = {};
             const markRestKnown = (keep) => {
@@ -138,6 +160,27 @@ class Handler(SimpleHTTPRequestHandler):
             if (mode === 'recall-window') {
               doc['set:minNew'] = [0, now];
               doc['set:roundSize'] = [15, now];
+            }
+            if (['retry-light', 'retry-chunks', 'chunks-fallback', 'learn-chunks', 'feedback-fold'].includes(mode)) {
+              doc['set:contextChunks'] = [['retry-chunks', 'chunks-fallback', 'learn-chunks'].includes(mode), now];
+              doc['set:autoNext'] = [false, now];
+              doc['set:minNew'] = [0, now];
+              if (mode === 'learn-chunks') {
+                markRestKnown(new Set(items.map(x => x.word)));
+                for (const x of items) {
+                  delete doc['srs:'+x.word];
+                  delete doc[`learn:${x.lid}:g${x.group}`];
+                }
+                doc['set:learnStages'] = [1, now];
+              }
+              if (mode === 'feedback-fold') {
+                doc['memo:specific'] = [{w:'specific', t:
+                  '看到 specific questions 时先想“具体的问题”，这时关注的是问题说得够不够明确。\\n\\n' +
+                  '看到 a specific date 时多半是“某个特定日期”，指从一组可能的日期里指定了一个。\\n\\n' +
+                  '看到 the specifics 时可以想“具体细节”。问人是否记得某件事，可以先问事情的大概，再问时间、地点与人物这些细节。\\n\\n' +
+                  '试着自己造两个句子，一个表示“具体”，另一个表示“特定”。回头看词卡，核对这两个词义分别在哪个场景中最自然。',
+                  ln:['special'], k:'u07-l01', src:'back', at:day, u:now}, now];
+              }
             }
             if (mode === 'recap-home') {
               const reviews = active().filter((_, i) => i < 3 || i > 6);
@@ -250,7 +293,7 @@ class Handler(SimpleHTTPRequestHandler):
               throw new Error('测试地址存在已有数据');
             }
             localStorage.setItem('lx:local-test:sync:doc', JSON.stringify(doc));
-            location.replace('/' + ''' + destination + ''');</script>''')
+            location.replace(''' + destination + ''');</script>''')
             return
         super().do_GET()
 

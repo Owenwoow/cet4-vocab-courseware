@@ -7,7 +7,7 @@ import json
 import re
 import sys
 
-from config import DATA, LESSONS, ROOT
+from config import CONTEXT, DATA, LESSONS, ROOT
 from gloss_words import example_gloss_errors, lemma_candidates
 
 VIDEO_SOURCES = ROOT / "pipeline" / "video_sources.json"
@@ -147,6 +147,7 @@ def validate(path):
     check_roots(r, d)
     check_notes(r, d)
     check_examples(r, d)
+    check_context(r, d)
     check_video(r, d)
     return r, len(seen)
 
@@ -213,6 +214,150 @@ def check_examples(r, data):
         definitions = json.loads(gloss.read_text(encoding="utf-8")) if gloss.exists() else {}
         for error in example_gloss_errors(data, entries, definitions):
             r.err("补充例句", error)
+
+
+CONTEXT_FIELDS = {"en", "form", "zh", "pos", "sense", "chunks", "target", "distractors"}
+CONTEXT_IRREGULAR = {"bases": "basis", "bent": "bend", "bound": "bind", "formulae": "formula",
+                     "undid": "undo", "undone": "undo"}
+CONTEXT_FORM = re.compile(r"[A-Za-z]+(?:['-][A-Za-z]+)*(?: [A-Za-z]+(?:['-][A-Za-z]+)*)*")
+HAN = re.compile(r"[\u3400-\u9fff]")
+
+
+def is_context_form(word, form):
+    """词组可变化一个组成词，其余组成词保留原样。"""
+    base = re.split(r"[ -]", word.casefold())
+    actual = re.split(r"[ -]", form.casefold())
+    if len(base) != len(actual) or re.findall(r"[ -]", word) != re.findall(r"[ -]", form):
+        return False
+    changes = [(a, b) for a, b in zip(base, actual) if a != b]
+    if len(changes) != 1:
+        return not changes
+    a, b = changes[0]
+    return is_example_target(a, b) or CONTEXT_IRREGULAR.get(b) == a
+
+
+def read_unique_keys(pairs):
+    data = {}
+    for key, value in pairs:
+        if key in data:
+            raise ValueError(f"字段重复 {key!r}")
+        data[key] = value
+    return data
+
+
+def sentence_identity(text):
+    return tuple(re.findall(r"[a-z0-9']+", text.casefold().replace("’", "'")))
+
+
+def chinese_text(value):
+    return (isinstance(value, str) and value == value.strip()
+            and not re.search(r"[\r\n]", value) and bool(HAN.search(value)))
+
+
+def visible_chunk(text):
+    return re.sub(r"[\s，。！？、；：,.!?;:]+", "", text)
+
+
+def check_context_chunks(r, where, item):
+    chunks = item["chunks"]
+    if not isinstance(chunks, list) or not 4 <= len(chunks) <= 6 or not all(map(chinese_text, chunks)):
+        r.err(where, "chunks 应为 4–6 个非空中文词块")
+        return
+    shown = {visible_chunk(chunk) for chunk in chunks}
+    if len(shown) != len(chunks):
+        r.err(where, "正确词块有重复")
+    if (any(re.search(r"[。！？]", chunk) for chunk in chunks) or not isinstance(item["zh"], str)
+            or item["zh"][:-1] != "".join(chunks) or item["zh"][-1:] not in ("。", "！", "？")):
+        r.err(where, "zh 必须由 chunks 按原顺序拼接，再加一个中文句末标点")
+    if type(item["target"]) is not int or not 0 <= item["target"] < len(chunks):
+        r.err(where, "target 应是正确词块的有效下标（从 0 开始）")
+
+    distractors = item["distractors"]
+    if not isinstance(distractors, list) or not 1 <= len(distractors) <= 2:
+        r.err(where, "distractors 应为 1–2 个干扰块")
+    else:
+        for distractor in distractors:
+            if (not isinstance(distractor, dict) or set(distractor) != {"text", "hint"}
+                    or not all(map(chinese_text, distractor.values()))):
+                r.err(where, "干扰块须有非空的中文 text 和 hint")
+                continue
+            text = visible_chunk(distractor["text"])
+            if text in shown:
+                r.err(where, f"干扰块与其它词块重复：{distractor['text']}")
+            shown.add(text)
+
+    alternatives = item.get("alternatives", [])
+    if not isinstance(alternatives, list):
+        r.err(where, "alternatives 应为排列数组")
+        return
+    standard = tuple(range(len(chunks)))
+    seen = {standard}
+    for order in alternatives:
+        if (not isinstance(order, list) or not all(type(i) is int for i in order)
+                or tuple(sorted(order)) != standard):
+            r.err(where, f"替代顺序必须包含每个正确词块的下标各一次：{order!r}")
+        elif tuple(order) in seen:
+            r.err(where, f"替代顺序重复或与默认顺序相同：{order!r}")
+        else:
+            seen.add(tuple(order))
+
+
+def check_context(r, data):
+    path = CONTEXT / f"{data['id']}.json"
+    if not path.exists():
+        return
+    try:
+        context = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=read_unique_keys)
+        if not isinstance(context, dict):
+            raise ValueError("顶层应为以词条原文为键的对象")
+    except (ValueError, OSError) as exc:
+        r.err("词块练习", f"读取失败：{exc}")
+        return
+
+    entries = {e["word"]: e for g in data["groups"] for e in g["entries"]}
+    for word in sorted(entries.keys() - context.keys()):
+        r.err("词块练习", f"缺少词条 {word}")
+    for word in sorted(context.keys() - entries.keys()):
+        r.err("词块练习", f"本课没有词条 {word}")
+
+    seen = {sentence_identity(e["ex"]["en"]) for e in entries.values() if (e.get("ex") or {}).get("en")}
+    examples_path = DATA / "examples" / path.name
+    if examples_path.exists():
+        try:
+            existing = json.loads(examples_path.read_text(encoding="utf-8"))["entries"]
+            seen.update(sentence_identity(example["en"]) for items in existing.values() for example in items)
+        except (AttributeError, KeyError, OSError, TypeError, ValueError):
+            r.err("词块练习", "无法读取展示用补充例句以核对重复")
+
+    for word, entry in entries.items():
+        if word not in context:
+            continue
+        where = f"词块练习 {word}"
+        items = context[word]
+        if not isinstance(items, list) or not 2 <= len(items) <= 3:
+            r.err(where, "每词应有 2–3 条独立例句")
+            continue
+        senses = [(s["pos"], s["mean"].replace("[[", "").replace("]]", ""))
+                  for p in entry["prons"] for s in p["senses"]]
+        for index, item in enumerate(items, 1):
+            label = f"{where} 第 {index} 句"
+            if not isinstance(item, dict) or not CONTEXT_FIELDS <= item.keys() <= CONTEXT_FIELDS | {"alternatives"}:
+                r.err(label, "字段不符合词块练习格式")
+                continue
+            en, form, pos, sense = (item[k] for k in ("en", "form", "pos", "sense"))
+            if not isinstance(en, str) or en != en.strip() or not re.search(r"[A-Za-z]", en) or re.search(r"[‘’“”\r\n]", en):
+                r.err(label, "英文例句缺失或格式错误")
+            else:
+                identity = sentence_identity(en)
+                if identity in seen:
+                    r.err(label, f"例句与展示例句或本课其他测试句重复：{en}")
+                seen.add(identity)
+                if (not isinstance(form, str) or not CONTEXT_FORM.fullmatch(form) or not is_context_form(word, form)
+                        or not re.search(r"(?<![A-Za-z0-9'])" + re.escape(form) + r"(?![A-Za-z0-9'])", en, re.I)):
+                    r.err(label, f"form 必须是出现在英文单词边界上的目标词或其词形：{form!r}")
+            if not chinese_text(sense) or not any(pos == p and sense in mean for p, means in senses for mean in means.split("；")):
+                r.err(label, f"pos 和 sense 必须对应词卡上的同一词性及释义：{pos!r} {sense!r}")
+            check_context_chunks(r, label, item)
 
 
 def find_at_boundary(s, t, start=0):
@@ -408,6 +553,11 @@ def check_video(r, data):
 def main(ids):
     files = [LESSONS / f"{i}.json" for i in ids] if ids else sorted(LESSONS.glob("*.json"))
     failed = False
+    if not ids:
+        unknown = {f.name for f in CONTEXT.glob("*.json")} - {f.name for f in files}
+        for name in sorted(unknown):
+            print(f"[FAIL] 词块练习 {name}：没有对应的课")
+        failed |= bool(unknown)
     for f in files:
         r, n = validate(f)
         status = "FAIL" if r.errors else "OK"

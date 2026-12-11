@@ -1,0 +1,959 @@
+{
+  "margin": [
+    {
+      "en": "Write your name in the left margin.",
+      "form": "margin",
+      "zh": "请把名字写在左边的页边空白处。",
+      "pos": "n.",
+      "sense": "页边空白处",
+      "chunks": ["请把名字","写在","左边的","页边空白处"],
+      "target": 3,
+      "distractors": [{"text":"书脊","hint":"书脊是装订处，这里要把名字写在页面的留白里。"}]
+    },
+    {
+      "en": "The shop made a small margin on each sale.",
+      "form": "margin",
+      "zh": "这家店每卖出一件商品就赚一点利润。",
+      "pos": "n.",
+      "sense": "利润",
+      "chunks": ["这家店","每卖出一件商品","就赚一点","利润"],
+      "target": 3,
+      "distractors": [{"text":"折扣","hint":"折扣是从售价里减去的钱，句子说的是店里赚到的钱。"}]
+    },
+    {
+      "en": "A path follows the northern margin of the lake.",
+      "form": "margin",
+      "zh": "一条小路沿着湖的北侧边缘延伸。",
+      "pos": "n.",
+      "sense": "边缘",
+      "chunks": ["一条小路","沿着","湖的北侧","边缘","延伸"],
+      "target": 3,
+      "distractors": [{"text":"湖心","hint":"湖心在湖的中央，小路沿着湖最外侧的一带延伸。"}]
+    }
+  ],
+  "boundary": [
+    {
+      "en": "A low wall marks the boundary between the two gardens.",
+      "form": "boundary",
+      "zh": "一道矮墙标出了两个花园之间的分界线。",
+      "pos": "n.",
+      "sense": "分界线",
+      "chunks": ["一道矮墙","标出了","两个花园之间的","分界线"],
+      "target": 3,
+      "distractors": [{"text":"入口","hint":"矮墙标明两块地方在哪里分开，句子没说从哪儿进去。"}]
+    },
+    {
+      "en": "The school built a fence along its southern boundary.",
+      "form": "boundary",
+      "zh": "学校沿着自己南边的边界建了围栏。",
+      "pos": "n.",
+      "sense": "边界",
+      "chunks": ["学校","沿着","自己南边的","边界","建了围栏"],
+      "target": 3,
+      "distractors": [{"text":"校门","hint":"校门是一个出入口，围栏沿着学校用地的南侧边线修建。"}]
+    }
+  ],
+  "bound": [
+    {
+      "en": "You're bound to feel better after a rest.",
+      "form": "bound",
+      "zh": "休息一下你一定会感觉好一些。",
+      "pos": "adj.",
+      "sense": "一定会",
+      "chunks": ["休息一下","你","一定会","感觉好一些"],
+      "target": 2,
+      "distractors": [{"text":"也许会","hint":"bound to 把好转说成很有把握的结果，语气比“也许”强。"}]
+    },
+    {
+      "en": "We took a bus bound for the city center.",
+      "form": "bound",
+      "zh": "我们坐上了一辆开往市中心的公交车。",
+      "pos": "adj.",
+      "sense": "准备前往（某地）",
+      "chunks": ["我们","坐上了","一辆","开往","市中心的公交车"],
+      "target": 3,
+      "distractors": [{"text":"驶离","hint":"bound for 指明公交车要去的地方，市中心是目的地。"}]
+    },
+    {
+      "en": "The dog bounded across the yard to greet us.",
+      "form": "bounded",
+      "zh": "那条狗蹦跳着穿过院子来迎接我们。",
+      "pos": "v.",
+      "sense": "跳跃",
+      "chunks": ["那条狗","蹦跳着","穿过院子","来迎接我们"],
+      "target": 1,
+      "distractors": [{"text":"踱着步","hint":"bounded 表示一蹦一跳地移动，踱步是在慢慢走。"}]
+    }
+  ],
+  "bounce": [
+    {
+      "en": "The ball bounced off the wall and hit my leg.",
+      "form": "bounced",
+      "zh": "球撞到墙上后弹了回来打中了我的腿。",
+      "pos": "v.",
+      "sense": "弹起",
+      "chunks": ["球","撞到墙上后","弹了回来","打中了我的腿"],
+      "target": 2,
+      "distractors": [{"text":"滑了下来","hint":"球撞墙后改变方向离开墙面，接着打到了腿。"}]
+    },
+    {
+      "en": "Sunlight bounces off the mirror onto the wall.",
+      "form": "bounces",
+      "zh": "阳光照到镜子上后反射到了墙上。",
+      "pos": "v.",
+      "sense": "反射",
+      "chunks": ["阳光","照到镜子上后","反射","到了墙上"],
+      "target": 2,
+      "distractors": [{"text":"透射","hint":"光在镜面改变方向后照上墙。“透射”指光穿过物体。"}]
+    },
+    {
+      "en": "This old ball has lost most of its bounce.",
+      "form": "bounce",
+      "zh": "这个旧球已经差不多失去了弹跳能力。",
+      "pos": "n.",
+      "sense": "弹跳",
+      "chunks": ["这个旧球","已经","差不多失去了","弹跳能力"],
+      "target": 3,
+      "distractors": [{"text":"滚动能力","hint":"bounce 说的是球碰地后弹起来的能力，滚动是沿地面转着走。"}]
+    }
+  ],
+  "horizon": [
+    {
+      "en": "We watched the sun sink below the horizon.",
+      "form": "horizon",
+      "zh": "我们看着太阳落到了地平线以下。",
+      "pos": "n.",
+      "sense": "地平线",
+      "chunks": ["我们","看着太阳","落到了","地平线","以下"],
+      "target": 3,
+      "distractors": [{"text":"天顶","hint":"太阳下沉时越过的是远处天地相接的线，天顶在头顶正上方。"}]
+    },
+    {
+      "en": "Meeting new people can really broaden your horizons.",
+      "form": "horizons",
+      "zh": "结识新朋友确实能开阔你的眼界。",
+      "pos": "n.",
+      "sense": "眼界",
+      "chunks": ["结识新朋友","确实能","开阔","你的","眼界"],
+      "target": 4,
+      "distractors": [{"text":"人脉","hint":"交朋友是原因，broaden your horizons 说的是见识变广。"}]
+    }
+  ],
+  "edge": [
+    {
+      "en": "Keep the glass away from the edge of the table.",
+      "form": "edge",
+      "zh": "请把杯子放得离桌子边缘远一点。",
+      "pos": "n.",
+      "sense": "边缘",
+      "chunks": ["请把杯子","放得","离桌子","边缘","远一点"],
+      "target": 3,
+      "distractors": [{"text":"正中","hint":"edge 指桌面最外侧，杯子放在那里容易掉下去。"}]
+    },
+    {
+      "en": "Don't touch the sharp edge of the knife.",
+      "form": "edge",
+      "zh": "别碰这把刀锋利的刀口。",
+      "pos": "n.",
+      "sense": "刀口",
+      "chunks": ["别碰","这把刀","锋利的","刀口"],
+      "target": 3,
+      "distractors": [{"text":"刀背","hint":"刀口是用来切东西的一侧，刀背在另一侧。"}]
+    },
+    {
+      "en": "A faster start gave our team an edge in the race.",
+      "form": "edge",
+      "zh": "更快的起步让我们队在比赛中占了优势。",
+      "pos": "n.",
+      "sense": "优势",
+      "chunks": ["更快的起步","让我们队","在比赛中","占了","优势"],
+      "target": 4,
+      "distractors": [{"text":"劣势","hint":"起步更快有利于比赛，句子说的是我们队占有利位置。"}]
+    }
+  ],
+  "hedge": [
+    {
+      "en": "A tall hedge blocks our view of the road.",
+      "form": "hedge",
+      "zh": "一道高高的树篱挡住了我们望向马路的视线。",
+      "pos": "n.",
+      "sense": "树篱",
+      "chunks": ["一道高高的","树篱","挡住了","我们望向马路的视线"],
+      "target": 1,
+      "distractors": [{"text":"草坪","hint":"hedge 是长成一道屏障的灌木，草坪铺在地面上。"}]
+    },
+    {
+      "en": "Buying oil now is a hedge against higher prices later.",
+      "form": "hedge",
+      "zh": "现在买入石油是应对日后涨价的一种防范措施。",
+      "pos": "n.",
+      "sense": "防范措施",
+      "chunks": ["现在买入石油","是","应对日后涨价的","一种","防范措施"],
+      "target": 4,
+      "distractors": [{"text":"涨价信号","hint":"现在买是为了避免以后花更多钱，句子没说这能预告涨价。"}]
+    }
+  ],
+  "frontier": [
+    {
+      "en": "The army closed the frontier between the two countries.",
+      "form": "frontier",
+      "zh": "军方封锁了两国之间的边境。",
+      "pos": "n.",
+      "sense": "边境",
+      "chunks": ["军方","封锁了","两国之间的","边境"],
+      "target": 3,
+      "distractors": [{"text":"海岸","hint":"这里说的是两个国家交接的地带，海岸是陆地与海洋交接处。"}]
+    },
+    {
+      "en": "This new drug is at the frontier of cancer research.",
+      "form": "frontier",
+      "zh": "这种新药处在癌症研究的前沿。",
+      "pos": "n.",
+      "sense": "前沿",
+      "chunks": ["这种新药","处在","癌症研究的","前沿"],
+      "target": 3,
+      "distractors": [{"text":"起步阶段","hint":"frontier 说的是研究走在最新进展的位置，起步阶段是刚开始。"}]
+    }
+  ],
+  "border": [
+    {
+      "en": "The family crossed the border into Canada.",
+      "form": "border",
+      "zh": "这一家人越过国界进入了加拿大。",
+      "pos": "n.",
+      "sense": "国界",
+      "chunks": ["这一家人","越过","国界","进入了加拿大"],
+      "target": 2,
+      "distractors": [{"text":"省界","hint":"进入加拿大是在跨国家的界线，省界在一个国家内部划分省份。"}]
+    },
+    {
+      "en": "Canada borders the United States to the south.",
+      "form": "borders",
+      "zh": "加拿大在南面和美国接壤。",
+      "pos": "v.",
+      "sense": "与……接壤",
+      "chunks": ["加拿大","在南面","和美国","接壤"],
+      "target": 3,
+      "distractors": [{"text":"隔海相望","hint":"borders 表示两国有一条共同的边界，隔海相望则不相连。"}]
+    }
+  ],
+  "import": [
+    {
+      "en": "Our country imports most of its coffee from Brazil.",
+      "form": "imports",
+      "zh": "我国的咖啡大部分是从巴西进口的。",
+      "pos": "v.",
+      "sense": "进口",
+      "chunks": ["我国的咖啡","大部分","是从巴西","进口的"],
+      "target": 3,
+      "distractors": [{"text":"出口的","hint":"货物从巴西进入我国，进口和出口的方向相反。"}]
+    },
+    {
+      "en": "You can import photos from your phone into this app.",
+      "form": "import",
+      "zh": "你可以把手机里的照片导入这个应用。",
+      "pos": "v.",
+      "sense": "输入",
+      "chunks": ["你可以","把手机里的照片","导入","这个应用"],
+      "target": 2,
+      "distractors": [{"text":"导出","hint":"照片是从手机进入应用，导出是把数据从应用里送出去。"}]
+    },
+    {
+      "en": "Food imports fell sharply after the tax increase.",
+      "form": "imports",
+      "zh": "提高税率以后食品进口量大幅下降了。",
+      "pos": "n.",
+      "sense": "进口",
+      "chunks": ["提高税率以后","食品","进口量","大幅下降了"],
+      "target": 2,
+      "distractors": [{"text":"出口量","hint":"imports 指从国外买进的货物，出口量算的是卖到国外的货物。"}]
+    }
+  ],
+  "export": [
+    {
+      "en": "This farm exports apples to Japan every year.",
+      "form": "exports",
+      "zh": "这家农场每年都向日本出口苹果。",
+      "pos": "v.",
+      "sense": "出口",
+      "chunks": ["这家农场","每年","都向日本","出口","苹果"],
+      "target": 3,
+      "distractors": [{"text":"进口","hint":"苹果由农场发出去，日本是收货方。"}]
+    },
+    {
+      "en": "You can export this report as a PDF.",
+      "form": "export",
+      "zh": "你可以把这份报告导出为PDF 文件。",
+      "pos": "v.",
+      "sense": "输出",
+      "chunks": ["你可以","把这份报告","导出为","PDF 文件"],
+      "target": 2,
+      "distractors": [{"text":"导入为","hint":"报告从当前程序输出成文件，导入则是把现有文件读进程序。"}]
+    },
+    {
+      "en": "Coffee is still the country's main export.",
+      "form": "export",
+      "zh": "咖啡仍然是这个国家的主要出口商品。",
+      "pos": "n.",
+      "sense": "出口（物）",
+      "chunks": ["咖啡","仍然是","这个国家的","主要","出口商品"],
+      "target": 4,
+      "distractors": [{"text":"进口商品","hint":"export 作名词时指卖到国外的货物，这里指咖啡。"}]
+    }
+  ],
+  "passport": [
+    {
+      "en": "Please show your passport at the airport desk.",
+      "form": "passport",
+      "zh": "到了机场柜台请出示你的护照。",
+      "pos": "n.",
+      "sense": "护照",
+      "chunks": ["到了机场柜台","请","出示","你的","护照"],
+      "target": 4,
+      "distractors": [{"text":"登机牌","hint":"passport 是跨国旅行用的身份证件，登机牌对应一趟具体航班。"}]
+    },
+    {
+      "en": "A good education can be a passport to a better job.",
+      "form": "passport",
+      "zh": "良好的教育可以成为找到更好工作的途径。",
+      "pos": "n.",
+      "sense": "途径",
+      "chunks": ["良好的教育","可以成为","找到更好工作的","途径"],
+      "target": 3,
+      "distractors": [{"text":"门槛","hint":"passport 在这里比喻帮助人得到更好的工作，门槛则是必须满足的条件。"}]
+    }
+  ],
+  "visa": [
+    {
+      "en": "He got his visa last week.",
+      "form": "visa",
+      "zh": "他上周拿到了签证。",
+      "pos": "n.",
+      "sense": "签证",
+      "chunks": ["他","上周","拿到了","签证"],
+      "target": 3,
+      "distractors": [{"text":"护照","hint":"visa 是目的地准许入境或停留的许可，护照主要证明持证人的身份和国籍。"}],
+      "alternatives": [[1,0,2,3]]
+    },
+    {
+      "en": "We need a visa to work in that country.",
+      "form": "visa",
+      "zh": "我们要在那个国家工作就得办签证。",
+      "pos": "n.",
+      "sense": "签证",
+      "chunks": ["我们","要在那个国家工作","就得","办","签证"],
+      "target": 4,
+      "distractors": [{"text":"机票","hint":"机票只管乘坐航班，句子说的是在该国工作需要的许可。"}]
+    }
+  ],
+  "specific": [
+    {
+      "en": "We can discuss the specifics of the trip tomorrow.",
+      "form": "specifics",
+      "zh": "我们明天可以讨论这趟旅行的细节。",
+      "pos": "n.",
+      "sense": "细节",
+      "chunks": ["我们","明天","可以讨论","这趟旅行的","细节"],
+      "target": 4,
+      "distractors": [{"text":"目标","hint":"specifics 指具体安排等详细内容，目标是旅行想达成的结果。"}],
+      "alternatives": [[1,0,2,3,4]]
+    },
+    {
+      "en": "Please give one specific example in your answer.",
+      "form": "specific",
+      "zh": "请在回答里举一个具体的例子。",
+      "pos": "adj.",
+      "sense": "具体的",
+      "chunks": ["请","在回答里","举一个","具体的","例子"],
+      "target": 3,
+      "distractors": [{"text":"笼统的","hint":"specific 要求例子明确，笼统的说法缺乏具体内容。"}],
+      "alternatives": [[1,0,2,3,4]]
+    },
+    {
+      "en": "Is there a specific reason why you left early?",
+      "form": "specific",
+      "zh": "你提前离开是有什么特定的原因吗？",
+      "pos": "adj.",
+      "sense": "特定的",
+      "chunks": ["你","提前离开","是有什么","特定的","原因吗"],
+      "target": 3,
+      "distractors": [{"text":"共同的","hint":"specific 在这里问的是某一个明确原因，并没有其他人来共享这个原因。"}]
+    }
+  ],
+  "specification": [
+    {
+      "en": "These parts must meet the same size specifications.",
+      "form": "specifications",
+      "zh": "这些零件必须符合相同的尺寸规格。",
+      "pos": "n.",
+      "sense": "规格",
+      "chunks": ["这些零件","必须符合","相同的","尺寸","规格"],
+      "target": 4,
+      "distractors": [{"text":"误差","hint":"规格规定零件要达到的尺寸，误差是实际尺寸偏离要求的量。"}]
+    },
+    {
+      "en": "The builder sent us the full specification for the new door.",
+      "form": "specification",
+      "zh": "施工方给我们发来了新门的完整规格说明书。",
+      "pos": "n.",
+      "sense": "说明书",
+      "chunks": ["施工方","给我们发来了","新门的","完整","规格说明书"],
+      "target": 4,
+      "distractors": [{"text":"保修单","hint":"规格说明书交代门要做成什么样，保修单交代出问题时怎么保修。"}]
+    }
+  ],
+  "especially": [
+    {
+      "en": "I like fruit, especially peaches in summer.",
+      "form": "especially",
+      "zh": "我喜欢水果，尤其喜欢夏天的桃子。",
+      "pos": "adv.",
+      "sense": "尤其",
+      "chunks": ["我","喜欢水果，","尤其","喜欢夏天的桃子"],
+      "target": 2,
+      "distractors": [{"text":"甚至","hint":"especially 在喜欢的水果里突出桃子，“甚至”表示递进且往往有出人意料的意味。"}]
+    },
+    {
+      "en": "This room gets especially cold at night.",
+      "form": "especially",
+      "zh": "这间房到了晚上会变得特别冷。",
+      "pos": "adv.",
+      "sense": "非常",
+      "chunks": ["这间房","到了晚上","会变得","特别","冷"],
+      "target": 3,
+      "distractors": [{"text":"稍微","hint":"especially 修饰 cold，强调冷的程度，“稍微”会减弱语气。"}],
+      "alternatives": [[1,0,2,3,4]]
+    }
+  ],
+  "particular": [
+    {
+      "en": "I had a particular song in mind when I asked.",
+      "form": "particular",
+      "zh": "我刚才发问时其实心里想着一首特定的歌。",
+      "pos": "adj.",
+      "sense": "专指的",
+      "chunks": ["我刚才发问时","其实","心里想着","一首","特定的","歌"],
+      "target": 4,
+      "distractors": [{"text":"流行的","hint":"particular 表示心里指的是某一首歌，没交代歌是否流行。"}]
+    },
+    {
+      "en": "My cat is very particular about its food.",
+      "form": "particular",
+      "zh": "我家的猫对自己吃的东西非常挑剔。",
+      "pos": "adj.",
+      "sense": "挑剔的",
+      "chunks": ["我家的猫","对自己吃的东西","非常","挑剔"],
+      "target": 3,
+      "distractors": [{"text":"随意","hint":"be particular about 表示讲究，猫会挑自己吃的东西。"}]
+    },
+    {
+      "en": "Please check the particulars of your order before paying.",
+      "form": "particulars",
+      "zh": "请在付款前核对订单详情。",
+      "pos": "n.",
+      "sense": "详情",
+      "chunks": ["请","在付款前","核对","订单","详情"],
+      "target": 4,
+      "distractors": [{"text":"总额","hint":"particulars 是一项项详细信息，总额只是一笔合计数字。"}],
+      "alternatives": [[1,0,2,3,4]]
+    }
+  ],
+  "special": [
+    {
+      "en": "You must wear special clothes in this room.",
+      "form": "special",
+      "zh": "在这间屋子里你必须穿特殊的衣服。",
+      "pos": "adj.",
+      "sense": "特殊的",
+      "chunks": ["在这间屋子里","你","必须穿","特殊的","衣服"],
+      "target": 3,
+      "distractors": [{"text":"日常的","hint":"special 表示衣服有特定要求，在这个房间里不能只穿平常的衣服。"}],
+      "alternatives": [[1,0,2,3,4]]
+    },
+    {
+      "en": "The waiter said the special today was fish soup.",
+      "form": "special",
+      "zh": "服务员说今天的特色菜是鱼汤。",
+      "pos": "n.",
+      "sense": "特色菜",
+      "chunks": ["服务员说","今天的","特色菜","是鱼汤"],
+      "target": 2,
+      "distractors": [{"text":"主食","hint":"special 在餐馆里指特别推荐的菜，鱼汤在这里是当日推荐。"}]
+    }
+  ],
+  "specialist": [
+    {
+      "en": "My doctor sent me to a heart specialist.",
+      "form": "specialist",
+      "zh": "我的医生叫我去看一位心脏专科医生。",
+      "pos": "n.",
+      "sense": "专科医生",
+      "chunks": ["我的医生","叫我去","看一位","心脏","专科医生"],
+      "target": 4,
+      "distractors": [{"text":"全科医生","hint":"heart specialist 专门诊治心脏问题，而全科医生接诊的范围更广。"}]
+    },
+    {
+      "en": "We asked a language specialist to review the book.",
+      "form": "specialist",
+      "zh": "我们请了一位语言专家审阅这本书。",
+      "pos": "n.",
+      "sense": "专家",
+      "chunks": ["我们","请了一位","语言","专家","审阅这本书"],
+      "target": 3,
+      "distractors": [{"text":"爱好者","hint":"specialist 强调有专业知识，爱好者只说明对这一领域感兴趣。"}]
+    },
+    {
+      "en": "You need specialist training to do this job safely.",
+      "form": "specialist",
+      "zh": "要安全地做好这份工作你需要接受专业培训。",
+      "pos": "adj.",
+      "sense": "专业的",
+      "chunks": ["要安全地做好这份工作","你","需要接受","专业","培训"],
+      "target": 3,
+      "distractors": [{"text":"基础","hint":"specialist 表示培训针对这个专门领域，基础培训只说明处在入门层次。"}]
+    }
+  ],
+  "doctor": [
+    {
+      "en": "The doctor said I could go home today.",
+      "form": "doctor",
+      "zh": "医生说我今天可以回家了。",
+      "pos": "n.",
+      "sense": "医生",
+      "chunks": ["医生","说我","今天","可以回家了"],
+      "target": 0,
+      "distractors": [{"text":"护士","hint":"doctor 指医生，护士也是医护人员，但职责和称呼不同。"}]
+    },
+    {
+      "en": "My aunt is a doctor of law.",
+      "form": "doctor",
+      "zh": "我姨妈是法学博士。",
+      "pos": "n.",
+      "sense": "博士",
+      "chunks": ["我姨妈","是","法学","博士"],
+      "target": 3,
+      "distractors": [{"text":"硕士","hint":"doctor of law 指法学博士，硕士是另一个较低的学位层次。"}]
+    },
+    {
+      "en": "He doctored the photo to hide the damage.",
+      "form": "doctored",
+      "zh": "他为了掩盖损坏篡改了那张照片。",
+      "pos": "v.",
+      "sense": "篡改",
+      "chunks": ["他","为了掩盖损坏","篡改了","那张照片"],
+      "target": 2,
+      "distractors": [{"text":"修复了","hint":"他改动照片以掩盖实物的损坏。“修复照片”是处理照片本身的破损。"}],
+      "alternatives": [[1,0,2,3]]
+    }
+  ],
+  "peculiar": [
+    {
+      "en": "A peculiar smell came from the kitchen.",
+      "form": "peculiar",
+      "zh": "厨房里飘来一股奇怪的气味。",
+      "pos": "adj.",
+      "sense": "奇怪的",
+      "chunks": ["厨房里","飘来","一股","奇怪的","气味"],
+      "target": 3,
+      "distractors": [{"text":"刺鼻的","hint":"peculiar 表示味道不寻常，句子没说气味强烈到刺鼻。"}]
+    },
+    {
+      "en": "This way of greeting is peculiar to the town.",
+      "form": "peculiar",
+      "zh": "这种打招呼的方式是这个镇特有的。",
+      "pos": "adj.",
+      "sense": "特殊的",
+      "chunks": ["这种","打招呼的方式","是","这个镇","特有的"],
+      "target": 4,
+      "distractors": [{"text":"罕见的","hint":"peculiar to 表示这种方式属于某个地方，罕见只说明很少见。"}]
+    }
+  ],
+  "unique": [
+    {
+      "en": "Each ticket has a unique number printed on it.",
+      "form": "unique",
+      "zh": "每张票上都印着一个独一无二的编号。",
+      "pos": "adj.",
+      "sense": "唯一的",
+      "chunks": ["每张票上","都印着","一个","独一无二的","编号"],
+      "target": 3,
+      "distractors": [{"text":"随机生成的","hint":"unique 表示没有两个编号相同，句子没说编号按什么方式生成。"}]
+    },
+    {
+      "en": "The artist has a unique way of painting faces.",
+      "form": "unique",
+      "zh": "这位艺术家有一种独特的画人脸的方法。",
+      "pos": "adj.",
+      "sense": "独特的",
+      "chunks": ["这位艺术家","有一种","独特的","画人脸的方法"],
+      "target": 2,
+      "distractors": [{"text":"流行的","hint":"unique 说的是画法与众不同，流行说的是用的人多。"}]
+    }
+  ],
+  "odd": [
+    {
+      "en": "I heard an odd sound behind the door.",
+      "form": "odd",
+      "zh": "我听见门后有个奇怪的声音。",
+      "pos": "adj.",
+      "sense": "奇怪的",
+      "chunks": ["我","听见","门后","有个","奇怪的","声音"],
+      "target": 4,
+      "distractors": [{"text":"响亮的","hint":"odd 表示声音不同寻常，句子没交代声音大小。"}]
+    },
+    {
+      "en": "Please circle all the odd numbers on this page.",
+      "form": "odd",
+      "zh": "请圈出这一页上所有的奇数。",
+      "pos": "adj.",
+      "sense": "奇数的",
+      "chunks": ["请","圈出","这一页上","所有的","奇数"],
+      "target": 4,
+      "distractors": [{"text":"偶数","hint":"odd numbers 是不能被 2 整除的整数，偶数正好可以。"}]
+    },
+    {
+      "en": "I found an odd sock under the bed.",
+      "form": "odd",
+      "zh": "我在床底下找到了一只不成对的袜子。",
+      "pos": "adj.",
+      "sense": "不成对的",
+      "chunks": ["我","在床底下","找到了一只","不成对的","袜子"],
+      "target": 3,
+      "distractors": [{"text":"破了洞的","hint":"odd 修饰单只袜子时表示找不到配对的那只，句子没说袜子破了。"}]
+    }
+  ],
+  "odds": [
+    {
+      "en": "What are the odds of rain this afternoon?",
+      "form": "odds",
+      "zh": "今天下午下雨的概率有多大？",
+      "pos": "n.",
+      "sense": "概率",
+      "chunks": ["今天下午","下雨的","概率","有多大"],
+      "target": 2,
+      "distractors": [{"text":"影响","hint":"odds 问雨会不会下的可能性，“影响”是下雨可能造成的后果。"}]
+    },
+    {
+      "en": "Against all odds, she managed to finish the race.",
+      "form": "odds",
+      "zh": "她克服了重重困难才跑完了比赛。",
+      "pos": "n.",
+      "sense": "不利条件",
+      "chunks": ["她","克服了重重困难","才跑完了","比赛"],
+      "target": 1,
+      "distractors": [{"text":"占尽了优势","hint":"against all odds 表示尽管条件极不利，最后还是做到了。"}]
+    }
+  ],
+  "weird": [
+    {
+      "en": "Last night I had a really weird dream.",
+      "form": "weird",
+      "zh": "我昨晚做了一个非常奇怪的梦。",
+      "pos": "adj.",
+      "sense": "奇异的",
+      "chunks": ["我","昨晚","做了一个","非常","奇怪的","梦"],
+      "target": 4,
+      "distractors": [{"text":"可怕的","hint":"weird 表示梦的内容古怪，句子没说这个梦让人害怕。"}],
+      "alternatives": [[1,0,2,3,4,5]]
+    },
+    {
+      "en": "This drink leaves a weird taste in my mouth.",
+      "form": "weird",
+      "zh": "这个饮料在我嘴里留下一股古怪的味道。",
+      "pos": "adj.",
+      "sense": "不寻常的",
+      "chunks": ["这个饮料","在我嘴里","留下一股","古怪的","味道"],
+      "target": 3,
+      "distractors": [{"text":"清淡的","hint":"weird 描述味道有些反常，清淡说的是味道轻。"}]
+    }
+  ],
+  "acquaint": [
+    {
+      "en": "The tour will acquaint you with the school grounds.",
+      "form": "acquaint",
+      "zh": "这次参观会让你熟悉校园环境。",
+      "pos": "v.",
+      "sense": "熟悉",
+      "chunks": ["这次参观","会","让你","熟悉","校园环境"],
+      "target": 3,
+      "distractors": [{"text":"改变","hint":"acquaint 让参观者对校园有基本认识，校园本身没发生改变。"}]
+    },
+    {
+      "en": "Our guide acquainted us with the local laws.",
+      "form": "acquainted",
+      "zh": "导游让我们了解了当地的法律。",
+      "pos": "v.",
+      "sense": "使了解",
+      "chunks": ["导游","让我们","了解了","当地的法律"],
+      "target": 2,
+      "distractors": [{"text":"制定了","hint":"导游把现有法律介绍给我们，制定法律是在提出并确立规则。"}]
+    }
+  ],
+  "familiar": [
+    {
+      "en": "I heard a familiar voice at the door.",
+      "form": "familiar",
+      "zh": "我在门口听见了一个熟悉的声音。",
+      "pos": "adj.",
+      "sense": "熟悉的",
+      "chunks": ["我","在门口","听见了一个","熟悉的","声音"],
+      "target": 3,
+      "distractors": [{"text":"陌生的","hint":"familiar 表示这个声音听着认识，陌生则表示以前不认得。"}]
+    },
+    {
+      "en": "Are you familiar with the rules of this game?",
+      "form": "familiar",
+      "zh": "你熟悉这个游戏的规则吗？",
+      "pos": "adj.",
+      "sense": "通晓",
+      "chunks": ["你","熟悉","这个游戏的","规则吗"],
+      "target": 1,
+      "distractors": [{"text":"赞成","hint":"be familiar with 问你是否了解规则，“赞成”则是在问你是否支持这些规则。"}]
+    }
+  ],
+  "troublesome": [
+    {
+      "en": "We finally fixed the troublesome door at home.",
+      "form": "troublesome",
+      "zh": "我们终于修好了家里那扇让人头疼的门。",
+      "pos": "adj.",
+      "sense": "引起麻烦的，令人讨厌的",
+      "chunks": ["我们","终于","修好了","家里那扇","让人头疼的","门"],
+      "target": 4,
+      "distractors": [{"text":"摇摇欲坠的","hint":"troublesome 只说明这扇门给人添麻烦，句子没说它快倒了。"}]
+    },
+    {
+      "en": "A troublesome bug made the app crash every day.",
+      "form": "troublesome",
+      "zh": "一个麻烦的程序错误让这个应用每天都崩溃。",
+      "pos": "adj.",
+      "sense": "引起麻烦的，令人讨厌的",
+      "chunks": ["一个","麻烦的","程序错误","让这个应用","每天都崩溃"],
+      "target": 1,
+      "distractors": [{"text":"无关紧要的","hint":"错误每天导致应用崩溃，说明它的影响很明显。"}]
+    }
+  ],
+  "bother": [
+    {
+      "en": "Please don't bother me during the meeting.",
+      "form": "bother",
+      "zh": "开会时请不要打扰我。",
+      "pos": "v.",
+      "sense": "打扰",
+      "chunks": ["开会时","请","不要","打扰","我"],
+      "target": 3,
+      "distractors": [{"text":"提醒","hint":"讲话或联系可能让人分心，这里请对方别打断自己，没说别提醒某件事。"}],
+      "alternatives": [[1,0,2,3,4]]
+    },
+    {
+      "en": "The thought of leaving home still bothers him.",
+      "form": "bothers",
+      "zh": "一想到要离家他还是感到烦恼。",
+      "pos": "v.",
+      "sense": "烦恼",
+      "chunks": ["一想到","要离家","他","还是","感到烦恼"],
+      "target": 4,
+      "distractors": [{"text":"觉得开心","hint":"bothers 表示这个念头让他心里难受，开心是相反的感受。"}]
+    },
+    {
+      "en": "It was a real bother to move all the boxes.",
+      "form": "bother",
+      "zh": "搬走所有这些箱子实在是一件麻烦事。",
+      "pos": "n.",
+      "sense": "麻烦",
+      "chunks": ["搬走","所有这些箱子","实在是","一件","麻烦事"],
+      "target": 4,
+      "distractors": [{"text":"喜事","hint":"bother 指让人费事的事，这里是搬箱子的活儿。"}]
+    }
+  ],
+  "plague": [
+    {
+      "en": "Power cuts plagued the town all winter.",
+      "form": "plagued",
+      "zh": "整整一个冬天停电问题一直困扰着这座小镇。",
+      "pos": "v.",
+      "sense": "困扰",
+      "chunks": ["整整一个冬天","停电问题","一直","困扰着","这座小镇"],
+      "target": 3,
+      "distractors": [{"text":"威胁着","hint":"plagued 表示停电反复发生并带来麻烦，“威胁”也可以指还未发生的危险。"}],
+      "alternatives": [[1,0,2,3,4]]
+    },
+    {
+      "en": "Many families fled the city during the plague.",
+      "form": "plague",
+      "zh": "瘟疫流行期间许多家庭逃离了这座城市。",
+      "pos": "n.",
+      "sense": "瘟疫",
+      "chunks": ["瘟疫","流行期间","许多家庭","逃离了","这座城市"],
+      "target": 0,
+      "distractors": [{"text":"饥荒","hint":"plague 指广泛传播的疾病，饥荒指食物严重不足。"}]
+    }
+  ],
+  "annoy": [
+    {
+      "en": "The tapping sound annoys me when I'm trying to read.",
+      "form": "annoys",
+      "zh": "我想专心看书时那阵敲击声总是让我心烦。",
+      "pos": "v.",
+      "sense": "使苦恼",
+      "chunks": ["我想专心看书时","那阵敲击声","总是","让我心烦"],
+      "target": 3,
+      "distractors": [{"text":"让我紧张","hint":"annoy 表示声音让人烦躁，紧张通常带有担忧或害怕。"}]
+    },
+    {
+      "en": "It will annoy Dad if you leave the door open again.",
+      "form": "annoy",
+      "zh": "如果你又开着门不关，爸爸就会生气。",
+      "pos": "v.",
+      "sense": "使生气",
+      "chunks": ["如果你又","开着门不关，","爸爸","就会","生气"],
+      "target": 4,
+      "distractors": [{"text":"担心","hint":"annoy 在这里表示这个行为会惹爸爸不快，句子没说他担心后果。"}]
+    }
+  ],
+  "ignore": [
+    {
+      "en": "She ignored my call and kept walking.",
+      "form": "ignored",
+      "zh": "她没有理会我的喊声，继续往前走。",
+      "pos": "v.",
+      "sense": "不予理睬",
+      "chunks": ["她","没有理会","我的喊声，","继续往前走"],
+      "target": 1,
+      "distractors": [{"text":"没听见","hint":"ignored 表示她没有作出回应，没听见则是根本没察觉声音。"}]
+    },
+    {
+      "en": "Don't ignore the signs of trouble at work.",
+      "form": "ignore",
+      "zh": "别忽视工作中出现问题的迹象。",
+      "pos": "v.",
+      "sense": "忽视",
+      "chunks": ["别","忽视","工作中","出现问题的","迹象"],
+      "target": 1,
+      "distractors": [{"text":"掩盖","hint":"ignore 是不把问题当回事，掩盖是采取行动让别人看不出问题。"}]
+    }
+  ],
+  "neglect": [
+    {
+      "en": "He often neglects his health when work gets busy.",
+      "form": "neglects",
+      "zh": "工作一忙他就常常忽视自己的健康。",
+      "pos": "n. & v.",
+      "sense": "忽视",
+      "chunks": ["工作一忙","他","就常常","忽视","自己的健康"],
+      "target": 3,
+      "distractors": [{"text":"照顾","hint":"neglects 表示他忙起来顾不上健康，照顾健康是相反的做法。"}]
+    },
+    {
+      "en": "Years of neglect left the house in ruins.",
+      "form": "neglect",
+      "zh": "这所房子因为多年缺乏照管变成了废墟。",
+      "pos": "n. & v.",
+      "sense": "忽视",
+      "chunks": ["这所房子","因为","多年","缺乏照管","变成了废墟"],
+      "target": 3,
+      "distractors": [{"text":"无人居住","hint":"neglect 说的是长期缺少照管，即使没人住，房子也可以有人修护。"}]
+    }
+  ],
+  "negative": [
+    {
+      "en": "Too much screen time can have a negative effect on sleep.",
+      "form": "negative",
+      "zh": "看屏幕太久可能对睡眠产生不良影响。",
+      "pos": "adj.",
+      "sense": "有害的",
+      "chunks": ["看屏幕太久","可能","对睡眠","产生","不良","影响"],
+      "target": 4,
+      "distractors": [{"text":"有益","hint":"这里说的是看屏幕太久会妨碍睡眠，有益指能改善睡眠。"}]
+    },
+    {
+      "en": "The new shop got several negative reviews this week.",
+      "form": "negative",
+      "zh": "这家新店本周收到了几条负面的评价。",
+      "pos": "adj.",
+      "sense": "负面的",
+      "chunks": ["这家新店","本周","收到了","几条","负面的","评价"],
+      "target": 4,
+      "distractors": [{"text":"匿名的","hint":"negative 表示评价在批评店铺，匿名只说明没署名。"}],
+      "alternatives": [[1,0,2,3,4,5]]
+    },
+    {
+      "en": "We asked for more time but got a negative reply.",
+      "form": "negative",
+      "zh": "我们请求多给些时间，却得到了否定的答复。",
+      "pos": "adj.",
+      "sense": "否定的",
+      "chunks": ["我们","请求多给些时间，","却","得到了","否定的","答复"],
+      "target": 4,
+      "distractors": [{"text":"含糊的","hint":"negative reply 表示请求遭到拒绝，含糊是没有明确表态。"}]
+    }
+  ],
+  "passive": [
+    {
+      "en": "Don't be a passive listener in class.",
+      "form": "passive",
+      "zh": "上课时别当个被动的听众。",
+      "pos": "adj.",
+      "sense": "被动的",
+      "chunks": ["上课时","别","当个","被动的","听众"],
+      "target": 3,
+      "distractors": [{"text":"积极的","hint":"passive listener 只是听着，不主动参与。“积极的”意思相反。"}],
+      "alternatives": [[1,0,2,3,4]]
+    },
+    {
+      "en": "He took a passive role in solving the problem.",
+      "form": "passive",
+      "zh": "在解决这个问题时他表现得不够主动。",
+      "pos": "adj.",
+      "sense": "消极的",
+      "chunks": ["在解决这个问题时","他","表现得","不够主动"],
+      "target": 3,
+      "distractors": [{"text":"过于急切","hint":"passive 表示不主动出力，过于急切表示想马上行动。"}],
+      "alternatives": [[1,0,2,3]]
+    }
+  ],
+  "optimistic": [
+    {
+      "en": "She is optimistic about finding a job soon.",
+      "form": "optimistic",
+      "zh": "她对不久能找到工作持乐观态度。",
+      "pos": "adj.",
+      "sense": "乐观（主义）的",
+      "chunks": ["她","对不久能找到工作","持","乐观","态度"],
+      "target": 3,
+      "distractors": [{"text":"悲观","hint":"optimistic 表示相信会找到工作，悲观则预期事情不会顺利。"}]
+    },
+    {
+      "en": "Our coach stayed optimistic even after we lost the game.",
+      "form": "optimistic",
+      "zh": "即使我们输了比赛，我们的教练依然保持乐观。",
+      "pos": "adj.",
+      "sense": "乐观（主义）的",
+      "chunks": ["即使","我们输了比赛，","我们的教练","依然保持","乐观"],
+      "target": 4,
+      "distractors": [{"text":"悲观","hint":"optimistic 表示教练仍然对前景抱有信心，悲观则是相反的判断。"}]
+    }
+  ],
+  "pessimistic": [
+    {
+      "en": "They are pessimistic about winning tomorrow.",
+      "form": "pessimistic",
+      "zh": "他们对明天能否获胜持悲观态度。",
+      "pos": "adj.",
+      "sense": "悲观的",
+      "chunks": ["他们","对明天能否获胜","持","悲观","态度"],
+      "target": 3,
+      "distractors": [{"text":"乐观","hint":"pessimistic 表示他们不看好获胜，乐观则对结果抱有信心。"}]
+    },
+    {
+      "en": "His pessimistic view made the team lose hope.",
+      "form": "pessimistic",
+      "zh": "他悲观的看法让全队失去了希望。",
+      "pos": "adj.",
+      "sense": "悲观的",
+      "chunks": ["他","悲观的","看法","让全队","失去了希望"],
+      "target": 1,
+      "distractors": [{"text":"谨慎的","hint":"谨慎只表示小心评估风险，pessimistic 表示预期事情会往坏处发展。"}]
+    }
+  ]
+}

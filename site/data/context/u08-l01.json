@@ -1,0 +1,2386 @@
+{
+  "deliver": [
+    {
+      "en": "Could you deliver these flowers to my aunt?",
+      "form": "deliver",
+      "zh": "你能把这些花送给我姑妈吗？",
+      "pos": "v.",
+      "sense": "传送",
+      "chunks": [
+        "你能",
+        "把这些花",
+        "送给",
+        "我姑妈吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "转卖给",
+          "hint": "说话人想请对方把花送到姑妈手里。"
+        }
+      ]
+    },
+    {
+      "en": "Nina will deliver a speech before the awards ceremony.",
+      "form": "deliver",
+      "zh": "颁奖典礼开始前，妮娜会发表一段讲话。",
+      "pos": "v.",
+      "sense": "发表",
+      "chunks": [
+        "颁奖典礼开始前，",
+        "妮娜",
+        "会",
+        "发表一段讲话"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "宣读获奖名单",
+          "hint": "妮娜要在典礼开始前向大家讲话。"
+        }
+      ]
+    }
+  ],
+  "cell": [
+    {
+      "en": "Each cell in the sample contains a nucleus.",
+      "form": "cell",
+      "zh": "样本中的每个细胞都含有一个细胞核。",
+      "pos": "n.",
+      "sense": "细胞",
+      "chunks": [
+        "样本中",
+        "的每个细胞",
+        "都含有",
+        "一个细胞核"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的每粒灰尘",
+          "hint": "有细胞核的是这种生物体的基本结构单位。"
+        }
+      ]
+    },
+    {
+      "en": "The guard opened the cell to bring in dinner.",
+      "form": "cell",
+      "zh": "为了送晚饭进去，看守打开了牢房的门。",
+      "pos": "n.",
+      "sense": "牢房",
+      "chunks": [
+        "为了送晚饭进去，",
+        "看守",
+        "打开了",
+        "牢房的门"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "值班室的门",
+          "hint": "看守要进的是关押囚犯的房间。"
+        }
+      ]
+    }
+  ],
+  "organ": [
+    {
+      "en": "The skin is the largest organ in our body.",
+      "form": "organ",
+      "zh": "皮肤是人体最大的器官。",
+      "pos": "n.",
+      "sense": "（人体或动植物的）器官",
+      "chunks": [
+        "皮肤",
+        "是",
+        "人体最大的",
+        "器官"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "组织",
+          "hint": "皮肤在这里被视为一个完整的器官。"
+        }
+      ]
+    },
+    {
+      "en": "We heard an organ playing inside the church.",
+      "form": "organ",
+      "zh": "我们听到教堂里有人在弹风琴。",
+      "pos": "n.",
+      "sense": "风琴",
+      "chunks": [
+        "我们",
+        "听到",
+        "教堂里",
+        "有人在弹风琴"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有人在敲鼓",
+          "hint": "教堂里传出来的是风琴的声音。"
+        }
+      ]
+    }
+  ],
+  "organism": [
+    {
+      "en": "This tiny organism lives in hot spring water.",
+      "form": "organism",
+      "zh": "这个微小的生物生活在温泉的水里。",
+      "pos": "n.",
+      "sense": "生物",
+      "chunks": [
+        "这个微小的生物",
+        "生活在",
+        "温泉的",
+        "水里"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这个微小的气泡",
+          "hint": "句子介绍的是一种能在热泉水中生存的生物。"
+        }
+      ]
+    },
+    {
+      "en": "The organism needs sunlight to make its own food.",
+      "form": "organism",
+      "zh": "这个有机体需要利用阳光来制造自身所需的养分。",
+      "pos": "n.",
+      "sense": "有机体",
+      "chunks": [
+        "这个有机体",
+        "需要利用",
+        "阳光",
+        "来制造自身所需的养分"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这块岩石",
+          "hint": "能够利用阳光制造养分的是有生命的个体。"
+        }
+      ]
+    }
+  ],
+  "organise": [
+    {
+      "en": "Can you organise the volunteers into three groups?",
+      "form": "organise",
+      "zh": "你能把志愿者分成三组吗？",
+      "pos": "v.",
+      "sense": "组织",
+      "chunks": [
+        "你能",
+        "把志愿者",
+        "分成",
+        "三组吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "替换成",
+          "hint": "这项工作是把现有志愿者编入三个组。"
+        }
+      ]
+    },
+    {
+      "en": "I need to organise a ride to the airport.",
+      "form": "organise",
+      "zh": "我得安排一辆车，送我去机场。",
+      "pos": "v.",
+      "sense": "安排",
+      "chunks": [
+        "我得",
+        "安排一辆车，",
+        "送我去",
+        "机场"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "临时取消一辆车，",
+          "hint": "说话人需要先安排好去机场的交通。"
+        }
+      ]
+    }
+  ],
+  "function": [
+    {
+      "en": "What is the main function of this button?",
+      "form": "function",
+      "zh": "这个按钮的主要功能到底是什么？",
+      "pos": "n.",
+      "sense": "功能",
+      "chunks": [
+        "这个按钮",
+        "的主要功能",
+        "到底",
+        "是什么"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的主要缺点",
+          "hint": "问的是按钮按下后能用来做什么。"
+        }
+      ]
+    },
+    {
+      "en": "Will this radio function without an antenna?",
+      "form": "function",
+      "zh": "没有天线的话，这台收音机还能正常工作吗？",
+      "pos": "v.",
+      "sense": "运转",
+      "chunks": [
+        "没有天线的话，",
+        "这台收音机",
+        "还能",
+        "正常工作吗"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "自动充电吗",
+          "hint": "问题是收音机在缺少天线时能否工作。"
+        }
+      ]
+    }
+  ],
+  "absorb": [
+    {
+      "en": "Use a towel to absorb the water under the sink.",
+      "form": "absorb",
+      "zh": "用一条毛巾把水槽底下的水吸干。",
+      "pos": "v.",
+      "sense": "吸收（液体，知识等）",
+      "chunks": [
+        "用一条毛巾",
+        "把",
+        "水槽底下的水",
+        "吸干"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "擦散",
+          "hint": "毛巾会把水吸进纤维里。"
+        }
+      ]
+    },
+    {
+      "en": "Give the new students time to absorb the instructions.",
+      "form": "absorb",
+      "zh": "给新同学留些时间，让他们把操作说明弄懂。",
+      "pos": "v.",
+      "sense": "理解",
+      "chunks": [
+        "给新同学",
+        "留些时间，",
+        "让他们",
+        "把操作说明弄懂"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "把操作说明抄下来",
+          "hint": "新同学需要时间消化说明，弄清该怎么做。"
+        }
+      ]
+    }
+  ],
+  "suck": [
+    {
+      "en": "She had to suck the thick shake through a straw.",
+      "form": "suck",
+      "zh": "她只好用吸管吸着喝浓稠的奶昔。",
+      "pos": "v.",
+      "sense": "吸，吮",
+      "chunks": [
+        "她",
+        "只好用吸管",
+        "吸着喝",
+        "浓稠的奶昔"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "搅拌",
+          "hint": "奶昔很稠，她用嘴从吸管的一端往上吸。"
+        }
+      ]
+    },
+    {
+      "en": "The fan can suck smoke out of the kitchen.",
+      "form": "suck",
+      "zh": "这台排风扇能把厨房里的烟抽出去。",
+      "pos": "v.",
+      "sense": "抽",
+      "chunks": [
+        "这台排风扇",
+        "能把",
+        "厨房里的烟",
+        "抽出去"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "吹回来",
+          "hint": "风扇把烟从厨房排向外面。"
+        }
+      ]
+    }
+  ],
+  "intake": [
+    {
+      "en": "My water intake goes up on hot days.",
+      "form": "intake",
+      "zh": "天气热的时候，我喝水的量就会增加。",
+      "pos": "n.",
+      "sense": "摄入量",
+      "chunks": [
+        "天气热的时候，",
+        "我",
+        "喝水的量",
+        "就会增加"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "洗澡用水的量",
+          "hint": "这里统计的是喝进身体的水。"
+        }
+      ]
+    },
+    {
+      "en": "The app lets you record your food intake.",
+      "form": "intake",
+      "zh": "这个应用能让你记录自己吃进去多少食物。",
+      "pos": "n.",
+      "sense": "摄入量",
+      "chunks": [
+        "这个应用",
+        "能让你",
+        "记录",
+        "自己吃进去多少食物"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "还剩下多少食物",
+          "hint": "应用记录的是人实际吃进肚子的食物量。"
+        }
+      ]
+    }
+  ],
+  "straw": [
+    {
+      "en": "The farmer spread straw on the floor of the barn.",
+      "form": "straw",
+      "zh": "农民把稻草铺在了谷仓的地板上。",
+      "pos": "n.",
+      "sense": "稻草",
+      "chunks": [
+        "农民",
+        "把稻草",
+        "铺在了",
+        "谷仓的地板上"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把树叶",
+          "hint": "铺在谷仓地上的是晒干的秸秆。"
+        }
+      ]
+    },
+    {
+      "en": "Could I have a straw for my iced coffee?",
+      "form": "straw",
+      "zh": "我想给这杯冰咖啡要根吸管，可以吗？",
+      "pos": "n.",
+      "sense": "吸管",
+      "chunks": [
+        "我想给",
+        "这杯冰咖啡",
+        "要根",
+        "吸管，可以吗"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "搅拌棒，可以吗",
+          "hint": "说话人要的是可以用嘴吸着喝的管子。"
+        }
+      ]
+    }
+  ],
+  "digest": [
+    {
+      "en": "Some people cannot digest milk even in small amounts.",
+      "form": "digest",
+      "zh": "有些人哪怕只喝一点牛奶也没法消化。",
+      "pos": "v.",
+      "sense": "消化",
+      "chunks": [
+        "有些人",
+        "哪怕",
+        "只喝一点牛奶",
+        "也没法消化"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "也不觉得解渴",
+          "hint": "这里说的是喝进去以后身体能不能消化。"
+        }
+      ]
+    },
+    {
+      "en": "Our weekly digest includes news from every school.",
+      "form": "digest",
+      "zh": "我们的每周文摘收录了各所学校的消息。",
+      "pos": "n.",
+      "sense": "文摘",
+      "chunks": [
+        "我们的",
+        "每周文摘",
+        "收录了",
+        "各所学校的消息"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "每周课表",
+          "hint": "这个栏目每周汇集各所学校的消息。"
+        }
+      ]
+    }
+  ],
+  "clinic": [
+    {
+      "en": "The clinic next to the station opens at eight.",
+      "form": "clinic",
+      "zh": "车站旁边的诊所八点钟开始接诊。",
+      "pos": "n.",
+      "sense": "诊所",
+      "chunks": [
+        "车站旁边",
+        "的诊所",
+        "八点钟",
+        "开始接诊"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的药店",
+          "hint": "这里是看病的地方。"
+        }
+      ]
+    },
+    {
+      "en": "You can book an eye test at this clinic.",
+      "form": "clinic",
+      "zh": "你可以在这家诊所预约视力检查。",
+      "pos": "n.",
+      "sense": "诊所",
+      "chunks": [
+        "你可以",
+        "在这家诊所",
+        "预约",
+        "视力检查"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在这家书店",
+          "hint": "这家诊所提供可以预约的眼部检查。"
+        }
+      ]
+    }
+  ],
+  "diagnose": [
+    {
+      "en": "A blood test helped doctors diagnose her illness.",
+      "form": "diagnose",
+      "zh": "一项血液检查帮助医生确诊了她的病。",
+      "pos": "v.",
+      "sense": "诊断（疾病）",
+      "chunks": [
+        "一项血液检查",
+        "帮助",
+        "医生",
+        "确诊了她的病"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "治好了她的病",
+          "hint": "血检帮助医生查明了她得的是什么病。"
+        }
+      ]
+    },
+    {
+      "en": "We need more data to diagnose the network problem.",
+      "form": "diagnose",
+      "zh": "我们需要更多数据，才能找出网络故障的原因。",
+      "pos": "v.",
+      "sense": "判断（问题的原因）",
+      "chunks": [
+        "我们",
+        "需要更多数据，",
+        "才能找出",
+        "网络故障的原因"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "才能排除",
+          "hint": "收集数据是为了判断网络为什么出了故障。"
+        }
+      ]
+    }
+  ],
+  "surgery": [
+    {
+      "en": "My dog needed surgery after the accident.",
+      "form": "surgery",
+      "zh": "出了事故后，我的狗需要做手术。",
+      "pos": "n.",
+      "sense": "外科手术",
+      "chunks": [
+        "出了事故后，",
+        "我的狗",
+        "需要",
+        "做手术"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "重新接种疫苗",
+          "hint": "这只狗出了事故，需要进行外科手术。"
+        }
+      ]
+    },
+    {
+      "en": "The doctor's surgery is opposite the post office.",
+      "form": "surgery",
+      "zh": "那位医生的诊室在邮局对面。",
+      "pos": "n.",
+      "sense": "诊室",
+      "chunks": [
+        "那位医生",
+        "的诊室",
+        "在",
+        "邮局对面"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的住处",
+          "hint": "句子给的是医生接诊地点的位置。"
+        }
+      ]
+    }
+  ],
+  "physical": [
+    {
+      "en": "Moving those boxes was hard physical work.",
+      "form": "physical",
+      "zh": "搬那些箱子是一件很累的体力活。",
+      "pos": "adj.",
+      "sense": "身体的",
+      "chunks": [
+        "搬那些箱子",
+        "是",
+        "一件很累的",
+        "体力活"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "脑力活",
+          "hint": "把箱子搬动主要靠身体出力。"
+        }
+      ]
+    },
+    {
+      "en": "The physical world includes things we cannot see.",
+      "form": "physical",
+      "zh": "物质世界也包括我们看不见的东西。",
+      "pos": "adj.",
+      "sense": "物质的",
+      "chunks": [
+        "物质世界",
+        "也包括",
+        "我们",
+        "看不见的东西"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "虚构世界",
+          "hint": "句子讨论的是由现实物质构成的世界。"
+        }
+      ]
+    }
+  ],
+  "physician": [
+    {
+      "en": "The physician explained the test results to my dad.",
+      "form": "physician",
+      "zh": "医生把检查结果向我爸爸解释了一遍。",
+      "pos": "n.",
+      "sense": "医生",
+      "chunks": [
+        "医生",
+        "把检查结果",
+        "向我爸爸",
+        "解释了一遍"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "病人",
+          "hint": "向爸爸解读检查结果的是给人看病的医生。"
+        }
+      ]
+    },
+    {
+      "en": "You can ask your physician about these new symptoms.",
+      "form": "physician",
+      "zh": "出现这些新症状，你可以问问给你看病的医生。",
+      "pos": "n.",
+      "sense": "内科医生",
+      "chunks": [
+        "出现这些新症状，",
+        "你可以",
+        "问问",
+        "给你看病的医生"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "给你办手续的前台",
+          "hint": "关于新症状的问题应该向医生咨询。"
+        }
+      ]
+    }
+  ],
+  "dentist": [
+    {
+      "en": "The dentist found a crack in my back tooth.",
+      "form": "dentist",
+      "zh": "牙医发现我后面的一颗牙有裂缝。",
+      "pos": "n.",
+      "sense": "牙医",
+      "chunks": [
+        "牙医",
+        "发现",
+        "我后面的一颗牙",
+        "有裂缝"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "药剂师",
+          "hint": "检查后牙并找出裂缝的是专门看牙的人。"
+        }
+      ]
+    },
+    {
+      "en": "Can your dentist fix this chipped tooth today?",
+      "form": "dentist",
+      "zh": "你的牙医今天能补好我这颗崩了一角的牙吗？",
+      "pos": "n.",
+      "sense": "牙医",
+      "chunks": [
+        "你的牙医",
+        "今天",
+        "能补好",
+        "我这颗崩了一角的牙吗"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "你的外科医生",
+          "hint": "说话人想请负责治疗牙齿的人修补牙齿。"
+        }
+      ]
+    }
+  ],
+  "dental": [
+    {
+      "en": "My dental records are still at the old clinic.",
+      "form": "dental",
+      "zh": "我的牙科病历目前还留在原来的诊所。",
+      "pos": "adj.",
+      "sense": "牙科的",
+      "chunks": [
+        "我的牙科病历",
+        "目前",
+        "还留在",
+        "原来的诊所"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "我的眼科病历",
+          "hint": "留在老诊所的是看牙时留下的记录。"
+        }
+      ]
+    },
+    {
+      "en": "The clinic offers free dental care for young children.",
+      "form": "dental",
+      "zh": "这家诊所为年幼的孩子提供免费的牙齿护理。",
+      "pos": "adj.",
+      "sense": "牙齿的",
+      "chunks": [
+        "这家诊所",
+        "为年幼的孩子",
+        "提供免费的",
+        "牙齿护理"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "视力检查",
+          "hint": "这里给小孩免费提供的是保护牙齿的服务。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "identical": [
+    {
+      "en": "These two keys look identical in the dark.",
+      "form": "identical",
+      "zh": "光线暗的时候，这两把钥匙看起来一模一样。",
+      "pos": "adj.",
+      "sense": "相同的",
+      "chunks": [
+        "光线暗的时候，",
+        "这两把钥匙",
+        "看起来",
+        "一模一样"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很不一样",
+          "hint": "光线暗的时候，单凭外观无法分辨这两把钥匙。"
+        }
+      ]
+    },
+    {
+      "en": "The twins wore identical coats on the first day.",
+      "form": "identical",
+      "zh": "第一天，那对双胞胎穿了一模一样的外套。",
+      "pos": "adj.",
+      "sense": "相同的",
+      "chunks": [
+        "第一天，",
+        "那对双胞胎",
+        "穿了",
+        "一模一样的外套"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "截然不同的外套",
+          "hint": "两个人穿的外套在款式和外观上完全相同。"
+        }
+      ]
+    }
+  ],
+  "identity": [
+    {
+      "en": "The guard checked my identity before opening the door.",
+      "form": "identity",
+      "zh": "看守先核实了我的身份，然后才开门。",
+      "pos": "n.",
+      "sense": "身份",
+      "chunks": [
+        "看守",
+        "先核实了",
+        "我的身份，",
+        "然后才开门"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "我的行李",
+          "hint": "开门前要核实的是来人是谁。"
+        }
+      ]
+    },
+    {
+      "en": "Music is a big part of the city's identity.",
+      "form": "identity",
+      "zh": "音乐是塑造这座城市特色的重要元素。",
+      "pos": "n.",
+      "sense": "特性",
+      "chunks": [
+        "音乐",
+        "是",
+        "塑造这座城市特色的",
+        "重要元素"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "妨碍这座城市发展的",
+          "hint": "音乐让这座城市有了能与别处区分开来的特色。"
+        }
+      ]
+    }
+  ],
+  "identify": [
+    {
+      "en": "I could identify my neighbor by his red hat.",
+      "form": "identify",
+      "zh": "我凭他那顶红帽子就能认出我的邻居。",
+      "pos": "v.",
+      "sense": "认出",
+      "chunks": [
+        "我",
+        "凭他那顶红帽子",
+        "就能认出",
+        "我的邻居"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "就能跟踪",
+          "hint": "红帽子是帮助辨认出那个人身份的线索。"
+        }
+      ]
+    },
+    {
+      "en": "The team must identify the source of the leak.",
+      "form": "identify",
+      "zh": "小组必须找出泄漏的源头。",
+      "pos": "v.",
+      "sense": "找到",
+      "chunks": [
+        "小组",
+        "必须",
+        "找出",
+        "泄漏的源头"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "堵住",
+          "hint": "这里先要查清是从哪里漏出来的。"
+        }
+      ]
+    }
+  ],
+  "dose": [
+    {
+      "en": "She missed her morning dose of the new medicine.",
+      "form": "dose",
+      "zh": "她漏服了早上的那一剂新药。",
+      "pos": "n.",
+      "sense": "（药的）一剂",
+      "chunks": [
+        "她",
+        "漏服了",
+        "早上的",
+        "那一剂新药"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "那顿早餐",
+          "hint": "漏掉的是原定早晨要服的一次药。"
+        }
+      ]
+    },
+    {
+      "en": "The vet will dose the dog before the long journey.",
+      "form": "dose",
+      "zh": "走长途之前，兽医会给这只狗喂药。",
+      "pos": "v.",
+      "sense": "给（某人）服药",
+      "chunks": [
+        "走长途之前，",
+        "兽医",
+        "会给这只狗",
+        "喂药"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "洗澡",
+          "hint": "出发前，兽医会让狗服用药物。"
+        }
+      ]
+    }
+  ],
+  "sore": [
+    {
+      "en": "My feet were sore after the long walk home.",
+      "form": "sore",
+      "zh": "走了很久才到家，我的脚已经酸痛了。",
+      "pos": "adj.",
+      "sense": "酸痛的",
+      "chunks": [
+        "走了很久才到家，",
+        "我的脚",
+        "已经",
+        "酸痛了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "冻僵了",
+          "hint": "长时间步行后，脚产生了酸痛的感觉。"
+        }
+      ]
+    },
+    {
+      "en": "The new shoes left a sore on my heel.",
+      "form": "sore",
+      "zh": "这双新鞋把我的脚后跟磨出了一个伤口。",
+      "pos": "n.",
+      "sense": "伤处",
+      "chunks": [
+        "这双新鞋",
+        "把我的脚后跟",
+        "磨出了",
+        "一个伤口"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个印子",
+          "hint": "新鞋磨伤了脚后跟，留下的是疼痛的伤处。"
+        }
+      ]
+    }
+  ],
+  "tablet": [
+    {
+      "en": "He dropped his last tablet into his soup.",
+      "form": "tablet",
+      "zh": "他不小心把最后一片药掉进了汤里。",
+      "pos": "n.",
+      "sense": "药片",
+      "chunks": [
+        "他",
+        "不小心把",
+        "最后一片药",
+        "掉进了汤里"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "最后一块面包",
+          "hint": "这里掉进汤里的是他手头最后一片药。"
+        }
+      ]
+    },
+    {
+      "en": "I use my tablet to read library books.",
+      "form": "tablet",
+      "zh": "我用自己的平板电脑读图书馆借来的书。",
+      "pos": "n.",
+      "sense": "平板电脑",
+      "chunks": [
+        "我",
+        "用自己的平板电脑",
+        "读",
+        "图书馆借来的书"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "用自己的手机",
+          "hint": "说话人读书时用的是平板设备。"
+        }
+      ]
+    }
+  ],
+  "pill": [
+    {
+      "en": "She found a loose pill at the bottom of her bag.",
+      "form": "pill",
+      "zh": "她在包底找到一颗散落的药丸。",
+      "pos": "n.",
+      "sense": "药丸",
+      "chunks": [
+        "她",
+        "在包底",
+        "找到",
+        "一颗散落的药丸"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一颗散落的糖果",
+          "hint": "包底散落的是供人服用的一粒药。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "There is just one pill left in the bottle.",
+      "form": "pill",
+      "zh": "瓶子里只剩下了一片药。",
+      "pos": "n.",
+      "sense": "药片",
+      "chunks": [
+        "瓶子里",
+        "只",
+        "剩下了",
+        "一片药"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一颗糖",
+          "hint": "瓶里剩的是最后一粒药。"
+        }
+      ]
+    }
+  ],
+  "ambulance": [
+    {
+      "en": "We heard the ambulance coming down our street.",
+      "form": "ambulance",
+      "zh": "我们听见救护车沿着我们这条街开过来。",
+      "pos": "n.",
+      "sense": "救护车",
+      "chunks": [
+        "我们",
+        "听见",
+        "救护车",
+        "沿着我们这条街开过来"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "消防车",
+          "hint": "开过来的是用来接送急症患者的车。"
+        }
+      ]
+    },
+    {
+      "en": "An ambulance was waiting outside the school gate.",
+      "form": "ambulance",
+      "zh": "有一辆救护车正在学校门口等候。",
+      "pos": "n.",
+      "sense": "救护车",
+      "chunks": [
+        "有一辆救护车",
+        "正",
+        "在学校门口",
+        "等候"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "有一辆出租车",
+          "hint": "等在学校门外的是可以送伤病人员就医的车辆。"
+        }
+      ]
+    }
+  ],
+  "headache": [
+    {
+      "en": "The loud music gave me a headache last night.",
+      "form": "headache",
+      "zh": "昨晚，音乐声太大，弄得我头疼。",
+      "pos": "n.",
+      "sense": "头痛",
+      "chunks": [
+        "昨晚，",
+        "音乐声太大，",
+        "弄得我",
+        "头疼"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "耳朵痒",
+          "hint": "太响的音乐让说话人的头疼了起来。"
+        }
+      ]
+    },
+    {
+      "en": "Finding a place to park downtown is a headache.",
+      "form": "headache",
+      "zh": "在市中心找停车位是件让人头疼的事。",
+      "pos": "n.",
+      "sense": "头痛的事",
+      "chunks": [
+        "在市中心",
+        "找停车位",
+        "是件",
+        "让人头疼的事"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "轻松的事",
+          "hint": "市中心很难找到车位，令人烦恼。"
+        }
+      ]
+    }
+  ],
+  "cancer": [
+    {
+      "en": "She wrote a book about her life with cancer.",
+      "form": "cancer",
+      "zh": "她写了一本书，讲自己患癌后的生活。",
+      "pos": "n.",
+      "sense": "癌症",
+      "chunks": [
+        "她",
+        "写了一本书，",
+        "讲自己",
+        "患癌后的生活"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "骨折后的生活",
+          "hint": "这本书讲述她患上癌症后的生活经历。"
+        }
+      ]
+    },
+    {
+      "en": "The hospital opened a new center for cancer research.",
+      "form": "cancer",
+      "zh": "这家医院新设立了一个中心，专门研究癌症。",
+      "pos": "n.",
+      "sense": "癌症",
+      "chunks": [
+        "这家医院",
+        "新设立了",
+        "一个中心，",
+        "专门研究癌症"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "专门研究心脏病",
+          "hint": "新的研究中心关注的是恶性肿瘤。"
+        }
+      ]
+    }
+  ],
+  "diabetes": [
+    {
+      "en": "My aunt has lived with diabetes for ten years.",
+      "form": "diabetes",
+      "zh": "我姨妈患糖尿病到现在已经十年了。",
+      "pos": "n.",
+      "sense": "糖尿病",
+      "chunks": [
+        "我姨妈",
+        "患糖尿病",
+        "到现在",
+        "已经十年了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "患高血压",
+          "hint": "这里说的是姨妈十年前就开始患有的血糖相关疾病。"
+        }
+      ]
+    },
+    {
+      "en": "The school held a talk about diabetes on Monday.",
+      "form": "diabetes",
+      "zh": "周一，学校举办了一场关于糖尿病的讲座。",
+      "pos": "n.",
+      "sense": "糖尿病",
+      "chunks": [
+        "周一，",
+        "学校",
+        "举办了一场",
+        "关于糖尿病的讲座"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "关于睡眠的讲座",
+          "hint": "讲座的主题是糖尿病。"
+        }
+      ]
+    }
+  ],
+  "obesity": [
+    {
+      "en": "The report looks at obesity among teenagers.",
+      "form": "obesity",
+      "zh": "这份报告研究了青少年群体中的肥胖问题。",
+      "pos": "n.",
+      "sense": "肥胖",
+      "chunks": [
+        "这份报告",
+        "研究了",
+        "青少年群体中的",
+        "肥胖问题"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "失眠问题",
+          "hint": "报告研究的健康问题是青少年体脂过多。"
+        }
+      ]
+    },
+    {
+      "en": "The clinic offers support for adults with obesity.",
+      "form": "obesity",
+      "zh": "这家诊所为有肥胖问题的成年人提供支持。",
+      "pos": "n.",
+      "sense": "肥胖",
+      "chunks": [
+        "这家诊所",
+        "为",
+        "有肥胖问题的成年人",
+        "提供支持"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "有贫血问题的成年人",
+          "hint": "得到支持的是受到肥胖困扰的成人。"
+        }
+      ]
+    }
+  ],
+  "slim": [
+    {
+      "en": "The cat has a slim body and long legs.",
+      "form": "slim",
+      "zh": "这只猫身形纤细，腿也很长。",
+      "pos": "adj.",
+      "sense": "苗条的",
+      "chunks": [
+        "这只猫",
+        "身形纤细，",
+        "腿",
+        "也很长"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "身形圆胖，",
+          "hint": "句子说猫的身形细长。"
+        }
+      ]
+    },
+    {
+      "en": "There is only a slim chance of rain tonight.",
+      "form": "slim",
+      "zh": "今晚下雨的可能性很小。",
+      "pos": "adj.",
+      "sense": "微小的",
+      "chunks": [
+        "今晚",
+        "下雨的",
+        "可能性",
+        "很小"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很大",
+          "hint": "下雨的概率很低。"
+        }
+      ]
+    }
+  ],
+  "lean": [
+    {
+      "en": "Don't lean on the glass door while you wait.",
+      "form": "lean",
+      "zh": "等候的时候，请不要靠着那扇玻璃门。",
+      "pos": "v.",
+      "sense": "倚靠",
+      "chunks": [
+        "等候的时候，",
+        "请不要",
+        "靠着",
+        "那扇玻璃门"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "敲打",
+          "hint": "提醒大家等候时别把身体的重量压在门上。"
+        }
+      ]
+    },
+    {
+      "en": "A lean team can finish the job this week.",
+      "form": "lean",
+      "zh": "一支精简的小团队就能在本周完成这项工作。",
+      "pos": "adj.",
+      "sense": "精简的",
+      "chunks": [
+        "一支精简的小团队",
+        "就能",
+        "在本周",
+        "完成这项工作"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一支庞大的团队",
+          "hint": "句中强调少量人手也能完成这项工作。"
+        }
+      ]
+    }
+  ],
+  "slender": [
+    {
+      "en": "Her slender arms could reach through the narrow gap.",
+      "form": "slender",
+      "zh": "她纤细的胳膊能够穿过那道窄缝。",
+      "pos": "adj.",
+      "sense": "苗条的",
+      "chunks": [
+        "她纤细的胳膊",
+        "能够",
+        "穿过",
+        "那道窄缝"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "她粗壮的胳膊",
+          "hint": "胳膊很细，因此能伸进狭窄的缝隙。"
+        }
+      ]
+    },
+    {
+      "en": "We won by a slender margin of two votes.",
+      "form": "slender",
+      "zh": "我们最后仅以两票的微弱优势获胜。",
+      "pos": "adj.",
+      "sense": "微小的",
+      "chunks": [
+        "我们",
+        "最后",
+        "仅以两票的微弱优势",
+        "获胜"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "以两百票的明显优势",
+          "hint": "只相差两票，胜出的差距很小。"
+        }
+      ]
+    }
+  ],
+  "bundle": [
+    {
+      "en": "A bundle of clean towels lay on the bench.",
+      "form": "bundle",
+      "zh": "长凳上放着一捆干净的毛巾。",
+      "pos": "n.",
+      "sense": "捆",
+      "chunks": [
+        "长凳上",
+        "放着",
+        "一捆",
+        "干净的毛巾"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "散开的几条",
+          "hint": "毛巾已经归拢成一捆。"
+        }
+      ]
+    },
+    {
+      "en": "I helped him bundle the sticks with some rope.",
+      "form": "bundle",
+      "zh": "我帮他用一段绳子把树枝捆在一起。",
+      "pos": "v.",
+      "sense": "捆绑",
+      "chunks": [
+        "我帮他",
+        "用一段绳子",
+        "把树枝",
+        "捆在一起"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "分成几堆",
+          "hint": "绳子用来把树枝拢到一起，固定成一捆。"
+        }
+      ]
+    }
+  ],
+  "restore": [
+    {
+      "en": "Can they restore power before the shops open?",
+      "form": "restore",
+      "zh": "他们能在商店开门前恢复供电吗？",
+      "pos": "v.",
+      "sense": "恢复",
+      "chunks": [
+        "他们能",
+        "在商店开门前",
+        "恢复",
+        "供电吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "切断",
+          "hint": "问题是什么时候能让已经中断的供电重新开始。"
+        }
+      ]
+    },
+    {
+      "en": "Volunteers helped restore the old clock in the square.",
+      "form": "restore",
+      "zh": "志愿者帮忙修复了广场上的老钟。",
+      "pos": "v.",
+      "sense": "修复",
+      "chunks": [
+        "志愿者",
+        "帮忙",
+        "修复了",
+        "广场上的老钟"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "拆走了",
+          "hint": "志愿者动手使老钟重新恢复到可用的状态。"
+        }
+      ]
+    }
+  ],
+  "recover": [
+    {
+      "en": "It took Eva two weeks to recover from the flu.",
+      "form": "recover",
+      "zh": "埃娃用了两周才从这场流感中康复。",
+      "pos": "v.",
+      "sense": "康复",
+      "chunks": [
+        "埃娃",
+        "用了两周",
+        "才从这场流感中",
+        "康复"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "察觉出异常",
+          "hint": "她得流感后过了两周才恢复健康。"
+        }
+      ]
+    },
+    {
+      "en": "Small shops took months to recover after the flood.",
+      "form": "recover",
+      "zh": "洪水过后，小店们花了几个月才恢复过来。",
+      "pos": "v.",
+      "sense": "恢复",
+      "chunks": [
+        "洪水过后，",
+        "小店们",
+        "花了几个月",
+        "才恢复过来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "才筹备搬迁",
+          "hint": "受水灾影响的小店过了几个月才逐步恢复。"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "en": "Local radio gave the school fire plenty of coverage.",
+      "form": "coverage",
+      "zh": "当地电台对学校失火进行了大量报道。",
+      "pos": "n.",
+      "sense": "新闻报道",
+      "chunks": [
+        "当地电台",
+        "对学校失火",
+        "进行了",
+        "大量报道"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "大额捐款",
+          "hint": "电台用了不少节目时间报道这场火灾。"
+        }
+      ]
+    },
+    {
+      "en": "This camera gives us coverage of the whole yard.",
+      "form": "coverage",
+      "zh": "这台摄像头拍到的画面能覆盖整个院子。",
+      "pos": "n.",
+      "sense": "覆盖范围",
+      "chunks": [
+        "这台摄像头",
+        "拍到的画面",
+        "能覆盖",
+        "整个院子"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "只能看见",
+          "hint": "摄录的范围包括整个院子。"
+        }
+      ]
+    }
+  ],
+  "discover": [
+    {
+      "en": "We hope to discover new species in this forest.",
+      "form": "discover",
+      "zh": "我们希望在这片森林里发现新的物种。",
+      "pos": "v.",
+      "sense": "发现",
+      "chunks": [
+        "我们",
+        "希望",
+        "在这片森林里",
+        "发现新的物种"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "引进新的物种",
+          "hint": "这里说的是找到以前没有认识到的物种。"
+        }
+      ]
+    },
+    {
+      "en": "You may discover that the job is harder than expected.",
+      "form": "discover",
+      "zh": "你可能会发觉这份工作比预想的更难。",
+      "pos": "v.",
+      "sense": "发觉",
+      "chunks": [
+        "你可能",
+        "会发觉",
+        "这份工作",
+        "比预想的更难"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "会假装",
+          "hint": "做过之后才可能意识到这份工作比原来想的困难。"
+        }
+      ]
+    }
+  ],
+  "heal": [
+    {
+      "en": "This cut may take a week to heal.",
+      "form": "heal",
+      "zh": "这个伤口可能要一周才能愈合。",
+      "pos": "v.",
+      "sense": "（使）康复",
+      "chunks": [
+        "这个伤口",
+        "可能",
+        "要一周",
+        "才能愈合"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "才会裂开",
+          "hint": "说的是伤口重新长好的时间。"
+        }
+      ]
+    },
+    {
+      "en": "Talking with friends helped her heal after the loss.",
+      "form": "heal",
+      "zh": "经历这场失去之后，和朋友聊天帮她慢慢走出了悲伤。",
+      "pos": "v.",
+      "sense": "使又愉快起来",
+      "chunks": [
+        "经历这场失去之后，",
+        "和朋友聊天",
+        "帮她",
+        "慢慢走出了悲伤"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "更加沉浸在悲伤里",
+          "hint": "有朋友陪她聊，心里的痛苦逐渐减轻了。"
+        }
+      ]
+    }
+  ],
+  "remedy": [
+    {
+      "en": "The extra bus was a remedy for overcrowding.",
+      "form": "remedy",
+      "zh": "加开一班公交车是解决车内拥挤的一个办法。",
+      "pos": "n.",
+      "sense": "处理方法",
+      "chunks": [
+        "加开一班公交车",
+        "是",
+        "解决车内拥挤的",
+        "一个办法"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个障碍",
+          "hint": "增开公交班次可以把乘客分流，从而缓解拥挤。"
+        }
+      ]
+    },
+    {
+      "en": "The landlord promised to remedy the noise problem.",
+      "form": "remedy",
+      "zh": "房东答应解决噪声问题。",
+      "pos": "v.",
+      "sense": "改正",
+      "chunks": [
+        "房东",
+        "答应",
+        "解决",
+        "噪声问题"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "回避",
+          "hint": "房东答应采取措施消除这个问题。"
+        }
+      ]
+    }
+  ],
+  "therapy": [
+    {
+      "en": "She started therapy to talk about her fears.",
+      "form": "therapy",
+      "zh": "她开始接受心理治疗，想聊聊自己心里的恐惧。",
+      "pos": "n.",
+      "sense": "心理治疗",
+      "chunks": [
+        "她",
+        "开始接受心理治疗，",
+        "想聊聊",
+        "自己心里的恐惧"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "开始进行体育训练，",
+          "hint": "她开始和专业人员交谈，处理自己的恐惧。"
+        }
+      ]
+    },
+    {
+      "en": "Physical therapy helped him walk again after the injury.",
+      "form": "therapy",
+      "zh": "受伤以后，他靠物理治疗重新走路了。",
+      "pos": "n.",
+      "sense": "治疗",
+      "chunks": [
+        "受伤以后，",
+        "他",
+        "靠物理治疗",
+        "重新走路了"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "靠止痛药",
+          "hint": "在物理治疗的帮助下，他逐渐恢复了行走能力。"
+        }
+      ]
+    }
+  ],
+  "treatment": [
+    {
+      "en": "The doctor discussed a new treatment for the infection.",
+      "form": "treatment",
+      "zh": "医生讨论了一种治疗这种感染的新方法。",
+      "pos": "n.",
+      "sense": "治疗",
+      "chunks": [
+        "医生",
+        "讨论了",
+        "一种治疗",
+        "这种感染的新方法"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一种预防",
+          "hint": "讨论如何处理已经出现的感染。"
+        }
+      ]
+    },
+    {
+      "en": "They demanded fair treatment for workers on night shifts.",
+      "form": "treatment",
+      "zh": "他们要求上夜班的工人得到公平待遇。",
+      "pos": "n.",
+      "sense": "待遇",
+      "chunks": [
+        "他们",
+        "要求",
+        "上夜班的工人",
+        "得到公平待遇"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "接受额外培训",
+          "hint": "这里争取的是夜班工人被公平对待。"
+        }
+      ]
+    }
+  ],
+  "inject": [
+    {
+      "en": "The doctor will inject the vaccine into your arm.",
+      "form": "inject",
+      "zh": "医生会把疫苗注射到你的手臂里。",
+      "pos": "v.",
+      "sense": "（给……）注射（药物等）",
+      "chunks": [
+        "医生",
+        "会把",
+        "疫苗",
+        "注射到你的手臂里"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "涂在你的手臂上",
+          "hint": "这里用针把疫苗送进手臂内。"
+        }
+      ]
+    },
+    {
+      "en": "The owner plans to inject more money into the business.",
+      "form": "inject",
+      "zh": "老板打算往这家企业里再投入一些钱。",
+      "pos": "v.",
+      "sense": "投入",
+      "chunks": [
+        "老板",
+        "打算",
+        "往这家企业里",
+        "再投入一些钱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "再借出一些钱",
+          "hint": "资金是从老板那里流入企业的。"
+        }
+      ]
+    }
+  ],
+  "subject": [
+    {
+      "en": "The main subject of the talk was online safety.",
+      "form": "subject",
+      "zh": "那场讲座主要讨论的主题是网络安全。",
+      "pos": "n.",
+      "sense": "主题",
+      "chunks": [
+        "那场讲座",
+        "主要讨论的",
+        "主题",
+        "是网络安全"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "案例",
+          "hint": "这里说的是整场讲座围绕的话题。"
+        }
+      ]
+    },
+    {
+      "en": "This road is subject to floods every spring.",
+      "form": "subject",
+      "zh": "每年春天，洪水都容易淹到这条路。",
+      "pos": "adj.",
+      "sense": "易遭受……的",
+      "chunks": [
+        "每年春天，",
+        "洪水",
+        "都容易",
+        "淹到这条路"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "绕开这条路",
+          "hint": "这条路在春季容易受到洪水侵袭。"
+        }
+      ]
+    }
+  ],
+  "phenomenon": [
+    {
+      "en": "We watched a strange weather phenomenon over the lake.",
+      "form": "phenomenon",
+      "zh": "我们看到湖面上空出现了一种奇特的天气现象。",
+      "pos": "n.",
+      "sense": "现象",
+      "chunks": [
+        "我们",
+        "看到",
+        "湖面上空出现了",
+        "一种奇特的天气现象"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一种奇特的飞行器",
+          "hint": "看到的是天气变化呈现出的奇特景象。"
+        }
+      ]
+    },
+    {
+      "en": "The scientist wrote a book about this rare phenomenon.",
+      "form": "phenomenon",
+      "zh": "那位科学家专门写了一本书，讲这种罕见的现象。",
+      "pos": "n.",
+      "sense": "现象",
+      "chunks": [
+        "那位科学家",
+        "专门",
+        "写了一本书，",
+        "讲这种罕见的现象"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "介绍这种罕见的生物",
+          "hint": "书的主题是一种很少发生、可以观察到的现象。"
+        }
+      ]
+    }
+  ],
+  "object": [
+    {
+      "en": "A heavy object fell from the shelf onto the rug.",
+      "form": "object",
+      "zh": "一件重物从架子上掉下来，落到了地毯上。",
+      "pos": "n.",
+      "sense": "物品",
+      "chunks": [
+        "一件重物",
+        "从架子上",
+        "掉下来，",
+        "落到了地毯上"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一只活猫",
+          "hint": "句中说的是一件有分量的东西，没有给出具体名称。"
+        }
+      ]
+    },
+    {
+      "en": "I object to paying for a room without windows.",
+      "form": "object",
+      "zh": "我反对为一间没有窗户的房间付钱。",
+      "pos": "v.",
+      "sense": "反对",
+      "chunks": [
+        "我",
+        "反对",
+        "为一间没有窗户的房间",
+        "付钱"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "愿意",
+          "hint": "说话人不接受为没有窗户的房间付钱。"
+        }
+      ]
+    }
+  ],
+  "reject": [
+    {
+      "en": "They may reject the offer if the pay is low.",
+      "form": "reject",
+      "zh": "要是报酬太低，他们可能会拒绝这份邀约。",
+      "pos": "v.",
+      "sense": "拒绝",
+      "chunks": [
+        "要是报酬太低，",
+        "他们",
+        "可能会",
+        "拒绝这份邀约"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "接受这份邀约",
+          "hint": "报酬太低可能导致他们不接受邀约。"
+        }
+      ]
+    },
+    {
+      "en": "This cup is a reject because of a small crack.",
+      "form": "reject",
+      "zh": "这个杯子因为有一道小裂纹被判作废品。",
+      "pos": "n.",
+      "sense": "废品",
+      "chunks": [
+        "这个杯子",
+        "因为有一道小裂纹",
+        "被判作",
+        "废品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "合格品",
+          "hint": "产品有裂纹，未达到验收标准。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "project": [
+    {
+      "en": "Our class started a project to clean the beach.",
+      "form": "project",
+      "zh": "我们班启动了一个清理海滩的项目。",
+      "pos": "n.",
+      "sense": "项目",
+      "chunks": [
+        "我们班",
+        "启动了",
+        "一个",
+        "清理海滩的项目"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "修建码头的项目",
+          "hint": "班里的集体行动以清除海滩垃圾为目标。"
+        }
+      ]
+    },
+    {
+      "en": "We project that the bridge will open in June.",
+      "form": "project",
+      "zh": "我们预计这座桥会在六月开放。",
+      "pos": "v.",
+      "sense": "计划",
+      "chunks": [
+        "我们",
+        "预计",
+        "这座桥",
+        "会在六月开放"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "无法确定",
+          "hint": "句中给出的六月是预计的开放时间。"
+        }
+      ]
+    }
+  ],
+  "charity": [
+    {
+      "en": "The charity brings hot meals to people living alone.",
+      "form": "charity",
+      "zh": "这个慈善团体给独居者送去热饭。",
+      "pos": "n.",
+      "sense": "慈善团体",
+      "chunks": [
+        "这个慈善团体",
+        "给独居者",
+        "送去",
+        "热饭"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这家收费餐厅",
+          "hint": "提供这项帮助的是开展公益活动的组织。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Part of the ticket price goes to charity.",
+      "form": "charity",
+      "zh": "门票收入会拿出一部分用于慈善。",
+      "pos": "n.",
+      "sense": "慈善",
+      "chunks": [
+        "门票收入",
+        "会拿出",
+        "一部分",
+        "用于慈善"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "用于员工聚餐",
+          "hint": "售票所得的一部分会用于公益。"
+        }
+      ]
+    }
+  ],
+  "donate": [
+    {
+      "en": "We plan to donate these blankets to the shelter.",
+      "form": "donate",
+      "zh": "我们打算把这些毯子捐给收容所。",
+      "pos": "v.",
+      "sense": "捐赠",
+      "chunks": [
+        "我们",
+        "打算",
+        "把这些毯子",
+        "捐给收容所"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "卖给收容所",
+          "hint": "毯子将无偿交给收容所。"
+        }
+      ]
+    },
+    {
+      "en": "Can I donate my old bike to the school?",
+      "form": "donate",
+      "zh": "我能把自己的旧自行车捐给学校吗？",
+      "pos": "v.",
+      "sense": "捐赠",
+      "chunks": [
+        "我能",
+        "把自己的旧自行车",
+        "捐给",
+        "学校吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "借给",
+          "hint": "说话人想把车送给学校，学校不需归还。"
+        }
+      ]
+    }
+  ],
+  "devote": [
+    {
+      "en": "They devote their weekends to cleaning the riverbank.",
+      "form": "devote",
+      "zh": "他们把周末的时间都花在了清理河岸上。",
+      "pos": "v.",
+      "sense": "致力于",
+      "chunks": [
+        "他们",
+        "把周末的时间",
+        "都花在了",
+        "清理河岸上"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "都省下来不用在",
+          "hint": "他们周末持续投入时间清理河岸。"
+        }
+      ]
+    },
+    {
+      "en": "The council will devote more money to public parks.",
+      "form": "devote",
+      "zh": "市议会会拨出更多的钱用于建设公共公园。",
+      "pos": "v.",
+      "sense": "奉献",
+      "chunks": [
+        "市议会",
+        "会拨出",
+        "更多的钱",
+        "用于建设公共公园"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "会收回",
+          "hint": "公共公园项目会获得更多资金。"
+        }
+      ]
+    }
+  ],
+  "delicate": [
+    {
+      "en": "Carry the box carefully because the glass is delicate.",
+      "form": "delicate",
+      "zh": "这玻璃容易碎，搬箱子时要小心。",
+      "pos": "adj.",
+      "sense": "易碎的",
+      "chunks": [
+        "这玻璃",
+        "容易碎，",
+        "搬箱子时",
+        "要小心"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "耐碰撞，",
+          "hint": "箱里的玻璃经不起磕碰，所以搬起来要轻。"
+        }
+      ]
+    },
+    {
+      "en": "The cup has a delicate pattern of blue flowers.",
+      "form": "delicate",
+      "zh": "杯子上有一组精致的蓝花图案。",
+      "pos": "adj.",
+      "sense": "精致的",
+      "chunks": [
+        "杯子上",
+        "有",
+        "一组精致的",
+        "蓝花图案"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一组粗糙的",
+          "hint": "杯面的蓝色花纹做工细致。"
+        }
+      ]
+    }
+  ],
+  "contribute": [
+    {
+      "en": "Can you contribute some ideas at tomorrow's meeting?",
+      "form": "contribute",
+      "zh": "明天开会的时候，你能提几个点子吗？",
+      "pos": "v.",
+      "sense": "贡献",
+      "chunks": [
+        "明天开会的时候，",
+        "你能",
+        "提",
+        "几个点子吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "否决",
+          "hint": "说话人请对方为讨论提供一些想法。"
+        }
+      ]
+    },
+    {
+      "en": "Both shops contribute money to the local food bank.",
+      "form": "contribute",
+      "zh": "两家店都给当地的食物银行捐款。",
+      "pos": "v.",
+      "sense": "捐助",
+      "chunks": [
+        "两家店",
+        "都",
+        "给当地的食物银行",
+        "捐款"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "催款",
+          "hint": "这两家店是把钱给出去以帮助当地的食物银行。"
+        }
+      ]
+    }
+  ],
+  "distribute": [
+    {
+      "en": "Please distribute these maps to everyone on the bus.",
+      "form": "distribute",
+      "zh": "请把这些地图发给大巴上的每个人。",
+      "pos": "v.",
+      "sense": "分发",
+      "chunks": [
+        "请把",
+        "这些地图",
+        "发给",
+        "大巴上的每个人"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "卖给",
+          "hint": "每人都需要领到地图，句中没有买卖的意思。"
+        }
+      ]
+    },
+    {
+      "en": "The company will distribute the drinks across the country.",
+      "form": "distribute",
+      "zh": "这家公司会把这些饮料销往全国各地。",
+      "pos": "v.",
+      "sense": "分销",
+      "chunks": [
+        "这家公司",
+        "会把",
+        "这些饮料",
+        "销往全国各地"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "运回总部存放",
+          "hint": "饮料将经这家公司进入全国各地的销售渠道。"
+        }
+      ]
+    }
+  ],
+  "attribute": [
+    {
+      "en": "We attribute the delay to a shortage of drivers.",
+      "form": "attribute",
+      "zh": "我们认为耽搁的原因是司机短缺。",
+      "pos": "v.",
+      "sense": "把……归因于",
+      "chunks": [
+        "我们",
+        "认为",
+        "耽搁的原因",
+        "是司机短缺"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "耽搁的后果",
+          "hint": "这里将司机不足解释为耽搁发生的原因。"
+        }
+      ]
+    },
+    {
+      "en": "Patience is an important attribute for a good teacher.",
+      "form": "attribute",
+      "zh": "有耐心是好老师应具备的一项重要特质。",
+      "pos": "n.",
+      "sense": "特征",
+      "chunks": [
+        "有耐心",
+        "是",
+        "好老师",
+        "应具备的一项重要特质"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "应完成的一项重要任务",
+          "hint": "耐心描述了好老师应有的品质。"
+        }
+      ]
+    }
+  ],
+  "owe": [
+    {
+      "en": "I still owe my cousin twenty dollars for lunch.",
+      "form": "owe",
+      "zh": "上次吃午饭的钱，我还欠表哥二十美元。",
+      "pos": "v.",
+      "sense": "欠（账、情）",
+      "chunks": [
+        "上次吃午饭的钱，",
+        "我",
+        "还欠",
+        "表哥二十美元"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "多付了",
+          "hint": "那笔午餐钱仍有二十美元没还给表哥。"
+        }
+      ]
+    },
+    {
+      "en": "We owe our success to the volunteers who helped.",
+      "form": "owe",
+      "zh": "我们把自己的成功归功于伸出援手的志愿者。",
+      "pos": "v.",
+      "sense": "归因于",
+      "chunks": [
+        "我们",
+        "把自己的成功",
+        "归功于",
+        "伸出援手的志愿者"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "提前告知",
+          "hint": "说话人认为成功是有志愿者帮忙的结果。"
+        }
+      ]
+    }
+  ]
+}

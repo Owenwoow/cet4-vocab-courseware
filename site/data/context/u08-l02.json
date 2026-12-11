@@ -1,0 +1,3140 @@
+{
+  "combine": [
+    {
+      "en": "Combine the flour with a little warm water.",
+      "form": "Combine",
+      "zh": "把面粉和少量温水混合起来。",
+      "pos": "v.",
+      "sense": "（使）结合",
+      "chunks": [
+        "把面粉",
+        "和",
+        "少量温水",
+        "混合起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "分开盛放",
+          "hint": "这里要把水和面粉拌在一起，分开盛放则要用不同容器。"
+        }
+      ]
+    },
+    {
+      "en": "The two companies formed a large media combine.",
+      "form": "combine",
+      "zh": "这两家公司组建了一家大型媒体集团。",
+      "pos": "n.",
+      "sense": "集团，联合企业",
+      "chunks": [
+        "这两家公司",
+        "组建了",
+        "一家大型",
+        "媒体集团"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "广告公司",
+          "hint": "题句说两家公司组建了大型联合企业，广告公司指经营广告业务的公司。"
+        }
+      ]
+    }
+  ],
+  "link": [
+    {
+      "en": "There is a link between sleep and memory.",
+      "form": "link",
+      "zh": "睡眠和记忆之间有关联。",
+      "pos": "n.",
+      "sense": "联系",
+      "chunks": [
+        "睡眠",
+        "和",
+        "记忆",
+        "之间有关联"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "之间有冲突",
+          "hint": "题句只表明两者相关，有冲突则表示两者相互妨碍。"
+        }
+      ]
+    },
+    {
+      "en": "This cable links the camera to the computer.",
+      "form": "links",
+      "zh": "这根线把摄像头和电脑连接起来。",
+      "pos": "v.",
+      "sense": "把（物体、机器、地方等）连接起来",
+      "chunks": [
+        "这根线",
+        "把摄像头",
+        "和电脑",
+        "连接起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "隔开了",
+          "hint": "线让两个设备相连，隔开意味着使两者分离。"
+        }
+      ]
+    }
+  ],
+  "connect": [
+    {
+      "en": "Connect the hose to the tap before washing the car.",
+      "form": "Connect",
+      "zh": "洗车之前请把水管接到水龙头上。",
+      "pos": "v.",
+      "sense": "连接",
+      "chunks": [
+        "洗车之前",
+        "请",
+        "把水管",
+        "接到水龙头上"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "从水龙头上取下来",
+          "hint": "洗车前要让水流进水管，取下以后水便进不了管子。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The police connected the theft to an earlier case.",
+      "form": "connected",
+      "zh": "警方把这起盗窃案和先前的案件联系了起来。",
+      "pos": "v.",
+      "sense": "联系",
+      "chunks": [
+        "警方",
+        "把这起盗窃案",
+        "和先前的案件",
+        "联系了起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "混淆了",
+          "hint": "题句说警方发现两案可能有关，混淆意味着把其中一案错当成另一案。"
+        }
+      ]
+    }
+  ],
+  "coherent": [
+    {
+      "en": "The witness gave a coherent account of the accident.",
+      "form": "coherent",
+      "zh": "证人对这起事故作了连贯的陈述。",
+      "pos": "adj.",
+      "sense": "连贯的",
+      "chunks": [
+        "证人",
+        "对这起事故",
+        "作了",
+        "连贯的陈述"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "支离破碎的陈述",
+          "hint": "证人的叙述前后接得上，支离破碎则意味着各段很难串起来。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "She made a coherent argument for closing the road.",
+      "form": "coherent",
+      "zh": "关于封路她给出了合乎逻辑的论证。",
+      "pos": "adj.",
+      "sense": "合乎逻辑的",
+      "chunks": [
+        "关于封路",
+        "她",
+        "给出了",
+        "合乎逻辑的论证"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "自相矛盾的论证",
+          "hint": "她给出的理由和结论能互相支持，自相矛盾的说法前后冲突。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "cohesion": [
+    {
+      "en": "Shared goals strengthen cohesion within the club.",
+      "form": "cohesion",
+      "zh": "共同的目标能增强俱乐部内部的凝聚力。",
+      "pos": "n.",
+      "sense": "凝聚力",
+      "chunks": [
+        "共同的目标",
+        "能",
+        "增强",
+        "俱乐部内部的凝聚力"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "俱乐部的知名度",
+          "hint": "共同目标让成员更团结，知名度取决于外界有多少人认识俱乐部。"
+        }
+      ]
+    },
+    {
+      "en": "The added water improves the cohesion of the dough.",
+      "form": "cohesion",
+      "zh": "加入的水让面团更容易黏在一起。",
+      "pos": "n.",
+      "sense": "结合",
+      "chunks": [
+        "加入的水",
+        "让",
+        "面团",
+        "更容易黏在一起"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "更容易散开",
+          "hint": "水让面粉颗粒抱成团，散开则意味着原先结合的部分分离。"
+        }
+      ]
+    }
+  ],
+  "conjunction": [
+    {
+      "en": "Underline the conjunction that joins the two clauses.",
+      "form": "conjunction",
+      "zh": "请在连接两个从句的连词下面画线。",
+      "pos": "n.",
+      "sense": "连词",
+      "chunks": [
+        "请",
+        "在连接两个从句的",
+        "连词下面",
+        "画线"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "逗号下面",
+          "hint": "连词是连接成分的词，逗号是标点符号。"
+        }
+      ]
+    },
+    {
+      "en": "Use this guide in conjunction with the map.",
+      "form": "conjunction",
+      "zh": "请把这本指南和地图配合使用。",
+      "pos": "n.",
+      "sense": "结合",
+      "chunks": [
+        "请",
+        "把这本指南",
+        "和地图",
+        "配合使用"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "分开使用",
+          "hint": "指南和地图要一起看，分开使用就没有互相配合。"
+        }
+      ]
+    }
+  ],
+  "joint": [
+    {
+      "en": "Water leaked from a joint in the pipe.",
+      "form": "joint",
+      "zh": "水从管子的接头漏了出来。",
+      "pos": "n.",
+      "sense": "接头",
+      "chunks": [
+        "水",
+        "从管子",
+        "的接头",
+        "漏了出来"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "的末端",
+          "hint": "水是从两段管子相连的位置漏出，末端是管子的尽头。"
+        }
+      ]
+    },
+    {
+      "en": "The schools held a joint concert last weekend.",
+      "form": "joint",
+      "zh": "这几所学校上周末联合举办了一场音乐会。",
+      "pos": "adj.",
+      "sense": "联合的",
+      "chunks": [
+        "这几所学校",
+        "上周末",
+        "联合举办了",
+        "一场音乐会"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "分别举办了",
+          "hint": "学校一起办的是同一场音乐会，分别举办则是各办各的。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "knot": [
+    {
+      "en": "There is a tight knot in this rope.",
+      "form": "knot",
+      "zh": "这根绳子上面有个很紧的结。",
+      "pos": "n.",
+      "sense": "结",
+      "chunks": [
+        "这根绳子",
+        "上面",
+        "有",
+        "个很紧的结"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "个很小的洞",
+          "hint": "这里指绳子绕起来扣紧形成的结，洞是材料上的开口。"
+        }
+      ]
+    },
+    {
+      "en": "She knotted the ends of her scarf together.",
+      "form": "knotted",
+      "zh": "她把围巾的两头合在一起打了个结。",
+      "pos": "v.",
+      "sense": "打结",
+      "chunks": [
+        "她",
+        "把围巾的两头",
+        "合在一起",
+        "打了个结"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "缝上了",
+          "hint": "把两头绕紧形成结不需要工具，缝上则需要针线。"
+        }
+      ]
+    }
+  ],
+  "integrate": [
+    {
+      "en": "The team integrated the two systems into one.",
+      "form": "integrated",
+      "zh": "团队把两套系统整合成了一套。",
+      "pos": "v.",
+      "sense": "（使）合并，成为一体",
+      "chunks": [
+        "团队",
+        "把",
+        "两套系统",
+        "整合成了一套"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "分别停用了",
+          "hint": "整合会把两套系统变成一套，停用则会让系统停止运转。"
+        }
+      ]
+    },
+    {
+      "en": "Sports helped him integrate into his new school.",
+      "form": "integrate",
+      "zh": "体育活动帮助他融入了新的学校。",
+      "pos": "v.",
+      "sense": "（使）融入",
+      "chunks": [
+        "体育活动",
+        "帮助他",
+        "融入了",
+        "新的学校"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "离开了",
+          "hint": "参加体育活动让他逐渐成为新学校的一员，离开则是脱离校园。"
+        }
+      ]
+    }
+  ],
+  "disintegrate": [
+    {
+      "en": "The old shoes began to disintegrate in my hands.",
+      "form": "disintegrate",
+      "zh": "这双旧鞋在我手里开始散架。",
+      "pos": "v.",
+      "sense": "解体",
+      "chunks": [
+        "这双旧鞋",
+        "在我手里",
+        "开始",
+        "散架"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "变硬",
+          "hint": "鞋子散架意味着原来的各部分分开，变硬只是柔软程度改变。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The alliance disintegrated after the leader stepped down.",
+      "form": "disintegrated",
+      "zh": "领导人下台后那个联盟便瓦解了。",
+      "pos": "v.",
+      "sense": "崩溃，瓦解",
+      "chunks": [
+        "领导人下台后",
+        "那个联盟",
+        "便",
+        "瓦解了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "壮大了",
+          "hint": "联盟在领导人离任后散了，壮大则表示变得更强。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "tangible": [
+    {
+      "en": "The repairs brought a tangible improvement in comfort.",
+      "form": "tangible",
+      "zh": "这次维修让舒适度有了明显的改善。",
+      "pos": "adj.",
+      "sense": "可感知的",
+      "chunks": [
+        "这次维修",
+        "让",
+        "舒适度",
+        "有了明显的改善"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "有了轻微的下降",
+          "hint": "维修带来的好转能切实体会，下降则意味着没以前舒适。"
+        }
+      ]
+    },
+    {
+      "en": "The museum preserves tangible objects from the past.",
+      "form": "tangible",
+      "zh": "这家博物馆收藏着过去留下的实物。",
+      "pos": "adj.",
+      "sense": "有形的",
+      "chunks": [
+        "这家博物馆",
+        "收藏着",
+        "过去留下的",
+        "实物"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "口述传统",
+          "hint": "实物是看得见摸得着的东西，口述传统靠人讲述传承。"
+        }
+      ]
+    }
+  ],
+  "contact": [
+    {
+      "en": "I lost contact with him after we graduated.",
+      "form": "contact",
+      "zh": "毕业后我就和他失去了联系。",
+      "pos": "n.",
+      "sense": "（尤指经常的）联系",
+      "chunks": [
+        "毕业后",
+        "我",
+        "就和他",
+        "失去了联系"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "成了邻居",
+          "hint": "失去联系后不再互通消息，成为邻居意味着住得近了。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "You can contact the school by email.",
+      "form": "contact",
+      "zh": "你可以通过电子邮件联系学校。",
+      "pos": "v.",
+      "sense": "联系",
+      "chunks": [
+        "你",
+        "可以",
+        "通过电子邮件",
+        "联系学校"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "给学校交费",
+          "hint": "邮件可以用来和学校沟通，交费得完成付款。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "intact": [
+    {
+      "en": "The parcel arrived with its seal still intact.",
+      "form": "intact",
+      "zh": "包裹送到时封条仍完好无损。",
+      "pos": "adj.",
+      "sense": "完好无损的",
+      "chunks": [
+        "包裹",
+        "送到时",
+        "封条",
+        "仍完好无损"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "已经破了",
+          "hint": "封条还维持原样，破了说明已经受损或被拆开。"
+        }
+      ]
+    },
+    {
+      "en": "Most of the old town wall remains intact.",
+      "form": "intact",
+      "zh": "老城墙的大部分仍然保存完整。",
+      "pos": "adj.",
+      "sense": "完整的",
+      "chunks": [
+        "老城墙",
+        "的大部分",
+        "仍然",
+        "保存完整"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "只剩地基",
+          "hint": "保存完整表示墙体还在，只剩地基意味着墙体已经不在了。"
+        }
+      ]
+    }
+  ],
+  "attach": [
+    {
+      "en": "Attach a label to each jar before storing it.",
+      "form": "Attach",
+      "zh": "收起来之前请在每个罐子上贴一张标签。",
+      "pos": "v.",
+      "sense": "贴上",
+      "chunks": [
+        "收起来之前",
+        "请",
+        "在每个罐子上",
+        "贴一张标签"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "撕掉一张标签",
+          "hint": "贴标签能留下标记，撕掉标签会去除标记。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Attach the shelf to the wall with screws.",
+      "form": "attach",
+      "zh": "请用螺丝把架子固定在墙上。",
+      "pos": "v.",
+      "sense": "把……固定",
+      "chunks": [
+        "请",
+        "用螺丝",
+        "把架子",
+        "固定在墙上"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "从墙上拆下来",
+          "hint": "螺丝在这里用于把架子装牢，拆下来则要解除固定。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "cling": [
+    {
+      "en": "The child clings to the rail on the stairs.",
+      "form": "clings",
+      "zh": "孩子在楼梯上紧紧抓着栏杆。",
+      "pos": "v.",
+      "sense": "紧紧抓住",
+      "chunks": [
+        "孩子",
+        "在楼梯上",
+        "紧紧抓着",
+        "栏杆"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "松开了",
+          "hint": "孩子握住栏杆以免失去支撑，松开后手便不再抓住栏杆。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Wet leaves cling to the bottom of my shoes.",
+      "form": "cling",
+      "zh": "湿树叶贴在我的鞋底上。",
+      "pos": "v.",
+      "sense": "粘住",
+      "chunks": [
+        "湿树叶",
+        "贴在",
+        "我的",
+        "鞋底上"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "滑过",
+          "hint": "题句说树叶黏在鞋底上，滑过则没有停在鞋底。"
+        }
+      ]
+    }
+  ],
+  "collar": [
+    {
+      "en": "He turned up his collar against the wind.",
+      "form": "collar",
+      "zh": "他把衣领竖起来挡风。",
+      "pos": "n.",
+      "sense": "衣领",
+      "chunks": [
+        "他",
+        "把衣领",
+        "竖起来",
+        "挡风"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把帽檐",
+          "hint": "这里竖起的是围着脖子的衣领，帽檐在帽子上。"
+        }
+      ]
+    },
+    {
+      "en": "The dog wears a red collar with a bell.",
+      "form": "collar",
+      "zh": "那只狗戴着一个带铃铛的红色项圈。",
+      "pos": "n.",
+      "sense": "颈圈",
+      "chunks": [
+        "那只狗",
+        "戴着",
+        "一个带铃铛的",
+        "红色项圈"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "红色头套",
+          "hint": "项圈戴在脖子上，头套罩在头上。"
+        }
+      ]
+    }
+  ],
+  "stick": [
+    {
+      "en": "He picked up a stick beside the path.",
+      "form": "stick",
+      "zh": "他在小路旁捡起了一根树枝。",
+      "pos": "n.",
+      "sense": "枝条",
+      "chunks": [
+        "他",
+        "在小路旁",
+        "捡起了",
+        "一根树枝"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一块石头",
+          "hint": "捡起来的是一根细长的枝条，石头则是岩石碎块。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Wet paint can stick to your fingers.",
+      "form": "stick",
+      "zh": "油漆还没干时会粘在你的手指上。",
+      "pos": "v.",
+      "sense": "粘着",
+      "chunks": [
+        "油漆",
+        "还没干时",
+        "会粘在",
+        "你的手指上"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "会滴在",
+          "hint": "这里形容油漆附着在手指上，滴在只描述落在手指上的动作。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "drum": [
+    {
+      "en": "The child hit the drum with both hands.",
+      "form": "drum",
+      "zh": "那个孩子用双手敲起了鼓。",
+      "pos": "n.",
+      "sense": "鼓",
+      "chunks": [
+        "那个孩子",
+        "用双手",
+        "敲起了",
+        "鼓"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "门",
+          "hint": "孩子敲的是能打出节拍的乐器，门是出入口的部件。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The oil is stored in a steel drum.",
+      "form": "drum",
+      "zh": "这些油储存在一个钢制圆桶里。",
+      "pos": "n.",
+      "sense": "鼓状物，圆桶",
+      "chunks": [
+        "这些油",
+        "储存在",
+        "一个钢制",
+        "圆桶里"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "平底盘里",
+          "hint": "钢制圆桶可盛装油料，平底盘是较浅的容器。"
+        }
+      ]
+    }
+  ],
+  "branch": [
+    {
+      "en": "A heavy branch fell across the path.",
+      "form": "branch",
+      "zh": "一根沉重的树枝掉了下来横在小路上。",
+      "pos": "n.",
+      "sense": "树枝",
+      "chunks": [
+        "一根沉重的树枝",
+        "掉了下来",
+        "横在",
+        "小路上"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一块沉重的石板",
+          "hint": "掉下的是树木的一部分，石板由石料制成。"
+        }
+      ]
+    },
+    {
+      "en": "The bank opened a branch near our office.",
+      "form": "branch",
+      "zh": "这家银行在我们办公室附近开设了一家分行。",
+      "pos": "n.",
+      "sense": "分支",
+      "chunks": [
+        "这家银行",
+        "在我们办公室附近",
+        "开设了",
+        "一家分行"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一间仓库",
+          "hint": "分行对外办理银行业务，仓库主要用来存放物品。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "trunk": [
+    {
+      "en": "We carved our initials into the tree trunk.",
+      "form": "trunk",
+      "zh": "我们把姓名首字母刻在树干上。",
+      "pos": "n.",
+      "sense": "树干",
+      "chunks": [
+        "我们",
+        "把姓名首字母",
+        "刻在",
+        "树干上"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "树叶上",
+          "hint": "刻字的地方是支撑树冠的主干，树叶是长在枝头的薄片。"
+        }
+      ]
+    },
+    {
+      "en": "Our suitcases won't all fit in the trunk.",
+      "form": "trunk",
+      "zh": "车的后备箱装不下我们所有的行李箱。",
+      "pos": "n.",
+      "sense": "后备箱",
+      "chunks": [
+        "车的后备箱",
+        "装不下",
+        "我们",
+        "所有的行李箱"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "车的副驾驶座",
+          "hint": "后备箱是车里专门放行李的空间，副驾驶座是给乘客坐的。"
+        }
+      ]
+    }
+  ],
+  "cement": [
+    {
+      "en": "The workers poured wet cement into the hole.",
+      "form": "cement",
+      "zh": "工人们把湿水泥倒进了洞里。",
+      "pos": "n.",
+      "sense": "水泥",
+      "chunks": [
+        "工人们",
+        "把湿水泥",
+        "倒进了",
+        "洞里"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把湿沙子",
+          "hint": "水泥凝固后能把材料固定起来，湿沙子干后仍是松散颗粒。"
+        }
+      ]
+    },
+    {
+      "en": "The visit helped cement their friendship.",
+      "form": "cement",
+      "zh": "这次拜访有助于巩固他们的友谊。",
+      "pos": "v.",
+      "sense": "巩固",
+      "chunks": [
+        "这次",
+        "拜访",
+        "有助于",
+        "巩固他们的友谊"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "结束他们的友谊",
+          "hint": "这次拜访使他们的关系更牢靠，结束友谊则意味着不再是朋友。"
+        }
+      ]
+    }
+  ],
+  "glue": [
+    {
+      "en": "The glue takes an hour to dry.",
+      "form": "glue",
+      "zh": "这种胶水要一个小时才能干。",
+      "pos": "n.",
+      "sense": "胶水",
+      "chunks": [
+        "这种胶水",
+        "要",
+        "一个小时",
+        "才能干"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这种油漆",
+          "hint": "题句说的是连接材料用的胶水，油漆通常用来给表面上色。"
+        }
+      ]
+    },
+    {
+      "en": "Glue the picture onto the cardboard.",
+      "form": "Glue",
+      "zh": "请把这张图粘到硬纸板上。",
+      "pos": "v.",
+      "sense": "粘贴",
+      "chunks": [
+        "请",
+        "把这张图",
+        "粘到",
+        "硬纸板上"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "画到",
+          "hint": "这里要贴上已有的图片，画到纸板上则要画出图案。"
+        }
+      ]
+    }
+  ],
+  "clue": [
+    {
+      "en": "The police found a clue under the window.",
+      "form": "clue",
+      "zh": "警方在窗户下面找到一条线索。",
+      "pos": "n.",
+      "sense": "线索",
+      "chunks": [
+        "警方",
+        "在窗户下面",
+        "找到",
+        "一条线索"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一份口供",
+          "hint": "线索是可以帮助追查的信息，口供是当事人向警方作的陈述。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The crossword clue mentions a large African river.",
+      "form": "clue",
+      "zh": "这道填字题的提示提到非洲的一条大河。",
+      "pos": "n.",
+      "sense": "提示",
+      "chunks": [
+        "这道填字题",
+        "的提示",
+        "提到",
+        "非洲的一条大河"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的答案",
+          "hint": "提示提供解题方向，答案则是应该填进去的词。"
+        }
+      ]
+    }
+  ],
+  "cue": [
+    {
+      "en": "The bell was our cue to enter the room.",
+      "form": "cue",
+      "zh": "铃声是提示我们进房间的信号。",
+      "pos": "n.",
+      "sense": "提示",
+      "chunks": [
+        "铃声",
+        "是",
+        "提示我们",
+        "进房间的信号"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "保持安静的信号",
+          "hint": "铃响提醒大家可以入场，保持安静不要求大家进房间。"
+        }
+      ]
+    },
+    {
+      "en": "The director will cue you when it's time to speak.",
+      "form": "cue",
+      "zh": "轮到你说话时导演会给你提示。",
+      "pos": "v.",
+      "sense": "给（某人）暗示（或提示）",
+      "chunks": [
+        "轮到你说话时",
+        "导演",
+        "会",
+        "给你提示"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "代你发言",
+          "hint": "导演会给你信号让你开口，代你发言则是自己来讲。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "recommend": [
+    {
+      "en": "I recommend this hotel for families with children.",
+      "form": "recommend",
+      "zh": "我向有孩子的家庭推荐这家酒店。",
+      "pos": "v.",
+      "sense": "推荐",
+      "chunks": [
+        "我",
+        "向有孩子的家庭",
+        "推荐",
+        "这家酒店"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "介绍了",
+          "hint": "推荐表示我认为酒店值得选，介绍只需说明酒店的情况。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Doctors recommend walking for thirty minutes a day.",
+      "form": "recommend",
+      "zh": "医生建议每天走三十分钟。",
+      "pos": "v.",
+      "sense": "建议",
+      "chunks": [
+        "医生",
+        "建议",
+        "每天",
+        "走三十分钟"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "反对",
+          "hint": "医生提倡日常步行，反对则是不赞成这样做。"
+        }
+      ]
+    }
+  ],
+  "suggest": [
+    {
+      "en": "I suggest we leave before the traffic gets heavy.",
+      "form": "suggest",
+      "zh": "我建议在交通变拥堵前动身。",
+      "pos": "v.",
+      "sense": "建议",
+      "chunks": [
+        "我",
+        "建议",
+        "在交通变拥堵前",
+        "动身"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "反对",
+          "hint": "这里是提议早点走，反对则是认为不用赶在拥堵前出发。"
+        }
+      ]
+    },
+    {
+      "en": "The footprints suggest someone entered through the window.",
+      "form": "suggest",
+      "zh": "这些脚印表明有人从窗户进来过。",
+      "pos": "v.",
+      "sense": "表明",
+      "chunks": [
+        "这些脚印",
+        "表明",
+        "有人",
+        "从窗户进来过"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "掩盖了",
+          "hint": "脚印为进屋的途径提供证据，掩盖则会让人更难知道发生了什么。"
+        }
+      ]
+    }
+  ],
+  "relax": [
+    {
+      "en": "I like to relax with a book after dinner.",
+      "form": "relax",
+      "zh": "晚饭后我喜欢读读书放松一下。",
+      "pos": "v.",
+      "sense": "放松，休息",
+      "chunks": [
+        "晚饭后",
+        "我",
+        "喜欢读读书",
+        "放松一下"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "赶紧工作",
+          "hint": "读书在这里帮助人休息，工作则需要投入精力。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Take a deep breath and let your shoulders relax.",
+      "form": "relax",
+      "zh": "深吸一口气然后让肩膀放松下来。",
+      "pos": "v.",
+      "sense": "放松，休息",
+      "chunks": [
+        "深吸一口气",
+        "然后",
+        "让肩膀",
+        "放松下来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "紧绷起来",
+          "hint": "放松会减轻肩部紧张，紧绷则会加重紧张。"
+        }
+      ]
+    }
+  ],
+  "nerve": [
+    {
+      "en": "The fall damaged a nerve in his hand.",
+      "form": "nerve",
+      "zh": "这次摔倒损伤了他手上的一根神经。",
+      "pos": "n.",
+      "sense": "神经",
+      "chunks": [
+        "这次摔倒",
+        "损伤了",
+        "他手上的",
+        "一根神经"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一根肌腱",
+          "hint": "神经传递身体信号，肌腱则把肌肉连接到骨头上。"
+        }
+      ]
+    },
+    {
+      "en": "I finally found the nerve to ask for help.",
+      "form": "nerve",
+      "zh": "我终于鼓起勇气开口求助。",
+      "pos": "n.",
+      "sense": "勇气",
+      "chunks": [
+        "我",
+        "终于",
+        "鼓起勇气",
+        "开口求助"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "得到许可",
+          "hint": "这里是克服胆怯后开口，得到许可则是别人允许这样做。"
+        }
+      ]
+    }
+  ],
+  "calm": [
+    {
+      "en": "This song helps calm the baby before bed.",
+      "form": "calm",
+      "zh": "这首歌有助于让宝宝在睡前平静下来。",
+      "pos": "v.",
+      "sense": "使平静",
+      "chunks": [
+        "这首歌",
+        "有助于",
+        "让宝宝",
+        "在睡前平静下来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "在睡前兴奋起来",
+          "hint": "音乐能安抚宝宝，兴奋起来则会让宝宝更难安静。"
+        }
+      ]
+    },
+    {
+      "en": "She stayed calm when everyone else shouted.",
+      "form": "calm",
+      "zh": "其他人都在大喊时她依然保持冷静。",
+      "pos": "adj.",
+      "sense": "沉着的",
+      "chunks": [
+        "其他人都在大喊时",
+        "她",
+        "依然",
+        "保持冷静"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "惊慌失措",
+          "hint": "别人失去平静时她仍然沉着，惊慌失措意味着乱了方寸。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "religion": [
+    {
+      "en": "Religion plays an important role in her life.",
+      "form": "religion",
+      "zh": "宗教信仰在她生活中占有重要地位。",
+      "pos": "n.",
+      "sense": "宗教信仰",
+      "chunks": [
+        "宗教信仰",
+        "在她",
+        "生活中",
+        "占有重要地位"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "体育锻炼",
+          "hint": "题句说她的宗教信念很重要，体育锻炼主要是对身体进行训练。"
+        }
+      ]
+    },
+    {
+      "en": "The course compares several religions around the world.",
+      "form": "religions",
+      "zh": "这门课比较了世界各地的几种宗教。",
+      "pos": "n.",
+      "sense": "宗教",
+      "chunks": [
+        "这门课",
+        "比较了",
+        "世界各地",
+        "的几种宗教"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "的几种语言",
+          "hint": "课程比较的是不同宗教，语言则用于沟通和表达。"
+        }
+      ]
+    }
+  ],
+  "saint": [
+    {
+      "en": "The church was named after a local saint.",
+      "form": "saint",
+      "zh": "这座教堂以当地一位圣徒的名字命名。",
+      "pos": "n.",
+      "sense": "圣人，圣徒",
+      "chunks": [
+        "这座教堂",
+        "以",
+        "当地一位圣徒",
+        "的名字命名"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "当地一位商人",
+          "hint": "这里纪念的是宗教圣徒，商人以经营买卖为职业。"
+        }
+      ]
+    },
+    {
+      "en": "The painting shows a saint holding a book.",
+      "form": "saint",
+      "zh": "这幅画描绘了一位圣徒手捧一本书。",
+      "pos": "n.",
+      "sense": "圣人，圣徒",
+      "chunks": [
+        "这幅画",
+        "描绘了",
+        "一位圣徒",
+        "手捧一本书"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "一位农民",
+          "hint": "捧书的是宗教圣徒，农民则是从事农业劳动的人。"
+        }
+      ]
+    }
+  ],
+  "holy": [
+    {
+      "en": "Visitors remove their shoes before entering this holy building.",
+      "form": "holy",
+      "zh": "游客在进入这座神圣的建筑前会脱鞋。",
+      "pos": "adj.",
+      "sense": "神圣的，圣洁的",
+      "chunks": [
+        "游客",
+        "在进入这座神圣的建筑前",
+        "会",
+        "脱鞋"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在进入这座废弃的建筑前",
+          "hint": "脱鞋是在对宗教场所表示尊重，废弃只说明建筑无人使用。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The family lights candles on holy days.",
+      "form": "holy",
+      "zh": "这家人在宗教圣日会点蜡烛。",
+      "pos": "adj.",
+      "sense": "神圣的，圣洁的",
+      "chunks": [
+        "这家人",
+        "在宗教圣日",
+        "会",
+        "点蜡烛"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在每次停电时",
+          "hint": "点蜡烛是为庆祝或纪念宗教圣日，停电时点蜡烛一般用于照明。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "solemn": [
+    {
+      "en": "The president made a solemn promise to voters.",
+      "form": "solemn",
+      "zh": "总统向选民作出了庄严的承诺。",
+      "pos": "adj.",
+      "sense": "庄严的，隆重的",
+      "chunks": [
+        "总统",
+        "向选民",
+        "作出了",
+        "庄严的承诺"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "含糊的承诺",
+          "hint": "总统非常郑重地许诺，含糊是说得不够明确。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "He looked solemn as he read the letter.",
+      "form": "solemn",
+      "zh": "读这封信时他看起来神情严肃。",
+      "pos": "adj.",
+      "sense": "（表情）严肃的",
+      "chunks": [
+        "读这封信时",
+        "他",
+        "看起来",
+        "神情严肃"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "神情轻松",
+          "hint": "题句描写他表情郑重，神情轻松则显得不紧张。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "church": [
+    {
+      "en": "The church stands at the end of our street.",
+      "form": "church",
+      "zh": "那座教堂坐落在我们这条街的尽头。",
+      "pos": "n.",
+      "sense": "教堂",
+      "chunks": [
+        "那座教堂",
+        "坐落在",
+        "我们这条街",
+        "的尽头"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那座图书馆",
+          "hint": "题句说街尾是举行宗教活动的教堂，图书馆主要供人读书借书。"
+        }
+      ]
+    },
+    {
+      "en": "The church organized a food drive last winter.",
+      "form": "church",
+      "zh": "这个教会去年冬天组织了一次食品募捐。",
+      "pos": "n.",
+      "sense": "教会",
+      "chunks": [
+        "这个教会",
+        "去年冬天",
+        "组织了",
+        "一次食品募捐"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "这个商会",
+          "hint": "组织募捐的是信众所属的教会，商会通常由商界人士组成。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "bless": [
+    {
+      "en": "The priest will bless the couple after the vows.",
+      "form": "bless",
+      "zh": "新人宣誓后神父会祝福两人。",
+      "pos": "v.",
+      "sense": "祝福",
+      "chunks": [
+        "新人宣誓后",
+        "神父",
+        "会",
+        "祝福两人"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "询问两人",
+          "hint": "神父为新人祈求福祉，询问则是向他们提问题。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "She prayed that God would bless the little village.",
+      "form": "bless",
+      "zh": "她祈求上帝保佑那个小村庄。",
+      "pos": "v.",
+      "sense": "保佑",
+      "chunks": [
+        "她",
+        "祈求",
+        "上帝",
+        "保佑那个小村庄"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "惩罚那个小村庄",
+          "hint": "保佑是祈求村庄平安，惩罚则希望村庄受到处罚。"
+        }
+      ]
+    }
+  ],
+  "celebrate": [
+    {
+      "en": "We celebrated her birthday with a picnic.",
+      "form": "celebrated",
+      "zh": "我们用野餐的方式庆祝了她的生日。",
+      "pos": "v.",
+      "sense": "庆祝",
+      "chunks": [
+        "我们",
+        "用野餐的方式",
+        "庆祝了",
+        "她的生日"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "忘记了",
+          "hint": "大家特意野餐庆生，忘记生日就没有留意这个日子。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The exhibition celebrates the work of local artists.",
+      "form": "celebrates",
+      "zh": "这次展览向当地艺术家的作品致敬。",
+      "pos": "v.",
+      "sense": "赞美",
+      "chunks": [
+        "这次展览",
+        "向",
+        "当地艺术家的作品",
+        "致敬"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "提出批评",
+          "hint": "展览肯定本地艺术家的创作，提出批评则指出作品的不足。"
+        }
+      ]
+    }
+  ],
+  "banquet": [
+    {
+      "en": "The winners attended a banquet after the ceremony.",
+      "form": "banquet",
+      "zh": "典礼结束后获奖者参加了一场宴会。",
+      "pos": "n.",
+      "sense": "宴会",
+      "chunks": [
+        "典礼结束后",
+        "获奖者",
+        "参加了",
+        "一场宴会"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一场彩排",
+          "hint": "宴会是招待宾客的正式聚餐，彩排是演出前的演练。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The palace can host a banquet for two hundred guests.",
+      "form": "banquet",
+      "zh": "这座宫殿可以为两百位宾客摆宴席。",
+      "pos": "n.",
+      "sense": "筵席",
+      "chunks": [
+        "这座宫殿",
+        "可以",
+        "为两百位宾客",
+        "摆宴席"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "办讲座",
+          "hint": "摆宴席是安排宾客聚餐，办讲座是组织人听主讲人讲解。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "ceremony": [
+    {
+      "en": "The opening ceremony begins at nine tomorrow.",
+      "form": "ceremony",
+      "zh": "开幕式定于明天九点开始。",
+      "pos": "n.",
+      "sense": "仪式，典礼",
+      "chunks": [
+        "开幕式",
+        "定于",
+        "明天九点",
+        "开始"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "闭幕式",
+          "hint": "开幕式标志活动开始，闭幕式标志活动结束。"
+        }
+      ]
+    },
+    {
+      "en": "They received their medals in a short ceremony.",
+      "form": "ceremony",
+      "zh": "他们在一场简短的仪式上领到了自己的奖牌。",
+      "pos": "n.",
+      "sense": "仪式，典礼",
+      "chunks": [
+        "他们",
+        "在一场简短的仪式上",
+        "领到了",
+        "自己的奖牌"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "在一次随意的聚餐中",
+          "hint": "奖牌是在按流程举行的仪式上颁发的，聚餐主要是一起吃饭。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "funeral": [
+    {
+      "en": "We wore dark clothes to the funeral.",
+      "form": "funeral",
+      "zh": "我们穿着深色衣服参加了葬礼。",
+      "pos": "n.",
+      "sense": "葬礼",
+      "chunks": [
+        "我们",
+        "穿着",
+        "深色衣服",
+        "参加了葬礼"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "参加了婚礼",
+          "hint": "葬礼为逝者送别，婚礼用来庆祝结婚。"
+        }
+      ]
+    },
+    {
+      "en": "The funeral will take place on Friday morning.",
+      "form": "funeral",
+      "zh": "葬礼将于周五上午举行。",
+      "pos": "n.",
+      "sense": "葬礼",
+      "chunks": [
+        "葬礼",
+        "将",
+        "于周五上午",
+        "举行"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "生日派对",
+          "hint": "葬礼悼念去世的人，生日派对庆祝生日。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "fuel": [
+    {
+      "en": "The stove uses wood as fuel.",
+      "form": "fuel",
+      "zh": "这个炉子用木头作燃料。",
+      "pos": "n.",
+      "sense": "燃料",
+      "chunks": [
+        "这个炉子",
+        "用",
+        "木头",
+        "作燃料"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "作装饰",
+          "hint": "木头在炉里燃烧以提供热量，作装饰则只是为了好看。"
+        }
+      ]
+    },
+    {
+      "en": "Rumours fueled the shoppers' fears.",
+      "form": "fueled",
+      "zh": "流言加剧了购物者的担忧。",
+      "pos": "v.",
+      "sense": "增加",
+      "chunks": [
+        "流言",
+        "加剧了",
+        "购物者",
+        "的担忧"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "平息了",
+          "hint": "流言让购物者更加担心，平息则会减轻担忧。"
+        }
+      ]
+    }
+  ],
+  "gas": [
+    {
+      "en": "A gas escaped when we opened the tank.",
+      "form": "gas",
+      "zh": "我们打开罐子时有气体逸了出来。",
+      "pos": "n.",
+      "sense": "气体",
+      "chunks": [
+        "我们",
+        "打开罐子时",
+        "有气体",
+        "逸了出来"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "有液体",
+          "hint": "从罐子里跑出来的是气态物质，液体则会流出或滴出。"
+        }
+      ]
+    },
+    {
+      "en": "We stopped for gas before crossing the desert.",
+      "form": "gas",
+      "zh": "穿越沙漠之前我们停车加了汽油。",
+      "pos": "n.",
+      "sense": "汽油",
+      "chunks": [
+        "穿越沙漠之前",
+        "我们",
+        "停车",
+        "加了汽油"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "买了饮料",
+          "hint": "停车是为了给汽车补充燃料，买饮料则是为人准备喝的东西。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "carbon": [
+    {
+      "en": "This filter uses carbon to remove unpleasant smells.",
+      "form": "carbon",
+      "zh": "这个过滤器用碳去除难闻的气味。",
+      "pos": "n.",
+      "sense": "碳",
+      "chunks": [
+        "这个过滤器",
+        "用碳",
+        "去除",
+        "难闻的气味"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "用铜",
+          "hint": "过滤器用的是碳材料，铜是另一种元素。"
+        }
+      ]
+    },
+    {
+      "en": "A diamond is made entirely of carbon.",
+      "form": "carbon",
+      "zh": "钻石完全是由碳构成的。",
+      "pos": "n.",
+      "sense": "碳",
+      "chunks": [
+        "钻石",
+        "完全是",
+        "由碳",
+        "构成的"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "由硅",
+          "hint": "钻石由碳原子组成，硅是另一种元素。"
+        }
+      ]
+    }
+  ],
+  "silicon": [
+    {
+      "en": "The factory turns raw silicon into thin sheets.",
+      "form": "silicon",
+      "zh": "工厂把硅原料加工成薄片。",
+      "pos": "n.",
+      "sense": "硅",
+      "chunks": [
+        "工厂",
+        "把硅原料",
+        "加工成",
+        "薄片"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把铜原料",
+          "hint": "这家工厂把硅制成薄片，铜是另一种材料。"
+        }
+      ]
+    },
+    {
+      "en": "These solar cells are made from silicon.",
+      "form": "silicon",
+      "zh": "这些太阳能电池用硅制成。",
+      "pos": "n.",
+      "sense": "硅",
+      "chunks": [
+        "这些太阳能电池",
+        "用",
+        "硅",
+        "制成"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "木材",
+          "hint": "这种电池使用硅材料，木材主要来自树木。"
+        }
+      ]
+    }
+  ],
+  "nuclear": [
+    {
+      "en": "Some countries use nuclear power to generate electricity.",
+      "form": "nuclear",
+      "zh": "有些国家利用核能来发电。",
+      "pos": "adj.",
+      "sense": "核能的",
+      "chunks": [
+        "有些国家",
+        "利用核能",
+        "来",
+        "发电"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "利用风能",
+          "hint": "题句说这些国家靠核反应释放的能量发电，风能来自空气流动。"
+        }
+      ]
+    },
+    {
+      "en": "The old nuclear reactor was shut down last year.",
+      "form": "nuclear",
+      "zh": "那座老旧的核反应堆已经在去年关闭了。",
+      "pos": "adj.",
+      "sense": "核能的",
+      "chunks": [
+        "那座老旧的核反应堆",
+        "已经",
+        "在去年",
+        "关闭了"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "那座老旧的燃煤锅炉",
+          "hint": "关闭的是发生核反应的装置，燃煤锅炉通过燃烧煤提供热量。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "atom": [
+    {
+      "en": "This molecule contains one carbon atom.",
+      "form": "atom",
+      "zh": "这个分子含有一个碳原子。",
+      "pos": "n.",
+      "sense": "原子，微粒",
+      "chunks": [
+        "这个分子",
+        "含有",
+        "一个",
+        "碳原子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "氧原子",
+          "hint": "题句明确说含有的是一个碳原子，碳和氧是不同的元素。"
+        }
+      ]
+    },
+    {
+      "en": "Atoms are too small to see without special equipment.",
+      "form": "Atoms",
+      "zh": "原子太小了没有专门设备就看不见。",
+      "pos": "n.",
+      "sense": "原子，微粒",
+      "chunks": [
+        "原子",
+        "太小了",
+        "没有专门设备",
+        "就看不见"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "灰尘颗粒",
+          "hint": "题句说原子小到需要特殊设备观测，普通灰尘颗粒有时肉眼可见。"
+        }
+      ]
+    }
+  ],
+  "electron": [
+    {
+      "en": "This atom lost an electron during the reaction.",
+      "form": "electron",
+      "zh": "这个原子在反应过程中失去了一个电子。",
+      "pos": "n.",
+      "sense": "电子",
+      "chunks": [
+        "这个原子",
+        "在反应过程中",
+        "失去了",
+        "一个电子"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一个质子",
+          "hint": "这里失去的是带负电的电子，质子在原子核内并带正电。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Electrons in the wire carry a negative charge.",
+      "form": "Electrons",
+      "zh": "导线里的电子带有负电荷。",
+      "pos": "n.",
+      "sense": "电子",
+      "chunks": [
+        "导线里",
+        "的电子",
+        "带有",
+        "负电荷"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的原子核",
+          "hint": "金属导线中的电子带负电，原子核则带正电。"
+        }
+      ]
+    }
+  ],
+  "electricity": [
+    {
+      "en": "The storm cut off electricity to several villages.",
+      "form": "electricity",
+      "zh": "暴风雨导致几个村庄停电了。",
+      "pos": "n.",
+      "sense": "电力",
+      "chunks": [
+        "暴风雨",
+        "导致",
+        "几个村庄",
+        "停电了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "停水了",
+          "hint": "受影响的是电力供应，停水指供水中断。"
+        }
+      ]
+    },
+    {
+      "en": "Copper lets electricity pass through it easily.",
+      "form": "electricity",
+      "zh": "电流可以很容易地通过铜。",
+      "pos": "n.",
+      "sense": "电流",
+      "chunks": [
+        "电流",
+        "可以",
+        "很容易地",
+        "通过铜"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "光线",
+          "hint": "铜容易导电，普通铜块不会像玻璃一样让光线穿过。"
+        }
+      ]
+    }
+  ],
+  "bury": [
+    {
+      "en": "They buried their cat under the apple tree.",
+      "form": "buried",
+      "zh": "他们把自家的猫埋在了苹果树下。",
+      "pos": "v.",
+      "sense": "埋葬",
+      "chunks": [
+        "他们",
+        "把自家的猫",
+        "埋在了",
+        "苹果树下"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "安置在了",
+          "hint": "这里说用土安葬猫，安置只表示把它安排在某处。"
+        }
+      ]
+    },
+    {
+      "en": "She buried the key in a pile of sand.",
+      "form": "buried",
+      "zh": "她把钥匙藏在了一堆沙子里。",
+      "pos": "v.",
+      "sense": "隐藏",
+      "chunks": [
+        "她",
+        "把钥匙",
+        "藏在了",
+        "一堆沙子里"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "粘在了",
+          "hint": "她用沙子盖住钥匙使人看不见，粘在则需要让钥匙附着于某处。"
+        }
+      ]
+    }
+  ],
+  "cheer": [
+    {
+      "en": "A card from an old friend cheered him up.",
+      "form": "cheered",
+      "zh": "老朋友寄来的一张卡片让他振作起来。",
+      "pos": "v.",
+      "sense": "使振作",
+      "chunks": [
+        "老朋友",
+        "寄来的一张卡片",
+        "让他",
+        "振作起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "难过起来",
+          "hint": "卡片改善了他的心情，难过则表示情绪变低落。"
+        }
+      ]
+    },
+    {
+      "en": "A loud cheer went up when the gates opened.",
+      "form": "cheer",
+      "zh": "大门打开时响起了热烈的欢呼声。",
+      "pos": "n.",
+      "sense": "欢呼声",
+      "chunks": [
+        "大门",
+        "打开时",
+        "响起了",
+        "热烈的欢呼声"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "尖锐的警报声",
+          "hint": "欢呼声来自高兴的人群，警报声用来引起人们警觉。"
+        }
+      ]
+    }
+  ],
+  "pleasure": [
+    {
+      "en": "She takes great pleasure in growing roses.",
+      "form": "pleasure",
+      "zh": "她从种玫瑰这件事中获得很多快乐。",
+      "pos": "n.",
+      "sense": "愉快，快乐",
+      "chunks": [
+        "她",
+        "从种玫瑰",
+        "这件事中",
+        "获得很多快乐"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "赚了很多钱",
+          "hint": "题句说种花给她带来愉快感受，赚钱是获得收入。"
+        }
+      ]
+    },
+    {
+      "en": "Reading in bed is one of my small pleasures.",
+      "form": "pleasures",
+      "zh": "在床上读书是我的一件小乐事。",
+      "pos": "n.",
+      "sense": "乐事",
+      "chunks": [
+        "在床上",
+        "读书",
+        "是",
+        "我的一件小乐事"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "我的一件烦心事",
+          "hint": "读书让人享受自在时光，烦心事令人困扰。"
+        }
+      ]
+    }
+  ],
+  "joy": [
+    {
+      "en": "I cried with joy when the doctor gave us the news.",
+      "form": "joy",
+      "zh": "医生告诉我们消息时我高兴得哭了起来。",
+      "pos": "n.",
+      "sense": "高兴，喜悦",
+      "chunks": [
+        "医生告诉我们消息时",
+        "我",
+        "高兴得",
+        "哭了起来"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "吓得",
+          "hint": "这里的眼泪来自喜悦，吓得哭则是因为害怕。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Cooking for friends is one of her greatest joys.",
+      "form": "joys",
+      "zh": "给朋友们做饭是她最大的乐趣之一。",
+      "pos": "n.",
+      "sense": "乐趣",
+      "chunks": [
+        "给朋友们",
+        "做饭",
+        "是",
+        "她最大的乐趣之一"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "她最重的负担之一",
+          "hint": "她喜欢做饭给朋友吃，负担则会增加心理或体力压力。"
+        }
+      ]
+    }
+  ],
+  "comfortable": [
+    {
+      "en": "These shoes are comfortable enough for long walks.",
+      "form": "comfortable",
+      "zh": "这双鞋穿着很舒服适合长时间走路。",
+      "pos": "adj.",
+      "sense": "舒适的",
+      "chunks": [
+        "这双鞋",
+        "穿着很舒服",
+        "适合",
+        "长时间走路"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "穿着很紧",
+          "hint": "穿着舒服的鞋不容易让脚难受，穿着很紧会挤脚。"
+        }
+      ]
+    },
+    {
+      "en": "She felt comfortable asking questions in this class.",
+      "form": "comfortable",
+      "zh": "在这门课上她提问题时感觉很自在。",
+      "pos": "adj.",
+      "sense": "自在的",
+      "chunks": [
+        "在这门课上",
+        "她",
+        "提问题时",
+        "感觉很自在"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "感觉很紧张",
+          "hint": "她在提问时没有心理负担，紧张则表示不放松。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "cheek": [
+    {
+      "en": "A drop of rain landed on my cheek.",
+      "form": "cheek",
+      "zh": "一滴雨落在了我的脸颊上。",
+      "pos": "n.",
+      "sense": "脸颊",
+      "chunks": [
+        "一滴雨",
+        "落在了",
+        "我的",
+        "脸颊上"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "额头上",
+          "hint": "雨滴落在脸的一侧，额头在眉毛上方。"
+        }
+      ]
+    },
+    {
+      "en": "His cheeks turned red in the cold wind.",
+      "form": "cheeks",
+      "zh": "他的脸颊被冷风吹红了。",
+      "pos": "n.",
+      "sense": "脸颊",
+      "chunks": [
+        "他的脸颊",
+        "被",
+        "冷风",
+        "吹红了"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "他的双手",
+          "hint": "变红的是脸颊，双手是别的身体部位。"
+        }
+      ]
+    }
+  ],
+  "elevate": [
+    {
+      "en": "Elevate your ankle on a pillow while you rest.",
+      "form": "Elevate",
+      "zh": "休息时用一个枕头把脚踝垫高。",
+      "pos": "v.",
+      "sense": "举起",
+      "chunks": [
+        "休息时",
+        "用一个枕头",
+        "把脚踝",
+        "垫高"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "压低",
+          "hint": "枕头是用来抬高脚踝的，压低会让脚踝的位置下降。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The company elevated Nina to a senior position.",
+      "form": "elevated",
+      "zh": "公司把尼娜提拔到高级职位。",
+      "pos": "v.",
+      "sense": "晋升",
+      "chunks": [
+        "公司",
+        "把尼娜",
+        "提拔到",
+        "高级职位"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "降到",
+          "hint": "尼娜得到比原来更高级的职位，降职则会降低职位。"
+        }
+      ]
+    }
+  ],
+  "lift": [
+    {
+      "en": "We took the lift to the top floor.",
+      "form": "lift",
+      "zh": "我们乘电梯上了顶楼。",
+      "pos": "n.",
+      "sense": "电梯",
+      "chunks": [
+        "我们",
+        "乘电梯",
+        "上了",
+        "顶楼"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "走楼梯",
+          "hint": "题句说靠电梯到达顶楼，走楼梯则靠步行上去。"
+        }
+      ]
+    },
+    {
+      "en": "Her kind words lifted my spirits.",
+      "form": "lifted",
+      "zh": "她那番暖心的话让我振作起来。",
+      "pos": "v.",
+      "sense": "鼓舞",
+      "chunks": [
+        "她",
+        "那番暖心的话",
+        "让我",
+        "振作起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "沮丧起来",
+          "hint": "她的话使我的情绪转好，沮丧则是情绪低落。"
+        }
+      ]
+    }
+  ],
+  "rise": [
+    {
+      "en": "We saw a sharp rise in rent this year.",
+      "form": "rise",
+      "zh": "今年我们看到房租大幅上涨。",
+      "pos": "n.",
+      "sense": "上涨，提高",
+      "chunks": [
+        "今年",
+        "我们",
+        "看到",
+        "房租大幅上涨"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "房租大幅下跌",
+          "hint": "题句说房租比之前更高，下跌则会让房租变少。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "Hot air will rise to the ceiling.",
+      "form": "rise",
+      "zh": "热空气会升到天花板附近。",
+      "pos": "v.",
+      "sense": "上升",
+      "chunks": [
+        "热空气",
+        "会",
+        "升到",
+        "天花板附近"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "沉到",
+          "hint": "热空气向上移动，沉表示往下走。"
+        }
+      ]
+    }
+  ],
+  "arise": [
+    {
+      "en": "We will call you if any problems arise.",
+      "form": "arise",
+      "zh": "如果出现问题我们会给你打电话。",
+      "pos": "v.",
+      "sense": "出现",
+      "chunks": [
+        "如果",
+        "出现问题",
+        "我们",
+        "会给你打电话"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "问题解决了",
+          "hint": "题句说产生问题时会联系，问题解决是把已经出现的问题处理好。"
+        }
+      ]
+    },
+    {
+      "en": "Disagreements often arise over where to have dinner.",
+      "form": "arise",
+      "zh": "关于去哪儿吃晚饭常常出现分歧。",
+      "pos": "v.",
+      "sense": "出现",
+      "chunks": [
+        "关于",
+        "去哪儿吃晚饭",
+        "常常出现",
+        "分歧"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "很少出现",
+          "hint": "题句说人们经常在晚饭地点上意见不一。"
+        }
+      ]
+    }
+  ],
+  "arouse": [
+    {
+      "en": "The picture aroused my curiosity about the old building.",
+      "form": "aroused",
+      "zh": "这张照片激发了我对那座老建筑的好奇心。",
+      "pos": "v.",
+      "sense": "引起",
+      "chunks": [
+        "这张照片",
+        "激发了",
+        "我对那座老建筑",
+        "的好奇心"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "打消了",
+          "hint": "照片让我更想了解那栋楼，打消好奇心则会让我不再想了解。"
+        }
+      ]
+    },
+    {
+      "en": "A shout aroused him from a deep sleep.",
+      "form": "aroused",
+      "zh": "一声大喊把他从熟睡中惊醒了。",
+      "pos": "v.",
+      "sense": "唤醒",
+      "chunks": [
+        "一声大喊",
+        "把他",
+        "从熟睡中",
+        "惊醒了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "吓跑了",
+          "hint": "喊声让他从睡着变为醒着，吓跑则是让他因害怕离开。"
+        }
+      ]
+    }
+  ],
+  "rouse": [
+    {
+      "en": "We tried to rouse him before the bus arrived.",
+      "form": "rouse",
+      "zh": "公交车到站前我们试着把他叫醒。",
+      "pos": "v.",
+      "sense": "唤醒",
+      "chunks": [
+        "公交车到站前",
+        "我们",
+        "试着",
+        "把他叫醒"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "让他睡着",
+          "hint": "我们想让他从睡梦中醒来，好赶上公交车。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A knock at the door roused the sleeping baby.",
+      "form": "roused",
+      "zh": "一阵敲门声把睡着的宝宝吵醒了。",
+      "pos": "v.",
+      "sense": "使醒来",
+      "chunks": [
+        "一阵敲门声",
+        "把",
+        "睡着的宝宝",
+        "吵醒了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "吓哭了",
+          "hint": "题句只说敲门声让宝宝醒来，没有说宝宝哭了。"
+        }
+      ]
+    }
+  ],
+  "raise": [
+    {
+      "en": "She raised her hand to ask a question.",
+      "form": "raised",
+      "zh": "她举起手想问个问题。",
+      "pos": "v.",
+      "sense": "举起",
+      "chunks": [
+        "她",
+        "举起手",
+        "想",
+        "问个问题"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "放下手",
+          "hint": "她把手举高是为了让别人注意到她想提问。"
+        }
+      ]
+    },
+    {
+      "en": "They raised three children in a small village.",
+      "form": "raised",
+      "zh": "他们在一个小村子里养大了三个孩子。",
+      "pos": "v.",
+      "sense": "抚养",
+      "chunks": [
+        "他们",
+        "在一个小村子里",
+        "养大了",
+        "三个孩子"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "探望了",
+          "hint": "养大孩子要长期照顾，探望只是去看看孩子。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "waken": [
+    {
+      "en": "The birds waken me just before sunrise.",
+      "form": "waken",
+      "zh": "太阳快升起时鸟叫声就会把我吵醒。",
+      "pos": "v.",
+      "sense": "醒来，唤醒",
+      "chunks": [
+        "太阳快升起时",
+        "鸟叫声",
+        "就会",
+        "把我吵醒"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "哄我睡着",
+          "hint": "鸟叫让我醒来，哄睡则会让我进入睡眠。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The baby began to waken as we reached home.",
+      "form": "waken",
+      "zh": "我们到家时宝宝渐渐醒了。",
+      "pos": "v.",
+      "sense": "醒来，唤醒",
+      "chunks": [
+        "我们",
+        "到家时",
+        "宝宝",
+        "渐渐醒了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "渐渐睡着了",
+          "hint": "到家时宝宝开始醒来，睡着是从清醒进入睡眠。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "awake": [
+    {
+      "en": "I was still awake when the clock struck midnight.",
+      "form": "awake",
+      "zh": "午夜钟声敲响时我还醒着。",
+      "pos": "adj.",
+      "sense": "醒着的",
+      "chunks": [
+        "午夜钟声",
+        "敲响时",
+        "我",
+        "还醒着"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "已经睡着了",
+          "hint": "钟响时我仍有意识，睡着则已经进入睡眠。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "A sudden noise can awake a sleeping child.",
+      "form": "awake",
+      "zh": "突然响起的声音可能吵醒熟睡的孩子。",
+      "pos": "v.",
+      "sense": "唤醒",
+      "chunks": [
+        "突然响起的声音",
+        "可能",
+        "吵醒",
+        "熟睡的孩子"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "安抚",
+          "hint": "突如其来的声音会让孩子醒来，安抚会让孩子平静下来。"
+        }
+      ]
+    }
+  ],
+  "drag": [
+    {
+      "en": "We had to drag the heavy desk upstairs.",
+      "form": "drag",
+      "zh": "我们不得不把沉重的桌子拖上楼。",
+      "pos": "v.",
+      "sense": "拖，拽",
+      "chunks": [
+        "我们",
+        "不得不",
+        "把沉重的桌子",
+        "拖上楼"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "搬到楼下",
+          "hint": "题句说费力地拖到楼上，搬到楼下的方向相反。"
+        }
+      ]
+    },
+    {
+      "en": "The long wait at the airport was a drag.",
+      "form": "drag",
+      "zh": "在机场长时间等待真是一件无聊的事。",
+      "pos": "n.",
+      "sense": "无聊的事",
+      "chunks": [
+        "在机场",
+        "长时间等待",
+        "真是",
+        "一件无聊的事"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一件有趣的事",
+          "hint": "说话人觉得长时间等候很乏味，有趣则表示能带来乐趣。"
+        }
+      ]
+    }
+  ],
+  "dragon": [
+    {
+      "en": "A silver dragon guards the tower in this story.",
+      "form": "dragon",
+      "zh": "在这个故事里一条银色的龙守着那座塔。",
+      "pos": "n.",
+      "sense": "龙",
+      "chunks": [
+        "在这个故事里",
+        "一条银色的龙",
+        "守着",
+        "那座塔"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "一只银色的鹰",
+          "hint": "守塔的是传说中的龙，鹰是现实中的鸟。"
+        }
+      ],
+      "alternatives": [
+        [
+          1,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "en": "The children drew a dragon with green wings.",
+      "form": "dragon",
+      "zh": "孩子们画了一条长着绿色翅膀的龙。",
+      "pos": "n.",
+      "sense": "龙",
+      "chunks": [
+        "孩子们",
+        "画了",
+        "一条长着绿色翅膀的",
+        "龙"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "蛇",
+          "hint": "画出来的是带翅膀的龙，蛇是另一种形象。"
+        }
+      ]
+    }
+  ],
+  "haul": [
+    {
+      "en": "We had to haul the boat onto the beach.",
+      "form": "haul",
+      "zh": "我们不得不把船用力拖到沙滩上。",
+      "pos": "v.",
+      "sense": "（用力）拖，拉，拽",
+      "chunks": [
+        "我们",
+        "不得不",
+        "把船",
+        "用力拖到沙滩上"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "推回水里",
+          "hint": "题句中的船被拖上岸，推回水里则离开沙滩。"
+        }
+      ]
+    },
+    {
+      "en": "It was a long haul from the coast to the capital.",
+      "form": "haul",
+      "zh": "从海边到首都是一段漫长的旅程。",
+      "pos": "n.",
+      "sense": "旅程",
+      "chunks": [
+        "从海边",
+        "到首都",
+        "是",
+        "一段漫长的旅程"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一次短途的出行",
+          "hint": "两地之间的行程很长，短途出行则不需走这么远。"
+        }
+      ]
+    }
+  ],
+  "roar": [
+    {
+      "en": "The roar of the engine made conversation impossible.",
+      "form": "roar",
+      "zh": "发动机的隆隆声让人没法交谈。",
+      "pos": "n.",
+      "sense": "（机器的）隆隆声",
+      "chunks": [
+        "发动机",
+        "的隆隆声",
+        "让人",
+        "没法交谈"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的轻微震动",
+          "hint": "干扰交谈的是响亮的发动机声，轻微震动主要让人感觉到抖动。"
+        }
+      ]
+    },
+    {
+      "en": "The lion roared when we stepped closer.",
+      "form": "roared",
+      "zh": "我们走近时狮子咆哮了起来。",
+      "pos": "v.",
+      "sense": "咆哮",
+      "chunks": [
+        "我们",
+        "走近时",
+        "狮子",
+        "咆哮了起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "安静了下来",
+          "hint": "狮子发出了很大的吼声，安静下来则表示不再作声。"
+        }
+      ],
+      "alternatives": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    }
+  ]
+}

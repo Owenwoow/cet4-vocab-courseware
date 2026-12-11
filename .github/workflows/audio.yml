@@ -2,6 +2,7 @@
 # 提交回主仓库会触发 deploy 工作流（校验 → 检查音频已上线 → 部署），所以这里不用再手动部署。
 #
 # 用法：GitHub → Actions → audio → Run workflow，lessons 填 "u08-l03 u08-l04"（空格分隔）。
+# 勾选 context_only 时只给指定课的词块练习例句追加英文音频。
 # 选 main 会发布到音频仓库，并提交清单。选其他分支默认打包预览音频，
 # 勾选 publish_audio 则先发布到音频仓库，只打包清单，供课件之后一起上线。
 #
@@ -24,6 +25,10 @@ on:
         type: string
       publish_audio:
         description: 在试点分支发布音频到音频仓库，只下载清单
+        type: boolean
+        default: false
+      context_only:
+        description: 仅增量生成词块练习的英文例句音频
         type: boolean
         default: false
 
@@ -64,6 +69,9 @@ jobs:
             [[ "$id" =~ ^u[0-9]{2}-l[0-9]{2}$ ]] || { echo "课程 id 格式不对：$id"; exit 1; }
             [ -f "site/data/lessons/$id.json" ] || { echo "当前分支找不到 site/data/lessons/$id.json"; exit 1; }
           done
+          if [ "${{ inputs.context_only }}" = "true" ] && [ -n "$LESSONS" ]; then
+            python pipeline/validate.py $LESSONS
+          fi
 
       - name: 设置提交身份
         if: github.ref == 'refs/heads/main' || inputs.publish_audio
@@ -76,13 +84,15 @@ jobs:
           # 同一次重试直接复用已生成的文件，避免单个音色临时失败丢掉整课。
           count=0
           failed=()
+          audio_args=()
+          if [ "${{ inputs.context_only }}" = "true" ]; then audio_args+=(--context-only); fi
           set -- $LESSONS
           if [ "$#" -eq 0 ]; then echo "请指定至少一课"; exit 1; fi
           for id in $LESSONS; do
             echo "::group::$id"
-            if ! python pipeline/build_audio.py "$id"; then
+            if ! python pipeline/build_audio.py "$id" "${audio_args[@]}"; then
               sleep 15
-              if ! python pipeline/build_audio.py "$id"; then
+              if ! python pipeline/build_audio.py "$id" "${audio_args[@]}"; then
                 failed+=("$id")
                 echo "::warning::音频生成未完成：$id"
               fi

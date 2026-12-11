@@ -1,6 +1,6 @@
 """第 5 步：用 edge-tts（微软神经网络语音）为一课生成音频。不花 LLM token。
 
-用法：python pipeline/build_audio.py u07-l01 [--voices ava,ryan]
+用法：python pipeline/build_audio.py u07-l01 [--voices ava,ryan | --context-only]
 产物：
   audio-store/files/<hash>.mp3     按「语音+文本」哈希命名，全书去重，已存在就跳过
   audio-store/files/<hash>.json    例句的逐词时间点（用于朗读高亮）
@@ -15,9 +15,7 @@ import json
 import os
 import re
 
-import edge_tts
-
-from check_audio import sentence_words, supplemental_audio, supplemental_examples
+from check_audio import context_sentences, sentence_marks_ok, sentence_words, supplemental_audio, supplemental_examples
 from config import AUDIO, AUDIO_BASE, AUDIO_STORE, DATA, LESSONS
 
 VOICES = {"ava": "en-US-AvaNeural", "andrew": "en-US-AndrewNeural",
@@ -67,8 +65,13 @@ def read_marks(mk):
 async def synth(text, voice, marks_wanted):
     key = hashlib.sha1(f"{voice}|{text}".encode()).hexdigest()[:16]
     mp3, mk = FILES / f"{key}.mp3", FILES / f"{key}.json"
-    if mp3.exists() and (not marks_wanted or mk.exists()):
-        return key, (read_marks(mk) if marks_wanted else None), False
+    if mp3.is_file() and mp3.stat().st_size > 0:
+        if not marks_wanted:
+            return key, None, False
+        if mk.is_file() and sentence_marks_ok(marks := read_marks(mk)):
+            return key, marks, False
+    import edge_tts
+
     async with SEM:
         for attempt in range(RETRIES):
             try:
@@ -83,6 +86,8 @@ async def synth(text, voice, marks_wanted):
                     return audio, marks
                 # 连接挂死时 stream() 不会自己超时，会一直占着并发名额；限时后按失败重试
                 audio, marks = await asyncio.wait_for(fetch(), REQUEST_TIMEOUT)
+                if not audio or (marks_wanted and not sentence_marks_ok(marks)):
+                    raise ValueError("音频或时间点为空")
                 break
             except Exception as err:
                 if attempt == RETRIES - 1:
@@ -94,6 +99,61 @@ async def synth(text, voice, marks_wanted):
     if marks_wanted:
         mk.write_text(json.dumps(marks, ensure_ascii=False), encoding="utf-8")
     return key, marks, True
+
+
+def context_audio_jobs(manifest, sentences):
+    """现有清单已包含对应音色、时间点和文件时，跳过该语音。"""
+    for en in dict.fromkeys(sentences):
+        for voice in manifest["voices"]:
+            record = manifest["s"].get(en, {}).get(voice, {})
+            key = record.get("f")
+            if (not isinstance(key, str) or not re.fullmatch(r"[a-f0-9]{16}", key)
+                    or not sentence_marks_ok(record.get("m"))):
+                yield en, voice
+                continue
+            mp3 = FILES / f"{key}.mp3"
+            if not mp3.is_file() or mp3.stat().st_size == 0:
+                yield en, voice
+
+
+def preserve_context_audio(manifest, previous, sentences):
+    if manifest["base"] != previous.get("base"):
+        return
+    for en in sentences:
+        for voice, record in previous["s"].get(en, {}).items():
+            if voice in manifest["voices"]:
+                manifest["s"].setdefault(en, {}).setdefault(voice, record)
+
+
+async def append_context_audio(lid):
+    sentences = context_sentences(lid)
+    if not sentences:
+        raise SystemExit(f"{lid}：没有词块练习例句，请检查课程 id")
+    path = AUDIO / f"{lid}.json"
+    if not path.is_file():
+        raise SystemExit(f"{lid}：没有原有音频清单，请先运行普通音频任务")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if manifest["base"] != AUDIO_BASE:
+        raise SystemExit(f"{lid}：原有清单使用了其他音频站，无法追加到当前音频站")
+    FILES.mkdir(parents=True, exist_ok=True)
+    jobs = list(context_audio_jobs(manifest, sentences))
+    if not jobs:
+        print(f"{lid}：词块练习 {len(sentences)} 句，音频已齐全")
+        return
+
+    records = await asyncio.gather(*(synth(en, VOICES[voice], True) for en, voice in jobs))
+    missing = []
+    for (en, voice), (key, marks, _) in zip(jobs, records):
+        if key and sentence_marks_ok(marks):
+            manifest["s"].setdefault(en, {})[voice] = {"f": key, "m": marks}
+        else:
+            missing.append(f"{en} [{voice}]")
+    if missing:
+        raise SystemExit(f"{lid}：词块例句音频生成不完整\n" + "\n".join(missing))
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    temporary.replace(path)
+    print(f"{lid}：词块练习 {len(sentences)} 句，新增 {len(jobs)} 条音色记录")
 
 
 async def main(lid, voice_keys):
@@ -177,6 +237,9 @@ async def main(lid, voice_keys):
         raise SystemExit(f"{lid}：补充例句音频生成不完整\n" + "\n".join(missing))
 
     out = AUDIO / f"{lid}.json"
+    if (sentences_context := context_sentences(lid)) and out.is_file():
+        previous = json.loads(out.read_text(encoding="utf-8"))
+        preserve_context_audio(manifest, previous, sentences_context)
     out.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     size = sum(f.stat().st_size for f in FILES.glob("*.mp3"))
     print(f"{lid}：{len(words)} 词 × {len(voice_keys)} 声，{len(sentences)} 句，词组 {len(phrases)} 个，中文 {len(zh)} 条；"
@@ -186,6 +249,8 @@ async def main(lid, voice_keys):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("lesson")
-    ap.add_argument("--voices", default="ava,andrew,sonia,ryan")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--voices", default="ava,andrew,sonia,ryan")
+    mode.add_argument("--context-only", action="store_true")
     a = ap.parse_args()
-    asyncio.run(main(a.lesson, a.voices.split(",")))
+    asyncio.run(append_context_audio(a.lesson) if a.context_only else main(a.lesson, a.voices.split(",")))

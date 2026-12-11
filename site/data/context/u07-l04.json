@@ -1,0 +1,1784 @@
+{
+  "applaud": [
+    {
+      "en": "Please wait until the music stops before you applaud.",
+      "form": "applaud",
+      "zh": "请等到音乐停下来后再鼓掌。",
+      "pos": "v.",
+      "sense": "鼓掌",
+      "chunks": [
+        "请等到",
+        "音乐",
+        "停下来后",
+        "再鼓掌"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "再鼓掌欢呼",
+          "hint": "句中只要求在音乐停止后鼓掌，没有说要出声欢呼。"
+        }
+      ]
+    },
+    {
+      "en": "I applaud your decision to tell the truth.",
+      "form": "applaud",
+      "zh": "我很赞赏你决定说出实情。",
+      "pos": "v.",
+      "sense": "称赞",
+      "chunks": [
+        "我",
+        "很赞赏",
+        "你决定",
+        "说出实情"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "很反对",
+          "hint": "说话人认可对方说出实情的决定。"
+        }
+      ]
+    }
+  ],
+  "clap": [
+    {
+      "en": "If you know the answer, clap twice.",
+      "form": "clap",
+      "zh": "如果你知道答案，就拍两下手。",
+      "pos": "v.",
+      "sense": "鼓掌",
+      "chunks": [
+        "如果",
+        "你知道",
+        "答案，",
+        "就拍两下手"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "就跺两下脚",
+          "hint": "这里用拍手两次表示知道答案。"
+        }
+      ]
+    },
+    {
+      "en": "A single clap broke the silence in the hall.",
+      "form": "clap",
+      "zh": "一声掌声打破了大厅里的寂静。",
+      "pos": "n.",
+      "sense": "拍手",
+      "chunks": [
+        "一声掌声",
+        "打破了",
+        "大厅里",
+        "的寂静"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一声咳嗽",
+          "hint": "打破安静的是有人拍手发出的一声响。"
+        }
+      ]
+    }
+  ],
+  "slap": [
+    {
+      "en": "She had to slap the mosquito on her arm.",
+      "form": "slap",
+      "zh": "她只好用手拍打胳膊上的蚊子。",
+      "pos": "v.",
+      "sense": "（用手掌）打，拍，掴",
+      "chunks": [
+        "她",
+        "只好",
+        "用手拍打",
+        "胳膊上的蚊子"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "用手赶走",
+          "hint": "她用手掌打向胳膊上的蚊子。"
+        }
+      ]
+    },
+    {
+      "en": "Dad slapped his keys down on the counter.",
+      "form": "slapped",
+      "zh": "爸爸啪的一声把钥匙放在了台面上。",
+      "pos": "v.",
+      "sense": "啪的一声放下",
+      "chunks": [
+        "爸爸",
+        "啪的一声",
+        "把钥匙",
+        "放在了台面上"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "轻轻地",
+          "hint": "钥匙落在台面上时发出了明显的响声。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "slip": [
+    {
+      "en": "If you slip here, grab the rail.",
+      "form": "slip",
+      "zh": "如果你在这里滑倒了，就抓住栏杆。",
+      "pos": "v.",
+      "sense": "滑倒",
+      "chunks": [
+        "如果",
+        "你在这里",
+        "滑倒了，",
+        "就抓住栏杆"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "绊倒了",
+          "hint": "这句说的是脚底打滑，抓栏杆可以稳住自己。"
+        }
+      ]
+    },
+    {
+      "en": "Can you slip out before the meeting ends?",
+      "form": "slip",
+      "zh": "你能在会议结束之前悄悄溜出去吗？",
+      "pos": "v.",
+      "sense": "溜",
+      "chunks": [
+        "你能",
+        "在会议",
+        "结束之前",
+        "悄悄溜出去吗"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "公开告别吗",
+          "hint": "说话人问的是能否在散会前悄悄离开。"
+        }
+      ]
+    }
+  ],
+  "slope": [
+    {
+      "en": "The slope behind our house is covered in snow.",
+      "form": "slope",
+      "zh": "我家后面的斜坡上已经铺满了积雪。",
+      "pos": "n.",
+      "sense": "斜坡",
+      "chunks": [
+        "我家后面",
+        "的斜坡上",
+        "已经铺满了",
+        "积雪"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "的空地上",
+          "hint": "积雪覆盖的是房子后面有坡度的地面。"
+        }
+      ]
+    },
+    {
+      "en": "The path begins to slope down toward the river.",
+      "form": "slope",
+      "zh": "这条小路开始向下倾斜，一路通往河边。",
+      "pos": "v.",
+      "sense": "倾斜",
+      "chunks": [
+        "这条小路",
+        "开始",
+        "向下倾斜，",
+        "一路通往河边"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "向上倾斜，",
+          "hint": "顺着这条路往河边走时，地势是往下的。"
+        }
+      ]
+    }
+  ],
+  "slogan": [
+    {
+      "en": "The slogan on his shirt made me laugh.",
+      "form": "slogan",
+      "zh": "他衣服上印的标语把我逗笑了。",
+      "pos": "n.",
+      "sense": "标语",
+      "chunks": [
+        "他衣服上",
+        "印的标语",
+        "把我",
+        "逗笑了"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "印的图案",
+          "hint": "让人发笑的是衣服上印的一句文字。"
+        }
+      ]
+    },
+    {
+      "en": "We need a slogan people can remember easily.",
+      "form": "slogan",
+      "zh": "我们需要一句让人容易记住的口号。",
+      "pos": "n.",
+      "sense": "口号",
+      "chunks": [
+        "我们",
+        "需要一句",
+        "让人容易记住的",
+        "口号"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "暗号",
+          "hint": "这句话要让大家记住，用途是宣传。"
+        }
+      ]
+    }
+  ],
+  "steep": [
+    {
+      "en": "This hill is too steep to cycle up.",
+      "form": "steep",
+      "zh": "这座山坡太陡了，骑自行车上不去。",
+      "pos": "adj.",
+      "sense": "陡峭的",
+      "chunks": [
+        "这座山",
+        "坡太陡了，",
+        "骑自行车",
+        "上不去"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "路太窄了，",
+          "hint": "自行车骑不上去，是因为上坡的角度太大。"
+        }
+      ]
+    },
+    {
+      "en": "They charge a steep price for a short ride.",
+      "form": "steep",
+      "zh": "他们只载一小段路就要收很高的价钱。",
+      "pos": "adj.",
+      "sense": "过高的",
+      "chunks": [
+        "他们",
+        "只载一小段路",
+        "就要收",
+        "很高的价钱"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "很低的价钱",
+          "hint": "坐的路程很短，收费却高得出乎意料。"
+        }
+      ]
+    }
+  ],
+  "stain": [
+    {
+      "en": "The stain on this cup won't come off.",
+      "form": "stain",
+      "zh": "这个杯子上面的那块污渍怎么也洗不掉。",
+      "pos": "n.",
+      "sense": "污渍",
+      "chunks": [
+        "这个杯子",
+        "上面的",
+        "那块污渍",
+        "怎么也洗不掉"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "那块贴纸",
+          "hint": "洗不掉的是杯子上的脏痕。"
+        }
+      ]
+    },
+    {
+      "en": "The berries can stain your fingers purple.",
+      "form": "stain",
+      "zh": "这些浆果会把你的手指染成紫色。",
+      "pos": "v.",
+      "sense": "给……染色",
+      "chunks": [
+        "这些浆果",
+        "会把",
+        "你的手指",
+        "染成紫色"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "弄得发痒",
+          "hint": "浆果的汁液碰到手指后会留下紫色。"
+        }
+      ]
+    }
+  ],
+  "steady": [
+    {
+      "en": "Try to keep a steady pace on this walk.",
+      "form": "steady",
+      "zh": "这趟步行尽量保持平稳的步速。",
+      "pos": "adj.",
+      "sense": "平稳的",
+      "chunks": [
+        "这趟步行",
+        "尽量",
+        "保持",
+        "平稳的步速"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "最快的步速",
+          "hint": "要求一路走得匀一些，速度别忽快忽慢。"
+        }
+      ]
+    },
+    {
+      "en": "Can you steady the ladder while I climb?",
+      "form": "steady",
+      "zh": "我往上爬的时候，你能扶稳梯子吗？",
+      "pos": "v.",
+      "sense": "稳住",
+      "chunks": [
+        "我往上爬的时候，",
+        "你能",
+        "扶稳",
+        "梯子吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "挪开",
+          "hint": "有人正在往上爬，需要扶住梯子防止它晃动。"
+        }
+      ]
+    }
+  ],
+  "stable": [
+    {
+      "en": "The baby's temperature stayed stable all night.",
+      "form": "stable",
+      "zh": "宝宝的体温一整晚都很稳定。",
+      "pos": "adj.",
+      "sense": "稳定的",
+      "chunks": [
+        "宝宝的体温",
+        "一整晚",
+        "都",
+        "很稳定"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "偏高",
+          "hint": "一整晚的体温变化不大，句中没有给出高低。"
+        }
+      ]
+    },
+    {
+      "en": "Our pony is waiting for us in the stable.",
+      "form": "stable",
+      "zh": "我们的小马正在马房里等我们。",
+      "pos": "n.",
+      "sense": "马房",
+      "chunks": [
+        "我们的小马",
+        "正在",
+        "马房里",
+        "等我们"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "院子里",
+          "hint": "小马在平时关养马匹的房里等。"
+        }
+      ]
+    }
+  ],
+  "establish": [
+    {
+      "en": "They hope to establish a clinic in this town.",
+      "form": "establish",
+      "zh": "他们希望在这个镇上开一家诊所。",
+      "pos": "v.",
+      "sense": "建立",
+      "chunks": [
+        "他们",
+        "希望",
+        "在这个镇上",
+        "开一家诊所"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "关掉一家诊所",
+          "hint": "他们希望镇上新设一家诊所。"
+        }
+      ]
+    },
+    {
+      "en": "We need more tests to establish the cause.",
+      "form": "establish",
+      "zh": "我们需要做更多检查，才能确定原因。",
+      "pos": "v.",
+      "sense": "确定",
+      "chunks": [
+        "我们",
+        "需要做更多检查，",
+        "才能确定",
+        "原因"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "才能排除",
+          "hint": "追加检查是为了弄清究竟是什么原因。"
+        }
+      ]
+    }
+  ],
+  "slide": [
+    {
+      "en": "The slide in our park is shaped like a frog.",
+      "form": "slide",
+      "zh": "我们公园里的那座滑梯做成了青蛙的模样。",
+      "pos": "n.",
+      "sense": "滑梯",
+      "chunks": [
+        "我们公园里的",
+        "那座滑梯",
+        "做成了",
+        "青蛙的模样"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "那座喷泉",
+          "hint": "做成青蛙形状的是可以从上面滑下来的游乐设施。"
+        }
+      ]
+    },
+    {
+      "en": "The box started to slide across the truck bed.",
+      "form": "slide",
+      "zh": "箱子开始在卡车车斗里滑动起来。",
+      "pos": "v.",
+      "sense": "滑行",
+      "chunks": [
+        "箱子",
+        "开始",
+        "在卡车车斗里",
+        "滑动起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "滚动起来",
+          "hint": "箱子贴着车斗底面滑过去，没有说它翻滚。"
+        }
+      ]
+    }
+  ],
+  "swing": [
+    {
+      "en": "There is a swing under the big tree.",
+      "form": "swing",
+      "zh": "那棵大树底下有一个秋千。",
+      "pos": "n.",
+      "sense": "秋千",
+      "chunks": [
+        "那棵大树",
+        "底下",
+        "有",
+        "一个秋千"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一张长椅",
+          "hint": "树下的是能坐着来回荡的设施。"
+        }
+      ]
+    },
+    {
+      "en": "I watched the old sign swing in the wind.",
+      "form": "swing",
+      "zh": "我看着那块旧招牌在风里来回晃动。",
+      "pos": "v.",
+      "sense": "（使）摆动，摇荡",
+      "chunks": [
+        "我",
+        "看着",
+        "那块旧招牌",
+        "在风里",
+        "来回晃动"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "慢慢转圈",
+          "hint": "旧招牌在风中来回摆动。"
+        }
+      ]
+    }
+  ],
+  "wing": [
+    {
+      "en": "The bird cannot fly with a broken wing.",
+      "form": "wing",
+      "zh": "这只鸟有一只翅膀折了，飞不起来。",
+      "pos": "n.",
+      "sense": "翼，翅膀",
+      "chunks": [
+        "这只鸟",
+        "有一只翅膀",
+        "折了，",
+        "飞不起来"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "有一条腿",
+          "hint": "受伤的是用来飞行的部位。"
+        }
+      ]
+    },
+    {
+      "en": "A butterfly landed with its wings wide open.",
+      "form": "wings",
+      "zh": "一只蝴蝶落下来时把翅膀张得很开。",
+      "pos": "n.",
+      "sense": "翼，翅膀",
+      "chunks": [
+        "一只蝴蝶",
+        "落下来时",
+        "把翅膀",
+        "张得很开"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "把触角",
+          "hint": "蝴蝶落下时，两侧的翅膀是张开的。"
+        }
+      ]
+    }
+  ],
+  "sway": [
+    {
+      "en": "Tall grass began to sway in the wind.",
+      "form": "sway",
+      "zh": "高高的草开始在风中来回摇摆。",
+      "pos": "v.",
+      "sense": "（使）摇摆，摇动",
+      "chunks": [
+        "高高的草",
+        "开始",
+        "在风中",
+        "来回摇摆"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "被吹断",
+          "hint": "草在风中来回晃动，句中没有说草折断了。"
+        }
+      ]
+    },
+    {
+      "en": "I felt the gentle sway of the boat.",
+      "form": "sway",
+      "zh": "我感觉到小船在轻轻摇晃。",
+      "pos": "n.",
+      "sense": "摇摆，摆动",
+      "chunks": [
+        "我",
+        "感觉到",
+        "小船",
+        "在轻轻摇晃"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "在慢慢下沉",
+          "hint": "船在水上轻轻晃动，没有说船往水下沉。"
+        }
+      ]
+    }
+  ],
+  "sweep": [
+    {
+      "en": "Can you sweep the kitchen floor before dinner?",
+      "form": "sweep",
+      "zh": "晚饭之前，你能扫一下厨房的地吗？",
+      "pos": "v.",
+      "sense": "打扫",
+      "chunks": [
+        "晚饭之前，",
+        "你能",
+        "扫一下",
+        "厨房的地吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "拖一下",
+          "hint": "请对方用扫帚把地上的杂物扫掉，句中没有提到用拖把。"
+        }
+      ]
+    },
+    {
+      "en": "The waves could sweep the toys off the beach.",
+      "form": "sweep",
+      "zh": "海浪可能会把玩具从沙滩上冲走。",
+      "pos": "v.",
+      "sense": "清除",
+      "chunks": [
+        "海浪",
+        "可能会",
+        "把玩具",
+        "从沙滩上",
+        "冲走"
+      ],
+      "target": 4,
+      "distractors": [
+        {
+          "text": "推上来",
+          "hint": "浪会把玩具带离沙滩。"
+        }
+      ]
+    }
+  ],
+  "erase": [
+    {
+      "en": "Please erase your name from the board.",
+      "form": "erase",
+      "zh": "请把你自己的名字从黑板上擦掉。",
+      "pos": "v.",
+      "sense": "擦掉",
+      "chunks": [
+        "请把",
+        "你自己的名字",
+        "从黑板上",
+        "擦掉"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "抄下来",
+          "hint": "说话人请对方去掉黑板上写着的名字。"
+        }
+      ]
+    },
+    {
+      "en": "Resetting the phone will erase all your photos.",
+      "form": "erase",
+      "zh": "重置手机会把你的照片全部清除。",
+      "pos": "v.",
+      "sense": "清除",
+      "chunks": [
+        "重置手机",
+        "会把",
+        "你的照片",
+        "全部清除"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "全部保存",
+          "hint": "重置后，原来存在手机里的照片就会被删掉。"
+        }
+      ]
+    }
+  ],
+  "scare": [
+    {
+      "en": "Try not to scare the rabbit as you approach.",
+      "form": "scare",
+      "zh": "你走近那只兔子时，尽量别吓到它。",
+      "pos": "v.",
+      "sense": "惊吓",
+      "chunks": [
+        "你走近",
+        "那只兔子时，",
+        "尽量",
+        "别吓到它"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "别逗它",
+          "hint": "说话人提醒对方靠近时别让兔子受惊。"
+        }
+      ]
+    },
+    {
+      "en": "The sudden bang gave me quite a scare.",
+      "form": "scare",
+      "zh": "突然传来一声巨响，把我吓了一大跳。",
+      "pos": "n.",
+      "sense": "惊恐",
+      "chunks": [
+        "突然传来",
+        "一声巨响，",
+        "把我",
+        "吓了一大跳"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "逗得直笑",
+          "hint": "突如其来的响声让说话人很害怕。"
+        }
+      ]
+    }
+  ],
+  "spill": [
+    {
+      "en": "Watch out or you'll spill soup on your shirt.",
+      "form": "spill",
+      "zh": "小心点，不然你会把汤洒在衬衫上。",
+      "pos": "v.",
+      "sense": "（使）洒出",
+      "chunks": [
+        "小心点，",
+        "不然你会",
+        "把汤",
+        "洒在衬衫上"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "喝到嘴里",
+          "hint": "这里提醒端汤时，汤可能会从容器里洒到衣服上。"
+        }
+      ]
+    },
+    {
+      "en": "There's a small spill under the coffee machine.",
+      "form": "spill",
+      "zh": "咖啡机下方有一小滩洒出来的液体。",
+      "pos": "n.",
+      "sense": "洒出（量）",
+      "chunks": [
+        "咖啡机",
+        "下方",
+        "有",
+        "一小滩洒出来的液体"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一堆干咖啡渣",
+          "hint": "机器下面有一些洒出来的液体。"
+        }
+      ]
+    }
+  ],
+  "spread": [
+    {
+      "en": "Could you spread the blanket across the grass?",
+      "form": "spread",
+      "zh": "你能把毯子铺在草地上吗？",
+      "pos": "v.",
+      "sense": "展开",
+      "chunks": [
+        "你能",
+        "把毯子",
+        "铺在",
+        "草地上吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "收在",
+          "hint": "说话人想把毯子摊开铺平。"
+        }
+      ]
+    },
+    {
+      "en": "News of the closure spread quickly through town.",
+      "form": "spread",
+      "zh": "关门的消息很快在镇上传开了。",
+      "pos": "v.",
+      "sense": "散布",
+      "chunks": [
+        "关门的消息",
+        "很快",
+        "在镇上",
+        "传开了"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "被压下去了",
+          "hint": "镇上的人很快纷纷知道了关门这件事。"
+        }
+      ],
+      "alternatives": [
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  ],
+  "spit": [
+    {
+      "en": "You can spit the seeds into this bowl.",
+      "form": "spit",
+      "zh": "你可以把籽吐到这个碗里。",
+      "pos": "v.",
+      "sense": "吐",
+      "chunks": [
+        "你可以",
+        "把籽",
+        "吐到",
+        "这个碗里"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "倒到",
+          "hint": "籽在嘴里，要把它从嘴里吐出来。"
+        }
+      ]
+    },
+    {
+      "en": "There was spit on the inside of his mask.",
+      "form": "spit",
+      "zh": "他的口罩内侧沾了些唾液。",
+      "pos": "n.",
+      "sense": "唾液",
+      "chunks": [
+        "他的口罩",
+        "内侧",
+        "沾了",
+        "些唾液"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "些灰尘",
+          "hint": "口罩里面沾的是从口腔来的液体。"
+        }
+      ]
+    }
+  ],
+  "spite": [
+    {
+      "en": "To spite her brother, she hid his favorite toy.",
+      "form": "spite",
+      "zh": "为了故意惹恼她哥哥，她藏起了他最喜欢的玩具。",
+      "pos": "v.",
+      "sense": "故意使烦恼",
+      "chunks": [
+        "为了故意惹恼",
+        "她哥哥，",
+        "她藏起了",
+        "他最喜欢的玩具"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "为了捉弄",
+          "hint": "她藏玩具是存心想让哥哥不痛快，语气比开玩笑更重。"
+        }
+      ]
+    },
+    {
+      "en": "He spread the rumor out of spite.",
+      "form": "spite",
+      "zh": "他出于恶意散播了那个谣言。",
+      "pos": "n.",
+      "sense": "恶意",
+      "chunks": [
+        "他",
+        "出于",
+        "恶意",
+        "散播了那个谣言"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "好奇",
+          "hint": "他传谣是存心想让别人难受。"
+        }
+      ]
+    }
+  ],
+  "despite": [
+    {
+      "en": "Despite his cold, Leo went to school today.",
+      "form": "despite",
+      "zh": "尽管利奥感冒了，他今天还是去上学了。",
+      "pos": "prep.",
+      "sense": "尽管",
+      "chunks": [
+        "尽管",
+        "利奥感冒了，",
+        "他今天",
+        "还是去上学了"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "正因为",
+          "hint": "感冒通常是留在家里的理由，利奥却去了学校。"
+        }
+      ]
+    },
+    {
+      "en": "The room felt warm despite the open window.",
+      "form": "despite",
+      "zh": "尽管窗户开着，房间里还是让人觉得暖和。",
+      "pos": "prep.",
+      "sense": "尽管",
+      "chunks": [
+        "尽管",
+        "窗户开着，",
+        "房间里",
+        "还是让人觉得暖和"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "怪不得",
+          "hint": "开着窗通常会让房间凉一些，这个房间里却仍然暖和。"
+        }
+      ]
+    }
+  ],
+  "pray": [
+    {
+      "en": "We pray for our neighbors every night.",
+      "form": "pray",
+      "zh": "我们每天晚上都为邻居们祈祷。",
+      "pos": "v.",
+      "sense": "祈祷",
+      "chunks": [
+        "我们",
+        "每天晚上",
+        "都为邻居们",
+        "祈祷"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "唱歌",
+          "hint": "说话人和其他人每晚都为邻居们向神祈求。"
+        }
+      ]
+    },
+    {
+      "en": "The farmers pray for rain after weeks of drought.",
+      "form": "pray",
+      "zh": "旱了几周后，农民们祈求上天下雨。",
+      "pos": "v.",
+      "sense": "祈祷",
+      "chunks": [
+        "旱了几周后，",
+        "农民们",
+        "祈求",
+        "上天下雨"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "盼着",
+          "hint": "地里缺水，农民通过祷告祈求降雨。"
+        }
+      ]
+    }
+  ],
+  "spray": [
+    {
+      "en": "Could you spray some water on this cloth?",
+      "form": "spray",
+      "zh": "你能往这块布上喷一点水吗？",
+      "pos": "v.",
+      "sense": "喷洒",
+      "chunks": [
+        "你能",
+        "往这块布上",
+        "喷",
+        "一点水吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "舀",
+          "hint": "说话人想让水以细小水滴的形式落到布上。"
+        }
+      ]
+    },
+    {
+      "en": "Cold spray hit my face as the boat turned.",
+      "form": "spray",
+      "zh": "船转弯时，冰凉的水花打在我脸上。",
+      "pos": "n.",
+      "sense": "水花",
+      "chunks": [
+        "船转弯时，",
+        "冰凉的水花",
+        "打在",
+        "我脸上"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "冰凉的海风",
+          "hint": "船转弯时，飞溅起来的水滴打到了脸上。"
+        }
+      ]
+    }
+  ],
+  "split": [
+    {
+      "en": "Can you split this orange into three pieces?",
+      "form": "split",
+      "zh": "你能把这个橙子分成三块吗？",
+      "pos": "v.",
+      "sense": "分开",
+      "chunks": [
+        "你能",
+        "把这个橙子",
+        "分成",
+        "三块吗"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "拼成",
+          "hint": "手里是一个完整的橙子，要把它分成三块。"
+        }
+      ]
+    },
+    {
+      "en": "The new rule could split the whole class.",
+      "form": "split",
+      "zh": "这条新规定可能会让全班同学产生分歧。",
+      "pos": "v.",
+      "sense": "产生分歧",
+      "chunks": [
+        "这条新规定",
+        "可能会",
+        "让全班同学",
+        "产生分歧"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "达成共识",
+          "hint": "大家对新规定可能会有不同意见。"
+        }
+      ]
+    }
+  ],
+  "stem": [
+    {
+      "en": "Hold the flower by its stem, not its petals.",
+      "form": "stem",
+      "zh": "拿这朵花时，请捏住它的花茎，别捏花瓣。",
+      "pos": "n.",
+      "sense": "（植物的）茎，干",
+      "chunks": [
+        "拿这朵花时，",
+        "请捏住",
+        "它的花茎，",
+        "别捏花瓣"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "它的花蕊，",
+          "hint": "应捏住支撑花朵的茎，句末特意说明要避开花瓣。"
+        }
+      ]
+    },
+    {
+      "en": "These problems stem from a lack of communication.",
+      "form": "stem",
+      "zh": "这些问题之所以出现，是因为缺乏沟通。",
+      "pos": "v.",
+      "sense": "起源于",
+      "chunks": [
+        "这些问题",
+        "之所以出现，",
+        "是因为",
+        "缺乏沟通"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "恰好赶上",
+          "hint": "沟通不足是这些问题产生的原因，句子明确指出了因果关系。"
+        }
+      ]
+    }
+  ],
+  "swell": [
+    {
+      "en": "My ankle began to swell after the fall.",
+      "form": "swell",
+      "zh": "摔了一跤之后，我的脚踝开始肿起来。",
+      "pos": "v.",
+      "sense": "膨胀",
+      "chunks": [
+        "摔了一跤之后，",
+        "我的脚踝",
+        "开始",
+        "肿起来"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "变得冰凉",
+          "hint": "摔倒后脚踝肿大了，句中没有提到温度变化。"
+        }
+      ]
+    },
+    {
+      "en": "A large swell lifted our boat into the air.",
+      "form": "swell",
+      "zh": "一个大浪把我们的小船托到了半空中。",
+      "pos": "n.",
+      "sense": "涌浪",
+      "chunks": [
+        "一个大浪",
+        "把",
+        "我们的小船",
+        "托到了半空中"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "一阵大风",
+          "hint": "小船是被一股从水面涌起的浪推上去的。"
+        }
+      ]
+    }
+  ],
+  "sword": [
+    {
+      "en": "The actor drew a sword during the final scene.",
+      "form": "sword",
+      "zh": "最后一幕里，那位演员拔出了一把剑。",
+      "pos": "n.",
+      "sense": "剑",
+      "chunks": [
+        "最后一幕里，",
+        "那位演员",
+        "拔出",
+        "了一把剑"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "了一支枪",
+          "hint": "演员拔出的是带长刃的兵器。"
+        }
+      ]
+    },
+    {
+      "en": "The soldier hung his sword above the fireplace.",
+      "form": "sword",
+      "zh": "那个士兵把自己的剑挂在了壁炉上方。",
+      "pos": "n.",
+      "sense": "剑",
+      "chunks": [
+        "那个士兵",
+        "把自己的剑",
+        "挂在了",
+        "壁炉上方"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把自己的盾牌",
+          "hint": "挂起来的是有长刃的武器。"
+        }
+      ]
+    }
+  ],
+  "arrow": [
+    {
+      "en": "The arrow hit the fence behind the target.",
+      "form": "arrow",
+      "zh": "射出的箭打中了靶子后面的栅栏。",
+      "pos": "n.",
+      "sense": "箭",
+      "chunks": [
+        "射出的箭",
+        "打中了",
+        "靶子后面的",
+        "栅栏"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "扔出去的石头",
+          "hint": "飞向栅栏的是射出去的一支箭。"
+        }
+      ]
+    },
+    {
+      "en": "The arrow on the map points to our hotel.",
+      "form": "arrow",
+      "zh": "地图上的那个箭头指着我们住的酒店。",
+      "pos": "n.",
+      "sense": "箭头",
+      "chunks": [
+        "地图上",
+        "的那个箭头",
+        "指着",
+        "我们住的酒店"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "画出的那条路",
+          "hint": "地图上用带尖端的符号来标明酒店的位置。"
+        }
+      ]
+    }
+  ],
+  "sample": [
+    {
+      "en": "The shop gave us a free sample of cheese.",
+      "form": "sample",
+      "zh": "店里给了我们一份免费试吃的奶酪样品。",
+      "pos": "n.",
+      "sense": "样品",
+      "chunks": [
+        "店里",
+        "给了我们",
+        "一份免费试吃的",
+        "奶酪样品"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "奶酪拼盘",
+          "hint": "店家免费给这一小份奶酪，是为了让大家尝尝味道。"
+        }
+      ]
+    },
+    {
+      "en": "We plan to sample fifty students from this school.",
+      "form": "sample",
+      "zh": "我们计划从这所学校抽选五十名学生做调查。",
+      "pos": "v.",
+      "sense": "抽样调查",
+      "chunks": [
+        "我们",
+        "计划",
+        "从这所学校",
+        "抽选五十名学生做调查"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "招募五十名学生做志愿者",
+          "hint": "这五十名学生是从全校抽取的调查对象。"
+        }
+      ]
+    }
+  ],
+  "specimen": [
+    {
+      "en": "This museum keeps a specimen of the giant squid.",
+      "form": "specimen",
+      "zh": "这家博物馆保存着一件大王乌贼的标本。",
+      "pos": "n.",
+      "sense": "标本",
+      "chunks": [
+        "这家博物馆",
+        "保存着",
+        "一件",
+        "大王乌贼的标本"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "大王乌贼的雕塑",
+          "hint": "馆里保存的是供展示或研究的实物。"
+        }
+      ]
+    },
+    {
+      "en": "We sent a blood specimen to the lab.",
+      "form": "specimen",
+      "zh": "我们把一份血样送到了实验室。",
+      "pos": "n.",
+      "sense": "样品",
+      "chunks": [
+        "我们",
+        "把一份血样",
+        "送到了",
+        "实验室"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "把一份验血报告",
+          "hint": "送去的是抽取的血液，要交给实验室检测。"
+        }
+      ]
+    }
+  ],
+  "insure": [
+    {
+      "en": "You should insure the bike before your long trip.",
+      "form": "insure",
+      "zh": "出远门之前，你应该给自行车买份保险。",
+      "pos": "v.",
+      "sense": "投保",
+      "chunks": [
+        "出远门之前，",
+        "你应该",
+        "给自行车",
+        "买份保险"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "做次保养",
+          "hint": "说话人建议为自行车购买保险，以便出事时能理赔。"
+        }
+      ]
+    },
+    {
+      "en": "Regular checks help insure the safety of these lifts.",
+      "form": "insure",
+      "zh": "定期检查有助于确保这些电梯的安全。",
+      "pos": "v.",
+      "sense": "确保",
+      "chunks": [
+        "定期检查",
+        "有助于",
+        "确保",
+        "这些电梯的安全"
+      ],
+      "target": 2,
+      "distractors": [
+        {
+          "text": "评估",
+          "hint": "定期检查的目的是保障电梯安全运行，句中说的是借此促成安全。"
+        }
+      ]
+    }
+  ],
+  "assure": [
+    {
+      "en": "I assure you that your bike is still here.",
+      "form": "assure",
+      "zh": "我向你保证，你的自行车还在这里。",
+      "pos": "v.",
+      "sense": "保证",
+      "chunks": [
+        "我",
+        "向你保证，",
+        "你的自行车",
+        "还在这里"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "只是猜测，",
+          "hint": "说话人肯定地告诉对方，自行车仍在原处。"
+        }
+      ]
+    },
+    {
+      "en": "Can you assure Dad that I got home safely?",
+      "form": "assure",
+      "zh": "你能告诉爸爸我已平安到家，让他放心吗？",
+      "pos": "v.",
+      "sense": "使确信",
+      "chunks": [
+        "你能",
+        "告诉爸爸",
+        "我已平安到家，",
+        "让他放心吗"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "让他保密吗",
+          "hint": "说话人想让爸爸确信自己已经平安到了家。"
+        }
+      ]
+    }
+  ],
+  "ensure": [
+    {
+      "en": "Close the gate to ensure the dog stays inside.",
+      "form": "ensure",
+      "zh": "把门关好，确保狗留在里面。",
+      "pos": "v.",
+      "sense": "确保",
+      "chunks": [
+        "把门关好，",
+        "确保",
+        "狗",
+        "留在里面"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "看看",
+          "hint": "关好门是为了防止狗跑出去。"
+        }
+      ]
+    },
+    {
+      "en": "A spare key will ensure we can get in.",
+      "form": "ensure",
+      "zh": "有一把备用钥匙就能保证我们进得去。",
+      "pos": "v.",
+      "sense": "保证",
+      "chunks": [
+        "有一把备用钥匙",
+        "就能保证",
+        "我们",
+        "进得去"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "才会妨碍",
+          "hint": "留一把备用钥匙能让大家有办法开门进去。"
+        }
+      ]
+    }
+  ],
+  "guarantee": [
+    {
+      "en": "We guarantee this kettle will last two years.",
+      "form": "guarantee",
+      "zh": "我们保证这把水壶能用两年。",
+      "pos": "v.",
+      "sense": "保证",
+      "chunks": [
+        "我们",
+        "保证",
+        "这把水壶",
+        "能用两年"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "希望",
+          "hint": "卖家明确承诺水壶能用两年。"
+        }
+      ]
+    },
+    {
+      "en": "The new watch comes with a two-year guarantee.",
+      "form": "guarantee",
+      "zh": "这块新手表随盒附有一份两年期的保修承诺。",
+      "pos": "n.",
+      "sense": "保证书",
+      "chunks": [
+        "这块新手表",
+        "随盒",
+        "附有",
+        "一份两年期的保修承诺"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "一份两年期的订阅说明",
+          "hint": "随新表附的是对两年保修的承诺。"
+        }
+      ]
+    }
+  ],
+  "promise": [
+    {
+      "en": "I promise to call as soon as I land.",
+      "form": "promise",
+      "zh": "我答应你，我一落地就打电话。",
+      "pos": "v.",
+      "sense": "答应",
+      "chunks": [
+        "我答应你，",
+        "我",
+        "一落地",
+        "就打电话"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "我只是考虑过，",
+          "hint": "说话人明确答应在飞机落地后马上打电话。"
+        }
+      ]
+    },
+    {
+      "en": "Her first novel showed promise from the start.",
+      "form": "promise",
+      "zh": "她的第一部小说从一开始就显出了潜力。",
+      "pos": "n.",
+      "sense": "迹象",
+      "chunks": [
+        "她的第一部小说",
+        "从一开始",
+        "就",
+        "显出了潜力"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "暴露了弱点",
+          "hint": "这本小说刚开始就有好的苗头，让人对它有所期待。"
+        }
+      ]
+    }
+  ],
+  "compromise": [
+    {
+      "en": "Our compromise was to paint only one wall blue.",
+      "form": "compromise",
+      "zh": "我们折中的办法是只把一面墙刷成蓝色。",
+      "pos": "n. & v.",
+      "sense": "折中",
+      "chunks": [
+        "我们折中的办法",
+        "是只把",
+        "一面墙",
+        "刷成蓝色"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "我们最初的提议",
+          "hint": "只刷一面蓝墙是双方各退一步后定下的办法。"
+        }
+      ]
+    },
+    {
+      "en": "We can compromise and meet halfway between our towns.",
+      "form": "compromise",
+      "zh": "我们可以各让一步，在两个镇的中间碰面。",
+      "pos": "n. & v.",
+      "sense": "妥协",
+      "chunks": [
+        "我们可以",
+        "各让一步，",
+        "在两个镇的中间",
+        "碰面"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "坚持己见，",
+          "hint": "大家都走一部分路，双方都作出了让步。"
+        }
+      ]
+    }
+  ],
+  "pledge": [
+    {
+      "en": "The mayor made a pledge to keep libraries open.",
+      "form": "pledge",
+      "zh": "市长作出承诺，会让图书馆继续开放。",
+      "pos": "n.",
+      "sense": "诺言",
+      "chunks": [
+        "市长",
+        "作出承诺，",
+        "会让图书馆",
+        "继续开放"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "提出建议，",
+          "hint": "市长公开答应了让图书馆继续开放。"
+        }
+      ]
+    },
+    {
+      "en": "We pledge to plant a tree for every order.",
+      "form": "pledge",
+      "zh": "我们郑重承诺，每收到一份订单，就种一棵树。",
+      "pos": "v.",
+      "sense": "正式承诺",
+      "chunks": [
+        "我们郑重承诺，",
+        "每收到",
+        "一份订单，",
+        "就种一棵树"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "我们粗略估计，",
+          "hint": "说话人郑重答应，每一份订单都会对应一棵树。"
+        }
+      ]
+    }
+  ],
+  "allege": [
+    {
+      "en": "They allege that he took money from the club.",
+      "form": "allege",
+      "zh": "他们指控他拿走了俱乐部的钱。",
+      "pos": "v.",
+      "sense": "指控",
+      "chunks": [
+        "他们",
+        "指控",
+        "他拿走了",
+        "俱乐部的钱"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "证实",
+          "hint": "这里是提出拿钱的指控，句子没有说明事情已查实。"
+        }
+      ]
+    },
+    {
+      "en": "The tenants allege that the landlord entered without permission.",
+      "form": "allege",
+      "zh": "租客们声称房东未经允许就进了屋。",
+      "pos": "v.",
+      "sense": "声称",
+      "chunks": [
+        "租客们",
+        "声称",
+        "房东未经允许",
+        "就进了屋"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "亲眼看到",
+          "hint": "租客提出房东擅自进屋的说法，句中没有说明他们亲眼看到。"
+        }
+      ]
+    }
+  ],
+  "swear": [
+    {
+      "en": "I swear I'll bring your book back tomorrow.",
+      "form": "swear",
+      "zh": "我发誓，我明天会把你的书带回来。",
+      "pos": "v.",
+      "sense": "发誓",
+      "chunks": [
+        "我发誓，",
+        "我明天",
+        "会把",
+        "你的书带回来"
+      ],
+      "target": 0,
+      "distractors": [
+        {
+          "text": "我想了想，",
+          "hint": "说话人郑重保证明天归还这本书。"
+        }
+      ]
+    },
+    {
+      "en": "Please don't swear in front of the children.",
+      "form": "swear",
+      "zh": "请别当着孩子们的面骂脏话。",
+      "pos": "v.",
+      "sense": "诅咒",
+      "chunks": [
+        "请",
+        "别当着",
+        "孩子们的面",
+        "骂脏话"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "大声说话",
+          "hint": "说话人希望孩子们别听到骂人的粗话，句中没有提到音量。"
+        }
+      ]
+    }
+  ],
+  "sweat": [
+    {
+      "en": "Cold sweat ran down my back during the interview.",
+      "form": "sweat",
+      "zh": "面试时，冷汗顺着我的后背往下流。",
+      "pos": "n.",
+      "sense": "汗",
+      "chunks": [
+        "面试时，",
+        "冷汗",
+        "顺着我的后背",
+        "往下流"
+      ],
+      "target": 1,
+      "distractors": [
+        {
+          "text": "雨水",
+          "hint": "面试时，沿着后背流下来的是身体冒出的冷汗。"
+        }
+      ]
+    },
+    {
+      "en": "I always sweat when I run for the bus.",
+      "form": "sweat",
+      "zh": "每次跑着赶公交时，我都会出汗。",
+      "pos": "v.",
+      "sense": "出汗",
+      "chunks": [
+        "每次",
+        "跑着赶公交时，",
+        "我",
+        "都会出汗"
+      ],
+      "target": 3,
+      "distractors": [
+        {
+          "text": "都会打喷嚏",
+          "hint": "说话人跑着赶公交时身体会出汗。"
+        }
+      ]
+    }
+  ]
+}

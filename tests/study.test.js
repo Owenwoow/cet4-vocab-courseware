@@ -2,6 +2,7 @@
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const SRS = require("../site/srs.js"), Recall = require("../site/recall.js"), Video = require("../site/video.js"), Vocab = require("../site/vocab.js");
+const ContextQuiz = require("../site/context.js");
 const day = "2026-10-31", yesterday = SRS.add(day, -1);
 const read = file => fs.readFileSync(path.join(__dirname, "../site", file), "utf8");
 const json = file => JSON.parse(read(file));
@@ -14,13 +15,17 @@ const courseClicks = app.slice(app.indexOf('document.addEventListener("click", e
 const exampleHelpers = app.slice(app.indexOf("const SPEAKER_SVG ="), app.indexOf("function cardHTML")) + "\n"
   + app.slice(app.indexOf("function showExampleSource("), app.indexOf('$("#groups").addEventListener("change"'));
 
-function harness(hash = "#/drill/due", saved = {}) {
+function harness(hash = "#/drill/due", saved = {}, {withoutContextFor} = {}) {
   const data = new Map(Object.entries(copy(saved))), plays = [], speech = [], readRates = [], copied = [], messages = [], listeners = new Map();
   const ids = new Map(), handlers = {}, windowEvents = new Map();
+  const book = json("data/book.json");
+  if (withoutContextFor) book.contextLessons = book.contextLessons.filter(id => id !== withoutContextFor);
   let generation = 0, studyDay = day;
   const view = {
     _html: "", get innerHTML() { return this._html; }, set innerHTML(html) { this._html = html; generation++; },
-    querySelectorAll: () => [], querySelector: () => null,
+    querySelectorAll: () => [], querySelector: selector => /^\.chunk-answer$|^\.chunk-pool |^\[data-chunk-check\]$/.test(selector)
+      ? {innerHTML: "", setAttribute() {}, removeAttribute() {}, toggleAttribute() {}, focus() {}}
+      : null,
     addEventListener(type, fn) { handlers[type] = fn; },
   };
   ids.set("#studyView", view);
@@ -44,7 +49,7 @@ function harness(hash = "#/drill/due", saved = {}) {
   }
   const known = new Set(Sync.entries("known:").filter(([, v]) => v).map(([w]) => w));
   const context = vm.createContext({
-    SRS: {...SRS, today: () => studyDay}, Recall, Video, Vocab, Sync, URLSearchParams, setTimeout, clearTimeout,
+    SRS: {...SRS, today: () => studyDay}, Recall, ContextQuiz, Video, Vocab, Sync, URLSearchParams, setTimeout, clearTimeout,
     navigator: {clipboard: {writeText: async text => { copied.push(text); }}},
     location: {hash, replace(hash) { this.hash = hash; }}, document: {title: "测试", addEventListener(type, fn, capture) {
       if (!listeners.has(type)) listeners.set(type, []);
@@ -52,8 +57,8 @@ function harness(hash = "#/drill/due", saved = {}) {
     }},
     addEventListener(type, fn) { windowEvents.set(type, fn); },
     $, $$: () => [], known, pop: {style: {}, contains: () => false},
-    BOOK: json("data/book.json"), store: {get: (key, fallback) => fallback},
-    S: {examDate: "2026-12-12", targetDate: Sync.get("set:targetDate", ""), voice: "ava", rate: 1, roundSize: Sync.get("set:roundSize", 25), dailyMinutes: Sync.get("set:dailyMinutes", 20), minNew: Sync.get("set:minNew", 5), learnStages: Sync.get("set:learnStages", 1), quizListen: true, quizSpell: true, autoSay: false, autoEx: false},
+    BOOK: book, store: {get: (key, fallback) => fallback},
+    S: {examDate: "2026-12-12", targetDate: Sync.get("set:targetDate", ""), voice: "ava", rate: 1, roundSize: Sync.get("set:roundSize", 25), dailyMinutes: Sync.get("set:dailyMinutes", 20), minNew: Sync.get("set:minNew", 5), learnStages: Sync.get("set:learnStages", 1), quizListen: true, quizSpell: true, contextChunks: Sync.get("set:contextChunks", false), autoSay: false, autoEx: false},
     fetchJSON: async file => json(file),
     esc: text => String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"),
     plainMean: text => text.replace(/<[^>]*>/g, ""), meanHTML: text => text,
@@ -376,7 +381,8 @@ test("今日计划跨轮固定，回炉两步完成，刷新与自由练习不�
   assert.equal(h.data.get(key).retryProgress.step, 1);
   assert.equal(h.data.get(key).retry, undefined);
   h = await harness("#/drill/due", Object.fromEntries(h.data)).render();
-  assert.match(h.html, /回炉 第 2\/2 步.*(?:看义选词|例句填空)/s);
+  assert.match(h.html, /回炉 第 2\/2 步.*看义选词/s);
+  assert.doesNotMatch(h.html, /例句填空|中文词块排序/);
   assert.equal(h.progress().active[first].tries, 1);
   chooseCorrect(h);
   h.key(" ");
@@ -394,6 +400,94 @@ test("今日计划跨轮固定，回炉两步完成，刷新与自由练习不�
   for(let i=0;i<2;i++){h.click({recallReveal:"1"});h.click({recallRate:"independent"});}
   assert.deepEqual(h.data.get("log:"+day),log);
   assert.equal(h.data.get("srs:"+first).recall.result,"failed");
+});
+
+function contextSeed(card = true) {
+  const lesson = json("data/lessons/u07-l01.json");
+  const group = lesson.groups.find(g => g.entries.some(e => e.word === "visa"));
+  const entry = group.entries.find(e => e.word === "visa");
+  return fullBookDone({"srs:specific": 0, "srs:dose": 0, "known:specific": 1, "known:dose": 1, "set:minNew": 0,
+    "set:contextChunks": true, "srs:visa": card ? {...SRS.freshCard(yesterday, "visa"), k: "u07-l01", g: group.no, o: entry.no, f: entry.freq} : 0});
+}
+
+test("进阶回炉能朗读、撤回、恢复词块草稿、切换开关并按等义语序过关", async () => {
+  const route = "#/drill/due";
+  let h = await harness(route, contextSeed()).render();
+  answerRound(h, "failed");
+  const card = copy(h.data.get("srs:visa"));
+  chooseCorrect(h);
+  h.key(" ");
+  assert.match(h.html, /第 2\/2 步.*<mark>visa<\/mark>/s);
+  assert.doesNotMatch(h.html, /他上周拿到了签证|class="dback"/);
+  h.click({chunkSay: "1"});
+  assert.equal(h.speech.at(-1), "He got his visa last week.");
+  h.click({chunk: "1"});
+  h.click({chunk: "3"});
+  h.key("Backspace");
+  const draft = copy(h.progress().current.chunkDraft);
+  assert.deepEqual(draft.selected, [1]);
+  const saved = Object.fromEntries(h.data);
+  const light = await harness(route, {...saved, "set:contextChunks": false}).render();
+  assert.match(light.html, /回炉 第 2\/2 步.*看义选词/s);
+  assert.doesNotMatch(light.html, /例句填空|中文词块排序/);
+  h = await harness(route, saved).render();
+  assert.deepEqual(h.progress().current.chunkDraft, draft);
+  for (const i of [0, 2, 3]) h.click({chunk: String(i)});
+  h.key("Enter");
+  assert.match(h.html, /✓ 本轮已记住/);
+  assert.match(h.html, /他上周拿到了<mark>签证<\/mark>。/);
+  assert.match(h.html, /feedback-clip/);
+  assert.deepEqual(h.data.get("srs:visa"), card);
+  assert.equal(h.data.get("context:u07-l01:visa"), draft.en);
+  h.key(" ");
+  assert.match(h.html, /今日计划已完成/);
+});
+
+test("误选词块给出辨析，第三次自动改为四选一，未配置课同样降级", async () => {
+  const route = "#/drill/due", h = await harness(route, contextSeed()).render();
+  answerRound(h, "failed");
+  chooseCorrect(h);
+  h.key(" ");
+  h.click({chunk: "4"});
+  h.click({chunkCheck: "1"});
+  assert.match(h.html, /答错了/);
+  assert.match(h.html, /chunk-distractor/);
+  assert.equal(h.progress().active.visa.contextUsed, true);
+  h.key(" ");
+  assert.match(h.html, /看义选词/);
+  assert.doesNotMatch(h.html, /中文词块排序|例句填空/);
+  const fallback = await harness(route, {"srs:specific": 0, "set:minNew": 0, "set:contextChunks": true},
+    {withoutContextFor: "u08-l01"}).render();
+  answerRound(fallback, "failed");
+  chooseCorrect(fallback);
+  fallback.key(" ");
+  assert.match(fallback.html, /看义选词/);
+  assert.doesNotMatch(fallback.html, /中文词块排序|例句填空/);
+});
+
+test("新学词卡完整展开，词块失败后换句，过关建卡与打卡只发生一次", async () => {
+  const h = await harness("#/drill/learn", contextSeed(false)).render();
+  assert.match(h.html, /先看一遍/);
+  assert.doesNotMatch(h.html, /feedback-fold/);
+  h.click({studied: "1"});
+  const first = h.data.get("drill:learn").st.visa.chunkDraft.en;
+  h.key("0");
+  assert.match(h.html, /✗ 不认识/);
+  assert.equal(h.data.get("srs:visa"), 0);
+  h.key(" ");
+  const next = h.data.get("drill:learn").st.visa.chunkDraft.en;
+  assert.notEqual(next, first);
+  const expected = json("data/context/u07-l01.json").visa.find(row => row.en === next);
+  expected.chunks.forEach((_, i) => h.click({chunk: String(i)}));
+  h.click({chunkCheck: "1"});
+  const card = h.data.get("srs:visa");
+  assert.equal(card.d, SRS.add(day, 1));
+  assert.equal(card.p, day);
+  assert.equal(h.data.get(`learn:u07-l01:g${card.g}`), day);
+  assert.equal(h.data.get("log:" + day).newTime.n, 1);
+  h.click({chunkCheck: "1"});
+  h.key(" ");
+  assert.equal(h.data.get("log:" + day).newTime.n, 1);
 });
 
 function reviewSeed(count) {

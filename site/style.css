@@ -972,6 +972,32 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .qsent .blank{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;min-width:3.5em;height:1.45em;line-height:1;border-bottom:2px solid var(--accent);color:var(--accent);text-align:center}
 .qsent .blank>span{position:relative;top:-.06em}
 .qsent mark{background:var(--ok-soft);color:var(--ink);font-weight:700;border-bottom:2px solid var(--ok)}
+.chunk-sentence{display:flex;gap:10px;align-items:baseline;font-size:clamp(18px,3vw,23px);margin-bottom:8px}
+.chunk-sentence .spk{flex:none;align-self:center}
+.chunk-sentence mark{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.chunk-answer,.chunk-pool{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chunk-answer{min-height:58px;padding:8px 0;border-block-end:1px dashed var(--line)}
+.chunk-pool{margin:14px 0 2px}
+.qchunk{max-inline-size:100%;min-block-size:42px;padding:5px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;line-height:1.35;overflow-wrap:anywhere;cursor:pointer}
+.qchunk:disabled{visibility:hidden}
+.qchunk:hover,.qchunk:focus-visible{border-color:var(--accent)}
+.chunk-answer .qchunk{background:var(--card);border-color:var(--accent)}
+.chunk-feedback .dzh{color:var(--ink);font-size:17px;font-weight:600}
+.chunk-feedback mark{background:var(--accent-soft);color:var(--ink)}
+.chunk-feedback .note{margin:5px 0}
+.chunk-distractor b{color:var(--pink)}
+.recall .dops.chunk-ops:has(> wa-button + wa-button + wa-button)>wa-button{flex-basis:min(var(--drill-button-width),calc((100% - 16px) / 3))}
+.feedback-clip{position:relative}
+.feedback-content{display:flow-root}
+.feedback-fold.is-folded .feedback-clip{max-height:var(--feedback-height);overflow:hidden}
+.feedback-fold.is-folded .feedback-clip::after{content:"";position:absolute;inset:auto 0 0;height:36px;background:linear-gradient(transparent,var(--card));pointer-events:none}
+.feedback-expand{display:block;margin:2px auto 0;padding:7px 14px;min-height:36px;border:0;border-radius:8px;background:none;color:var(--accent);font:inherit;font-size:14px;cursor:pointer}
+.feedback-expand[hidden]{display:none}
+.feedback-expand:hover{background:var(--bg)}
+@media(max-width:600px){.chunk-answer{min-height:102px}}
+@media(max-width:300px){
+  .recall .dops.chunk-ops:has(> wa-button + wa-button + wa-button)>wa-button{flex-basis:min(var(--drill-button-width),calc((100% - 8px) / 2))}
+}
 .qhint{text-align:center}
 .bigspk{display:block;margin:30px auto 6px;font-size:40px;background:none;border:2px solid var(--line);border-radius:50%;width:96px;height:96px;cursor:pointer}
 .bigspk:hover{border-color:var(--accent)}
@@ -1003,6 +1029,7 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .hint-used{font-size:13px;color:var(--accent);margin:18px 0 0;text-align:center}
 .recall-verdict{font-weight:700}
 @media(max-width:600px){.recall .dbar{flex-wrap:wrap}.recall .dops{position:static}.recall .dword{overflow-wrap:anywhere}}
+.recall.quiz:has(.feedback-fold) .dops{position:sticky}
 
 /* ---------- 熟练度：首页分布条、词表颜色点、斩 ---------- */
 .lvbar{display:flex;gap:2px;height:14px;margin:4px 0 10px}
