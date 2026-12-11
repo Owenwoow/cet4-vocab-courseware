@@ -1650,7 +1650,7 @@ const Study = (() => {
   function chunkPrompt(q, done) {
     const {row, choices, draft} = q.chunks;
     const [before, target, after] = ContextQuiz.splitSentence(row.en, row.form);
-    const sentence = `<div class="qsent chunk-sentence"><button type="button" class="spk" data-chunk-say="1" aria-label="朗读例句" title="朗读例句（R）">🔊</button><span lang="en">${esc(before)}<mark>${esc(target)}</mark>${esc(after)}</span></div>`;
+    const sentence = `<div class="qsent chunk-sentence"><span lang="en">${esc(before)}<mark>${esc(target)}</mark>${esc(after)}</span></div>`;
     if (done) return sentence;
     return sentence + `<p class="note qhint">按中文语序点选词块</p>
       <div class="chunk-answer" role="group" aria-label="作答区">${chunkButtons(q.chunks)}</div>
@@ -1669,9 +1669,6 @@ const Study = (() => {
       <p class="note"><b>${esc(row.form)}</b> 在本句中是「${esc(row.sense)}」。</p>
       ${distractors.map(d => `<p class="note chunk-distractor"><b>「${esc(d.text)}」</b>：${esc(d.hint)}</p>`).join("")}
     </div>`;
-  }
-  function sayChunk(q) {
-    readSent(view().querySelector(".chunk-sentence"), q.chunks.row.en, null, rate(), q.x.aud);
   }
   function changeChunk(q, id, fromKeyboard = false) {
     const draft = q.chunks.draft, used = draft.selected.includes(id);
@@ -1698,7 +1695,6 @@ const Study = (() => {
   }
   function chunkClick(q, t, fromKeyboard) {
     if (!q.chunks) return false;
-    if (t.closest("[data-chunk-say]")) { sayChunk(q); return true; }
     if (D.back || q.state !== "ask") return false;
     const block = t.closest("[data-chunk]");
     if (block) { changeChunk(q, +block.dataset.chunk, fromKeyboard); return true; }
@@ -2576,7 +2572,7 @@ const Study = (() => {
   /* ---------- 交互 ---------- */
   function chunkKey(q, e) {
     if (!q.chunks) return false;
-    if (/^r$/i.test(e.key)) { sayChunk(q); return true; }
+    if (/^r$/i.test(e.key)) return true;
     if (q.state !== "ask") return false;
     if (e.key === "0") submitChunk(q, true);
     else if (e.key === "Backspace") {
@@ -2633,7 +2629,7 @@ const Study = (() => {
     if (e.key === "ArrowLeft") { goBack(); return; }
     if (D.back) {                                    // 回看中：只能翻页、听读音
       if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); goFwd(); }
-      else if (e.key === "r" || e.key === "R") { const past = curQ(); past.chunks ? sayChunk(past) : sayWord(past.x); }
+      else if ((e.key === "r" || e.key === "R") && !curQ().chunks) sayWord(curQ().x);
       return;
     }
     if (chunkKey(q, e)) return;

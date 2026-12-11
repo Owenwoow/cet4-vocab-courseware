@@ -61,7 +61,7 @@ test("较新的回炉进度沿用，合并另一端曾提交过词块的事实",
   assert.deepEqual(SRS.mergeStudyRecord(key, b, a)[0].retryProgress, expected);
 });
 
-test("词块句朗读优先使用清单，缺失时用浏览器语音，无语音时静默", () => {
+test("普通例句朗读优先使用清单，缺失时用浏览器语音，无语音时静默", () => {
   const app = fs.readFileSync(require.resolve("../site/app.js"), "utf8");
   const en = sentences[0].en, played = [], spoken = [];
   const env = vm.createContext({

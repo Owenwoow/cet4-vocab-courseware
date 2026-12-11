@@ -410,7 +410,7 @@ function contextSeed(card = true) {
     "set:contextChunks": true, "srs:visa": card ? {...SRS.freshCard(yesterday, "visa"), k: "u07-l01", g: group.no, o: entry.no, f: entry.freq} : 0});
 }
 
-test("进阶回炉能朗读、撤回、恢复词块草稿、切换开关并按等义语序过关", async () => {
+test("进阶回炉词块题静默，能撤回、恢复草稿、切换开关并按等义语序过关", async () => {
   const route = "#/drill/due";
   let h = await harness(route, contextSeed()).render();
   answerRound(h, "failed");
@@ -418,9 +418,11 @@ test("进阶回炉能朗读、撤回、恢复词块草稿、切换开关并按�
   chooseCorrect(h);
   h.key(" ");
   assert.match(h.html, /第 2\/2 步.*<mark>visa<\/mark>/s);
-  assert.doesNotMatch(h.html, /他上周拿到了签证|class="dback"/);
-  h.click({chunkSay: "1"});
-  assert.equal(h.speech.at(-1), "He got his visa last week.");
+  assert.doesNotMatch(h.html, /他上周拿到了签证|class="dback"|data-chunk-say/);
+  const sound = [h.speech.length, h.plays.length];
+  h.key("r");
+  h.key("R");
+  assert.deepEqual([h.speech.length, h.plays.length], sound);
   h.click({chunk: "1"});
   h.click({chunk: "3"});
   h.key("Backspace");
@@ -436,6 +438,9 @@ test("进阶回炉能朗读、撤回、恢复词块草稿、切换开关并按�
   h.key("Enter");
   assert.match(h.html, /✓ 本轮已记住/);
   assert.match(h.html, /他上周拿到了<mark>签证<\/mark>。/);
+  const feedbackSound = [h.speech.length, h.plays.length];
+  h.key("R");
+  assert.deepEqual([h.speech.length, h.plays.length], feedbackSound);
   assert.match(h.html, /feedback-clip/);
   assert.deepEqual(h.data.get("srs:visa"), card);
   assert.equal(h.data.get("context:u07-l01:visa"), draft.en);
@@ -470,6 +475,10 @@ test("新学词卡完整展开，词块失败后换句，过关建卡与打卡�
   assert.match(h.html, /先看一遍/);
   assert.doesNotMatch(h.html, /feedback-fold/);
   h.click({studied: "1"});
+  assert.doesNotMatch(h.html, /data-chunk-say/);
+  const sound = [h.speech.length, h.plays.length];
+  h.key("r");
+  assert.deepEqual([h.speech.length, h.plays.length], sound);
   const first = h.data.get("drill:learn").st.visa.chunkDraft.en;
   h.key("0");
   assert.match(h.html, /✗ 不认识/);

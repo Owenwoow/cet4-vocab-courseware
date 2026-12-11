@@ -972,8 +972,7 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .qsent .blank{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;min-width:3.5em;height:1.45em;line-height:1;border-bottom:2px solid var(--accent);color:var(--accent);text-align:center}
 .qsent .blank>span{position:relative;top:-.06em}
 .qsent mark{background:var(--ok-soft);color:var(--ink);font-weight:700;border-bottom:2px solid var(--ok)}
-.chunk-sentence{display:flex;gap:10px;align-items:baseline;font-size:clamp(18px,3vw,23px);margin-bottom:8px}
-.chunk-sentence .spk{flex:none;align-self:center}
+.chunk-sentence{font-size:clamp(18px,3vw,23px);margin-bottom:8px}
 .chunk-sentence mark{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
 .chunk-answer,.chunk-pool{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .chunk-answer{min-height:58px;padding:8px 0;border-block-end:1px dashed var(--line)}
