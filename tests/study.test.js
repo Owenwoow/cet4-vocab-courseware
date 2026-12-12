@@ -12,7 +12,7 @@ const memoSource = read("memo.js");
 // 加载真正的课文点击处理器，与学习页监听器一起测试同一次冒泡；不复制处理逻辑。
 const app = read("app.js");
 const courseClicks = app.slice(app.indexOf('document.addEventListener("click", e => {', app.indexOf("/* ---------- 其他点击")), app.indexOf("/* ---------- 设置页"));
-const exampleHelpers = app.slice(app.indexOf("const SPEAKER_SVG ="), app.indexOf("function cardHTML")) + "\n"
+const exampleHelpers = app.slice(app.indexOf("const ICON_PATHS ="), app.indexOf("function cardHTML")) + "\n"
   + app.slice(app.indexOf("function showExampleSource("), app.indexOf('$("#groups").addEventListener("change"'));
 
 function harness(hash = "#/drill/due", saved = {}, {withoutContextFor} = {}) {
@@ -366,6 +366,53 @@ function chooseCorrect(h, w = h.progress().current.w) {
   h.key(String(+correct[1] + 1));
 }
 
+test("普通练习和快刷答对后保留释义、折叠补充，答错和遮义回忆保持完整", async () => {
+  const {cards} = recapModeSeed();
+  for (const [route, seed] of [["#/drill/all?practice=recognition", {}], ["#/drill/recap-quick", cards]]) {
+    const h = await harness(route, seed).render();
+    chooseCorrect(h, h.word());
+    assert.match(h.html, /答对了.*class="dsense".*<details class="feedback-fold">\s*<summary>完整词卡/s);
+    const missed = await harness(route, seed).render();
+    missed.key("0");
+    assert.match(missed.html, /class="dsense"/);
+    assert.doesNotMatch(missed.html, /feedback-fold/);
+  }
+  const recall = await harness("#/drill/due").render();
+  assert.match(recall.html, /class="dprogress".*已首答/s);
+  assert.doesNotMatch(recall.html, /feedback-fold/);
+  recall.click({recallReveal:"1"});
+  assert.doesNotMatch(recall.html, /feedback-fold/);
+});
+
+test("听音、看义选词和例句填空共用答题反馈，想得久或看过提示后选对仍折叠", async () => {
+  for (const mode of ["listen", "reverse", "context"]) {
+    const h = await harness("#/drill/all?practice=" + mode, {"srs:dose": 0}).render();
+    if (mode === "listen") {
+      assert.match(h.html, /class="ui-icon i-speaker"/);
+      vm.runInContext("const later = Date.now() + 60000; Date.now = () => later", h.context);
+    }
+    if (mode === "context") h.click({contextStudy: "1"});
+    chooseCorrect(h, "specific");
+    if (mode === "listen") assert.match(h.html, /记为模糊/);
+    if (mode === "context") assert.match(h.html, /使用完整例句帮助后完成/);
+    assert.match(h.html, /class="drill quiz right".*class="dsense".*feedback-fold.*feedback-clip.*example-set.*class="dops"/s);
+    assert.doesNotMatch(h.html, /class="qopts"/);
+  }
+});
+
+test("拼写完全正确才折叠，差一个字母保留错误拼法和完整例句", async () => {
+  for (const input of ["specific", "specifi"]) {
+    const h = await harness("#/drill/all?practice=spell", {"srs:dose": 0}).render();
+    h.context.$("#spell").value = input;
+    h.click({spell: "1"});
+    if (input === "specific") assert.match(h.html, /拼对了.*feedback-fold/s);
+    else {
+      assert.match(h.html, /class="drill quiz wrong".*<s>specifi<\/s>.*差一个字母.*example-set/s);
+      assert.doesNotMatch(h.html, /feedback-fold/);
+    }
+  }
+});
+
 test("今日计划跨轮固定，回炉两步完成，刷新与自由练习不重复正式评分", async () => {
   let h = await harness("#/drill/due", fullBookDone()).render();
   const plan=h.data.get("plan:"+day), first=h.word();
@@ -378,6 +425,7 @@ test("今日计划跨轮固定，回炉两步完成，刷新与自由练习不�
   const key = SRS.taskKey(day, h.data.get("srs:" + first).life);
   assert.match(h.html,/回炉 第 1\/2 步.*看词选义/s);
   chooseCorrect(h);
+  assert.match(h.html, /<details class="feedback-fold">/);
   assert.equal(h.data.get(key).retryProgress.step, 1);
   assert.equal(h.data.get(key).retry, undefined);
   h = await harness("#/drill/due", Object.fromEntries(h.data)).render();
@@ -457,6 +505,7 @@ test("误选词块给出辨析，第三次自动改为四选一，未配置课�
   h.click({chunkCheck: "1"});
   assert.match(h.html, /答错了/);
   assert.match(h.html, /chunk-distractor/);
+  assert.doesNotMatch(h.html, /feedback-fold/);
   assert.equal(h.progress().active.visa.contextUsed, true);
   h.key(" ");
   assert.match(h.html, /看义选词/);

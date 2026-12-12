@@ -66,15 +66,14 @@ const noteOf = (notes, en) => (notes && notes.sents && notes.sents[en]) || null;
 
 /* ---------- 讲解视频按钮：课文页词头、复习卡背面、列表页共用 ----------
    data = 这一课的视频数据，no = 词条号（video.js 的 noOf 取）；这个词没有可用的视频就返回空串，调用的地方不用判断。
-   一个和 🔊 一样的圆形播放图标，点了在页面里播第一个可用的视频（openVideo），别的视频在播放窗里换；
+   一个和朗读按钮一样的圆形播放图标，点了在页面里播第一个可用的视频（openVideo），别的视频在播放窗里换；
    时间点是推算的（approx，可能差几秒）按钮长得一样，只在悬停提示和播放窗下拉框里标「约」。sm = 列表页小一号；word = 播放窗标题上显示的词。
    链接本身仍是 B 站地址：Ctrl / Shift / 中键点照旧在新标签页打开 */
-const PLAY_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z"/></svg>';
 function videoHTML(data, no, sm, word = "") {
   const vs = Video.options(data, no, S.videoPrefer);
   if (!vs.length) return "";
   const v = vs[0], tip = `看老师讲解${v.approx ? "（时间点是推算的，可能差几秒）" : ""} · ${v.label}${vs.length > 1 ? `，播放窗里可换另外 ${vs.length - 1} 个视频` : ""}`;
-  return `<a class="vbtn${sm ? " sm" : ""}" href="${esc(Video.webfull(v.url, S.videoWebfull))}" target="_blank" rel="noopener" data-vi="0" data-vs="${esc(JSON.stringify(vs))}" data-vw="${esc(word)}" title="${esc(tip)}" aria-label="讲解视频">${PLAY_ICON}</a>`;
+  return `<a class="vbtn${sm ? " sm" : ""}" href="${esc(Video.webfull(v.url, S.videoWebfull))}" target="_blank" rel="noopener" data-vi="0" data-vs="${esc(JSON.stringify(vs))}" data-vw="${esc(word)}" title="${esc(tip)}" aria-label="讲解视频">${icon("play")}</a>`;
 }
 
 /* ---------- 讲解视频页内播放：B 站嵌入播放器，电脑上是画中画式浮窗，手机贴在底部；不离开页面，看完 ✕ 掉接着背 ----------
@@ -92,7 +91,7 @@ function openVideo(vs, i, word) {
   vp.innerHTML = `<div class="vphead" title="拖动移动，双击恢复默认大小和位置"><b>${esc(word)}</b>
       <select class="vpsel" title="换个视频看">${vs.map((o, j) => `<option value="${j}"${j === i ? " selected" : ""}>${esc(o.label)}${o.approx ? "（约）" : ""}</option>`).join("")}</select>
       <a class="vpout" href="${esc(Video.webfull(v.url, S.videoWebfull))}" target="_blank" rel="noopener" title="${vpNarrow() ? "去 B 站看（登录后能看高清）" : "在 B 站分屏标签里看（登录后能看高清），同时关掉这个浮窗"}">B 站 ↗</a>
-      <button class="vpx" title="关闭（Esc）">✕</button></div>
+      <button class="vpx" title="关闭（Esc）">${icon("close")}</button></div>
     <div class="vpbox"><iframe src="${esc(Video.embed(v))}"${vpNarrow() ? "" : SANDBOX} allow="autoplay; fullscreen; picture-in-picture" allowfullscreen scrolling="no"></iframe></div>
     ${["nw", "ne", "sw", "se"].map(c => `<i class="vpr" data-c="${c}" title="拖动缩放"></i>`).join("")}`;
   vp._vs = vs; vp._w = word;
@@ -286,7 +285,7 @@ function renderDrawer() {
       h += `<details${cur ? " open" : ""}><summary>Unit ${u.no}<small>${u.words ? u.words + " 词 · " : ""}${ready}/${u.lessons.length} 课</small></summary>`;
       for (const l of u.lessons) {
         const isCur = L && l.id === L.id;
-        h += `<a class="les${isCur ? " cur" : ""}${l.ready ? "" : " off"}" href="#/${l.id}">Lesson ${l.no}` +
+        h += `<a class="les${isCur ? " cur" : ""}${l.ready ? "" : " off"}"${isCur ? ' aria-current="page"' : ""} href="#/${l.id}">Lesson ${l.no}` +
              `<span>${l.ready ? lessonProgress(l) : `<span class="prog">p${l.page} · 未生成</span>`}</span></a>`;
         if (isCur) for (const g of l.groups) h += `<a class="grp" href="#/${l.id}/g${g.no}">词以群记 ${g.no} ${esc(g.title)}</a>`;
       }
@@ -294,23 +293,43 @@ function renderDrawer() {
     }
   }
   $("#drawer").innerHTML = h;
+  if (inBook()) syncDrawerPosition(visibleGroup());
+}
+const visibleGroup = () => $$("#groups .group").find(el => el.getBoundingClientRect().bottom > 72);
+// 只滚动目录本身，避免课文刚定位到词条又被目录拉走。
+function syncDrawerPosition(group) {
+  const drawer = $("#drawer"), lesson = drawer.querySelector(".les.cur");
+  if (!lesson) return;
+  const old = drawer.querySelector(".grp[aria-current]");
+  const current = group ? drawer.querySelector(`a[href="#/${L.id}/${group.id}"]`) : old;
+  if (current !== old) {
+    old?.removeAttribute("aria-current");
+    current?.setAttribute("aria-current", "location");
+  }
+  const target = current || lesson, rect = target.getBoundingClientRect(), box = drawer.getBoundingClientRect();
+  if (rect.top < box.top + 16 || rect.bottom > box.bottom - 16)
+    drawer.scrollTop += rect.top - box.top - box.height / 3;
 }
 const openDrawer = v => { $("#drawer").classList.toggle("open", v); $("#scrim").classList.toggle("open", v); };
-/* 首页和巩固页默认收起。设置页有独立的临时状态，返回时恢复来源页的目录。 */
+/* 只有课文沿用阅读时的目录偏好。其余页面手动展开只在当前页有效。 */
 const wide = matchMedia("(min-width:1180px)");
 let pageSide = false, settingsSide = false;
 const inHome = () => ["", "#", "#/"].includes(location.hash);
 const inSettings = () => location.hash === "#/settings";
-const usesPageSide = () => inHome() || /^#\/drill/.test(location.hash);
+const lessonRoute = /^#\/(u\d\d-l\d\d)(?:\/(g\d+|w\/.+|learn|cont))?$/;
+const inBook = () => {
+  const match = location.hash.match(lessonRoute);
+  return !!match && match[2] !== "learn";
+};
 const applySide = () => {
-  document.body.classList.toggle("homePage", inHome());
-  const sideOpen = inSettings() ? settingsSide : (usesPageSide() ? pageSide : !store.get("sideOff", false));
+  document.body.classList.toggle("bookPage", inBook());
+  const sideOpen = inSettings() ? settingsSide : inBook() ? !store.get("sideOff", false) : pageSide;
   document.body.classList.toggle("sideOff", !sideOpen);
 };
 $("#menuBtn").onclick = () => {
   if (!wide.matches) { openDrawer(true); return; }
   if (inSettings()) settingsSide = !settingsSide;
-  else if (usesPageSide()) pageSide = !pageSide;
+  else if (!inBook()) pageSide = !pageSide;
   else store.set("sideOff", !store.get("sideOff", false));
   applySide();
 };
@@ -345,9 +364,29 @@ const mapCompact = (root, map = WORDMAP) => `<ul class="mmc">${(root.children ||
 /* ---------- 词卡 ---------- */
 const allEntries = () => L.groups.flatMap(g => g.entries);
 const entryOf = card => WORDMAP.get(card.dataset.word).entry;
-const flames = n => "🔥".repeat(n) + `<i>${"🔥".repeat(3 - n)}</i>`;
-
-const SPEAKER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+// 界面图标只用固定路径，统一 24px 画布和 currentColor。
+const ICON_PATHS = {
+  bolt: "M14 2 4 14h7l-1 8 10-12h-7z",
+  moon: "M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z",
+  speaker: "M11 5 6 9H3v6h3l5 4z M15.5 8.5a5 5 0 0 1 0 7 M18.5 5.5a9 9 0 0 1 0 13",
+  headphones: "M3 14v-2a9 9 0 0 1 18 0v2 M3 14q0-2 2-2h2v8H5q-2 0-2-2z M21 14q0-2-2-2h-2v8h2q2 0 2-2z",
+  stop: "M6 5h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1V6q0-1 1-1z",
+  play: "M7 4 20 12 7 20z",
+  menu: "M4 5h16M4 12h16M4 19h16",
+  home: "M3 11 12 3l9 8m-16-1v11h14V10M10 21v-7h4v7",
+  settings: "M10 2h4l.6 2.5 2 .9L19 4.2 21.8 9l-2 1.6v2.8l2 1.6-2.8 4.8-2.4-1.2-2 .9L14 22h-4l-.6-2.5-2-.9L5 19.8 2.2 15l2-1.6v-2.8L2.2 9 5 4.2l2.4 1.2 2-.9z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",
+  back: "M20 12H4m7-7-7 7 7 7",
+  edit: "M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4",
+  book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
+  bookmark: "M6 3h12v18l-6-4-6 4z",
+  notebook: "M5 3h14v18H5zM3 7h4m-4 5h4m-4 5h4m3-10h6m-6 4h4",
+  shuffle: "M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3",
+  flame: "M12 2c0 6-4 6-4 10-1-1-2-3-2-4-5 9 0 14 6 14s10-5 7-12c0 2-1 3-2 4 1-5-1-9-5-12z",
+  close: "M6 6l12 12M18 6 6 18",
+};
+const icon = name => `<svg class="ui-icon i-${name}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[name]}"/></svg>`;
+const SPEAKER_SVG = icon("speaker");
+const flames = n => icon("flame").repeat(n) + `<i>${icon("flame").repeat(3 - n)}</i>`;
 function sentenceSpeaker(en, studySource) {
   const action = studySource ? ` data-sent="${studySource}"` : "";
   return `<button type="button" class="example-audio play"${action} title="朗读" aria-label="朗读 ${esc(en)}">${SPEAKER_SVG}</button>`;
@@ -391,16 +430,16 @@ function cardHTML(e) {
     `<div class="sense">${multi && i === 0 ? `<span class="ipa">${esc(p.ipa)}</span>` : ""}<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}</div>`).join("")).join("");
   const exts = e.ext && e.ext.length ? `<div class="exts">${e.ext.map(x => `<div class="extrow" data-ext="${esc(x.word)}">
       <span class="tag">扩</span><b>${esc(x.word)}</b>${x.alt ? `<span class="ipa">/${esc(x.alt)}</span>` : ""}
-      <span class="ipa">${esc(x.ipa)}</span><button class="spk sm" data-say="${esc(x.word)}" title="读">🔊</button>
+      <span class="ipa">${esc(x.ipa)}</span><button class="spk sm" data-say="${esc(x.word)}" title="朗读" aria-label="朗读 ${esc(x.word)}">${SPEAKER_SVG}</button>
       <span class="xm">${x.senses.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</span></div>`).join("")}</div>` : "";
   const mm = typeof Memo !== "undefined" ? Memo.get(e.word) : null;
   return `<article class="card${known.has(e.word) ? " known" : ""}" id="w-${esc(e.word)}" data-word="${esc(e.word)}">
     <div class="head">
       <span class="no">${String(e.no).padStart(2, "0")}</span><span class="word">${esc(e.word)}</span>
       ${e.prons.length === 1 ? `<span class="ipa">${esc(e.prons[0].ipa)}</span>` : ""}
-      <button class="spk" data-say="${esc(e.word)}" title="读单词">🔊</button>${videoHTML(VIDEO, e.no, false, e.word)}
+      <button class="spk" data-say="${esc(e.word)}" title="读单词" aria-label="朗读 ${esc(e.word)}">${SPEAKER_SVG}</button>${videoHTML(VIDEO, e.no, false, e.word)}
       <span class="freq" title="考频 ${e.freq}/3">${flames(e.freq)}</span>
-      ${mm ? `<a class="memo-mark" href="#/notes?q=${encodeURIComponent(e.word)}" title="${esc((mm.t || "有笔记").slice(0, 40))}">✎</a>` : ""}
+      ${mm ? `<a class="memo-mark" aria-label="查看笔记" href="#/notes?q=${encodeURIComponent(e.word)}" title="${esc((mm.t || "有笔记").slice(0, 40))}">${icon("edit")}</a>` : ""}
       <button class="knowBtn">${known.has(e.word) ? "✓ 已会" : "标为已会"}</button>
     </div>
     <div class="senses">${senses}</div>
@@ -417,10 +456,10 @@ function renderLesson() {
   $("#lessonHead").innerHTML = `<h1>Unit ${L.unit} · Lesson ${L.lesson}</h1>
     <p>${allEntries().length} 词 · ${L.groups.length} 个词群 · 书 p${a}–${b} · <span id="lessonProg"></span></p>
     <div class="chips">${L.groups.map(g => `<a href="#/${L.id}/g${g.no}">词以群记 ${g.no} ${esc(g.title)}</a>`).join("")}</div>
-    <a class="pickBtn" href="#/log/${L.id}">📝 学习记录</a>`;
+    <a class="pickBtn" href="#/log/${L.id}">${icon("notebook")} 学习记录</a>`;
   $("#groups").innerHTML = L.groups.map(g => `<section class="group" id="g${g.no}" data-g="${g.no}">
       <div class="ghead"><span class="gno">词以群记 ${g.no}</span><span class="gtitle">${esc(g.title)}</span><span class="learned" data-learned="${g.no}"></span>
-        ${BOOK.hasPages ? `<button class="src-btn" data-pages="${g.pages[0]}-${g.pages[1]}">📖 看原书</button>` : ""}</div>
+        ${BOOK.hasPages ? `<button class="src-btn" data-pages="${g.pages[0]}-${g.pages[1]}">${icon("book")} 看原书</button>` : ""}</div>
       <div class="mapbox">${mapHTML(g.map, true)}${mapCompact(g.map)}</div>
       ${g.entries.map(cardHTML).join("")}
     </section>`).join("");
@@ -447,6 +486,7 @@ function updateProgress() {
 async function loadLesson(id) {
   if (L && L.id === id) return;
   stopMarathon();
+  const hash = location.hash;
   const [les, gl, au, rt, nt, vd, examples] = await Promise.all([
     fetchJSON(`data/lessons/${id}.json`),
     fetchJSON(`data/gloss/${id}.json`).catch(() => ({words: {}})),
@@ -456,6 +496,7 @@ async function loadLesson(id) {
     fetchJSON(`data/video/${id}.json`).catch(() => null),   // 讲解视频跳转：没有这一课的数据就不显示按钮
     fetchJSON(`data/examples/${id}.json`).catch(() => null),
   ]);
+  if (location.hash !== hash) return;
   L = les; GLOSS = gl; AUD = au; NOTES = {sents: nt.sents || {}}; VIDEO = vd; EXAMPLES = examples?.entries || {};
   for (const g of L.groups) for (const e of g.entries) e.root = rt.words?.[e.word];   // 词根法（书外补充）
   WORDMAP.clear();
@@ -493,12 +534,13 @@ async function route() {
   if (isSettings) settingsSide = false;
   else if (!returningFromSettings) pageSide = false;
   applySide();
-  if (inHome() || isSettings) openDrawer(false);
+  openDrawer(false);
   if ((isSettings || isStudy) && !$("#lessonView").hidden && L) lessonScroll = {id: L.id, h: prevHash, y: scrollY};   // 离开课文前记住读到哪
   if (!isSettings) prevHash = pageHash;
   $("#lessonView").hidden = isSettings || isStudy; $("#fabs").hidden = isSettings || isStudy;
   $("#settingsView").hidden = !isSettings; $("#studyView").hidden = !isStudy;
   $("#homeBtn").classList.toggle("on", isStudy && !/^#\/(drill|list|week|log|notes)/.test(h));
+  $("#setBtn").innerHTML = icon(isSettings ? "back" : "settings");
   $("#setBtn").classList.toggle("on", isSettings); $("#setBtn").title = $("#setBtn").ariaLabel = isSettings ? "返回" : "设置";
   if (!inHome() && onboarding.open) onboarding.close();
   if (isStudy) {
@@ -520,10 +562,11 @@ async function route() {
     $("#crumb").textContent = "设置"; document.title = "设置 · 四级词汇";
     return;
   }
-  const m = h.match(/^#\/(u\d\d-l\d\d)(?:\/(g\d+|w\/.+|learn|cont))?$/);
+  const m = h.match(lessonRoute);
   const id = m && ready.some(l => l.id === m[1]) ? m[1] : last;
   const reuse = L && L.id === id;
   await loadLesson(id);
+  if (location.hash !== h) return;
   store.set("last", id);
   if (reuse) renderLesson();   // 从设置页返回时重画，标题和进度跟上
   const t = m && m[2];
@@ -536,6 +579,7 @@ async function route() {
     const to = `#/${id}${sec ? "/" + sec.id : ""}`;
     history.replaceState(null, "", to); curHash = prevHash = to;
     sec ? sec.scrollIntoView() : scrollTo(0, 0);
+    syncDrawerPosition(sec || $("#groups .group"));
     lessonScroll = null;
     return;
   }
@@ -545,6 +589,9 @@ async function route() {
   else if (t && t[0] === "g") document.getElementById(t)?.scrollIntoView();
   else if (t) gotoWord(decodeURIComponent(t.slice(2)));
   else restorePos(id);
+  const target = t?.startsWith("w/") && WORDMAP.get(decodeURIComponent(t.slice(2)));
+  const group = target && document.getElementById("w-" + target.entry.word)?.closest(".group");
+  syncDrawerPosition(!back && group || visibleGroup());
   lessonScroll = null;
 }
 let lessonScroll = null;
@@ -561,7 +608,9 @@ let posTimer = null;
 addEventListener("scroll", () => {
   clearTimeout(posTimer);
   posTimer = setTimeout(() => {
-    if (!posReady || !L || $("#lessonView").hidden) return;
+    if (!L || $("#lessonView").hidden) return;
+    syncDrawerPosition(visibleGroup());
+    if (!posReady) return;
     const card = scrollY < 120 ? null : $$(".card").find(c => c.getBoundingClientRect().bottom > 70);   // 顶栏 52px 下第一张露出来的卡
     store.set("pos:" + L.id, card ? card.dataset.word : "", true);
   }, 500);
@@ -656,7 +705,7 @@ function lookup(text, rect, src, c = curCtx()) {
   else if (!q.includes(" ")) {
     html = one(q) || line(q, "暂无中文释义", "");
   } else html = `<div><span class="pw">${esc(text)}</span></div>` + q.split(" ").map(w => one(w) || line(w, "—", "")).join("");
-  showPop(html + `<div class="ops"><button id="popSay">🔊 再读一遍</button><button id="popVocab" class="pvb"></button></div><div class="pn" id="popVn"></div>`, rect);
+  showPop(html + `<div class="ops"><button id="popSay">${SPEAKER_SVG} 再读一遍</button><button id="popVocab" class="pvb"></button></div><div class="pn" id="popVn"></div>`, rect);
   $("#popSay").onclick = () => speakIn(q, c);
   vocabButton(vocabTarget(q, src, c));
 }
@@ -707,7 +756,7 @@ async function phraseAt(sent, id, w) {
   const wq = w && w.textContent.toLowerCase().replace(/[^a-z']/g, "");
   showPop(`<div><span class="pw">${esc(P.b)}</span>${ADD}</div><div class="pm">${esc(P.m)}</div>
     ${w ? `<div class="pwl">${wordInfo(wq, c) || `<b>${esc(w.textContent)}</b> 本地未收录`}</div>` : ""}
-    <div class="ops"><button id="popSay">🔊 再读一遍</button><button id="popVocab" class="pvb"></button></div><div class="pn" id="popVn"></div>`, rect);
+    <div class="ops"><button id="popSay">${SPEAKER_SVG} 再读一遍</button><button id="popVocab" class="pvb"></button></div><div class="pn" id="popVn"></div>`, rect);
   /* 词组音频按原形生成（清单 p，… 读 something），这一课还没生成就退回浏览器语音 */
   const say = () => { stopAll(); const key = pickVoice((c.aud.p || {})[P.b]); key ? playFile(key, null, rate(), c.aud) : speakTTS(Sent.spoken(P.b), "en"); };
   $("#popSay").onclick = say;
@@ -789,8 +838,9 @@ document.addEventListener("click", e => {
   if (inStudy && !pop.contains(t)) pop.style.display = "none";
   if (inStudy || t.closest(".top,.drawer,.fabs,.settings,.viewer,.study,.peek")) { if (!t.closest(".search")) $("#qres").style.display = "none"; return; }
   const playBtn = t.closest(".play");
-  if (t.dataset.say || playBtn) stopMarathon();
-  if (t.dataset.say) { speak(t.dataset.say); return; }
+  const sayBtn = t.closest("[data-say]");
+  if (sayBtn || playBtn) stopMarathon();
+  if (sayBtn) { speak(sayBtn.dataset.say); return; }
   if (playBtn) {
     const ex = playBtn.closest(".ex"), en = ex.querySelector(".sent").textContent;
     readSent(ex, en); return;
@@ -844,7 +894,7 @@ function renderSettings() {
       <div class="voices">${Object.keys(VOICE_NAMES).map(v => `
         <button class="voice${S.voice === v ? " on" : ""}" data-set="voice" data-val="${v}"${have.includes(v) ? "" : " disabled"}>
           <b>${VOICE_NAMES[v]}</b><small>${have.includes(v) ? VOICE_DESC[v] : "本课未生成"}</small>
-          ${L ? `<span class="try" data-try="${v}" title="试听">🔊</span>` : ""}</button>`).join("")}</div>
+          ${L ? `<span class="try" data-try="${v}" title="试听">${SPEAKER_SVG}</span>` : ""}</button>`).join("")}</div>
       <div class="row"><span><b>语速</b><small>单词和例句的播放速度</small></span>
         ${seg("rate", [[0.75, "慢"], [0.9, "较慢"], [1, "常速"]])}</div>
       ${sw("autoSay", "自动读词", "出现单词时自动播放发音")}
@@ -896,7 +946,7 @@ function renderSettings() {
         ${seg("slowMode", [["loose", "宽松"], ["std", "标准"], ["strict", "严格"], ["off", "关掉"]])}</div>
     </section>
     <section class="panel"><h2>磨耳朵</h2>
-      <div class="row"><span><b>播放范围</b><small>从课文页右下角 🎧 开始</small></span>${seg("scope", [["group", "当前词群"], ["lesson", "整课"]])}</div>
+      <div class="row"><span><b>播放范围</b><small>从课文页右下角的磨耳朵按钮开始</small></span>${seg("scope", [["group", "当前词群"], ["lesson", "整课"]])}</div>
       ${sw("withZh", "读中文", "单词后读释义，例句后读译文")}
       ${sw("loop", "循环播放")}
     </section>
@@ -1132,9 +1182,16 @@ $("#maskFab").onclick = () => { setS("mask", !S.mask); $$(".show").forEach(x => 
 
 /* ---------- 磨耳朵：单词×2 → 释义 → 例句 → 译文 → 扩展词 ---------- */
 let runId = 0;
+function setMarathonButton(playing) {
+  const button = $("#playAll");
+  button.classList.toggle("on", playing);
+  button.setAttribute("aria-pressed", String(playing));
+  button.title = button.ariaLabel = playing ? "停止磨耳朵" : "磨耳朵";
+  button.innerHTML = icon(playing ? "stop" : "headphones");
+}
 function stopMarathon() {
   runId++; stopAll();
-  $("#playAll").classList.remove("on"); $("#playAll").textContent = "🎧";
+  setMarathonButton(false);
   $$(".now,.now-part").forEach(x => x.classList.remove("now", "now-part"));
 }
 function currentGroup() {
@@ -1175,7 +1232,7 @@ $("#playAll").onclick = function () {
   stopMarathon();
   const my = runId, steps = buildSteps(); let i = 0;
   if (!steps.length) return;
-  this.classList.add("on"); this.textContent = "⏹";
+  setMarathonButton(true);
   const next = () => {
     if (my !== runId) return;
     if (i >= steps.length) { if (S.loop) i = 0; else { stopMarathon(); return; } }
@@ -1220,7 +1277,7 @@ function openPeek(src = null) {
   }
   peekSrc = src;
   peek.classList.toggle("lmask", !!(src && src.masked));
-  peek.innerHTML = `<div class="pkbar"><b>词以群记 ${g.no}</b><span>${esc(g.title)}</span><button class="icon" id="peekClose" aria-label="关闭" title="关闭（Esc）">✕</button></div>
+  peek.innerHTML = `<div class="pkbar"><b>词以群记 ${g.no}</b><span>${esc(g.title)}</span><button class="icon" id="peekClose" aria-label="关闭" title="关闭（Esc）">${icon("close")}</button></div>
     <div class="pktabs seg"><button data-pktab="map">导图</button><button data-pktab="list">词表${tab}</button></div>
     <div class="pkbody">
       <div class="pkpane" data-pane="map"><div class="mapbox pkmap">${mapHTML(g.map, true, map)}${mapCompact(g.map, map)}</div>
@@ -1316,6 +1373,8 @@ Sync.on(changed => {
 });
 
 /* ---------- 启动 ---------- */
+for (const el of $$("[data-icon]")) el.innerHTML = icon(el.dataset.icon);
+setMarathonButton(false);
 applySettings();
 applySide();
 window.addEventListener("hashchange", route);

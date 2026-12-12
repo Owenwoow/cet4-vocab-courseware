@@ -1,6 +1,7 @@
 """仅供本机验收：独立端口、独立演示记录，并阻止云同步连接。"""
 import json
 import sys
+from html import escape
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
@@ -10,8 +11,10 @@ SITE = ROOT / 'site'
 FALLBACK_QUERY = 'fixture=chunks-fallback'
 MODES = {
     'onboarding': ('新用户首次引导（功能介绍与学习安排）', '#/'),
-    'home': ('今日首页（复习+自动新词）', '#/'),
-    'due': ('今日学习（3按钮回忆卡+自动新词）', '#/drill/due'),
+    'picker': ('自由抽查（题型、顺序与范围）', '#/drill'),
+    'examples': ('补充例句与真题（定位到 remedy）', '#/u08-l01/w/remedy'),
+    'home': ('今日首页（目录与详情跳转）', '#/'),
+    'due': ('今日学习（遮义、评分与自动新词）', '#/drill/due'),
     'wrap': ('环形续推：U7–U10 学完绕回 U1', '#/'),
     'legacy': ('旧数据无缝兼容（无校准无模式切换）', '#/'),
     'target-gap': ('首轮目标日：漏学顺延与 1.25× 上限', '#/'),
@@ -25,7 +28,7 @@ MODES = {
     'retry-chunks': ('进阶回炉（签证词块 · 两种语序）', '#/drill/due'),
     'learn-chunks': ('新词闯关（签证词块）', '#/drill/learn'),
     'chunks-fallback': ('进阶回炉（无测试句时降级）', '#/drill/due'),
-    'feedback-fold': ('长词卡反馈（渐隐与展开全部）', '#/drill/all?practice=recognition'),
+    'feedback-fold': ('长词卡反馈（答对折叠，答错展开）', '#/drill/all?practice=recognition'),
     'recap-home': ('今日回顾入口与词表（12 词，含顽固词和新词）', '#/'),
     'recap-quick': ('抽空快刷（分批轮换 12 词）', '#/drill/recap-quick'),
     'recap-night': ('睡前回顾（重点、全部、连播磨耳朵）', '#/drill/recap-night'),
@@ -48,6 +51,42 @@ MODES = {
     'memo-confuse': ('我的笔记：混淆后写记法', '#/drill/all?practice=recognition'),
     'memo-back': ('我的笔记：卡片背面显示', '#/drill/all?practice=meaning'),
 }
+
+# 优先复用已有情景。只为旧记录或旧路由保留的检查收进归档，原直链继续可用。
+GROUPS = {
+    'daily': ('日常学习', ['home', 'due', 'picker', 'feedback-fold', 'recap-quick', 'recap-night']),
+    'round': ('回炉与闯关', ['recall-window', 'retry-light', 'retry-chunks', 'chunks-fallback', 'learn', 'learn-chunks']),
+    'practice': ('专项练习', ['practice-mobile', 'meaning', 'recognition', 'reverse', 'listen', 'spell', 'context']),
+    'plan': ('学习计划', ['light-day', 'target-gap', 'backlog', 'relearn', 'more', 'wrap', 'full-done', 'empty']),
+    'result': ('完成与回顾', ['complete', 'strengthen', 'recap-home']),
+    'library': ('课文与笔记', ['browse', 'examples', 'memo', 'memo-confuse', 'memo-back']),
+    'setup': ('设置与兼容', ['onboarding', 'settings']),
+}
+ARCHIVED = ['legacy', 'today', 'strengthen-done']
+
+
+def test_page():
+    keys = [key for _, modes in GROUPS.values() for key in modes]
+    if sorted(keys + ARCHIVED) != sorted(MODES):
+        raise ValueError('每个测试情景必须且只能归入一个分区或归档')
+
+    def row(key):
+        title, _, hint = MODES[key][0].partition('（')
+        hint = hint.removesuffix('）')
+        return (f'<a href="/start?mode={key}"><b>{escape(title)}</b>'
+                f'<span>{escape(hint)}</span></a>')
+
+    nav, sections = [], []
+    for group, (label, modes) in GROUPS.items():
+        nav.append(f'<button data-group="{group}">{label}<small>{len(modes)}</small></button>')
+        rows = ''.join(row(key) for key in modes)
+        if group == 'setup' and ARCHIVED:
+            rows += (f'<details><summary>已归档 · 旧版兼容（{len(ARCHIVED)}）</summary>'
+                     f'{"".join(row(key) for key in ARCHIVED)}</details>')
+        sections.append(f'<section data-panel="{group}"><h2>{label}</h2>{rows}</section>')
+    template = Path(__file__).with_name('test.html').read_text(encoding='utf-8')
+    return template.replace('<!-- groups -->', ''.join(nav)).replace('<!-- scenarios -->', ''.join(sections))
+
 
 def entries(many=False, mode=''):
     found = []
@@ -119,9 +158,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(content)
             return
         if url.path == '/test':
-            links = ''.join(f'<a href="/start?mode={k}">{v[0]}</a>' for k, v in MODES.items())
-            links += '<a href="/#/u08-l01/w/remedy">补充例句与真题</a>'
-            self.html('''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地验收入口</title><style>body{font:16px system-ui;background:#15171b;color:#eee;margin:0;padding:24px}main{max-width:820px;margin:auto}p{color:#b9c0cc;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}a{display:block;padding:16px;background:#282b32;border:1px solid #474d5b;border-radius:9px;color:#fff;text-decoration:none;text-align:center}a:hover{border-color:#f0a044}</style><main><h1>本地验收入口</h1><p>选择情景后进入演示课件。每次选择都会重置所选情景的演示词，方便反复检查。测试成绩只存当前浏览器的独立本地地址，不会连接云同步。返回此页可切换情景。</p><div class="grid">''' + links + '''</div></main></html>''')
+            self.html(test_page())
             return
         if url.path == '/start':
             mode = parse_qs(url.query).get('mode', [''])[0]

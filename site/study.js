@@ -14,7 +14,7 @@
      recap:<日期> = 中途抽空的当日词单轮换，drill:recap-* 保存当日练习断点
      set:<名字> = 设置（app.js 的 DEFAULTS）；这里用到学习新词、复习的几项：dailyMinutes minNew targetDate learnStages learnSize autoSay autoEx autoNext slowMode quizListen quizSpell contextChunks roundSize drillMode drillOrder practiceType
      context:<课id>:<词> = 最近提交的词块测试句原文，下次换一句
-     （学习新词页的词群速览 = 右下角「群」打开课文页同款浮层，见 lpSrc；速览本身不存学习数据）
+     （学习新词页的词群速览 = 点击「群」打开课文页同款浮层，见 lpSrc；速览本身不存学习数据）
      vocab:<原形> = 生词本：{w 原形, x 点到的写法, m 释义, p 音标, k 出处课id, e 出处词条（空 = 没有例句，如扩展词）,
                 at 加入日期, o 加入时刻, bk 书中位置 [课id, 词条序号, 是否扩展词], ph 1 = 例句里标出的词组（w 是词组原形，x 是句中写法、拆开的用「 … 」连）} + 复习卡字段 a s d l r n t（移出记 0）。
                 加入当天算学习日，复习规则和书上的词一样（原形含空格的按词组卡出题，见 srs.js isPhrase）；这个词所在的词群记为学过时，它从生词本「毕业」（记 0），以书上的卡为准
@@ -480,13 +480,13 @@ const Study = (() => {
   };
   /* 生词的来历：哪天加的、书上有没有 */
   const vocabMeta = x => `生词 · ${md(x.card.at)} 加入${x.card.bk ? ` · 书中 ${lesTitle(x.card.bk[0])} #${x.card.bk[1]}${x.card.bk[2] ? " 的扩展词" : ""}` : ""}`;
-  const fl = n => `<span class="fl" title="考频 ${n}/3">${"🔥".repeat(n)}</span>`;
+  const fl = n => `<span class="fl" title="考频 ${n}/3">${icon("flame").repeat(n)}</span>`;
   const LV_NAME = ["新学", "生疏", "认识", "熟悉", "掌握", "牢记"];
   const lvDot = n => `<span class="lvdot${n ? "" : " hollow"}" style="--c:var(--lv${n})" title="熟练度：${LV_NAME[n]}"></span>`;
   const btn = (href, text, attrs = 'appearance="filled"', size = "small") => `<wa-button size="${size}" href="${href}" ${attrs}>${text}</wa-button>`;   // 工具栏默认小号；结束页整组用中号，链接与操作按钮保持同尺寸
   const loadFail = err => { view().innerHTML = `<p class="empty">加载失败：${esc(err.message)}<br>检查网络后 <a href="javascript:location.reload()">重新加载</a></p>`; };
   const HOME_TITLE = document.title;   // 首页用 index.html 里写给搜索引擎的完整标题
-  function setHead(title) { $("#crumb").textContent = title; document.title = title === "首页" ? HOME_TITLE : title + " · 四级词汇"; }
+  function setHead(title) { $("#crumb").textContent = title.replace(/^巩固 · /, ""); document.title = title === "首页" ? HOME_TITLE : title + " · 四级词汇"; }
 
   /* ---------- 首页：一个个板块，按顺序画；以后加功能就往 MODULES 里加一项 ---------- */
   function streak() {
@@ -505,7 +505,7 @@ const Study = (() => {
     return `<div class="hero">
       <div>${left === null ? "" : `<div class="cd">${left > 0 ? `距四级 <b>${left}</b> 天` : left === 0 ? "今天考试，加油！" : "考试已结束"}</div>`}
         <small>${S.examDate ? esc(S.examDate) + " · " : ""}今天 ${md(t)} 周${WEEK[SRS.dow(t)]}</small></div>
-      ${n ? `<div class="streak" title="连续学习天数">🔥 连续 ${n} 天</div>` : ""}</div>`;
+      ${n ? `<div class="streak" title="连续学习天数">${icon("flame")} 连续 ${n} 天</div>` : ""}</div>`;
   }
   // 首答来自分词记录；已退役或抵扣的词不凭计划进度推算回忆表现。
   function planResults(status) {
@@ -570,8 +570,8 @@ const Study = (() => {
     return `<section class="today-recap" aria-label="回顾今日单词">
       <div class="today-section-label"><b>回顾今日单词</b><a href="#/list/recap?show=all">查看词表 · ${all.length} 词 ›</a></div>
       ${live.length ? `<div class="today-recap-grid">
-        <a class="today-recap-card quick" href="#/drill/recap-quick"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><div><b>抽空快刷</b><small>${quickHint}</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
-        <a class="today-recap-card night" href="#/drill/recap-night"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/></svg><div><b>睡前回顾${done ? '<span class="recap-done">✓ 已回顾</span>' : ""}</b><small>${nightHint}</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
+        <a class="today-recap-card quick" href="#/drill/recap-quick">${icon("bolt")}<div><b>抽空快刷</b><small>${quickHint}</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
+        <a class="today-recap-card night" href="#/drill/recap-night">${icon("moon")}<div><b>睡前回顾${done ? '<span class="recap-done">✓ 已回顾</span>' : ""}</b><small>${nightHint}</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
       </div>` : ""}</section>`;
   }
   function modToday() {
@@ -648,10 +648,10 @@ const Study = (() => {
   function modLinks() {
     const hard = liveCards().filter(x => SRS.isHard(x.card)).length, nv = vocabCards().length, nm = Memo.all().length;
     return `<nav class="mod links tools-bar" aria-label="词库与工具">
-      <a href="#/list/hard" class="lk"><b>📕 难词本 ${hard ? `<wa-badge pill variant="danger">${hard}</wa-badge>` : ""}</b><small>易忘与易混词</small></a>
-      <a href="#/list/vocab" class="lk"><b>📒 生词本 ${nv ? `<wa-badge pill variant="neutral">${nv}</wa-badge>` : ""}</b><small>例句点词收藏</small></a>
-      <a href="#/notes" class="lk"><b>✎ 我的笔记 ${nm ? `<wa-badge pill variant="neutral">${nm}</wa-badge>` : ""}</b><small>自创记法与对比</small></a>
-      <a href="#/drill" class="lk"><b>🎲 自由抽查</b><small>按范围专项练习</small></a></nav>`;
+      <a href="#/list/hard" class="lk"><b>${icon("bookmark")} 难词本 ${hard ? `<wa-badge pill variant="danger">${hard}</wa-badge>` : ""}</b><small>易忘与易混词</small></a>
+      <a href="#/list/vocab" class="lk"><b>${icon("notebook")} 生词本 ${nv ? `<wa-badge pill variant="neutral">${nv}</wa-badge>` : ""}</b><small>例句点词收藏</small></a>
+      <a href="#/notes" class="lk"><b>${icon("edit")} 我的笔记 ${nm ? `<wa-badge pill variant="neutral">${nm}</wa-badge>` : ""}</b><small>自创记法与对比</small></a>
+      <a href="#/drill" class="lk"><b>${icon("shuffle")} 自由抽查</b><small>按范围专项练习</small></a></nav>`;
   }
   function modUnits() {
     const per = {};
@@ -781,7 +781,7 @@ const Study = (() => {
       const firstNote = first && !(row.category === "failed" && first === "failed") && !(row.category === "recalled" && first === "independent") ? `<span>首答：${label(first)}</span>` : "";
       const retryNote = retry ? `<span>轮内回炉：${row.record.retry?.stubborn ? "达 3 次上限" : row.record.retry?.passed ? "已通过" : label(retry)}</span>` : "";
       return `<article class="lrow recap-row" data-w="${esc(row.word)}">
-        <div class="recap-wordline">${x ? `<button class="recap-word" data-say="1" aria-label="朗读 ${esc(row.word)}">${esc(row.word)} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><span class="ipa">${esc(ipaOf(x.e))}</span>` : `<b class="recap-word">${esc(row.word)}</b>`}</div>
+        <div class="recap-wordline">${x ? `<button class="recap-word" data-say="1" aria-label="朗读 ${esc(row.word)}">${esc(row.word)} ${SPEAKER_SVG}</button><span class="ipa">${esc(ipaOf(x.e))}</span>` : `<b class="recap-word">${esc(row.word)}</b>`}</div>
         <span class="recap-result${badgeCls}">${RECAP_LABEL[row.category]}</span>
         <button type="button" class="lm" ${recapMasked ? 'aria-label="显示本词释义"' : "disabled"}><span>${meaning || `<span class="recap-unavailable">${x ? "暂无现成释义" : row.x ? "释义暂不可用，可稍后重试" : "已不在当前复习词单，仅保留今日首答"}</span>`}${x?.e.gloss ? `<span class="src add">补充</span>` : ""}</span></button>
         <div class="recap-followup">${firstNote}${retryNote}${practice ? `<span>自愿巩固：${label(practice.result)}</span>` : ""}${row.x && nightWeak.has(row.word) ? "<span>睡前标记还不熟</span>" : ""}${row.external ? `<span>计划外首答</span>` : ""}</div>
@@ -908,39 +908,42 @@ const Study = (() => {
     showRecapCard();
     if (D.q.state === "ask" && (D.q.kind === "listen" || D.q.kind === "mean" && S.autoSay)) sayWord(x);
   }
-  const recapProgress = () => `<div class="dbar"><span>${D.title}</span>
-    <wa-progress-bar value="${Math.round(D.index / D.items.length * 100)}"></wa-progress-bar>
-    <span>${D.index + 1} / ${D.items.length}</span><a href="#/list/recap" class="dx" title="退出并保存">退出</a></div>`;
+  // 所有答题页共用一行进度。窄屏只展示数字，回忆的阶段、待消化数可按需查看。
+  function drillBar(value, total, {label = "", prefix = "", pending = 0, restart = "", save = false} = {}) {
+    const count = `${value}/${total}`;
+    const status = `${prefix}${count}${pending ? ` · 待消化 ${pending}` : ""}`;
+    const detail = label || pending || prefix ? `<details class="dprogress"><summary aria-label="${count}，查看进度详情">${count}</summary><div>${label ? label + " · " : ""}${status}</div></details>` : `<span class="dcount">${count}</span>`;
+    const exit = save ? "退出并保存" : "退出练习";
+    return `<div class="dbar"><span class="dtitle">${esc(D.title)}${label ? " · " + label : ""}</span>
+      ${detail}<wa-progress-bar label="练习进度" value="${total ? Math.round(value / total * 100) : 0}"></wa-progress-bar>
+      <span class="dstatus">${status}</span>${restart}
+      ${D.learn ? `<div class="fabs"><button class="fab" id="lpFab" title="词群速览：本群导图和词表（M）">群</button></div>` : ""}
+      <a href="${D.recap ? "#/list/recap" : "#/"}" class="dx" title="${exit}" aria-label="${exit}">退出</a></div>`;
+  }
+  const recapProgress = () => drillBar(D.index + 1, D.items.length, {save: true});
   const recapScopeSeg = () => `<span class="seg" role="group" aria-label="睡前词单范围">
     ${[["focus", `今日重点${D.focusCount ? " " + D.focusCount : ""}`], ["all", `今日全部${D.allCount ? " " + D.allCount : ""}`]].map(([key, text]) => `<button type="button" data-recap-scope="${key}" class="${D.scope === key ? "on" : ""}" aria-pressed="${D.scope === key}">${text}</button>`).join("")}</span>`;
   function showRecapCard() {
     const q = D.q, x = q.x, done = q.state === "done";
     const loc = x.nb ? "生词本" : x.lid ? lesTitle(x.lid) : "";
-    const back = () => (meanText(x.e) ? "" : '<p class="note">暂无现成释义</p>') + backHTML(x, {past: true});
-    if (D.quick) {
-      const meta = `<div class="dmeta">${RECAP_LABEL[x.category]}${loc ? " · " + loc : ""}${q.opts ? ` · <b class="qk">${KIND_NAME[q.kind]}</b>` : ""}</div>`;
-      const prompt = q.opts ? `${meta}${choicePrompt(q, done)}${choiceOptions(q, done)}` : meta + wordHead(x, done);
-      const feedback = done && q.opts ? `<div class="qverdict ${q.r === "g" ? "ok" : "bad"}">${q.r === "g" ? "✓ 答对了" : "看一下释义"}</div>` : "";
-      const ops = done || !q.opts ? continueButton : '<wa-button appearance="outlined" data-opt="-1">不认识 <kbd>0</kbd></wa-button>';
-      put(`<div class="drill quiz recap-drill${done && q.opts ? (q.r === "g" ? " right" : " wrong") : ""}">${recapProgress()}<div class="dcard${done || !q.opts ? "" : " locked"}">
-        ${prompt}${feedback}${done || !q.opts ? back() : ""}</div><div class="dops">${ops}</div></div>`);
-    } else {
-      const meta = `<div class="dmeta">${RECAP_LABEL[x.category]}${loc ? " · " + loc : ""}${!done ? " · 点模糊区或空格看释义" : ""}</div>`;
-      const prevBtn = D.index ? '<wa-button appearance="outlined" data-recap-prev="1">← 上一张</wa-button>' : "";
-      const controls = `<div class="recall-ratings">${prevBtn}<wa-button variant="success" data-night-rate="pass">过</wa-button><wa-button appearance="outlined" data-night-rate="weak">还不熟</wa-button></div>`;
-      put(`<div class="drill recall flipped recap-drill recap-night">${recapProgress()}
-        <div class="recap-subbar">${recapScopeSeg()}<button type="button" class="recap-listen-btn${D.playing ? " on" : ""}" data-recap-play="1" aria-pressed="${!!D.playing}">${D.playing ? "⏹ 停止连播" : "🎧 连播磨耳朵"}</button></div>
-        <div class="dcard${done ? "" : " locked"}">${meta}${wordHead(x, done)}${meanText(x.e) ? "" : '<p class="note">暂无现成释义</p>'}${backHTML(x, {past: true, covered: !done})}</div>
-        <div class="dops">${controls}</div></div>`);
-      if (!done) {
-        for (const el of view().querySelectorAll(".recap-night .dsense,.recap-night .dext-mean,.recap-night .dnote,.recap-night .tip,.recap-night .dzh")) {
-          el.classList.add("recall-cover"); el.dataset.recapReveal = "1";
-          el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", "点击显示释义和参考");
-        }
-      }
+    const source = [RECAP_LABEL[x.category], loc].filter(Boolean).join(" · ");
+    const bar = recapProgress();
+    if (D.quick && q.opts) {
+      renderQuiz(q, {bar, meta: questionMeta(q, source), ops: done ? continueButton : unknownButton});
+      return;
     }
-    if (done) hydrateMemoMeans();
+    const back = (meanText(x.e) ? "" : '<p class="note">暂无现成释义</p>') + backHTML(x, {past: true, covered: !D.quick && !done});
+    if (D.quick) {
+      renderPractice({bar, mode: "quiz recap-drill", content: `<div class="dmeta">${source}</div>${wordHead(x, done)}${back}`, ops: continueButton});
+      return;
+    }
+    const meta = `<div class="dmeta"><span>${source}</span>${!done ? '<span class="night-hint">点模糊区或空格看释义</span>' : ""}</div>`;
+    const prevBtn = D.index ? '<wa-button appearance="outlined" data-recap-prev="1">← 上一张</wa-button>' : "";
+    const ops = `<div class="recall-ratings">${prevBtn}<wa-button variant="success" data-night-rate="pass">过</wa-button><wa-button appearance="outlined" data-night-rate="weak">还不熟</wa-button></div>`;
+    const tools = `<div class="recap-subbar">${recapScopeSeg()}<button type="button" class="recap-listen-btn${D.playing ? " on" : ""}" data-recap-play="1" aria-pressed="${!!D.playing}">${nightPlayLabel(D.playing)}</button></div>`;
+    renderPractice({bar, mode: "recall flipped recap-drill recap-night", tools, locked: !done, content: meta + wordHead(x, done) + back, ops});
   }
+  const nightPlayLabel = playing => playing ? `${icon("stop")} 停止连播` : `${icon("headphones")} 连播磨耳朵`;
   function revealRecapCard() {
     if (D.q.state === "done") return;
     D.q.state = "done"; showRecapCard(); saveRecap();
@@ -999,7 +1002,7 @@ const Study = (() => {
     clearTimeout(D.playTimer); D.playTimer = null;
     stopAll();
     const play = view().querySelector("[data-recap-play]");
-    if (play) { play.textContent = "🎧 连播磨耳朵"; play.classList?.remove?.("on"); play.setAttribute?.("aria-pressed", "false"); }
+    if (play) { play.innerHTML = nightPlayLabel(false); play.classList?.remove?.("on"); play.setAttribute?.("aria-pressed", "false"); }
     return true;
   }
   function playNight() {
@@ -1125,7 +1128,7 @@ const Study = (() => {
       const ms = x.e.prons.flatMap(p => p.senses);
       const lv = lvOf(x), mm = Memo.get(x.word);
       return `${head}<div class="lrow${lv >= 0 ? " lv" + lv : ""}" data-w="${esc(x.word)}">${lv >= 0 ? lvDot(lv) : ""}<span class="lw" data-say="1">${esc(x.word)}</span><span class="ipa">${esc(ipaOf(x.e))}</span>${fl(x.nb ? x.e.freq || 0 : x.freq)}
-        ${x.vocab && !vpage ? `<span class="vt">生词</span>` : ""}${x.card && x.card.l ? `<span class="lapse" title="忘过 ${x.card.l} 次">✗${x.card.l}</span>` : ""}${mm ? `<a class="memo-mark" href="#/notes?q=${w}" title="${esc((mm.t || "有笔记").slice(0, 40))}">✎</a>` : ""}${videoOf(x, true)}
+        ${x.vocab && !vpage ? `<span class="vt">生词</span>` : ""}${x.card && x.card.l ? `<span class="lapse" title="忘过 ${x.card.l} 次">✗${x.card.l}</span>` : ""}${mm ? `<a class="memo-mark" aria-label="查看笔记" href="#/notes?q=${w}" title="${esc((mm.t || "有笔记").slice(0, 40))}">${icon("edit")}</a>` : ""}${videoOf(x, true)}
         <div class="lm">${ms.length ? ms.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　") : "（没有现成释义，看例句）"}${x.e.gloss ? `<span class="src add">补充</span>` : ""}</div>${from}</div>`;
     }).join("");
     view().innerHTML = `<div class="listv${hide ? " hide" : ""}${fold ? " fold" : ""}">
@@ -1168,21 +1171,30 @@ const Study = (() => {
     setHead("巩固模式");
     const n = sc => scopeInfo(sc).items().length;
     const remNew = pendingNewWords().length, learnSv = progGet("learn");
-    const dueSv = progGet("due"), scopes = [["due", "今日学习", dueSv && dueSv.w ? dueSv.w.length - dueSv.done.length : dueRoundN(dueStat())],["learn", "学习新词", remNew ? 1 : 0, remNew ? (learnSv?.extraNew ? "继续本轮新词" : `每轮 ${extraNewRoundN()} 词`) : "全部学完"], ["today", "今天学的"], ["yesterday", "昨天学的"], ["week", "本周学的"],
+    const dueSv = progGet("due"), due = dueSv?.w ? dueSv.w.length - dueSv.done.length : dueRoundN(dueStat());
+    const scopes = [["today", "今天学的"], ["yesterday", "昨天学的"], ["week", "本周学的"],
       ["lastweek", "上周学的"], ["weeks", "本周 + 上周"], ["hard", "难词本"], ["vocab", "生词本"], ["all", "全部已学"]];
-    const units = BOOK.parts.flatMap(p => p.units);
+    const units = BOOK.parts.flatMap(p => p.units), practice = S.practiceType || "meaning";
+    const options = (key, choices, selected) => choices.map(([v, l]) =>
+      `<button data-${key}="${v}" aria-pressed="${selected === v}" class="${selected === v ? "on" : ""}">${l}</button>`).join("");
+    const scope = (route, label, count, note) =>
+      `<a class="sc${count ? "" : " off"}" ${count ? `href="#/drill/${route}"` : 'aria-disabled="true"'}><b>${label}</b><small>${note || count + " 词"}</small></a>`;
     view().innerHTML = `<div class="picker">
-      <h1>自由抽查</h1><p class="note">词义回忆会按首次回忆调整已学词的排期；选择识别、听音、拼写、语境只记各自成绩，不改变词义熟练度，自由新词和专项练习均不影响今日计划的完成评价。</p>
-      <section class="panel"><h2>练什么</h2>
-        <div class="seg">${PRACTICES.map(([v, l]) => `<button data-practice="${v}" class="${(S.practiceType || "meaning") === v ? "on" : ""}">${l}</button>`).join("")}</div>
-        <p class="note">「今日学习」使用唯一固定推荐计划，到期复习、遗忘重学与自动新词共用每日时长预算。「学习新词」按环形书序每轮逐词推进，可作为额外加餐。</p></section>
-      <section class="panel"><h2>抽查顺序</h2>
-        <div class="seg">${ORDERS.map(([v, l]) => `<button data-order="${v}" class="${S.drillOrder === v ? "on" : ""}">${l}</button>`).join("")}</div></section>
-      <section class="panel"><h2>抽哪些词</h2><div class="scopes">
-        ${scopes.map(([v, l, c, sub]) => { const k = c ?? n(v); return `<a class="sc${k ? "" : " off"}" href="#/drill/${v}${v === "learn" || v === "due" ? "" : `?practice=${S.practiceType || "meaning"}`}"><b>${l}</b><small>${sub || k + " 词"}</small></a>`; }).join("")}</div>
-        <div class="row"><span><b>按书上的范围</b><small>还没记为学过的词也能抽，但不排复习</small></span>
+      <h1>自由抽查</h1>
+      <section class="picker-options"><h2>练什么</h2>
+        <div class="seg" role="group" aria-label="题型">${options("practice", PRACTICES, practice)}</div>
+        <p class="note">${practice === "meaning" ? "首次回忆的表现会影响已学词的复习时间。" : "只记录专项成绩，不改变词义复习时间和今日计划进度。"}</p>
+        <h2>抽查顺序</h2>
+        <div class="seg order" role="group" aria-label="抽查顺序">${options("order", ORDERS, S.drillOrder)}</div></section>
+      <section><h2>选范围开始</h2><div class="scopes">
+        ${scopes.map(([v, l]) => scope(`${v}?practice=${practice}`, l, n(v))).join("")}</div>
+        <div class="row"><span><b>按书上的范围</b><small>未学词也能抽查，不安排复习</small></span>
           <select id="bookScope"><option value="">选单元或课…</option>${units.map(u => `<option value="u${pad2(u.no)}">Unit ${u.no}</option>` +
-            u.lessons.filter(l => l.ready).map(l => `<option value="${l.id}">　Unit ${u.no} · Lesson ${l.no}</option>`).join("")).join("")}</select></div></section></div>`;
+            u.lessons.filter(l => l.ready).map(l => `<option value="${l.id}">　Unit ${u.no} · Lesson ${l.no}</option>`).join("")).join("")}</select></div></section>
+      <section class="picker-tasks"><h2>其他学习入口</h2><p class="note">以下入口按各自的流程出题，不受上方设置影响。</p>
+        <div class="scopes">${scope("due", "今日学习", due)}${scope("learn", "学习新词", remNew,
+          remNew ? (learnSv?.extraNew ? "继续本轮新词" : `每轮 ${extraNewRoundN()} 词`) : "全部学完")}</div>
+      </section></div>`;
   }
 
   /* ---------- 出题用的小工具 ---------- */
@@ -1319,7 +1331,7 @@ const Study = (() => {
     const batch = kept.length ? kept : pendingRows.slice(0, dailyRoundN());
     if (!batch.length) {
       progClear("due-new");
-      view().innerHTML = `<div class="drill end"><h1>今日计划已完成 🎉</h1><p class="note">今日复习与新词都已完成。</p><div class="ops">${btn("#/", "回首页", 'variant="brand"', "medium")}</div></div>`;
+      view().innerHTML = `<div class="drill end"><h1>今日计划已完成</h1><p class="note">今日复习与新词都已完成。</p><div class="ops">${btn("#/", "回首页", 'variant="brand"', "medium")}</div></div>`;
       return;
     }
     let loaded;
@@ -1342,7 +1354,7 @@ const Study = (() => {
     const pending = pendingNewWords();
     if (!pending.length) {
       progClear("learn");
-      view().innerHTML = `<div class="drill end"><h1>全书新词已学完 🎉</h1><p class="note">Part 01 的词已全部完成首轮覆盖。</p><div class="ops">${btn("#/", "回首页", 'variant="brand"', "medium")}${btn("#/drill", "自由抽查", undefined, "medium")}</div></div>`;
+      view().innerHTML = `<div class="drill end"><h1>全书新词已学完</h1><p class="note">Part 01 的词已全部完成首轮覆盖。</p><div class="ops">${btn("#/", "回首页", 'variant="brand"', "medium")}${btn("#/drill", "自由抽查", undefined, "medium")}</div></div>`;
       return;
     }
     const sv = progGet("learn"), keep = sv && sv.extraNew && Array.isArray(sv.w) ? sv : null;
@@ -1411,7 +1423,7 @@ const Study = (() => {
       queue: learn ? rest.slice(0, WINDOW) : rest, pending: learn ? rest.slice(WINDOW) : [],
       st: new Map(keep ? Object.entries(keep.st || {}) : []), kind: new Map(), cf: new Map(), rated, done, passed: items.length - rest.length, res, q: null, hist: [], back: 0};
     if (learn && !lg.g) {
-      view().innerHTML = `<div class="drill"><p class="empty">Part 01 的词群都记为学过了 🎉</p><p class="empty">${btn("#/", "回首页")} ${btn("#/log", "学习记录")}</p></div>`;
+      view().innerHTML = `<div class="drill"><p class="empty">Part 01 的词群都记为学过了</p><p class="empty">${btn("#/", "回首页")} ${btn("#/log", "学习记录")}</p></div>`;
       return;
     }
     if (!learn && (!practice || practice === "meaning")) {
@@ -1519,7 +1531,7 @@ const Study = (() => {
     const len = (ed.t || "").length, tid = mode === "drill" ? "memoText" : "noteEditText", lid = mode === "drill" ? "memoLinks" : "noteEditLinks";
     const saveAttr = mode === "drill" ? 'data-memo-save="1"' : `data-nsave="${esc(ed.word)}"`;
     const cancelAttr = mode === "drill" ? 'data-memo-cancel="1"' : 'data-ncancel="1"';
-    return `<div class="dmemo editing"><div class="dmemo-hd"><span>✎ 我的记法</span><small class="dmemo-cnt">${len}/${Memo.MAX_LEN}</small></div>
+    return `<div class="dmemo editing"><div class="dmemo-hd"><span>${icon("edit")} 我的记法</span><small class="dmemo-cnt">${len}/${Memo.MAX_LEN}</small></div>
       <textarea id="${tid}" class="dmemo-ta" rows="3" maxlength="${Memo.MAX_LEN}" placeholder="写一句自己的记法或易混区分…">${esc(ed.t || "")}</textarea>
       <div class="dmemo-ln-row"><label for="${lid}">相关词</label><input id="${lid}" class="dmemo-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="逗号分隔，如 dentist（最多 5 个）" value="${esc(ed.ln || "")}"></div>
       <div class="dmemo-ops"><button type="button" class="dmemo-act ghost" ${cancelAttr}>取消</button><button type="button" class="dmemo-act primary" ${saveAttr}>保存</button></div>
@@ -1545,11 +1557,11 @@ const Study = (() => {
     if (!past && !covered && D?.memoEdit?.word === word) return memoEditorHTML(D.memoEdit, "drill");
     if (m) {
       const covAttrs = covered ? ` data-recall-cover="reveal" role="button" tabindex="0" aria-label="点击显示我的记法"` : "";
-      return `<div class="dmemo${covered ? " recall-cover" : ""}"${covAttrs}><div class="dmemo-hd"><span>✎ 我的记法</span>${past || covered ? "" : `<button type="button" class="dmemo-btn" data-memo-open="${esc(word)}">编辑</button>`}</div>
+      return `<div class="dmemo${covered ? " recall-cover" : ""}"${covAttrs}><div class="dmemo-hd"><span>${icon("edit")} 我的记法</span>${past || covered ? "" : `<button type="button" class="dmemo-btn" data-memo-open="${esc(word)}">编辑</button>`}</div>
         ${m.t ? `<div class="dmemo-body">${memoTextHTML(m.t)}</div>` : ""}${memoChipsHTML(m.ln)}</div>`;
     }
     if (past || covered) return "";
-    return `<div class="dmemo dmemo-empty"><button type="button" class="dmemo-add" data-memo-open="${esc(word)}">✎ 写一句自己的记法 <kbd>N</kbd></button></div>`;
+    return `<div class="dmemo dmemo-empty"><button type="button" class="dmemo-add" data-memo-open="${esc(word)}">${icon("edit")} 写一句自己的记法 <kbd>N</kbd></button></div>`;
   }
   function openMemoEdit(x, {link = "", src = "back"} = {}) {
     if (!D || !x) return;
@@ -1580,19 +1592,25 @@ const Study = (() => {
   }
 
   /* 卡片背面：释义、记忆法、词根、例句、我的笔记、扩展词、生词出处（翻卡和答错后都用） */
-  const backHTML = (x, opt = {}) => `<div class="dback">${senseHTML(x.e)}${x.e.gloss ? `<div class="dnote">${x.e.prons[0].senses.length ? "" : "没有现成释义，看例句 · "}<span class="src add">补充</span> ${x.e.ph ? "例句词组释义" : "例句逐词释义"}</div>` : ""}
-    ${x.e.extOf ? `<div class="dnote">书上 #${x.e.extOf.no} ${esc(x.e.extOf.word)} 的扩展词</div>` : ""}
-    ${x.e.tip ? `<div class="tip"><span class="tag ${esc(x.e.tip.type)}">${esc(x.e.tip.type)}</span>${esc(x.e.tip.text)}</div>` : ""}
+  function backHTML(x, opt = {}) {
+    const meaning = `${senseHTML(x.e)}${x.e.gloss ? `<div class="dnote">${x.e.prons[0].senses.length ? "" : "没有现成释义，看例句 · "}<span class="src add">补充</span> ${x.e.ph ? "例句词组释义" : "例句逐词释义"}</div>` : ""}
+    ${x.e.extOf ? `<div class="dnote">书上 #${x.e.extOf.no} ${esc(x.e.extOf.word)} 的扩展词</div>` : ""}`;
+    const more = `${x.e.tip ? `<div class="tip"><span class="tag ${esc(x.e.tip.type)}">${esc(x.e.tip.type)}</span>${esc(x.e.tip.text)}</div>` : ""}
     ${x.e.root ? `<div class="tip root"><span class="tag 构词">词根</span>${esc(x.e.root)}<span class="src add">补充</span></div>` : ""}
     ${cardExamples(x.e, {examples: x.examples || [], notes: x.notes, lid: x.lid, zhClass: "dzh", prefix: "study-example", study: true, active: D?.q?.x === x ? D.q.exTab : ""})}
     ${memoHTML(x, opt)}
     ${x.e.ext && x.e.ext.length ? `<div class="dext">${x.e.ext.map(y => `<div class="dextrow"><span class="tag">扩</span><b data-sayx="${esc(y.word)}">${esc(y.word)}</b>
-      <span class="ipa">${esc(y.ipa)}</span><button class="spk sm" data-sayx="${esc(y.word)}" title="读">🔊</button>
+      <span class="ipa">${esc(y.ipa)}</span><button class="spk sm" data-sayx="${esc(y.word)}" title="朗读" aria-label="朗读">${SPEAKER_SVG}</button>
       <span class="dext-mean">${y.senses.map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</span></div>`).join("")}</div>` : ""}
-    ${meetHTML(x)}</div>`;
-  /* vid：翻开 / 答完以后才在 🔊 旁边放讲解视频按钮（答题前放出来就等于给了答案） */
+    ${meetHTML(x)}`.trim();
+    // 遮义、初学、回看及需要纠错时保留完整上下文。答对也始终保留全部释义。
+    const fold = opt.compact && more && meanText(x.e) && !D.memoEdit;
+    return `<div class="dback">${meaning}${fold ? `<details class="feedback-fold"${curQ().feedbackExpanded ? " open" : ""}>
+      <summary>完整词卡</summary><div class="feedback-clip">${more}</div></details>` : more}</div>`;
+  }
+  /* vid：翻开 / 答完以后才在朗读按钮旁边放讲解视频按钮（答题前放出来就等于给了答案） */
   const wordHead = (x, vid) => `<div class="dword" data-say="1">${esc(x.word)}</div>
-    <div class="dipa"><span class="ipa">${esc(ipaOf(x.e))}</span> <button class="spk" data-say="1" title="读（R）">🔊</button>${vid ? videoOf(x) : ""} ${fl(x.nb ? x.e.freq || 0 : x.freq)}</div>`;
+    <div class="dipa"><span class="ipa">${esc(ipaOf(x.e))}</span> <button class="spk" data-say="1" title="读（R）" aria-label="朗读 ${esc(x.word)}">${SPEAKER_SVG}</button>${vid ? videoOf(x) : ""} ${fl(x.nb ? x.e.freq || 0 : x.freq)}</div>`;
 
   const RECALL_LABEL = {independent: "想起来了", effort: "想得费劲", hinted: "提示后想起", failed: "没想起来", legacy: "旧版选择成绩", chopped: "人工斩词"};
   function nextRecall() {
@@ -1630,10 +1648,9 @@ const Study = (() => {
   }
   const allowRecapListen = () => S.autoSay !== false && S.quizListen !== false;
   const retryChop = '<wa-button appearance="outlined" data-chop="1" title="结束这个词的本轮回炉">斩 <kbd>S</kbd></wa-button>';
-  const recallBar = (s, label) => `<div class="dbar"><span>${esc(D.title)}${label ? " · " + label : ""}</span>
-    <wa-progress-bar value="${s.total ? Math.round(s.completed / s.total * 100) : 0}"></wa-progress-bar>
-    <span>已首答 ${s.completed}/${s.total}${s.activeCount ? ` · 待消化 ${s.activeCount}` : ""}</span>
-    <a href="#/" class="dx" title="退出并保存">${D.daily ? "今天到这里" : "✕"}</a></div>`;
+  const recallBar = (s, label) => drillBar(s.completed, s.total, {
+    label, prefix: "已首答 ", pending: s.activeCount, save: D.daily,
+  });
   const continueButton = '<wa-button variant="brand" data-next="1">继续 <kbd>空格</kbd></wa-button>';
   const unknownButton = '<wa-button appearance="outlined" data-opt="-1">不认识 <kbd>0</kbd></wa-button>';
   const chunkOps = q => unknownButton + `<wa-button variant="brand" data-chunk-check="1"${q.chunks.draft.selected.length ? "" : " disabled"}>检查 <kbd>↵</kbd></wa-button>`;
@@ -1652,8 +1669,7 @@ const Study = (() => {
     const [before, target, after] = ContextQuiz.splitSentence(row.en, row.form);
     const sentence = `<div class="qsent chunk-sentence"><span lang="en">${esc(before)}<mark>${esc(target)}</mark>${esc(after)}</span></div>`;
     if (done) return sentence;
-    return sentence + `<p class="note qhint">按中文语序点选词块</p>
-      <div class="chunk-answer" role="group" aria-label="作答区">${chunkButtons(q.chunks)}</div>
+    return sentence + `<div class="chunk-answer" role="group" aria-label="作答区，按中文语序点选词块">${chunkButtons(q.chunks)}</div>
       <div class="chunk-pool" role="group" aria-label="候选词块">${draft.order.map(i => {
         const used = draft.selected.includes(i);
         return `<button type="button" class="qchunk" data-chunk="${i}"${used ? ' disabled aria-hidden="true"' : ""}>${esc(choices[i])}</button>`;
@@ -1710,16 +1726,9 @@ const Study = (() => {
     const step = q.retry ? `回炉 第 ${Math.min(D.rc.stepsRequired, D.q.step ?? (retry?.step || 0) + 1)}/${D.rc.stepsRequired} 步` : "";
     const verdict = q.answered ? `<p class="recall-verdict">${D.rc.retry[x.word]?.stubborn ? "列入今日顽固词" : RECALL_LABEL[q.answered]}</p>` : "";
     if (D.q.kind !== "recall") {
-      const done = !!q.answered, card = D.q, ok = q.answered === "independent";
-      const stubborn = !!D.rc.retry[x.word]?.stubborn, passedAll = !!D.rc.retry[x.word]?.passed;
-      const meta = `<div class="dmeta">${x.nb ? vocabMeta(x) : `${lesTitle(x.lid)} · 词群 ${x.grp.no} ${esc(x.grp.title)}`} · <b class="qk">${KIND_NAME[card.kind]}</b> · <b class="again">${step}</b></div>`;
-      const retryVerdict = !done ? "" : `<div class="qverdict ${ok ? "ok" : "bad"}"${card.chunks ? ' tabindex="-1"' : ""}>${card.conf ? confHTML(x, card.conf) : stubborn ? "已达 3 次上限，列入今日顽固词" : passedAll ? "✓ 本轮已记住" : ok ? "✓ 第 1/2 步通过，稍后再确认" : card.pick === -1 ? "✗ 不认识，再看一遍词卡" : "✗ 答错了，再记一下"}</div>`;
-      const feedback = done ? `${retryVerdict}${card.conf ? cmpHTML(card.conf.e) : ""}
-        ${card.chunks ? chunkFeedback(card) + wordHead(x, true) : ""}${feedbackCard(backHTML(x))}` : "";
-      put(`<div class="drill quiz recall${done ? (ok ? " right" : " wrong") : ""}">${recallBar(s, step)}<div class="dcard${done ? "" : " locked"}">
-        ${meta}${card.chunks ? chunkPrompt(card, done) : choicePrompt(card, done) + choiceOptions(card, done)}${feedback}</div>
-        <div class="dops${card.chunks ? " chunk-ops" : ""}">${done ? continueButton : (card.chunks ? chunkOps(card) : unknownButton) + retryChop}</div></div>`);
-    if (done) { focusMemoInput(); hydrateMemoMeans(); }
+      const card = D.q;
+      renderQuiz(card, {bar: recallBar(s, step), meta: questionMeta(card, questionSource(x), step),
+        ops: q.answered ? continueButton : (card.chunks ? chunkOps(card) : unknownButton) + retryChop});
       return;
     }
     // 沿用原词卡，英文例句保持明文，中文答案区（含译文）一次遮盖；视频入口揭晓后再显示，稳定保留三个评分按钮。
@@ -1731,19 +1740,7 @@ const Study = (() => {
     const controls = q.answered ? verdict + continueButton : open
       ? `<div class="recall-ratings">${q.choiceWrong ? "" : q.hints.length ? rate("hinted", "提示后想起", "warning") : rate("independent", "想起来了", "success") + rate("effort", "想得费劲", "brand")}${rate("failed", "没想起来", "danger")}</div>`
       : `<wa-button variant="brand" data-recall-reveal="1">揭晓 <kbd>空格</kbd></wa-button>${q.retry ? retryChop : chopBtn(x)}`;
-    put(`<div class="drill recall flipped">${recallBar(s, step || kindLabel)}<div class="dcard${open ? "" : " locked"}">${head}</div><div class="dops">${controls}</div></div>`);
-    {
-      const cover = (selector, kind, label) => {
-        for (const el of view().querySelectorAll(selector)) {
-          el.classList.add("recall-cover"); el.dataset.recallCover = kind;
-          el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", label);
-        }
-      };
-      if (!open) {
-        cover(".recall .dsense,.recall .dext-mean,.recall .dnote,.recall .tip,.recall .dzh", "reveal", "点击显示释义和参考");
-      }
-    }
-    focusMemoInput(); hydrateMemoMeans();
+    renderPractice({bar: recallBar(s, step || kindLabel), mode: "recall flipped", locked: !open, content: head, ops: controls});
   }
   function revealRecall() {
     if (!D.rc.current || D.rc.current.answered) return;
@@ -1933,8 +1930,8 @@ const Study = (() => {
   /* 正在看的那一题：回看时是历史里的，否则是当前题 */
   const curQ = () => (D.back ? D.hist[D.hist.length - D.back] : D.q);
   const RESULT = {g: "✓ 记得", m: "≈ 模糊", f: "✗ 忘了"};
-  const RUBRIC = `<p class="rubric">忘了 = 主要意思想不起来或想错｜模糊 = 想了一会儿才想起，或只记得主要意思｜记得 = 很快想起主要意思（次要意思不要求）</p>`;
-  /* ---------- 学习新词的词群速览：右下角「群」或按 M，打开和课文页一样的浮层（本群书上导图 + 词表），默认收起 ----------
+  const RUBRIC = `<details class="rubric"><summary>评分说明</summary>忘了 = 主要意思想不起来或想错｜模糊 = 想了一会儿才想起，或只记得主要意思｜记得 = 很快想起主要意思（次要意思不要求）</details>`;
+  /* ---------- 学习新词的词群速览：点「群」或按 M，打开和课文页一样的浮层（本群书上导图 + 词表），默认收起 ----------
      显示当前这个词所在的那一群；当前词高亮，已过关打 ✓。题目没答完（选择题没作答、翻卡没翻开）时释义全遮住，点了只读音，免得泄露答案 */
   const lpMasked = q => !D.back && q.kind !== "study" && (q.kind === "flip" ? !q.flipped : q.state === "ask");
   function lpSrc() {
@@ -1948,50 +1945,11 @@ const Study = (() => {
   }
   const lpToggle = () => (peekOpen() ? closePeek() : openPeek(lpSrc()));
   const meetChoices = new WeakMap();   // 同一张卡揭晓或评分重绘后仍保留手动展开状态
-  let stopMeetLayout, stopFeedbackLayout;
-  const stopCardLayout = () => { stopMeetLayout?.(); stopFeedbackLayout?.(); };
-  const feedbackCard = html => `<div class="feedback-fold"><div class="feedback-clip" id="feedback-card" tabindex="-1">
-    <div class="feedback-content">${html}</div></div><button type="button" class="feedback-expand" data-feedback-expand="1" aria-controls="feedback-card" aria-expanded="false" hidden>展开全部 <span aria-hidden="true">⌄</span></button></div>`;
-  function watchFeedback(q) {
-    const fold = view().querySelector(".feedback-fold");
-    if (!fold) return;
-    const clip = fold.querySelector(".feedback-clip"), content = fold.querySelector(".feedback-content");
-    const button = fold.querySelector("[data-feedback-expand]");
-    function fit() {
-      const height = Math.round(Math.max(200, Math.min(320, (window.visualViewport?.height || window.innerHeight) * .36)));
-      const collapsed = !q.feedbackExpanded && !D.memoEdit && content.offsetHeight - height >= 36;
-      fold.style.setProperty("--feedback-height", `${height}px`);
-      fold.classList.toggle("is-folded", collapsed);
-      button.hidden = !collapsed;
-    }
-    function expand(animate) {
-      if (!fold.classList.contains("is-folded")) return;
-      const from = clip.offsetHeight;
-      q.feedbackExpanded = true;
-      button.setAttribute("aria-expanded", "true");
-      fit();
-      if (animate) {
-        clip.focus({preventScroll: true});
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          clip.animate?.([{maxHeight: `${from}px`, overflow: "hidden"},
-            {maxHeight: `${content.offsetHeight}px`, overflow: "hidden"}], {duration: 210, easing: "ease-out"});
-        }
-      }
-    }
-    button.addEventListener("click", () => expand(true));
-    content.addEventListener("focusin", e => {
-      if (e.target.getBoundingClientRect().bottom > clip.getBoundingClientRect().bottom - 20) expand(false);
-    });
-    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
-    observer?.observe(content);
-    const viewport = window.visualViewport || window;
-    viewport.addEventListener("resize", fit);
-    stopFeedbackLayout = () => { observer?.disconnect(); viewport.removeEventListener("resize", fit); stopFeedbackLayout = null; };
-    fit();
-  }
+  let stopMeetLayout;
+  const stopCardLayout = () => stopMeetLayout?.();
   function watchMeetLayout() {
     const toggle = view().querySelector(".meet-toggle");
-    if (!toggle) return;
+    if (!toggle || toggle.closest(".quiz")) return;
     const question = curQ(), title = toggle.previousElementSibling, example = $("#meet-example");
     const card = toggle.closest(".dcard"), drill = card.parentElement;
     const bar = drill.querySelector(".dbar"), actions = drill.querySelector(".dops"), header = $(".top");
@@ -2010,7 +1968,7 @@ const Study = (() => {
       const crowded = Math.ceil(content + insets) > (viewport?.height ?? window.innerHeight);
       toggle.hidden = !crowded;
       title.hidden = crowded;
-      showExample(!crowded || question.feedbackExpanded || meetChoices.get(question) === true || example.contains(document.activeElement));
+      showExample(!crowded || meetChoices.get(question) === true || example.contains(document.activeElement));
     }
     toggle.addEventListener("click", () => {
       const open = example.hidden;
@@ -2025,28 +1983,114 @@ const Study = (() => {
     stopMeetLayout = () => { observer.disconnect(); events.abort(); stopMeetLayout = null; };
     fit();
   }
-  /* 写进页面：学习新词加一个「群」按钮；速览开着时（如答对自动下一题）跟着换到新的这一题 */
-  function put(html) {
+  // 原生 details 保留键盘操作和内容节点。动画中反向点击从当前高度接着走。
+  function bindFeedback(fold, question) {
+    const clip = fold.querySelector(".feedback-clip");
+    let animation;
+    fold.querySelector("summary").onclick = event => {
+      event.preventDefault();
+      stopAuto();
+      const open = animation ? !question.feedbackExpanded : !fold.open;
+      question.feedbackExpanded = open;
+      const from = fold.open ? clip.getBoundingClientRect().height : 0;
+      animation?.cancel();
+      animation = null;
+      if (!clip.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        fold.open = open;
+        return;
+      }
+      fold.open = true;
+      const to = open ? clip.scrollHeight : 0;
+      animation = clip.animate([{height: from + "px"}, {height: to + "px"}],
+        {duration: 240, easing: "cubic-bezier(.22,.65,.32,1)"});
+      animation.onfinish = () => { fold.open = open; animation = null; };
+    };
+  }
+
+  // 所有练习入口共用骨架。换题回到题首，同题展开、编辑不重置阅读位置。
+  function renderPractice({bar, mode, content, ops, tools = "", locked = false}) {
     stopCardLayout();
-    view().innerHTML = html + (D.learn ? `<div class="fabs"><button class="fab" id="lpFab" title="词群速览：本群导图和词表（M）">群</button></div>` : "");
+    const question = curQ();
+    view().innerHTML = `<div class="drill${mode ? " " + mode : ""}" data-kind="${question.kind}">${bar}${tools}<div class="dcard${locked ? " locked" : ""}">${content}</div><div class="dops">${ops}</div></div>`;
+    if (D.shown !== question || (D.waiting && question.state === "done")) scrollBack(0, D.hash);
+    D.shown = question;
+    D.waiting = question.state === "ask";
+    const fold = view().querySelector(".feedback-fold");
+    if (fold) bindFeedback(fold, question);
+    if (locked) {
+      for (const el of view().querySelectorAll(".recall.flipped :is(.dsense,.dext-mean,.dnote,.tip,.dzh)")) {
+        el.classList.add("recall-cover");
+        el.dataset.recallCover = "reveal";
+        el.setAttribute("role", "button"); el.tabIndex = 0;
+        el.setAttribute("aria-label", "点击显示释义和参考");
+      }
+    } else {
+      focusMemoInput(); hydrateMemoMeans();
+    }
     watchMeetLayout();
-    watchFeedback(curQ());
     if (D.learn && peekOpen()) openPeek(lpSrc());
   }
 
-  function choicePrompt(q, done) {
-    const x = q.x;
-    const video = !D.recap;
-    if (q.kind === "mean") return wordHead(x, done && video);
-    if (q.kind === "listen") return done ? wordHead(x, video) : '<button class="bigspk" data-say="1" title="再听一遍（R）">🔊</button><p class="note qhint">听发音，选意思 · R 再听</p>';
-    if (q.kind === "reverse") return `<div class="qmean">${esc(meanText(x.e))}</div>${done ? wordHead(x, video) : ""}`;
-    const filled = done || q.contextStudy;
-    return `<div class="qsent">${filled ? q.cloze.filled : q.cloze.html}</div>${filled
-      ? `<div class="dzh">${esc(q.cloze.zh)}</div><p class="note">本句词形：${q.cloze.forms.map(esc).join("、")} · 原形：${esc(x.word)}</p>${wordHead(x, true)}`
-      : `<p class="note qhint">选出填进空里的词（可能是变形）</p>${D.practice === "context" ? '<button data-context-study="1">学习例句</button><p class="note">学习例句计为使用帮助</p>' : ""}`}`;
+  const questionSource = x => x.nb ? vocabMeta(x) : `${lesTitle(x.lid)} · 词群 ${x.grp.no}<span class="group-name"> ${esc(x.grp.title)}</span>`;
+  function questionMeta(q, source, stage = "", note = "") {
+    return `<div class="dmeta"><b class="qk">${KIND_NAME[q.kind]}</b>${stage ? `<span class="stage">${stage}</span>` : ""}${note}<span class="qsource">${source}</span></div>`;
   }
-  function choiceOptions(q, done) {
-    return q.opts ? `<div class="qopts">${q.opts.map((o, i) => `<button class="qopt${done && i === q.ans ? " ok" : ""}${done && i === q.pick && i !== q.ans ? " bad" : ""}" data-opt="${i}"${done ? " disabled" : ""}><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join("")}</div>` : "";
+  function clozePrompt(q, filled) {
+    const sentence = `<div class="qsent" lang="en">${filled ? q.cloze.filled : q.cloze.html}</div>`;
+    if (filled) {
+      const forms = q.cloze.forms.filter(form => form !== q.x.word);
+      return sentence + `<div class="dzh">${esc(q.cloze.zh)}</div>` +
+        (forms.length ? `<p class="note">本句词形：${forms.map(esc).join("、")} · 原形：${esc(q.x.word)}</p>` : "");
+    }
+    return sentence + (D.practice === "context" ? '<div class="context-help"><button data-context-study="1">学习例句</button><span>计为使用帮助</span></div>' : "");
+  }
+  function quizPrompt(q) {
+    const x = q.x;
+    if (q.chunks) return chunkPrompt(q, false);
+    const listen = `<button class="replay" type="button" data-say="1" title="再听一遍（R）">${SPEAKER_SVG} 再听一遍<kbd>R</kbd></button>`;
+    const meaning = `<div class="qmean">${esc(meanText(x.e))}</div>`;
+    if (q.kind === "spell") return meaning + `<div class="spellbox"><input id="spell" aria-label="输入英文拼写" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${esc(x.word[0] + " _".repeat(Math.max(0, x.word.length - 1)))}"></div>${listen}`;
+    const prompt = q.kind === "mean" ? wordHead(x, false) : q.kind === "listen" ? listen : q.kind === "reverse" ? meaning :
+      clozePrompt(q, q.contextStudy) + (q.contextStudy ? wordHead(x, true) : "");
+    return prompt + `<div class="qopts">${q.opts.map((o, i) => `<button class="qopt" data-opt="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join("")}</div>`
+      + (q.contextStudy ? backHTML(x) : "");
+  }
+
+  // 展示依据实际对错。选对但耗时长、看过提示都可能记为模糊，拼写差一字母则仍需纠错。
+  function quizCorrect(q) {
+    if (q.chunks) return q.chunkResult.ok;
+    if (q.opts && q.pick != null) return q.pick === q.ans;
+    return q.r === "g";  // 拼写或刷新后恢复的快刷反馈
+  }
+  function quizVerdict(q, ok) {
+    if (q.conf) return confHTML(q.x, q.conf);
+    if (D.rc) {
+      const retry = D.rc.retry[q.x.word];
+      if (retry?.stubborn) return "已达 3 次上限，列入今日顽固词";
+      if (retry?.passed) return "✓ 本轮已记住";
+      if (ok) return "✓ 第 1/2 步通过，稍后再确认";
+      return q.pick === -1 ? "✗ 不认识，再看一遍词卡" : "✗ 答错了，再记一下";
+    }
+    if (q.kind === "spell") return ok ? "✓ 拼对了" : `${q.input ? `你写的：<s>${esc(q.input)}</s>` : "没写"}${q.r === "m" ? " · 差一个字母，算模糊" : ""}`;
+    if (!ok) return D.recap ? "看一下释义" : q.pick === -1 ? "✗ 不认识" : "✗ 答错了";
+    if (q.r === "m") return q.contextStudy ? "✓ 使用完整例句帮助后完成" : "✓ 答对了，但想得有点久（记为模糊）";
+    return "✓ 答对了";
+  }
+  function quizFeedback(q, ok, past) {
+    const x = q.x;
+    const verdict = `<div class="qverdict ${ok ? "ok" : "bad"}" role="status" tabindex="-1">${quizVerdict(q, ok)}</div>`;
+    const missed = !ok && !q.conf && q.opts && q.pick >= 0 ? `<p class="note missed">你选了 ${esc(q.opts[q.pick])}</p>` : "";
+    const context = q.chunks ? chunkPrompt(q, true) + chunkFeedback(q) : q.cloze ? clozePrompt(q, true) : "";
+    const confPrompt = q.conf && !D.rc && !past && D.memoEdit?.word !== x.word
+      ? `<div class="dmemo-conf"><span>记一下怎么区分 <b>${esc(x.word)}</b> 和 <b>${esc(q.conf.e.word)}</b>？</span><button type="button" class="dmemo-btn" data-memo-open="${esc(x.word)}" data-memo-link="${esc(q.conf.e.word)}" data-memo-src="confuse">${icon("edit")} 写区分记法</button></div>` : "";
+    return verdict + missed + context + wordHead(x, !D.recap) + (q.conf ? cmpHTML(q.conf.e) : "") + confPrompt
+      + backHTML(x, {past: past || D.recap, compact: ok && !past});
+  }
+  function renderQuiz(q, {bar, meta, ops, past = false}) {
+    const done = q.state === "done", ok = done && quizCorrect(q);
+    const mode = "quiz" + (D.rc ? " recall" : D.recap ? " recap-drill" : "") + (done ? ok ? " right" : " wrong" : "") + (past ? " past" : "");
+    renderPractice({bar, mode, locked: !done && !q.contextStudy, ops,
+      content: meta + (done ? quizFeedback(q, ok, past) : quizPrompt(q))});
   }
   function showCard() {
     if (D.rc) { showRecall(); return; }
@@ -2055,49 +2099,35 @@ const Study = (() => {
     const stage = D.learn && !past ? (q.kind === "study" ? "先看一遍" : `第 ${(q.lst || 0) + 1}/${D.stages} 关`) : "";
     const restart = D.save && !D.dailyNew && !D.extraNew && (D.passed || D.rated.size || [...D.st.values()].some(s => s.seen)) ? `<button class="drestart" data-restart="1" title="清掉这一轮的进度，从头再来">从头再来</button>` : "";
     pop.style.display = "none";
-    const bar = `<div class="dbar"><span>${esc(D.title)}</span><wa-progress-bar value="${Math.round(D.passed / total * 100)}"></wa-progress-bar>
-      <span>${D.learn ? "过关 " : ""}${D.passed}/${total}</span>${restart}<a href="#/" class="dx" title="${D.dailyNew || D.extraNew ? "退出并保存" : "结束"}">${D.dailyNew || D.extraNew ? "今天到这里" : "✕"}</a></div>`;
-    const meta = `<div class="dmeta">${past ? `<b class="pastk">回看 · 上 ${D.back} 个</b> · ` : ""}${x.nb ? vocabMeta(x) : `${lesTitle(x.lid)} · 词群 ${x.grp.no} ${esc(x.grp.title)}`} · <b class="qk">${KIND_NAME[q.kind]}</b>${stage ? ` · ${stage}` : ""}${retry ? ` · <b class="again">再来一次</b>` : ""}${past && q.kind !== "study" ? ` · ${q.chopped ? "已斩" : RESULT[q.r] || ""}` : ""}${c || D.learn ? "" : " · 未记为学过"}</div>`;
+    const bar = drillBar(D.passed, total, {prefix: D.learn ? "过关 " : "", restart, save: D.dailyNew || D.extraNew});
+    const note = past ? `<b class="pastk">回看 · 上 ${D.back} 个 ${q.chopped ? "已斩" : RESULT[q.r] || ""}</b>` :
+      retry ? '<b class="again">再来一次</b>' : !c && !D.learn ? '<span>未记为学过</span>' : "";
+    const meta = questionMeta(q, questionSource(x), stage, note);
     const prevBtn = D.back < D.hist.length ? `<wa-button appearance="outlined" data-prev="1" title="回看上一个词">← 上一个</wa-button>` : "";
     const pastOps = `${prevBtn}<wa-button variant="brand" data-fwd="1">${D.back > 1 ? "下一个 →" : "回到当前 →"} <kbd>空格</kbd></wa-button>`;
     if (q.kind === "study") {                        // 学习新词的词卡：全部摊开，看完再考
-      put(`<div class="drill flipped${past ? " past" : ""}">${bar}<div class="dcard">${meta}${wordHead(x, true)}${backHTML(x, {past})}</div>
-        <div class="dops">${past ? pastOps : `${prevBtn}<wa-button variant="brand" data-studied="1">继续 <kbd>空格</kbd></wa-button>`}</div></div>`);
-      focusMemoInput(); hydrateMemoMeans();
+      renderPractice({bar, mode: past ? "flipped past" : "flipped", content: meta + wordHead(x, true) + backHTML(x, {past}),
+        ops: past ? pastOps : prevBtn + '<wa-button variant="brand" data-studied="1">继续 <kbd>空格</kbd></wa-button>'});
       if (!past) q.t0 = Date.now();
       if (!past && !q.said) { q.said = true; studySay(q); }
       return;
     }
     if (q.kind === "flip" || (past && q.state !== "done")) {   // 翻卡；回看时没作答就斩掉的题也按翻卡样子展示
       const open = q.flipped || past;
-      put(`<div class="drill${open ? " flipped" : ""}${past ? " past" : ""}">${bar}<div class="dcard${open ? "" : " locked"}">${meta}${wordHead(x, open)}${open ? backHTML(x, {past}) : ""}</div>
-        <div class="dops">${past ? pastOps : q.flipped
-          ? `${prevBtn}<wa-button variant="danger" data-rate="f">忘了 <kbd>1</kbd></wa-button><wa-button variant="warning" data-rate="m">模糊 <kbd>2</kbd></wa-button>
-             <wa-button variant="success" data-rate="g">记得 <kbd>3</kbd></wa-button>${chopBtn(x)}${RUBRIC}`
-          : `${prevBtn}<wa-button variant="brand" class="flip" data-flip="1">翻开 <kbd>空格</kbd></wa-button>${chopBtn(x)}`}</div></div>`);
-      if (open) { focusMemoInput(); hydrateMemoMeans(); }
+      const ops = past ? pastOps : q.flipped
+        ? `${prevBtn}<wa-button variant="danger" data-rate="f">忘了 <kbd>1</kbd></wa-button><wa-button variant="warning" data-rate="m">模糊 <kbd>2</kbd></wa-button>
+           <wa-button variant="success" data-rate="g">记得 <kbd>3</kbd></wa-button>${chopBtn(x)}`
+        : `${prevBtn}<wa-button variant="brand" class="flip" data-flip="1">翻开 <kbd>空格</kbd></wa-button>${chopBtn(x)}`;
+      renderPractice({bar, mode: past ? "flipped past" : open ? "flipped" : "", locked: !open, ops,
+        content: meta + wordHead(x, open) + (open ? backHTML(x, {past}) + (past ? "" : RUBRIC) : "")});
       if (!past && !q.flipped && !q.said) { q.said = true; if (S.autoSay) sayWord(x); }
       return;
     }
-    const done = q.state === "done", ok = done && q.r !== "f" && !q.conf;
-    let body = "";
-    if (q.chunks) body = chunkPrompt(q, done);
-    else if (q.opts) body = choicePrompt(q, done);
-    else if (q.kind === "spell") body = `<div class="qmean">${esc(meanText(x.e))}</div>
-      ${done ? `<div class="spres ${q.r === "g" ? "ok" : "bad"}">${q.r === "g" ? "✓ 拼对了" : `${q.input ? `你写的：<s>${esc(q.input)}</s>` : "没写"}${q.r === "m" ? " · 差一个字母，算模糊" : ""}`}</div>${wordHead(x, true)}`
-        : `<button class="spk" data-say="1" title="再听（R）">🔊</button><div class="spellbox"><input id="spell" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(x.word[0] + " _".repeat(Math.max(0, x.word.length - 1)))}"></div>`}`;
-    const verdict = done && q.kind !== "spell" ? `<div class="qverdict ${ok ? "ok" : "bad"}"${q.chunks ? ' tabindex="-1"' : ""}>${q.conf ? confHTML(x, q.conf) : q.r === "g" ? "✓ 答对了" : q.r === "m" ? q.contextStudy ? "✓ 使用完整例句帮助后完成" : "✓ 答对了，但想得有点久（记为模糊）" : q.pick === -1 ? "✗ 不认识" : "✗ 答错了"}</div>` : "";
-    const opts = choiceOptions(q, done);
-    const ops = past ? pastOps : done
-      ? `${prevBtn}<wa-button variant="brand" data-next="1">继续 <kbd>空格</kbd></wa-button>`
+    const done = q.state === "done";
+    const ops = past ? pastOps : done ? prevBtn + continueButton
       : q.kind === "spell" ? `${prevBtn}<wa-button appearance="outlined" data-opt="-1">不会 <kbd>Esc</kbd></wa-button><wa-button variant="brand" data-spell="1">提交 <kbd>Enter</kbd></wa-button>${chopBtn(x)}`
-      : q.chunks ? chunkOps(q)
-      : `${prevBtn}<wa-button appearance="outlined" data-opt="-1">不认识 <kbd>0</kbd></wa-button>${chopBtn(x)}`;
-    const confPrompt = done && q.conf && !past && D.memoEdit?.word !== x.word
-      ? `<div class="dmemo-conf"><span>记一下怎么区分 <b>${esc(x.word)}</b> 和 <b>${esc(q.conf.e.word)}</b>？</span><button type="button" class="dmemo-btn" data-memo-open="${esc(x.word)}" data-memo-link="${esc(q.conf.e.word)}" data-memo-src="confuse">✎ 写区分记法</button></div>` : "";
-    const feedback = done ? feedbackCard(backHTML(x, {past})) : q.contextStudy ? backHTML(x, {past}) : "";
-    put(`<div class="drill quiz${done ? (ok ? " right" : " wrong") : ""}${past ? " past" : ""}">${bar}<div class="dcard${done || past || q.contextStudy ? "" : " locked"}">${meta}${body}${opts}${verdict}${done && q.chunks ? chunkFeedback(q) + wordHead(x, true) : ""}${done && q.conf ? cmpHTML(q.conf.e) : ""}${confPrompt}${feedback}</div><div class="dops${q.chunks ? " chunk-ops" : ""}">${ops}</div></div>`);
-    if (done || q.contextStudy) { focusMemoInput(); hydrateMemoMeans(); }
+      : q.chunks ? chunkOps(q) : prevBtn + unknownButton + chopBtn(x);
+    renderQuiz(q, {bar, meta, ops, past});
     if (!done) {
       q.t0 = Date.now();                               // 从回看回来重新计时
       if (!q.said) { q.said = true; if (q.kind === "listen" || q.kind === "spell" || (q.kind === "mean" && S.autoSay)) sayQ(q); }
@@ -2152,7 +2182,7 @@ const Study = (() => {
       if (tag) { q.conf = {tag, e: q.es[i]}; q.r = D.practice ? "f" : "m"; } else q.r = SRS.gradeChoice(i === q.ans, ms, q.kind, {slow: SLOW_K[S.slowMode] ?? 1});
       if (q.contextStudy && q.r === "g") q.r = "m";
     }
-    q.state = "done";                                // 答对答错都展开完整卡片，按「继续」再走
+    q.state = "done";                                // 答对时精简反馈，按「继续」再走
     const context = q.chunks ? [[contextKey(x), q.chunks.row.en]] : [];
     settle(x, q.r, q.kind, !!q.conf, context);
     if (q.es) noteConf(x, q);
@@ -2163,14 +2193,15 @@ const Study = (() => {
   }
   /* 答对后自动下一题：停 AUTO_MS 再走；期间按任意键、点页面就停在这张卡（stopAuto） */
   function armAuto(q) {
-    const el = view().querySelector(".drill .qverdict, .drill .spres");
-    if (el) el.insertAdjacentHTML("beforeend", `<small class="autonext">${AUTO_MS / 1000} 秒后自动下一题 · 按任意键或点页面停下</small>`);
+    const el = view().querySelector(".drill .qverdict");
+    if (el) el.insertAdjacentHTML("beforeend", `<small class="autonext">${AUTO_MS / 1000} 秒后切题 · 轻触或按键暂停</small>`);
     q.auto = setTimeout(() => { q.auto = null; if (D && D.q === q && !D.back && location.hash === D.hash) next(); }, AUTO_MS);
   }
   function stopAuto() {
     const q = D && D.q; if (!q || !q.auto) return false;
     clearTimeout(q.auto); q.auto = null;
-    const n = view().querySelector(".autonext"); if (n) n.remove();
+    // 保留提示行高度，展开词卡时释义和开关不会跳动。
+    const n = view().querySelector(".autonext"); if (n) n.textContent = "自动切题已暂停";
     return true;
   }
   /* 斩：太简单了，直接升到牢记，45 天后（或考前窗口）抽查一次；算本轮过关，不计入复习次数 */
@@ -2268,7 +2299,7 @@ const Study = (() => {
     ? `✗ 词性混淆：${esc(x.word)} 是 ${esc(posText(x.e))}，${esc(e.word)} 是 ${esc(posText(e))}`
     : `✗ 近义混淆：你选的 ${esc(e.word)} 是「${esc(meanText(e))}」`) + `<small>${D.practice ? "只记本专项未通过，不改变词义熟练度和排期" : "记为模糊，下次会把两个词放在一起考"}</small>`;
   const cmpHTML = e => `<div class="dcmp"><span class="tag">对比</span><b data-sayx="${esc(e.word)}">${esc(e.word)}</b>
-    <span class="ipa">${esc(ipaOf(e))}</span><button class="spk sm" data-sayx="${esc(e.word)}" title="读">🔊</button>
+    <span class="ipa">${esc(ipaOf(e))}</span><button class="spk sm" data-sayx="${esc(e.word)}" title="朗读" aria-label="朗读">${SPEAKER_SVG}</button>
     <span>${sensesOf(e).map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</span></div>`;
   const reinsert = x => D.queue.splice(Math.min(D.queue.length, 3 + Math.floor(Math.random() * 3)), 0, x);
   function record(x, r, kind, hold = false) {        // hold：混淆，站数不变、2 天后再来
@@ -2337,7 +2368,7 @@ const Study = (() => {
       const more = st.newTodo > 0, doneAll = st.finished, hasMoreNew = pendingNewWords().length > 0;
       const nextAction = more ? `<wa-button size="medium" variant="brand" id="nextRound">继续学今日新词</wa-button>`
         : hasMoreNew ? btn("#/drill/learn", "继续学新词", 'variant="brand"', "medium") : "";
-      view().innerHTML = `<div class="drill end"><h1>${doneAll ? "今日计划已完成 🎉" : "本轮新词完成 🎉"}</h1>
+      view().innerHTML = `<div class="drill end"><h1>${doneAll ? "今日计划已完成" : "本轮新词完成"}</h1>
         <p class="note">${more ? `今日还剩 ${st.newTodo} 个新词，已过关的词已建卡、次日开始复习。` : "今日复习与新词都已完成，过关新词次日开始复习。"}</p>
         <div class="tally"><span>本轮新学 <b>${D.passed}</b></span><span class="g">一次就过 <b>${D.items.filter(x => !(D.st.get(x.word) || {}).err).length}</b></span><span class="f">错过才过 <b>${missed.length}</b></span></div>
         ${missed.length ? `<p class="note">本轮需要多练的：${missed.map(x => esc(x.word)).join("、")}。成绩分专项保留，不把听音或拼写错误当成词义遗忘。</p>` : ""}
@@ -2347,8 +2378,8 @@ const Study = (() => {
     if (D.extraNew) {
       const missed = D.items.filter(x => (D.st.get(x.word) || {}).err), rem = pendingNewWords().length;
       const nextBtn = rem ? `<wa-button size="medium" variant="brand" id="nextGroup">再学一轮新词</wa-button>` : "";
-      view().innerHTML = `<div class="drill end"><h1>本轮新词完成 🎉</h1>
-        <p class="note">${rem ? `已过关的词已建卡、次日开始复习；全书还剩 ${rem} 个未学词。` : "Part 01 的词已全部完成首轮覆盖 🎉"}</p>
+      view().innerHTML = `<div class="drill end"><h1>本轮新词完成</h1>
+        <p class="note">${rem ? `已过关的词已建卡、次日开始复习；全书还剩 ${rem} 个未学词。` : "Part 01 的词已全部完成首轮覆盖"}</p>
         <div class="tally"><span>本轮新学 <b>${D.passed}</b></span><span class="g">一次就过 <b>${D.items.filter(x => !(D.st.get(x.word) || {}).err).length}</b></span><span class="f">错过才过 <b>${missed.length}</b></span></div>
         ${missed.length ? `<p class="note">本轮需要多练的：${missed.map(x => esc(x.word)).join("、")}。成绩分专项保留，不把听音或拼写错误当成词义遗忘。</p>` : ""}
         <div class="ops">${nextBtn}${btn("#/", "回首页", nextBtn ? undefined : 'variant="brand"', "medium")} ${btn("#/list/today", "浏览今天的词", undefined, "medium")}</div></div>`;
@@ -2358,10 +2389,10 @@ const Study = (() => {
       finishLearn();
       const missed = D.items.filter(x => (D.st.get(x.word) || {}).err), gs = D.lg.gs.map(p => p.g), G = gs[0], nx = nextGroups(1)[0], batch = nx && nextBatch();
       const tier = dueStat().tier, few = tier !== "easy";   // 复习偏多 / 积压太多：「接着学」换成不显眼的「仍要再学 1 群」
-      const nextBtn = !nx ? `<p class="note">Part 01 的词群全部学完了 🎉</p>`
+      const nextBtn = !nx ? `<p class="note">Part 01 的词群全部学完了</p>`
         : few ? `<wa-button size="medium" appearance="outlined" id="nextGroup">再学一群</wa-button>`
         : `<wa-button size="medium" variant="brand" id="nextGroup">${batch ? "学习下一批" : "学习下一群"}</wa-button>`;
-      view().innerHTML = `<div class="drill end"><h1>${gs.length > 1 ? `${gs.length} 个词群` : `第 ${G.no} 群`}过关 🎉</h1>
+      view().innerHTML = `<div class="drill end"><h1>${gs.length > 1 ? `${gs.length} 个词群` : `第 ${G.no} 群`}过关</h1>
         <p class="note">${gs.length > 1 ? esc(grpLabel(gs)) : `${lesTitle(G.lid)} · 第 ${G.no} 群「${esc(G.title)}」`}已记为今天学的，次日开始复习。</p>
         <div class="tally"><span>过关 <b>${D.passed}</b></span><span class="g">一次就过 <b>${D.items.filter(x => !(D.st.get(x.word) || {}).err && !(D.chopped && D.chopped.has(x.word))).length}</b></span><span class="f">错过才过 <b>${missed.length}</b></span>${D.res.z ? `<span>斩 <b>${D.res.z}</b></span>` : ""}</div>
         ${missed.length ? `<p class="note">本轮需要多练的：${missed.map(x => esc(x.word)).join("、")}。成绩分专项保留，不把听音或拼写错误当成词义遗忘。</p>` : ""}
@@ -2375,10 +2406,10 @@ const Study = (() => {
     const ds = !D.practice && isRound(D.sc) ? dueStat() : null;
     const more = ds && D.sc === "due" ? dueTodo(ds) : 0;
     const extra = ds && !more ? Math.min(MORE_N, ds.rest.length) : 0;   // 今天的任务做完了，还剩积压：可以多做
-    view().innerHTML = `<div class="drill end"><h1>这一轮结束 🎉</h1>
+    view().innerHTML = `<div class="drill end"><h1>这一轮结束</h1>
       <div class="tally"><span class="g">答对 <b>${g}</b></span><span class="m">需帮助或较慢 <b>${m}</b></span><span class="f">未通过 <b>${f}</b></span>${D.res.z ? `<span>斩 <b>${D.res.z}</b></span>` : ""}</div>
       ${isRound(D.sc) ? kindTally() : ""}
-      ${ds && !more ? `<p class="note"><b>✅ 今天的复习任务完成了</b>${ds.rest.length ? `；剩下 ${ds.rest.length} 个已排到明天以后，想多做可以再来 ${extra} 个` : ""}。</p>` : ""}
+      ${ds && !more ? `<p class="note"><b>✓ 今天的复习任务完成了</b>${ds.rest.length ? `；剩下 ${ds.rest.length} 个已排到明天以后，想多做可以再来 ${extra} 个` : ""}。</p>` : ""}
       <p class="note">本轮为专项练习，成绩只计入对应能力，不改变词义等级、到期日期或早晚任务完成状态。未学词不创建复习卡。</p>
       ${more ? `<p class="note">还有 ${more} 个到期</p>` : ""}${again.length ? `<p class="note">未通过或需帮助：${again.length} 个</p>` : ""}
       <div class="ops">${more ? `<wa-button size="medium" variant="brand" id="nextRound">再来一轮</wa-button>` : extra ? `<wa-button size="medium" appearance="outlined" id="moreRound">多做几个</wa-button>` : ""}
@@ -2457,7 +2488,7 @@ const Study = (() => {
     const extraLinks = memoChipsHTML(m.ln, {showRel: false, skip: groupWords});
     return `<div class="nitem" data-nw="${esc(m.w)}">
       <div class="nhead"><b class="nw" data-msay="${esc(m.w)}">${esc(m.w)}</b>${info?.ipa ? `<span class="ipa">${esc(info.ipa)}</span>` : ""}
-        <button type="button" class="spk sm" data-msay="${esc(m.w)}" title="读">🔊</button>
+        <button type="button" class="spk sm" data-msay="${esc(m.w)}" title="朗读" aria-label="朗读">${SPEAKER_SVG}</button>
         <div class="nacts"><button type="button" class="dmemo-btn" data-nedit="${esc(m.w)}">编辑</button><button type="button" class="dmemo-btn danger" data-ndel="${esc(m.w)}">删除</button></div></div>
       ${senses}
       ${m.t ? `<div class="nt">${memoTextHTML(m.t)}</div>` : ""}
@@ -2471,7 +2502,7 @@ const Study = (() => {
     if (countEl) countEl.textContent = total ? (shown === total ? `${total} 条` : `${shown} / ${total} 条`) : "0 条";
     if (!listEl) return;
     if (!total) {
-      listEl.innerHTML = `<div class="nempty"><p>还没有写过记法笔记。</p><p class="note">背词翻开卡片，或答错混淆时，点「✎ 写一句自己的记法」（快捷键 <kbd>N</kbd>）就能记下来，之后复习到这个词会自动显示。</p></div>`;
+      listEl.innerHTML = `<div class="nempty"><p>还没有写过记法笔记。</p><p class="note">背词翻开卡片，或答错混淆时，点「${icon("edit")} 写一句自己的记法」（快捷键 <kbd>N</kbd>）就能记下来，之后复习到这个词会自动显示。</p></div>`;
     } else if (!groups.length) {
       listEl.innerHTML = `<p class="empty">没有匹配的笔记，换个关键词或筛选试试。</p>`;
     } else {
@@ -2514,7 +2545,7 @@ const Study = (() => {
     const units = BOOK.parts.flatMap(p => p.units);
     const kinds = [["all", "全部"], ["confuse", "易混词组"], ["own", "自己的记法"]];
     view().innerHTML = `<div class="notesv">
-      <div class="vh"><h1>✎ 我的笔记 <small id="notesCount"></small></h1><a class="back-home" href="#/">← 回首页</a></div>
+      <div class="vh"><h1>${icon("edit")} 我的笔记 <small id="notesCount"></small></h1><a class="back-home" href="#/">← 回首页</a></div>
       <div class="ntools">
         <input id="notesQ" class="nsearch" type="search" autocomplete="off" spellcheck="false" placeholder="搜单词、释义或笔记内容…" value="${esc(N.q)}">
         <div class="nfilters">
@@ -2584,8 +2615,11 @@ const Study = (() => {
     return true;
   }
   function drillKey(e) {
+    if ((e.key === " " || e.key === "Enter") && e.target.closest?.(".meet-toggle, summary, .dbar a, #lpFab")) {
+      stopAuto();
+      return;
+    }
     if (D?.recap && D.hash === location.hash) { recapKey(e); return; }
-    if (e.target.closest?.(".meet-toggle, [data-feedback-expand]")) return;
     const tid = e.target?.id;
     if (tid === "memoText" || tid === "memoLinks") {
       if (e.key === "Escape") { e.preventDefault(); cancelMemoEdit(); }
@@ -2649,6 +2683,8 @@ const Study = (() => {
   }
   function onClick(e) {
     const t = e.target, v = view();
+    const progress = v.querySelector(".dprogress[open]");
+    if (progress && !progress.contains(t)) progress.open = false;
     if (D?.recap && D.hash === location.hash) { recapClick(t); return; }
     const roundToggle = t.closest(".round-toggle");
     if (roundToggle) {
