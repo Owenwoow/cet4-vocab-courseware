@@ -1169,13 +1169,16 @@ test("睡前默认重点，可切全部、回看、跨刷新续做，完成后�
   assert.equal(h.data.get(key).scope, "focus");
   assert.match(h.html, /class="drill recall flipped recap-drill recap-night"/);
   assert.match(h.html, /class="dcard locked".*点模糊区或空格看释义/s);
+  assert.doesNotMatch(h.html, /data-revealing/);
   assert.match(h.html, /class="recap-subbar".*class="seg"/s);
   assert.match(h.html, /variant="success" data-night-rate="pass">过<\/wa-button>/);
   assert.equal((h.html.match(/data-night-rate=/g) || []).length, 2);
   assert.doesNotMatch(h.html, /data-recall-rate=|data-opt=/);
   h.key(" ");
   assert.match(h.html, /class="dcard"><div class="dmeta">.*class="dback"/s);
+  assert.match(h.html, /data-revealing/);
   h.click({nightRate: "weak"});
+  assert.doesNotMatch(h.html, /data-revealing/);
   h.key("ArrowLeft");
   assert.equal(h.data.get(key).current, words[0]);
   h.click({nightRate: "weak"});
@@ -1315,6 +1318,20 @@ test('学习新词默认显示并朗读助记补充，教材例句可切换', as
   assert.deepEqual(h.readRates, [0.9]);
   const ctx = await h.context.Study.lookupCtx('u01-l01');
   assert.equal(typeof ctx.exampleGloss, 'object');
+});
+
+test('遮义卡首帧锁定，仅主动揭晓时播放动画，评分与切题不重播', async () => {
+  const h = await harness('#/drill/due').render();
+  assert.match(h.html, /class="dcard locked"/);
+  assert.doesNotMatch(h.html, /data-revealing/);
+  h.click({recallReveal: '1'});
+  assert.match(h.html, /data-revealing/);
+  assert.doesNotMatch(h.html, /dcard locked/);
+  h.click({recallRate: 'independent'});
+  assert.doesNotMatch(h.html, /data-revealing/);
+  if (h.html.includes('data-next=')) h.click({next: '1'});
+  assert.match(h.html, /class="dcard locked"/);
+  assert.doesNotMatch(h.html, /data-revealing/);
 });
 
 test('我的笔记：回忆卡正面模糊遮挡，揭晓后在例句下方显示，我的笔记页路由可渲染', async () => {
