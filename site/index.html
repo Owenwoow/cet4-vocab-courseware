@@ -33,7 +33,7 @@
 <!-- 组件库 Web Awesome：只引主题变量和组件加载器（用到哪个组件自动加载哪个），不引 native.css，免得改动课文页 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/styles/themes/default.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/webawesome.loader.js"></script>
-<link rel="stylesheet" href="style.css?v=20261229-book-sidebars">
+<link rel="stylesheet" href="style.css?v=20261229-book-reading">
 </head>
 <body class="sideOff">
 <noscript>
@@ -68,15 +68,13 @@
   <section id="lessonHead" class="lesson-head"></section>
   <div id="groups"></div>
   <aside class="read-dock" id="readDock" aria-label="本轮新词" hidden>
-    <h2>本轮词表</h2>
     <nav id="readIndex" aria-label="本轮词条定位"></nav>
     <div class="read-progress">
       <span id="readPosition"></span><span id="readCount"></span>
-      <div class="read-track" aria-hidden="true"></div>
     </div>
     <div class="read-actions">
-      <button id="readPeek" aria-controls="peek"><span data-icon="list"></span>速览</button>
-      <button id="readMask" aria-pressed="false">遮释义</button>
+      <button id="readPeek" aria-controls="peek"><span data-icon="list"></span><span class="read-peek-label">速览</span></button>
+      <button id="readMask" aria-pressed="false"><span data-icon="eye"></span><span class="read-mask-label">遮释义</span></button>
       <button id="readDone" class="on">学完了</button>
     </div>
   </aside>

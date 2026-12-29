@@ -376,6 +376,7 @@ const ICON_PATHS = {
   stop: "M6 5h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1V6q0-1 1-1z",
   play: "M7 4 20 12 7 20z",
   menu: "M4 5h16M4 12h16M4 19h16",
+  eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
   home: "M3 11 12 3l9 8m-16-1v11h14V10M10 21v-7h4v7",
   settings: "M10 2h4l.6 2.5 2 .9L19 4.2 21.8 9l-2 1.6v2.8l2 1.6-2.8 4.8-2.4-1.2-2 .9L14 22h-4l-.6-2.5-2-.9L5 19.8 2.2 15l2-1.6v-2.8L2.2 9 5 4.2l2.4 1.2 2-.9z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",
   back: "M20 12H4m7-7-7 7 7 7",
@@ -454,6 +455,28 @@ function cardHTML(e) {
 
 /* 读新词也走课文页。只缩小正文范围，保留整课查词表和整群导图。 */
 let reading = null, readTimer = null, readFrame = null;
+const indexWide = matchMedia("(min-width:960px)");
+// 宽屏速览和跳词共用一份词表，窄屏沿用课文抽屉。
+function setReadIndex(open) {
+  const button = $("#readPeek");
+  document.body.classList.toggle("read-index-open", open);
+  button.setAttribute("aria-controls", indexWide.matches ? "readIndex" : "peek");
+  if (indexWide.matches) button.setAttribute("aria-expanded", String(open));
+  else button.removeAttribute("aria-expanded");
+  button.title = open ? "收起速览（M）" : "本轮速览（M）";
+  button.querySelector(".read-peek-label").textContent = open ? "收起" : "速览";
+}
+function toggleReadIndex() {
+  if (!indexWide.matches) { openPeek(null, "list"); return; }
+  setReadIndex(!document.body.classList.contains("read-index-open"));
+  paintReading();
+}
+indexWide.addEventListener("change", () => {
+  if (!reading) return;
+  if (peekOpen()) closePeek();
+  setReadIndex(false);
+  paintReading();
+});
 function paintReading(scrolling = false) {
   if (!reading) return;
   const {rows} = reading, card = readingCard($("#groups .group"));
@@ -462,19 +485,21 @@ function paintReading(scrolling = false) {
   reading.current = i;
   const n = rows.filter(x => !known.has(x.word) && !Sync.get("srs:" + x.word, 0)).length;
   $("#readPosition").innerHTML = `<b>${i + 1}</b> / ${rows.length}<span>${esc(rows[i].word)}</span>`;
-  $("#readDock").style.setProperty("--read-pct", (i + 1) / rows.length * 100 + "%");
   $("#readCount").textContent = n ? `${n} 词待抽查` : "全部已会";
   $("#readDone").textContent = n ? "学完了" : "完成本轮";
   $("#readDone").setAttribute("aria-label", n ? `学完了，开始抽查 ${n} 词` : "完成本轮");
   $("#readDone").title = n ? `学完了，开始抽查 ${n} 词` : "已会词直接跳过";
-  $("#readMask").textContent = reading.mask ? "看释义" : "遮释义";
+  $("#readMask .read-mask-label").textContent = reading.mask ? "看释义" : "遮释义";
   $("#readMask").setAttribute("aria-pressed", String(reading.mask));
   document.body.classList.toggle("mask", reading.mask);
   const list = $("#readIndex");
+  const showGloss = document.body.classList.contains("read-index-open") && !reading.mask;
   for (const el of $$("[data-goto]", list)) {
     const on = known.has(el.dataset.goto);
     el.parentElement.classList.toggle("known", on);
-    el.setAttribute("aria-label", `定位到 ${el.dataset.goto}${on ? "，已会" : ""}`);
+    const gloss = showGloss ? sensesText(WORDMAP.get(el.dataset.goto).senses) : "";
+    el.title = gloss;
+    el.setAttribute("aria-label", `定位到 ${el.dataset.goto}${on ? "，已会" : ""}${gloss ? "，" + gloss : ""}`);
     if (el.dataset.goto !== rows[i].word) { el.removeAttribute("aria-current"); continue; }
     el.setAttribute("aria-current", "location");
     if (list.clientHeight) {
@@ -502,6 +527,7 @@ function leaveReading() {
   cancelAnimationFrame(readFrame);
   readFrame = null;
   reading = null;
+  setReadIndex(false);
   document.body.classList.remove("reading-round");
   document.body.classList.toggle("mask", S.mask);
   $("#readDock").hidden = true;
@@ -512,6 +538,7 @@ function renderReading() {
   const {rows, label, planned, group} = reading;
   const entries = group.entries.filter(e => rows.some(x => x.word === e.word));
   document.body.classList.add("reading-round");
+  setReadIndex(document.body.classList.contains("read-index-open"));
   $("#readDock").hidden = false;
   $("#crumb").textContent = `U${L.unit} L${L.lesson}`;
   document.title = `${label} · ${group.title} · 四级词汇`;
@@ -549,7 +576,7 @@ $("#readMask").onclick = () => {
   $$("#groups .show").forEach(el => el.classList.remove("show"));
   paintReading();
 };
-$("#readPeek").onclick = () => { openPeek(null, "list"); };
+$("#readPeek").onclick = toggleReadIndex;
 $("#readDone").onclick = () => {
   saveReading();
   stopMarathon();
@@ -758,10 +785,16 @@ addEventListener("scroll", () => {
     store.set("pos:" + L.id, card ? card.dataset.word : "", true);
   }, 500);
 }, {passive: true});
-function gotoWord(w) {
+function gotoWord(w, anchor) {
   const hit = WORDMAP.get(w); if (!hit) return;
   const card = document.getElementById("w-" + hit.entry.word);
-  if (!card && reading) { openPeek(); setPeekTab("map"); peekFoot(w); highlightBookWord(w); return; }
+  // 整群导图包含其他段，原地查词，避免再弹出第二份导图和速览。
+  if (!card && reading && anchor) {
+    stopMarathon();
+    showPop(wordInfo(w, curCtx()), anchor.getBoundingClientRect());
+    speak(w);
+    return;
+  }
   if (!card) return;
   if (reading) reading.point = reading.target = hit.entry.word;
   const target = hit.ext ? card.querySelector(`[data-ext="${CSS.escape(w)}"]`) || card : card;
@@ -991,7 +1024,7 @@ document.addEventListener("click", e => {
     const ex = playBtn.closest(".ex"), en = ex.querySelector(".sent").textContent;
     readSent(ex, en); return;
   }
-  if (t.dataset.goto) { gotoWord(t.dataset.goto); return; }
+  if (t.dataset.goto) { gotoWord(t.dataset.goto, t); return; }
   if (t.dataset.pages) { const [a, b] = t.dataset.pages.split("-").map(Number); openPages(a, b); return; }
   if (t.classList.contains("knowBtn")) {
     const card = t.closest(".card"), w = card.dataset.word;
@@ -1490,7 +1523,7 @@ function closePeek() {
   if (!peekOpen()) return;
   peek.classList.remove("open"); $("#peekScrim").classList.remove("open"); $("#peekFab").classList.remove("on"); $("#lpFab")?.classList.remove("on");
 }
-const togglePeek = () => (peekOpen() ? closePeek() : openPeek());
+const togglePeek = () => (peekOpen() ? closePeek() : reading ? toggleReadIndex() : openPeek());
 $("#peekFab").onclick = togglePeek;
 $("#peekScrim").onclick = closePeek;
 peek.addEventListener("click", e => {
@@ -1514,6 +1547,11 @@ peek.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && peekOpen()) { closePeek(); e.stopImmediatePropagation(); return; }   // 不让巩固页的 Esc 同时生效
+  if (e.key === "Escape" && reading && document.body.classList.contains("read-index-open")) {
+    toggleReadIndex();
+    $("#readPeek").focus({preventScroll:true});
+    return;
+  }
   if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey && !$("#lessonView").hidden &&
       !(e.target.closest && e.target.closest("input,select,textarea"))) togglePeek();
 });
