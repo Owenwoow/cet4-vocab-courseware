@@ -20,7 +20,7 @@ const DEFAULTS = {voice: "ava", rate: 1, mask: false, hideKnown: false, scope: "
      learnStages 每个新词过几关（1 看词选义 / 2 + 听音选义 / 3 + 拼写）；learnSize 保留兼容旧同步；
      autoEx 学新词词卡读完单词接着读例句；autoNext 答对（记得）后 1.5 秒自动下一题；slowMode 想得久算模糊；
      quizListen、quizSpell 出不出听音、拼写题；roundSize 每轮词数（0 = 不限） */
-  learnStages: 1, learnSize: 1, autoEx: false, autoNext: true, slowMode: "std", quizListen: true, quizSpell: true, contextChunks: false, roundSize: 10, practiceType: "meaning"};
+  newStudy: "book", learnStages: 1, learnSize: 1, autoEx: false, autoNext: true, slowMode: "std", quizListen: true, quizSpell: true, contextChunks: false, roundSize: 10, practiceType: "meaning"};
 const NUM_SETS = ["rate", "dailyMinutes", "minNew", "learnStages", "learnSize", "roundSize"];   // 设置页按钮上的值是字符串，这几个存成数字
 const MINUTE_OPTIONS = [15, 20, 30, 45, 60].map(n => [n, n + " 分钟"]);
 const S = {...DEFAULTS};
@@ -316,7 +316,7 @@ const wide = matchMedia("(min-width:1180px)");
 let pageSide = false, settingsSide = false;
 const inHome = () => ["", "#", "#/"].includes(location.hash);
 const inSettings = () => location.hash === "#/settings";
-const lessonRoute = /^#\/(u\d\d-l\d\d)(?:\/(g\d+|w\/.+|learn|cont))?$/;
+const lessonRoute = /^#\/(u\d\d-l\d\d)(?:\/(g\d+|w\/.+|learn|cont|read\d+-\d+))?$/;
 const inBook = () => {
   const match = location.hash.match(lessonRoute);
   return !!match && match[2] !== "learn";
@@ -366,6 +366,9 @@ const allEntries = () => L.groups.flatMap(g => g.entries);
 const entryOf = card => WORDMAP.get(card.dataset.word).entry;
 // 界面图标只用固定路径，统一 24px 画布和 currentColor。
 const ICON_PATHS = {
+  list: "M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2",
+  locate: "M5 12h14m-6-6 6 6-6 6",
+  check: "M5 12l4 4L19 6",
   bolt: "M14 2 4 14h7l-1 8 10-12h-7z",
   moon: "M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z",
   speaker: "M11 5 6 9H3v6h3l5 4z M15.5 8.5a5 5 0 0 1 0 7 M18.5 5.5a9 9 0 0 1 0 13",
@@ -440,7 +443,7 @@ function cardHTML(e) {
       <button class="spk" data-say="${esc(e.word)}" title="读单词" aria-label="朗读 ${esc(e.word)}">${SPEAKER_SVG}</button>${videoHTML(VIDEO, e.no, false, e.word)}
       <span class="freq" title="考频 ${e.freq}/3">${flames(e.freq)}</span>
       ${mm ? `<a class="memo-mark" aria-label="查看笔记" href="#/notes?q=${encodeURIComponent(e.word)}" title="${esc((mm.t || "有笔记").slice(0, 40))}">${icon("edit")}</a>` : ""}
-      <button class="knowBtn">${known.has(e.word) ? "✓ 已会" : "标为已会"}</button>
+      <button class="knowBtn" aria-pressed="${known.has(e.word)}">${known.has(e.word) ? "✓ 已会" : "标为已会"}</button>
     </div>
     <div class="senses">${senses}</div>
     ${e.tip ? `<div class="tip"><span class="tag ${esc(e.tip.type)}">${esc(e.tip.type)}</span>${esc(e.tip.text)}</div>` : ""}
@@ -449,7 +452,119 @@ function cardHTML(e) {
   </article>`;
 }
 
+/* 读新词也走课文页。只缩小正文范围，保留整课查词表和整群导图。 */
+let reading = null, readTimer = null, readFrame = null;
+function paintReading(scrolling = false) {
+  if (!reading) return;
+  const {rows} = reading, card = readingCard($("#groups .group"));
+  const i = Math.max(0, rows.findIndex(x => x.word === card?.dataset.word));
+  if (scrolling && reading.current === i) return;
+  reading.current = i;
+  const n = rows.filter(x => !known.has(x.word) && !Sync.get("srs:" + x.word, 0)).length;
+  $("#readPosition").innerHTML = `<b>${i + 1}</b> / ${rows.length}<span>${esc(rows[i].word)}</span>`;
+  $("#readDock").style.setProperty("--read-pct", (i + 1) / rows.length * 100 + "%");
+  $("#readCount").textContent = n ? `${n} 词待抽查` : "全部已会";
+  $("#readDone").textContent = n ? "学完了" : "完成本轮";
+  $("#readDone").setAttribute("aria-label", n ? `学完了，开始抽查 ${n} 词` : "完成本轮");
+  $("#readDone").title = n ? `学完了，开始抽查 ${n} 词` : "已会词直接跳过";
+  $("#readMask").textContent = reading.mask ? "看释义" : "遮释义";
+  $("#readMask").setAttribute("aria-pressed", String(reading.mask));
+  document.body.classList.toggle("mask", reading.mask);
+  const list = $("#readIndex");
+  for (const el of $$("[data-goto]", list)) {
+    const on = known.has(el.dataset.goto);
+    el.parentElement.classList.toggle("known", on);
+    el.setAttribute("aria-label", `定位到 ${el.dataset.goto}${on ? "，已会" : ""}`);
+    if (el.dataset.goto !== rows[i].word) { el.removeAttribute("aria-current"); continue; }
+    el.setAttribute("aria-current", "location");
+    if (list.clientHeight) {
+      const box = list.getBoundingClientRect(), rect = el.getBoundingClientRect();
+      if (rect.top < box.top || rect.bottom > box.bottom) list.scrollTop += rect.top - box.top - box.height * .4;
+    }
+  }
+  return scrollY < 50 ? "" : rows[i].word;
+}
+function saveReading(leaving = false) {
+  clearTimeout(readTimer);
+  if (!reading || !posReady || reading.restoring || reading.paused) return;
+  // 点顶栏、返回整课时浏览器可能先滚动页面，离开时沿用最后一次停稳的词。
+  // 回到页首展开导图不清空刚才读到的位置。
+  const point = leaving && reading.point ? reading.point : paintReading() || reading.point || "";
+  const now = Date.now();
+  reading.point = point;
+  reading.seconds += Math.min(90, (now - reading.since) / 1000);
+  reading.since = now;
+  Study.rememberBook(reading, point, Math.round(reading.seconds));
+}
+function leaveReading() {
+  if (!reading) return;
+  saveReading(true);
+  cancelAnimationFrame(readFrame);
+  readFrame = null;
+  reading = null;
+  document.body.classList.remove("reading-round");
+  document.body.classList.toggle("mask", S.mask);
+  $("#readDock").hidden = true;
+  $("#peekScrim").before($("#fabs"));
+  stopMarathon();
+}
+function renderReading() {
+  const {rows, label, planned, group} = reading;
+  const entries = group.entries.filter(e => rows.some(x => x.word === e.word));
+  document.body.classList.add("reading-round");
+  $("#readDock").hidden = false;
+  $("#crumb").textContent = `U${L.unit} L${L.lesson}`;
+  document.title = `${label} · ${group.title} · 四级词汇`;
+  $("#peekScrim").before($("#fabs"));
+  $("#lessonHead").innerHTML = `<div class="read-kicker"><span>${planned ? "今日新词" : "自主加学"} · ${label}</span>
+    <a class="read-link" href="#/${L.id}/g${group.no}">${icon("book")} 整课</a></div>
+    <div class="read-title"><h1>${esc(group.title)}</h1>
+      <div id="readTools"><button id="readMap" aria-expanded="false" aria-controls="roundMap" title="展开整群导图">导图</button></div></div>`;
+  $("#readIndex").innerHTML = rows.map(({word, no}) => `<div class="read-row">
+    <button data-goto="${esc(word)}"><span>${String(no).padStart(2,"0")}</span>${esc(word)}${icon("check")}</button>
+    <button class="spk" data-say="${esc(word)}" aria-label="朗读 ${esc(word)}">${SPEAKER_SVG}</button>
+    </div>`).join("");
+  $("#readTools").append($("#fabs"));
+  $("#groups").innerHTML = `<section class="group" id="g${group.no}" data-g="${group.no}">
+    <div class="mapbox read-map" id="roundMap" hidden>${mapHTML(group.map, true)}${mapCompact(group.map)}</div>
+    ${entries.map(cardHTML).join("")}</section>`;
+  $("#readMap").onclick = e => {
+    const map = $("#roundMap"), button = e.currentTarget;
+    map.hidden = !map.hidden;
+    button.setAttribute("aria-expanded", String(!map.hidden));
+    button.title = map.hidden ? "展开整群导图" : "收起整群导图";
+  };
+  for (const el of $$(".read-map .node.entry")) el.classList.toggle("outside", !rows.some(x => x.word === el.dataset.goto));
+  updateProgress();
+  const target = rows.find(x => x.word === reading.v.point);
+  reading.point = reading.target = target?.word;
+  if (target) document.getElementById("w-" + target.word)?.scrollIntoView({block: "start"});
+  else scrollTo(0, 0);
+  paintReading();
+  const round = reading;
+  requestAnimationFrame(() => { if (reading === round) reading.restoring = false; });
+}
+$("#readMask").onclick = () => {
+  reading.mask = !reading.mask;
+  $$("#groups .show").forEach(el => el.classList.remove("show"));
+  paintReading();
+};
+$("#readPeek").onclick = () => { openPeek(null, "list"); };
+$("#readDone").onclick = () => {
+  saveReading();
+  stopMarathon();
+  Study.beginBookQuiz(reading, reading.group);
+};
+window.addEventListener("pagehide", () => saveReading(true));
+document.addEventListener("visibilitychange", () => {
+  if (!reading) return;
+  if (document.hidden) saveReading(true);
+  reading.paused = document.hidden;
+  reading.since = Date.now();
+});
+
 function renderLesson() {
+  if (reading) { renderReading(); return; }
   const [a, b] = L.pages;
   $("#crumb").textContent = matchMedia("(max-width:600px)").matches ? `U${L.unit} · L${L.lesson}` : `Unit ${L.unit} · Lesson ${L.lesson}`;   // 手机顶栏放不下全称
   document.title = `U${L.unit} L${L.lesson} · 四级词汇`;
@@ -459,6 +574,7 @@ function renderLesson() {
     <a class="pickBtn" href="#/log/${L.id}">${icon("notebook")} 学习记录</a>`;
   $("#groups").innerHTML = L.groups.map(g => `<section class="group" id="g${g.no}" data-g="${g.no}">
       <div class="ghead"><span class="gno">词以群记 ${g.no}</span><span class="gtitle">${esc(g.title)}</span><span class="learned" data-learned="${g.no}"></span>
+        <span data-group-start="${g.no}">${Study.bookLink(L.id, g)}</span>
         ${BOOK.hasPages ? `<button class="src-btn" data-pages="${g.pages[0]}-${g.pages[1]}">${icon("book")} 看原书</button>` : ""}</div>
       <div class="mapbox">${mapHTML(g.map, true)}${mapCompact(g.map)}</div>
       ${g.entries.map(cardHTML).join("")}
@@ -504,7 +620,6 @@ async function loadLesson(id) {
     WORDMAP.set(e.word, {word: e.word, senses: e.prons.flatMap(p => p.senses), ipa: e.prons.map(p => p.ipa).join(" "), no: e.no, entry: e, ext: false});
     for (const x of e.ext || []) if (!WORDMAP.has(x.word)) WORDMAP.set(x.word, {word: x.word, senses: x.senses, ipa: x.ipa, no: e.no, entry: e, ext: true});
   }
-  renderLesson();
 }
 
 /* ---------- 路由：#/ 首页、#/drill…、#/list/…、#/week…（study.js）；#/u07-l01、#/u07-l01/g2、#/u07-l01/w/margin、
@@ -522,6 +637,7 @@ function scrollBack(y, h = location.hash) {
   })();
 }
 async function route() {
+  leaveReading();
   const ready = BOOK.parts.flatMap(p => p.units.flatMap(u => u.lessons)).filter(l => l.ready);
   if (!ready.length) { $("#groups").innerHTML = `<p class="empty">还没有生成任何课。</p>`; return; }
   const last = ready.some(l => l.id === store.get("last")) ? store.get("last") : ready[0].id;
@@ -564,12 +680,29 @@ async function route() {
   }
   const m = h.match(lessonRoute);
   const id = m && ready.some(l => l.id === m[1]) ? m[1] : last;
-  const reuse = L && L.id === id;
-  await loadLesson(id);
+  try { await loadLesson(id); }
+  catch (err) {
+    if (location.hash === h) {
+      $("#lessonHead").textContent = "";
+      $("#groups").innerHTML = '<p class="empty">课文加载失败，进度已保留。<button id="retryLesson">重试</button></p>';
+      $("#retryLesson").onclick = route;
+    }
+    return;
+  }
   if (location.hash !== h) return;
-  store.set("last", id);
-  if (reuse) renderLesson();   // 从设置页返回时重画，标题和进度跟上
   const t = m && m[2];
+  if (t?.startsWith("read")) {
+    const round = Study.openBook(id + "-g" + t.slice(4));
+    if (!round) { location.replace("#/"); return; }
+    if (round.v.quizAt) { location.replace("#/drill/book/" + round.id); return; }
+    const group = L.groups.find(g => g.no === round.rows[0].group);
+    reading = {...round, group, since: Date.now(), seconds: round.v.seconds, restoring: true, mask: S.mask};
+    lessonScroll = null;
+    renderLesson();
+    return;
+  }
+  store.set("last", id);
+  renderLesson();
   if (t === "learn") { location.replace("#/log/" + id); return; }
   if (t === "cont") {   // 首页「继续」：回到上次读到的那个词群的开头（标题 + 导图），不直接跳到那个词；地址换成词群锚点
     // 读到的词群已经勾为学过（比如跟着电子书和视频学完再勾的），就去最后一个勾过的词群的下一群
@@ -607,8 +740,18 @@ function restorePos(id) {
 let posTimer = null;
 addEventListener("scroll", () => {
   clearTimeout(posTimer);
+  if (reading) {
+    // 每帧最多检查一次词条切换。侧栏即时跟随，等滚动停稳再持久化。
+    if (readFrame === null) readFrame = requestAnimationFrame(() => {
+      readFrame = null;
+      paintReading(true);
+    });
+    clearTimeout(readTimer);
+    readTimer = setTimeout(saveReading, 150);
+    return;
+  }
   posTimer = setTimeout(() => {
-    if (!L || $("#lessonView").hidden) return;
+    if (!L || reading || $("#lessonView").hidden) return;
     syncDrawerPosition(visibleGroup());
     if (!posReady) return;
     const card = scrollY < 120 ? null : $$(".card").find(c => c.getBoundingClientRect().bottom > 70);   // 顶栏 52px 下第一张露出来的卡
@@ -618,8 +761,11 @@ addEventListener("scroll", () => {
 function gotoWord(w) {
   const hit = WORDMAP.get(w); if (!hit) return;
   const card = document.getElementById("w-" + hit.entry.word);
+  if (!card && reading) { openPeek(); setPeekTab("map"); peekFoot(w); highlightBookWord(w); return; }
+  if (!card) return;
+  if (reading) reading.point = reading.target = hit.entry.word;
   const target = hit.ext ? card.querySelector(`[data-ext="${CSS.escape(w)}"]`) || card : card;
-  target.scrollIntoView({behavior: "smooth", block: "center"});
+  target.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: reading ? "start" : "center"});
   card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1400);
 }
 
@@ -851,7 +997,13 @@ document.addEventListener("click", e => {
     const card = t.closest(".card"), w = card.dataset.word;
     setKnown(w, !known.has(w));
     card.classList.toggle("known", known.has(w)); t.textContent = known.has(w) ? "✓ 已会" : "标为已会";
+    t.setAttribute("aria-pressed", String(known.has(w)));
     $$(`.node[data-goto="${CSS.escape(w)}"]`).forEach(n => n.classList.toggle("known", known.has(w)));
+    if (reading) paintReading();
+    else {
+      const g = L.groups.find(g => g.entries.some(e => e.word === w));
+      if (g) $(`[data-group-start="${g.no}"]`).innerHTML = Study.bookLink(L.id, g);
+    }
     updateProgress(); return;
   }
   const masked = t.closest(".mask .sense,.mask .zh,.mask .tip,.mask .xm");
@@ -905,20 +1057,23 @@ function renderSettings() {
         ${seg("dailyMinutes", MINUTE_OPTIONS)}</div>
       <div class="row"><span><b>复习很满时</b><small>只在复习占满时长时生效；复习不忙时会自动多排新词</small></span>
         ${seg("minNew", [[0, "先清复习"], [5, "保底 5 词"], [10, "保底 10 词"]])}</div>
-      <div class="row"><span><b>每轮词数</b><small>把今日计划拆成几小轮，方便分次完成，明天生效</small></span>
+      <div class="row"><span><b>每轮词数</b><small>复习和单卡学习按此分轮，明天生效。书本学习按词群分段。</small></span>
         ${seg("roundSize", [[10, "10"], [15, "15"], [20, "20"], [0, "不限"]])}</div>
       <div class="row"><span><label for="settingsTargetDate"><b>首轮过完目标日</b></label><small>选填；想在某天前过完第一轮可填，系统会自动调节每天新词量</small></span><input id="settingsTargetDate" type="date" data-set="targetDate" value="${esc(S.targetDate)}"></div>
       <div class="row"><span><label for="settingsExamDate"><b>考试日期</b></label><small>选填，用于首页倒计时和考前复习安排</small></span><input id="settingsExamDate" type="date" data-set="examDate" value="${esc(S.examDate)}"></div>
-      ${sw("contextChunks", "句中语境理解（中文词块排序）", "有极简测试句时，回炉和新词最后一关会加入词块排序。默认关闭。")}
+      ${sw("contextChunks", "句中语境理解（中文词块排序）", "有测试句时，回炉和单卡闯关的最后一关会加入词块排序。")}
     </section>
-    <section class="panel"><h2>新词闯关</h2>
+    <section class="panel"><h2>新词学习</h2>
+      <div class="row"><span><b>学习方式</b><small>书本按词群连读，每轮最多 12 词。读完看词选义，错词再试一次。进行中的单卡轮先接着做完。</small></span>
+        ${seg("newStudy", [["book", "书本"], ["cards", "单卡闯关"]])}</div>
+      ${S.newStudy === "cards" ? `
       <div class="row"><span><b>每个新词过几关</b><small>先看词卡再考几关；1 关最快，后续靠复习巩固</small></span>
         ${seg("learnStages", [[1, "1 关"], [2, "2 关"], [3, "3 关"]])}</div>
       ${stages >= 2 ? sw("quizListen", "新词听音关卡", S.contextChunks && stages === 2
         ? "没有测试句时，关闭听音可改为看义选词" : "关闭后第 2 关改为看义选词") : ""}
       ${stages >= 3 ? sw("quizSpell", "新词拼写关卡", S.contextChunks
         ? "关闭句中语境理解后可使用拼写关卡" : "关闭后第 3 关改为看义选词或语境填空") : ""}
-      ${sw("autoEx", "新词自动读例句", "看新词卡时顺带自动朗读例句")}
+      ${sw("autoEx", "新词自动读例句", "看新词卡时顺带自动朗读例句")}` : ""}
       ${sw("autoNext", "答对后自动下一题", "选择题和拼写答对后短暂停顿并自动继续")}
     </section>
     <section class="panel"><h2>课文阅读</h2>
@@ -1095,10 +1250,10 @@ function needsOnboarding() {
 }
 const setupTitles = ["每天从「今日学习」开始", "先安排你的学习时间", "选一个适合你的练法", "今天就这样学"];
 const setupPractice = [
-  ["认词", "自动读词，看词选义", 1, true],
-  ["安静学习", "不自动播放，只练看词选义", 1, false],
-  ["加练听力", "看词选义，再听音选义", 2, true],
-  ["加练拼写", "看词选义、听音选义，再练拼写", 3, true]
+  ["书本学习", "按词群连读，抽查时自动读词", 1, true],
+  ["安静读书", "按词群连读，抽查时不自动播放", 1, false],
+  ["单卡加练听力", "看词选义，再听音选义", 2, true],
+  ["单卡加练拼写", "看词选义、听音选义，再练拼写", 3, true]
 ];
 let setupStep, followExam;
 function setupChoices(id, name, options, selected) {
@@ -1109,11 +1264,12 @@ function setupSettings() {
   const v = Object.fromEntries(new FormData(onboardingForm));
   const [, , learnStages, autoSay] = setupPractice[+v.practice];
   return {dailyMinutes: +v.minutes, examDate: v.examDate, targetDate: v.targetDate,
-    roundSize: +v.round, minNew: +v.floor, learnStages, autoSay, quizListen: autoSay, quizSpell: autoSay};
+    roundSize: +v.round, minNew: +v.floor, newStudy: learnStages === 1 ? "book" : "cards", learnStages, autoSay, quizListen: autoSay, quizSpell: autoSay};
 }
 function setupSummary() {
   const s = setupSettings(), {plan} = Study.firstPlan(s), count = plan.newItems.length;
-  const size = s.roundSize || count, rounds = Math.ceil(count / size);
+  const size = plan.bookMode ? plan.newItems.filter(x => x.section === plan.newItems[0].section).length : s.roundSize || count;
+  const rounds = plan.bookMode ? new Set(plan.newItems.map(x => x.section)).size : Math.ceil(count / size);
   const minutes = Math.ceil(count * plan.budget.newSeconds / 60);
   const practice = setupPractice[+onboardingForm.elements.practice.value][1];
   const late = s.targetDate && plan.finish > s.targetDate;
@@ -1203,7 +1359,7 @@ function buildSteps() {
   const zh = S.withZh, steps = [];
   const scope = S.scope === "group" ? $$(".card", currentGroup()) : $$(".card");
   for (const card of scope) {
-    if (card.offsetParent === null) continue;   // 被「隐藏已会」藏起来的跳过
+    if (card.offsetParent === null || reading && known.has(card.dataset.word)) continue;
     const e = entryOf(card), q = s => card.querySelector(s);
     steps.push({card, el: q(".word"), run: f => speak(e.word, f), gap: 400});
     steps.push({card, el: q(".word"), run: f => speak(e.word, f)});
@@ -1251,8 +1407,14 @@ const peekOpen = () => peek.classList.contains("open");
 /* 读到哪张卡：屏幕上方 40% 处的那张（和磨耳朵判断当前词群的办法一样） */
 function readingCard(sec) {
   const cs = $$(".card", sec).filter(c => c.offsetParent !== null);
+  if (reading && scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+    // 末尾多个词同时可见时，保留刚刚通过词表定位的那个词。
+    const selected = cs.find(c => c.dataset.word === reading.target && c.getBoundingClientRect().top >= 50);
+    return selected || cs.at(-1);
+  }
   let cur = cs[0];
-  for (const c of cs) if (c.getBoundingClientRect().top < innerHeight * 0.4) cur = c;
+  const edge = reading ? Math.min(180, innerHeight * .32) : innerHeight * .4;
+  for (const c of cs) if (c.getBoundingClientRect().top < edge) cur = c;
   return cur;
 }
 /* 词表里的一行：序号 · 单词 · 音标 · 释义；展开后是记忆法、扩展词和「跳到」 */
@@ -1264,16 +1426,21 @@ const peekRow = (e, cls = "", mark = "", go = true) => `<li class="pk${cls}${kno
       ${go ? `<button class="pkgo" data-pkgo="${esc(e.word)}">跳到这张卡 ↓</button>` : ""}</div></li>`;
 /* src：别的页面借这个浮层用（学习新词）：{g 词群, map 词条查表, rows 词表各行 HTML, tab 词表标签后缀, masked 遮住释义（点了只读音）, say(w) 读音}；课文页不传 */
 let peekSrc = null;
-function openPeek(src = null) {
+function openPeek(src = null, tabName = "") {
   let g, map, rows, tab, note;
   if (src) ({g, map, rows, tab} = src), note = src.masked ? "这题答完再看释义；现在点词只读音" : "点一行展开记忆法、读一遍";
   else {
     const sec = L && currentGroup(); if (!sec) return;
     g = L.groups.find(x => x.no === +sec.dataset.g); map = WORDMAP;
     const here = readingCard(sec), hi = here ? g.entries.findIndex(e => e.word === here.dataset.word) : -1;
-    rows = g.entries.map((e, i) => peekRow(e, i < hi ? " read" : i === hi ? " here" : "", i === hi ? `<span class="pkhere">▸ 读到这</span>` : "")).join("");
-    tab = hi >= 0 ? ` · 读到 ${hi + 1}/${g.entries.length}` : "";
-    note = `${S.mask ? "背诵模式：点一行看释义" : "点一行展开记忆法、读一遍"}；课文不会动，「跳到这张卡」才过去`;
+    const entries = reading ? g.entries.filter(e => reading.v.words.includes(e.word)) : g.entries;
+    const selected = entries.indexOf(g.entries[hi]);
+    rows = entries.map((e, i) => {
+      const jump = reading ? `<button class="pk-jump" data-pkgo="${esc(e.word)}" aria-label="定位到 ${esc(e.word)}">${icon("locate")}</button>` : "";
+      return peekRow(e, i < selected ? " read" : i === selected ? " here" : "", (i === selected ? '<span class="pkhere">读到这</span>' : "") + jump, !reading);
+    }).join("");
+    tab = selected >= 0 ? ` · ${reading ? "本轮 " : "读到 "}${selected + 1}/${entries.length}` : "";
+    note = `${(reading ? reading.mask : S.mask) ? "背诵模式，点一行看释义" : "点一行展开记忆法、读一遍"}，关闭后回到原处`;
   }
   peekSrc = src;
   peek.classList.toggle("lmask", !!(src && src.masked));
@@ -1282,17 +1449,17 @@ function openPeek(src = null) {
     <div class="pkbody">
       <div class="pkpane" data-pane="map"><div class="mapbox pkmap">${mapHTML(g.map, true, map)}${mapCompact(g.map, map)}</div>
         <p class="pknote">${src && src.masked ? "这题答完再看释义；现在点词只读音" : `点导图里的词，下面显示它的释义${src ? "" : "；课文不会动"}`}</p></div>
-      <div class="pkpane" data-pane="list"><p class="pknote">${note}</p>
+      <div class="pkpane" data-pane="list">${reading ? `<div class="pk-recall"><span>点词看记法，点箭头回到正文</span><button data-peek-mask aria-pressed="${reading.mask}">${reading.mask ? "看释义" : "遮释义"}</button></div>` : `<p class="pknote">${note}</p>`}
         <ol class="pklist">${rows}</ol></div></div>
     <ol class="pkfoot" hidden></ol>`;
   peek.classList.add("open"); $("#peekScrim").classList.add("open"); (src ? $("#lpFab") : $("#peekFab"))?.classList.add("on");
-  setPeekTab(store.get("peekTab", "list"));
+  setPeekTab(tabName || store.get("peekTab", "list"), !tabName);
   /* 词表长、读到的那行在下面看不见时，滚到它，让前面读过的几行露出来 */
   const h = peek.querySelector(".pk.here"), body = peek.querySelector(".pkbody");
   if (h && h.offsetTop + h.offsetHeight > body.clientHeight) body.scrollTop = h.offsetTop - body.clientHeight * 0.6;
 }
-function setPeekTab(v) {
-  store.set("peekTab", v);
+function setPeekTab(v, remember = true) {
+  if (remember) store.set("peekTab", v);
   $$("[data-pktab]", peek).forEach(b => b.classList.toggle("on", b.dataset.pktab === v));
   $$(".pkpane", peek).forEach(p => { p.hidden = p.dataset.pane !== v; });
   if (v !== "map") { peek.querySelector(".pkfoot").hidden = true; return; }
@@ -1306,9 +1473,18 @@ function peekFoot(w) {
   const hit = (peekSrc ? peekSrc.map : WORDMAP).get(w); if (!hit) return;
   if (peekSrc && peekSrc.masked) { peekSay(w); return; }
   const foot = peek.querySelector(".pkfoot");
-  foot.innerHTML = peekRow(hit.entry, " open", "", !peekSrc); foot.hidden = false;
+  foot.innerHTML = peekRow(hit.entry, " open", "", !peekSrc && (!reading || reading.v.words.includes(hit.entry.word))); foot.hidden = false;
   if (hit.ext) foot.querySelector(`[data-pkext="${CSS.escape(w)}"]`)?.classList.add("hit");
   peekSay(w);
+}
+function highlightBookWord(word) {
+  const nodes = $$(".node[data-goto]", peek).filter(el => el.dataset.goto === word);
+  nodes.forEach(el => el.classList.add("target"));
+  const here = nodes.find(el => el.offsetWidth) || peek.querySelector(".pk.here");
+  if (here) {
+    const body = peek.querySelector(".pkbody");
+    body.scrollTop += here.getBoundingClientRect().top - body.getBoundingClientRect().top - body.clientHeight / 3;
+  }
 }
 function closePeek() {
   if (!peekOpen()) return;
@@ -1320,6 +1496,13 @@ $("#peekScrim").onclick = closePeek;
 peek.addEventListener("click", e => {
   const t = e.target;
   if (t.closest("#peekClose")) { closePeek(); return; }
+  if (t.closest("[data-peek-mask]") && reading) {
+    const on = t.getAttribute("aria-pressed") !== "true";
+    t.setAttribute("aria-pressed", String(on));
+    t.textContent = on ? "看释义" : "遮释义";
+    $$(".pklist .open", peek).forEach(el => el.classList.remove("open"));
+    return;
+  }
   const go = t.closest("[data-pkgo]"); if (go) { closePeek(); gotoWord(go.dataset.pkgo); return; }
   const tab = t.closest("[data-pktab]"); if (tab) { setPeekTab(tab.dataset.pktab); return; }
   const node = t.closest("[data-goto]"); if (node) { peekFoot(node.dataset.goto); return; }
@@ -1359,11 +1542,33 @@ Sync.on(changed => {
   loadKnown(); loadSettings(); applySettings(); applySide();
   if (onboarding.open && !needsOnboarding()) onboarding.close();
   if (!BOOK) return;
+  Study.reconcileBook(changed);
   const ready = BOOK.parts.flatMap(p => p.units.flatMap(u => u.lessons)).filter(l => l.ready);
   const last = store.get("last");
   const moved = ready.some(l => l.id === last) && (changed.includes("last") || changed.includes("pos:" + last));
   if (location.hash === "#/settings") { renderSettings(); renderDrawer(); return; }
-  if (!$("#studyView").hidden) { Study.refresh(); return; }   // 首页、巩固不跟着别处的阅读位置跳
+  if (!$("#studyView").hidden) { Study.refresh(changed); return; }
+  if (reading) {
+    const v = Sync.get("book:" + reading.id, 0);
+    if (!v || v.reset !== reading.v.reset || v.finished) { location.replace("#/"); return; }
+    if (v.quizAt) { location.replace("#/drill/book/" + reading.id); return; }
+    if (changed.includes("book:" + reading.id) && (v.pointAt > (reading.v.pointAt || 0) || v.words.length !== reading.v.words.length)) {
+      reading.v = v;
+      reading.rows = Study.openBook(reading.id)?.rows || reading.rows;
+      reading.seconds = v.seconds;
+      reading.restoring = true;
+      renderReading();
+    } else {
+      for (const el of $$("#groups .card")) {
+        const on = known.has(el.dataset.word);
+        el.classList.toggle("known", on);
+        el.querySelector(".knowBtn").setAttribute("aria-pressed", String(on));
+        el.querySelector(".knowBtn").textContent = on ? "✓ 已会" : "标为已会";
+      }
+      paintReading();
+    }
+    return;
+  }
   if (moved) {
     const [, u, l] = last.match(/u(\d+)-l(\d+)/);
     toast(`已接上其他设备的进度：Unit ${+u} · Lesson ${+l}`);

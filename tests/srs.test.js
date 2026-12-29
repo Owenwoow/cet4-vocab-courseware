@@ -7,6 +7,67 @@ const assert = require("node:assert/strict");
 const SRS = require("../site/srs.js");
 const Recall = require("../site/recall.js");
 
+test("书本按教材固定分段，2327 个主词不重不漏，所有预算都不人为留下 1～2 词", () => {
+  const b = require("../site/data/book.json");
+  let groups = 0, count = 0, large = 0;
+  for (const l of b.parts[0].units.flatMap(u => u.lessons)) {
+    const lesson = require(`../site/data/lessons/${l.id}.json`);
+    let n = 0;
+    for (const g of l.groups) {
+      const entries = lesson.groups.find(x => x.no === g.no).entries;
+      assert.equal(g.count, entries.length);
+      const sizes = new Map();
+      for (const [i, e] of entries.entries()) {
+        assert.deepEqual(b.search[e.word], [l.id, ++n, 0]);
+        const {section} = SRS.bookSection(l.id, g.no, i, entries.length);
+        sizes.set(section, (sizes.get(section) || 0) + 1);
+      }
+      groups++; count += entries.length; large += +(entries.length > 20);
+      assert.equal(sizes.size, Math.ceil(entries.length / 12));
+      assert.ok(Math.max(...sizes.values()) <= 12 && Math.max(...sizes.values()) - Math.min(...sizes.values()) <= 1);
+    }
+  }
+  assert.deepEqual([groups, count, large], [195, 2327, 8]);
+  for (let size = 4; size <= 12; size++) {
+    const rows = Array.from({length: size}, () => ({section: "first"}));
+    for (let n = 1; n <= size; n++) {
+      const chosen = SRS.bookCount(rows, n, 5);
+      assert.ok(chosen >= 3 && (chosen === size || chosen <= size - 3));
+    }
+  }
+});
+
+test("书本取词保留复习安排，先续读再接下一段，书末绕回补缺", () => {
+  const book = Array.from({length: 34}, (_, i) => ({word: "w" + i, lid: "u01-l01", no: i + 1,
+    ...SRS.bookSection("u01-l01", i < 24 ? 1 : 2, i < 24 ? i : i - 24, i < 24 ? 24 : 10)}));
+  const old = [{word: "old", card: SRS.freshCard("2026-01-01", "old")}];
+  const day = "2026-01-02", opt = {minutes: 20, book, minNew: 5};
+  const regular = SRS.makeDailyPlan(old, day, opt), reading = SRS.makeDailyPlan(old, day, {...opt, bookMode: true});
+  assert.deepEqual(regular.items, reading.items);
+  assert.equal(reading.newItems.length, 24);
+  const last = [book.at(-1).section, {finished: 100}];
+  assert.equal(SRS.bookOrder(book, book.slice(0, 24), [last])[0].word, "w0");
+  const active = [book[12].section, {at: 30, words: ["w14"]}];
+  assert.equal(SRS.bookOrder(book, book.slice(0, 24), [active, last])[0].word, "w12");
+  assert.equal(SRS.bookCount(book, 0, 0), 0);
+  assert.equal(SRS.bookCount(book, 5, 5), 5);
+});
+
+test("同段合并不会从抽查退回阅读，保留双方错题，已完成和显式重学优先", () => {
+  const key = "book:u01-l04-g17-1", merge = (a,b) => SRS.mergeStudyRecord(key, a, b);
+  const read = {v: 1, at: 3, words: ["a", "b"], point: "b", pointAt: 3, seconds: 8, missed: {}};
+  const a = [{...read, quizAt: 4, at: 5, order: ["b","a"], missed: {b: 1}}, 5];
+  const b = [{...read, quizAt: 4, at: 6, order: ["b","a"], missed: {a: 2}}, 6];
+  assert.equal(merge([read, 10], a)[0].quizAt, 4);
+  assert.equal(merge([read, 3], [{...read, point: "", pointAt: 0, at: 10}, 10])[0].point, "b");
+  assert.deepEqual(merge(a, b), merge(b, a));
+  assert.deepEqual(merge(a, b)[0].missed, {a: 2, b: 1});
+  const end = [{...a[0], finished: 9}, 9];
+  assert.equal(merge(merge(a,b), end)[0].finished, 9);
+  assert.equal(merge(end, [{...read, reset: 11},11])[0].finished, undefined);
+  assert.deepEqual(merge(end, [0,12]), [0,12]);
+});
+
 const MON = "2026-10-05", TUE = "2026-10-06", WED = "2026-10-07", THU = "2026-10-08", FRI = "2026-10-09";
 const SAT = "2026-10-10", SUN = "2026-10-11";
 

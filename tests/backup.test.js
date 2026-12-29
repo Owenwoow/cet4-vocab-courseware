@@ -6,6 +6,20 @@ const Backup = require("../site/backup.js");
 const SRS = require("../site/srs.js");
 const Recall = require("../site/recall.js");
 
+test("书本阅读位置属于学习记录，备份只恢复当天的抽查队列，旧日留位置", () => {
+  const now = Date.now(), day = SRS.today(now), key = "book:u01-l04-g17-1";
+  const state = {v:1, at:now, d:day, words:["infant","idle"], point:"idle", seconds:40, quizAt:now, order:["idle","infant"], missed:{idle:1}};
+  const data = {[key]:[state,now]};
+  assert.equal(Backup.catOf(key), "study");
+  assert.deepEqual(Backup.parse(Backup.text(data, now, "test")).d, data);
+  const plan = t => Object.fromEntries(Backup.plan({}, data, ["study"], "merge", t))[key][0];
+  assert.deepEqual(plan(now), state);
+  const next = plan(now + 86400000);
+  assert.equal(next.point, "idle"); assert.equal(next.order, undefined); assert.deepEqual(next.missed, {});
+  assert.equal(Backup.parse(Backup.text({[key]:[{...state,order:5},now]}, now, "test")), null);
+  assert.deepEqual(Backup.plan(data, {}, ["study"], "overwrite", now), [[key,[0,now]]]);
+});
+
 const ALL = Backup.CATS.map(c => c.id);
 const DEF = {voice: "ava", rate: 1, roundSize: 25, autoSay: true};
 const toObj = pairs => Object.fromEntries(pairs);

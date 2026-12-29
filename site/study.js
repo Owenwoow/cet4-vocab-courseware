@@ -76,6 +76,7 @@ const Study = (() => {
     for (const g of les.groups) {
       if (!groupNos.includes(g.no)) continue;
       pairs.push([`learn:${les.id}:g${g.no}`, date]);
+      pairs.push(...clearBookGroup(les.id, g.no));
       for (const e of g.entries) {
         const v = vocabGet(e.word);
         if (v && !(v.bk && v.bk[2])) pairs.push(["vocab:" + e.word, 0]);
@@ -93,6 +94,7 @@ const Study = (() => {
     for (const g of les.groups) {
       if (!groupNos.includes(g.no)) continue;
       pairs.push([`learn:${les.id}:g${g.no}`, 0]);
+      pairs.push(...clearBookGroup(les.id, g.no));
       const words = new Set(g.entries.map(e => e.word));
       for (const [key, event] of Sync.entries("quick:check:")) if (event && words.has(event.word)) pairs.push(["quick:check:" + key, 0]);
       for (const e of g.entries) {
@@ -167,9 +169,24 @@ const Study = (() => {
   const taskRecord = (life, day = T()) => Sync.get(SRS.taskKey(day, life), 0) || {};
   const recallSchedule = c => ({...Object.fromEntries(Object.entries(c).filter(([k]) => ["a", "s", "d", "l", "r", "n", "t", "h", "v", "z"].includes(k))),
     recall: Object.fromEntries(Object.entries(c.recall).filter(([k]) => ["level", "days", "day", "result"].includes(k)))});
-  const bookWords = () => Object.entries(BOOK.search).filter(([, ref]) => !ref[2])
-    .map(([word, ref]) => ({word, lid: ref[0], no: ref[1], order: +ref[0].slice(1, 3) * 1e6 + +ref[0].slice(5) * 1e4 + ref[1]}))
-    .sort((a, b) => a.order - b.order);
+  let indexedBook, indexedWords;
+  function bookWords() {
+    if (indexedBook === BOOK) return indexedWords;
+    const index = new Map();
+    for (const p of BOOK.parts) for (const u of p.units) for (const l of u.lessons.filter(x => x.ready)) {
+      const refs = [];
+      for (const g of l.groups) for (let i = 0; i < g.count; i++) refs.push(SRS.bookSection(l.id, g.no, i, g.count));
+      index.set(l.id, refs);
+    }
+    indexedBook = BOOK;
+    indexedWords = Object.entries(BOOK.search).filter(([, ref]) => !ref[2])
+      .map(([word, [lid, no]]) => ({word, lid, no, ...index.get(lid)?.[no - 1], order: +lid.slice(1, 3) * 1e6 + +lid.slice(5) * 1e4 + no}))
+      .sort((a, b) => a.order - b.order);
+    return indexedWords;
+  }
+  const bookMode = (settings = S) => settings.newStudy !== "cards" && !!bookWords()[0]?.section;
+  const bookRecords = () => Sync.entries("book:").filter(([, v]) => v?.v === 1);
+  const clearBookGroup = (lid, g) => bookRecords().filter(([id]) => id.startsWith(`${lid}-g${g}-`)).map(([id]) => ["book:" + id, 0]);
   function recentTiming(day) {
     let revN = 0, revSec = 0, newN = 0, newSec = 0;
     for (let i = 0; i < 7; i++) {
@@ -193,10 +210,11 @@ const Study = (() => {
     const minutes = Math.max(5, Math.min(180, +settings.dailyMinutes || 20));
     const minNew = Math.max(0, Math.min(30, settings.minNew === 0 ? 0 : (+settings.minNew || 5)));
     const targetDate = typeof settings.targetDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(settings.targetDate) ? settings.targetDate : "";
-    const learnStages = Math.min(3, Math.max(1, +settings.learnStages || 1));
+    const learnStages = bookMode(settings) ? 1 : Math.min(3, Math.max(1, +settings.learnStages || 1));
     const goal = planGoal(day, book, preview, targetDate);
     return {minutes, minNew, targetDate, goal, learnStages, book, allCards: allCards(), known,
-      learnMarks: learnMarks(), lastLesson: store.get("last"), ...timing, ...base};
+      bookMode: bookMode(settings), bookRecords: bookRecords(),
+      learnMarks: learnMarks(), lastLesson: bookMode(settings) ? null : store.get("last"), ...timing, ...base};
   }
   // 首页已按默认设置生成过未开始的词单。首次确认时连同分轮和目标基线一起替换。
   function firstPlan(settings) {
@@ -213,7 +231,7 @@ const Study = (() => {
     const minutes = Math.max(5, Math.min(180, +S.dailyMinutes || 20));
     const minNew = Math.max(0, Math.min(30, S.minNew === 0 ? 0 : (+S.minNew || 5)));
     const targetDate = typeof S.targetDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(S.targetDate) ? S.targetDate : "";
-    const learnStages = Math.min(3, Math.max(1, +S.learnStages || 1));
+    const learnStages = bookMode() ? 1 : Math.min(3, Math.max(1, +S.learnStages || 1));
     let p = Sync.get(key, 0);
     if (!p || p.v !== 1 || p.d !== day || !Array.isArray(p.items) || !Number.isFinite(p.budget?.limit)) {
       p = {...SRS.makeDailyPlan(liveCards(), day, buildPlanOpt(day, {id: newId(), created: Date.now(), credited: logOf(day).dv || 0}, preview)), roundSize: +S.roundSize || 0, learnStages};
@@ -227,10 +245,10 @@ const Study = (() => {
     if (p.startedAt) return p;
     const stale = p.budget.minutes !== minutes || (p.budget.minNew ?? 5) !== minNew
       || (p.targetDate || "") !== targetDate || (p.learnStages && p.learnStages !== learnStages)
-      || !Array.isArray(p.newItems);
+      || !Array.isArray(p.newItems) || !!p.bookMode !== bookMode();
     if (stale) {
       if (dailyStarted(p)) start = true;
-      else p = {...p, ...SRS.makeDailyPlan(liveCards(), day, buildPlanOpt(day, {credited: p.credited, id: start ? newId() : p.id, created: p.created}, preview)), learnStages};
+      else p = {...p, bookMode: false, ...SRS.makeDailyPlan(liveCards(), day, buildPlanOpt(day, {credited: p.credited, id: start ? newId() : p.id, created: p.created}, preview)), learnStages};
     }
     // 重算的词单在开始时才写回，沿用当天的分轮大小。
     if (start && !preview) { p = {...p, startedAt: Date.now(), learnStages}; Sync.set(key, p); }
@@ -521,7 +539,7 @@ const Study = (() => {
     const day = T(), live = liveCards(), current = new Map(live.map(x => [x.word, x]));
     const groups = new Set(learnMarks().filter(([, d]) => d === day).map(([key]) => key));
     const fresh = new Set(live.filter(x => x.vocab ? x.card.at === day :
-      x.card.p === day || groups.has(`${x.card.k}:g${x.card.g}`)).map(x => x.word));
+      x.card.p ? x.card.p === day : groups.has(`${x.card.k}:g${x.card.g}`)).map(x => x.word));
     const planned = new Map((status?.rows || []).filter(row => !row.waived && row.record.first).map(row => [row.life, row]));
     const rows = new Map();
     const take = (word, life, record) => {
@@ -574,6 +592,13 @@ const Study = (() => {
         <a class="today-recap-card night" href="#/drill/recap-night">${icon("moon")}<div><b>睡前回顾${done ? '<span class="recap-done">✓ 已回顾</span>' : ""}</b><small>${nightHint}</small></div><span class="recap-arrow" aria-hidden="true">›</span></a>
       </div>` : ""}</section>`;
   }
+  // 计划完成数包含跳过的熟词。实际新学只数今天通过学习流程建卡的词，补录整群不算加学。
+  function newSummary(plan) {
+    const day = T(), planned = new Set(plan.newItems?.map(x => x.word));
+    const fresh = allCards().filter(x => x.card.p === day && !known.has(x.word));
+    const extra = planned.size && fresh.filter(x => !planned.has(x.word)).length;
+    return fresh.length ? `今天新学 ${fresh.length} 词${extra ? `，含加学 ${extra} 词` : ""}` : "";
+  }
   function modToday() {
     const status = planStatus(), {plan, total, completed, finished, pendingRetries, retries, reviewTotal, reviewCompleted, reviewTodo, newTotal, newCompleted, newTodo} = status;
     const results = planResults(status), recap = todayRecap(status);
@@ -583,10 +608,13 @@ const Study = (() => {
     const subText = totalBook
       ? (!remaining ? "首轮已过完" : plan.finish ? `已学 ${covered}/${totalBook} · 预计 ${md(plan.finish)} 过完` : `已学 ${covered} / ${totalBook} 词`)
       : "日常学习";
+    const learned = bookMode() && newSummary(plan);
+    const nx = bookMode() && !reviewTodo && remaining ? nextBook(plan) : null;
+    const resume = nx ? `${esc(nx.label)} · ${nx.quiz ? "接着抽查" : nx.active ? "上次读到 " + esc(nx.word) : "从 " + esc(nx.word) + " 开始"}` : "";
     if (!total && !results.external) {
-      const next = remaining > 0 ? (progGet("learn") ? "继续学新词" : "开始学新词") : "";
+      const next = remaining > 0 ? (progGet("learn") || nx?.active || learned ? "继续学新词" : "开始学新词") : "";
       return `<wa-card class="mod today"><div slot="header" class="mh"><b>今日学习</b><span class="sub">${subText}</span></div>
-        <div class="today-next"><div><b>今天暂无到期词</b>${!remaining && totalBook ? `<p>全书 ${totalBook} 词已完成首轮，可在自由抽查里巩固。</p>` : `<p>可直接按小轮推进新词，随时可停。</p>`}</div>
+        <div class="today-next"><div><b>今天暂无到期词${learned ? " · " + learned : ""}</b>${!remaining && totalBook ? `<p>全书 ${totalBook} 词已完成首轮，可在自由抽查里巩固。</p>` : `<p>${resume || "可直接按小轮推进新词，随时可停。"}</p>`}</div>
         <div class="today-action">${next ? btn("#/drill/learn", next, 'variant="brand"', "medium") : btn("#/drill", "自由抽查", 'appearance="outlined"', "medium")}</div></div>${recap}</wa-card>`;
     }
     const kinds = {review: "到期复习", relearn: "遗忘重学", calibrate: "旧词校准"};
@@ -600,18 +628,18 @@ const Study = (() => {
     const retryText = pendingRetries ? ` · 还有 ${pendingRetries} 词待消化` : retries ? ` · 已回炉 ${retries} 词` : "";
     const hasMoreNew = remaining > 0;
     const nextTitle = !finished ? (reviewTodo ? "按自己的节奏，分次完成" : reviewTotal ? "复习已完成，继续学今日新词" : "按自己的节奏，开始今天的新词")
-      : "今日计划已完成";
-    const nextNote = !finished
+      : learned || "今日计划已完成";
+    const nextNote = resume || (!finished
       ? (reviewTodo && newTodo ? "先完成到期复习，再学今日新词；每轮随时可停。" : "剩余计划可分次完成。")
       : hasMoreNew ? `有余力可以再学一轮新词（每轮 ${extraNewRoundN()} 词），随时可停。`
-      : totalBook ? "全书首轮已过完，可在自由抽查里按需练习。" : "";
+      : totalBook ? "全书首轮已过完，可在自由抽查里按需练习。" : "");
     const partText = [reviewTotal ? `复习 ${reviewCompleted}/${reviewTotal}` : "", newTotal ? `新词 ${newCompleted}/${newTotal}` : ""].filter(Boolean).join(" · ");
     const progress = `${reviewTotal ? `计划内首答 ${results.completed}/${reviewTotal} 词${retryText}` : ""}${reviewTotal && newTotal ? " · " : ""}${newTotal ? `今日新词 ${newCompleted}/${newTotal} 词` : ""}${results.external ? ` · 计划外首答 ${results.external} 词` : ""}`;
     const adjustment = plan.credited || status.rows.some(row => row.waived || !row.x && !row.record.first);
     const deferNote = plan.targetDate && plan.finish && plan.finish > plan.targetDate
       ? `<p>已按每日时长预算自动顺延，预计 ${md(plan.finish)} 过完（原目标 ${md(plan.targetDate)}）。</p>` : "";
     const hasRecall = reviewTotal > 0 || results.rows.length > 0;
-    const todayAction = !finished ? btn("#/drill/due", progGet("due") || progGet("due-new") || completed ? "继续学习" : "开始学习", 'variant="brand"', "medium")
+    const todayAction = !finished ? btn("#/drill/due", progGet("due") || progGet("due-new") || completed || nx?.active ? "继续学习" : "开始学习", 'variant="brand"', "medium")
       : hasMoreNew ? btn("#/drill/learn", "继续学新词", 'variant="brand"', "medium")
       : btn("#/drill", "自由抽查", 'appearance="outlined"', "medium");
     return `<wa-card class="mod today"><div slot="header" class="mh"><b>今日学习</b><span class="sub">${subText}</span></div>
@@ -691,6 +719,11 @@ const Study = (() => {
     setHead("学习记录");
     if (!W) W = {want: new Map(), day: "today"};
     const learned = new Map(learnMarks()), all = seq();
+    const partial = new Map();
+    for (const {card} of allCards()) {
+      const key = `${card.k}:g${card.g}`;
+      partial.set(key, (partial.get(key) || 0) + 1);
+    }
     const fLid = focus || (nextGroups(1)[0] || {}).lid || store.get("last") || (all[0] || {}).lid;
     const fU = fLid ? +fLid.slice(1, 3) : 1;
     const on = key => (W.want.has(key) ? W.want.get(key) : learned.has(key));
@@ -704,9 +737,10 @@ const Study = (() => {
         return `<details class="lunit" data-u="${u.no}"${u.no === fU ? " open" : ""}><summary>Unit ${u.no}<small>已记 ${n}/${keys.length} 个词群</small></summary>
           ${ls.map(l => `<div class="lles" id="log-${l.id}"><div class="llh">Lesson ${l.no}</div>${l.groups.map(g => {
             const key = `${l.id}:g${g.no}`, d = learned.get(key);
+            const part = !d && partial.get(key);
             return `<label class="lrec${on(key) ? " on" : ""}"><input type="checkbox" data-g="${key}"${on(key) ? " checked" : ""}>
               <span class="lno">${g.no}</span><span class="gt">${esc(g.title)}</span>
-              ${d ? `<span class="ld" title="${d} 记为学过">${md(d)} 学过</span>` : ""}<span class="qn" data-qn="${key}">${counts.has(key) ? counts.get(key) + " 词" : ""}</span></label>`; }).join("")}</div>`).join("")}</details>`; }).join("")}
+              ${d ? `<span class="ld" title="${d} 记为学过">${md(d)} 学过</span>` : part ? `<span class="ld">${part} 词已学</span>` : ""}<span class="qn" data-qn="${key}">${counts.has(key) ? counts.get(key) + " 词" : ""}</span></label>`; }).join("")}</div>`).join("")}</details>`; }).join("")}
       <div class="logbar"><span id="logInfo"></span><wa-button size="small" variant="brand" id="logSave">保存</wa-button></div></div>`;
     paintLogBar();
     const open = units.find(u => u.no === fU);
@@ -1193,7 +1227,7 @@ const Study = (() => {
             u.lessons.filter(l => l.ready).map(l => `<option value="${l.id}">　Unit ${u.no} · Lesson ${l.no}</option>`).join("")).join("")}</select></div></section>
       <section class="picker-tasks"><h2>其他学习入口</h2><p class="note">以下入口按各自的流程出题，不受上方设置影响。</p>
         <div class="scopes">${scope("due", "今日学习", due)}${scope("learn", "学习新词", remNew,
-          remNew ? (learnSv?.extraNew ? "继续本轮新词" : `每轮 ${extraNewRoundN()} 词`) : "全部学完")}</div>
+          remNew ? (learnSv?.extraNew ? "继续本轮新词" : bookMode() ? "按词群读书，再抽查" : `每轮 ${extraNewRoundN()} 词`) : "全部学完")}</div>
       </section></div>`;
   }
 
@@ -1277,6 +1311,7 @@ const Study = (() => {
   }
   /* 这个词这次出什么题 */
   function kindFor(x) {
+    if (D.book) return "mean";
     if (D.learn && !(D.st.get(x.word) || {}).seen) return "study";   // 学习新词：先看一遍词卡
     if (!meanText(x.e)) return "flip";               // 没有现成释义的生词出不了选择题
     if (D.learn) return learnKind(x, (D.st.get(x.word) || {}).stage || 0);
@@ -1309,6 +1344,180 @@ const Study = (() => {
     return q;
   }
 
+  /* 书本初学。每天的计划只决定推荐范围，续学、主动加学、翻书选群共用分段与断点。
+     读到的位置不代表学会，覆盖始终按 known / srs 逐词计算。 */
+  const coveredWord = w => known.has(w) || !!Sync.get("srs:" + w, 0);
+  const bookKey = id => "book:" + id;
+  const bookState = id => Sync.get(bookKey(id), 0);
+  // 两台设备分别完成同一段最后几个词时，两边都可能没有独自勾完整群。
+  function reconcileBook(changed) {
+    if (!changed.some(k => /^(srs|known|book):/.test(k))) return;
+    const records = bookRecords().filter(([, v]) => v.quizAt);
+    if (!records.length) return;
+    const groups = new Map(), pairs = [];
+    for (const x of bookWords()) {
+      const key = `${x.lid}:g${x.group}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(x.word);
+    }
+    for (const [id, v] of records) {
+      if (!v.words.every(coveredWord)) continue;
+      const key = id.replace(/-g(\d+)-\d+$/, ":g$1");
+      if (!v.finished) pairs.push([bookKey(id), {...v, finished: v.at}]);
+      const group = groups.get(key);
+      if (!Sync.get("learn:" + key, 0) && group?.every(coveredWord)) {
+        const day = group.map(w => Sync.get("srs:" + w, 0)?.p || "").concat(v.d).sort().at(-1);
+        pairs.push(["learn:" + key, day]);
+      }
+    }
+    if (pairs.length) Sync.setMany(pairs);
+  }
+  const readURL = row => `#/${row.lid}/read${row.group}-${row.part}`;
+  const quizURL = id => "#/drill/book/" + id;
+  const sectionLabel = x => `词群 ${x.group}${x.parts > 1 ? " · 第 " + x.part + "/" + x.parts + " 段" : ""}`;
+  function nextBook(plan = dailyPlan()) {
+    const book = bookWords(), records = bookRecords();
+    const pending = SRS.circularNewWords(book, allCards(), {known, learnMarks: learnMarks()});
+    const ordered = SRS.bookOrder(book, pending, records);
+    const byWord = new Map(ordered.map(x => [x.word, x]));
+    const active = ordered.find(x => {
+      const v = bookState(x.section);
+      return v && !v.finished && v.words.includes(x.word);
+    });
+    const planned = plan.newItems?.find(x => byWord.has(x.word));
+    const row = active || byWord.get(planned?.word) || ordered[0];
+    if (!row) return null;
+    const v = active && bookState(row.section);
+    return {row, active: !!active, quiz: !!v?.quizAt, href: v?.quizAt ? quizURL(row.section) : readURL(row),
+      label: lesTitle(row.lid) + " · " + sectionLabel(row), word: v?.point || row.word};
+  }
+  function bookLink(lid, g) {
+    const available = bookWords().filter(x => x.lid === lid && x.group === g.no && !coveredWord(x.word));
+    if (!available.length) return "";
+    const row = available[0], v = bookState(row.section);
+    const active = v && !v.finished && available.some(x => v.words.includes(x.word));
+    const label = active ? (v.quizAt ? "继续抽查" : "继续读") : available.length < g.entries.length ? "接着学" : "从这群学";
+    return `<a class="read-link" href="${active && v.quizAt ? quizURL(row.section) : readURL(row)}">${icon("book")} ${label} · ${available.length} 词</a>`;
+  }
+  function openBook(id) {
+    const rows = bookWords().filter(x => x.section === id);
+    if (!rows.length) return null;
+    const plan = dailyPlan({start: true}), planned = new Set(plan.newItems?.map(x => x.word));
+    let v = bookState(id);
+    const pending = rows.filter(x => !coveredWord(x.word));
+    if (!v || v.finished || !v.words.some(w => !coveredWord(w))) {
+      if (!pending.length) return null;
+      const recommended = pending.filter(x => planned.has(x.word));
+      const batch = recommended.length && pending.length - recommended.length > 2 ? recommended : pending;
+      v = {v: 1, d: T(), at: Date.now(), reset: v ? Date.now() : 0, words: batch.map(x => x.word), point: "", seconds: 0, missed: {}};
+      Sync.set(bookKey(id), v);
+    }
+    const batch = rows.filter(x => v.words.includes(x.word));
+    return {id, v, rows: batch, label: sectionLabel(rows[0]), planned: batch.some(x => planned.has(x.word))};
+  }
+  function rememberBook(round, point, seconds) {
+    const v = bookState(round.id);
+    if (!v || v.finished || v.quizAt || round.v.reset !== v.reset || !v.words.includes(point) && point) return;
+    if (point === v.point && seconds <= v.seconds) return;
+    const at = Date.now();
+    Sync.set(bookKey(round.id), {...v, point, seconds: Math.max(v.seconds, seconds), at, d: T(),
+      ...(point !== v.point ? {pointAt: at} : {})});
+    round.v = bookState(round.id);
+  }
+  function beginBookQuiz(round, group) {
+    const v = bookState(round.id);
+    if (!v || v.reset !== round.v.reset) { location.replace("#/"); return; }
+    const pairs = [], now = Date.now();
+    if (!v.quizAt) {
+      const order = shuffle(v.words.filter(w => !coveredWord(w)));
+      pairs.push([bookKey(round.id), {...v, order, quizAt: now, at: now, d: T(), ...(order.length ? {} : {finished: now})}]);
+    }
+    const {lid} = round.rows[0];
+    if (!learnDate(lid, group.no) && group.entries.every(e => coveredWord(e.word))) pairs.push([`learn:${lid}:g${group.no}`, T()]);
+    Sync.setMany(pairs);
+    location.replace(quizURL(round.id));
+  }
+  function continueBook() {
+    const next = nextBook(dailyPlan({start: true}));
+    if (!next) { location.replace("#/"); return; }
+    D = null;
+    location.replace(next.href);
+  }
+  // 旧单卡轮已开始就让它自然结束，下一轮才换为书本。显式切换方式也不清另一种方式的断点。
+  function newRoute(extra, hash) {
+    const plan = dailyPlan({start: true});
+    if (bookMode()) {
+      const saved = progGet("due-new");
+      if (saved?.dailyNew === plan.id && saved.w?.some(w => !coveredWord(w))) return startDailyNew(plan, planStatus(), hash);
+      const free = progGet("learn");
+      if (!free?.extraNew || !free.w?.some(w => !coveredWord(w))) return continueBook();
+      return startExtraNew(hash);
+    }
+    return extra ? startExtraNew(hash) : startDailyNew(plan, planStatus(), hash);
+  }
+  async function startBookQuiz(id, hash) {
+    const v = bookState(id), batch = bookWords().filter(x => x.section === id && v?.words?.includes(x.word));
+    if (!batch.length || !v.quizAt) { location.replace(batch.length ? readURL(batch[0]) : "#/"); return; }
+    D = null;
+    setHead("新词抽查");
+    view().innerHTML = '<p class="empty">正在准备抽查…</p>';
+    let loaded;
+    try { loaded = await loadNewBatch(batch); } catch (err) { loadFail(err); return; }
+    if (hash !== location.hash) return;
+    if (bookState(id) !== v) return startBookQuiz(id, hash);
+    const {items, pool} = loaded, byWord = new Map(items.map(x => [x.word, x]));
+    if (items.length !== batch.length) return loadFail(new Error("课文已更新，请重新打开本轮"));
+    const order = [...new Set([...v.order, ...v.words])].map(w => byWord.get(w)).filter(x => x && !known.has(x.word));
+    const queue = order.filter(x => !coveredWord(x.word)).sort((a, b) => (v.missed[a.word] || 0) - (v.missed[b.word] || 0));
+    const done = new Set(order.filter(x => coveredWord(x.word)).map(x => x.word));
+    const st = new Map(order.map(x => [x.word, {seen: 1, err: v.missed[x.word] || 0}]));
+    const wordClock = new Map(order.map(x => [x.word, v.seconds / Math.max(1, order.length)]));
+    D = {sc: "book", book: id, bookReset: v.reset, hash, day: T(), title: sectionLabel(batch[0]), attemptId: id + ":" + v.quizAt,
+      learn: true, items: order, pool, queue, st, done, passed: done.size, wordClock, kind: new Map(), rated: new Map(), cf: new Map(),
+      q: null, hist: [], back: 0};
+    next();
+  }
+  function settleBook(x, ok, grade) {
+    const v = bookState(D.book), word = x.word, now = Date.now();
+    const missed = {...v.missed};
+    const retries = missed[word] || 0;
+    if (!ok) missed[word] = retries + 1;
+    D.st.set(word, {seen: 1, err: missed[word] || 0});
+    D.queue.shift();
+    if (!ok && !retries) D.queue.push(x);
+    else D.done.add(word);
+    D.passed = D.done.size;
+    const update = {...v, missed, d: T(), at: now, ...(!D.queue.length ? {finished: now} : {})};
+    const pairs = [[bookKey(D.book), update]];
+    if (!ok && !retries) Sync.setMany(pairs);
+    else commitNewWord(x, {skills: {mean: missed[word] ? "f" : grade}}, pairs);
+  }
+  function endBook() {
+    closePeek();
+    const v = bookState(D.book);
+    if (!v) { location.replace("#/"); return; }
+    const status = planStatus(), nx = nextBook(status.plan);
+    const wrong = D.items.filter(x => v.missed[x.word]), weak = wrong.filter(x => v.missed[x.word] > 1);
+    const skipped = v.words.length - D.items.length;
+    const title = !nx ? "全书首轮已读完" : status.finished ? "今日计划已完成" : "本轮新词完成";
+    const action = nx ? (nx.quiz ? "继续抽查" : nx.active ? "继续阅读" : status.newTodo ? "学下一轮" : "再学一轮") : "";
+    const more = nx ? `下轮 · ${esc(nx.label)} · ${esc(nx.word)}` : "可在自由抽查里巩固";
+    const today = status.reviewTodo ? `还有 ${status.reviewTodo} 个复习任务` : status.newTodo ? `今日推荐还剩 ${status.newTodo} 词` : newSummary(status.plan) || "今天可以在这里收尾";
+    const review = D.items.length ? "今晚可在睡前回顾里再看，新卡明天开始复习。" : "这轮都已会，无需抽查。";
+    view().innerHTML = `<section class="drill end recall-end book-end">
+      <div class="round-overview"><div class="round-heading">
+        <h1><span class="round-check" aria-hidden="true">✓</span>${title}</h1>
+        <p class="round-progress">${esc(D.title)} · ${today}</p></div>
+        <div class="tally round-tally"><span class="g"><b>${D.items.length - wrong.length}</b>一次答对</span>
+          <span class="m"><b>${wrong.length - weak.length}</b>再试答对</span><span class="f"><b>${weak.length}</b>仍需巩固</span>
+          ${skipped ? `<span><b>${skipped}</b>已会跳过</span>` : ""}</div></div>
+      ${wrong.length ? `<p class="book-errors">再看一眼 · ${wrong.map(x => `<button data-review-word="${esc(x.word)}">${esc(x.word)}</button>`).join(" ")}</p>` : ""}
+      <p class="note">${review}</p><p class="book-next">${more}</p>
+      <div class="ops">${nx ? btn(nx.href, action, 'variant="brand"', "medium") : ""}
+      ${btn("#/", "回首页", nx ? 'appearance="outlined"' : 'variant="brand"', "medium")}</div>
+      ${D.items.length ? '<a class="read-link" href="#/drill/recap-night">睡前回顾</a>' : ""}</section>`;
+    scrollBack(0, D.hash);
+  }
   async function loadNewBatch(batch) {
     const lids = [...new Set(batch.map(r => r.lid))];
     const ls = Object.fromEntries(await Promise.all(lids.map(async id => [id, await getLesson(id)])));
@@ -1376,7 +1585,8 @@ const Study = (() => {
   }
   async function startDrill(sc, preset) {
     if (!preset && sc === "quick") return startDrill("due");
-    if (!preset && sc === "learn") return startExtraNew(location.hash);
+    if (!preset && sc.startsWith("book/")) return startBookQuiz(sc.slice(5), location.hash);
+    if (!preset && sc === "learn") return newRoute(true, location.hash);
     const info = preset ? {title: preset.title} : scopeInfo(sc);
     if (!info) { location.hash = "#/drill"; return; }
     setHead("巩固 · " + info.title);
@@ -1386,7 +1596,7 @@ const Study = (() => {
     const plan = daily ? dailyPlan({start: true}) : null;
     if (daily) {
       const st = planStatus();
-      if (!st.reviewTodo && st.newTodo > 0) return startDailyNew(plan, st, hash);
+      if (!st.reviewTodo && st.newTodo > 0) return newRoute(false, hash);
     }
     const progressScope = practice ? `practice:${practice}:${sc}` : sc, sv = preset ? null : progGet(progressScope);
     let items, pool = [], pp = {phs: [], vbs: []}, lg = null;
@@ -1459,6 +1669,12 @@ const Study = (() => {
     if (pq && pq.auto) { clearTimeout(pq.auto); pq.auto = null; }
     if (pq && (pq.state === "done" || pq.r || pq.chopped)) { D.hist.push(pq); if (D.hist.length > HIST) D.hist.shift(); }
     D.back = 0; D.memoEdit = null;
+    if (D.book) {
+      const v = bookState(D.book);
+      if (!v || v.reset !== D.bookReset) { location.replace("#/"); return; }
+      D.queue = D.queue.filter(x => !coveredWord(x.word));
+      D.passed = D.items.length - D.queue.length;
+    }
     if (!D.queue.length) { D.q = null; endDrill(); return; }
     const x = D.queue[0], kind = kindFor(x);
     if (!D.learn) D.kind.set(x.word, kind);
@@ -2083,7 +2299,9 @@ const Study = (() => {
     const context = q.chunks ? chunkPrompt(q, true) + chunkFeedback(q) : q.cloze ? clozePrompt(q, true) : "";
     const confPrompt = q.conf && !D.rc && !past && D.memoEdit?.word !== x.word
       ? `<div class="dmemo-conf"><span>记一下怎么区分 <b>${esc(x.word)}</b> 和 <b>${esc(q.conf.e.word)}</b>？</span><button type="button" class="dmemo-btn" data-memo-open="${esc(x.word)}" data-memo-link="${esc(q.conf.e.word)}" data-memo-src="confuse">${icon("edit")} 写区分记法</button></div>` : "";
-    return verdict + missed + context + wordHead(x, !D.recap) + (q.conf ? cmpHTML(q.conf.e) : "") + confPrompt
+    const revisit = D.book && !ok ? `<div class="book-correction"><span>${bookState(D.book)?.missed[x.word] > 1 ? "已记下，今晚再看" : "轮末再试一次"}</span>
+      <button data-book-map="1">${icon("book")} 回看词群导图</button></div>` : "";
+    return verdict + missed + revisit + context + wordHead(x, !D.recap) + (q.conf ? cmpHTML(q.conf.e) : "") + confPrompt
       + backHTML(x, {past: past || D.recap, compact: ok && !past});
   }
   function renderQuiz(q, {bar, meta, ops, past = false}) {
@@ -2096,10 +2314,10 @@ const Study = (() => {
     if (D.rc) { showRecall(); return; }
     const past = D.back > 0, q = curQ(), x = q.x, c = x.card, total = D.items.length;
     const retry = !past && q.state === "ask" && (D.learn ? (D.st.get(x.word) || {}).err : D.rated.has(x.word));
-    const stage = D.learn && !past ? (q.kind === "study" ? "先看一遍" : `第 ${(q.lst || 0) + 1}/${D.stages} 关`) : "";
+    const stage = D.book ? "" : D.learn && !past ? (q.kind === "study" ? "先看一遍" : `第 ${(q.lst || 0) + 1}/${D.stages} 关`) : "";
     const restart = D.save && !D.dailyNew && !D.extraNew && (D.passed || D.rated.size || [...D.st.values()].some(s => s.seen)) ? `<button class="drestart" data-restart="1" title="清掉这一轮的进度，从头再来">从头再来</button>` : "";
     pop.style.display = "none";
-    const bar = drillBar(D.passed, total, {prefix: D.learn ? "过关 " : "", restart, save: D.dailyNew || D.extraNew});
+    const bar = drillBar(D.passed, total, {prefix: D.book ? "已抽查 " : D.learn ? "过关 " : "", restart, save: D.book || D.dailyNew || D.extraNew});
     const note = past ? `<b class="pastk">回看 · 上 ${D.back} 个 ${q.chopped ? "已斩" : RESULT[q.r] || ""}</b>` :
       retry ? '<b class="again">再来一次</b>' : !c && !D.learn ? '<span>未记为学过</span>' : "";
     const meta = questionMeta(q, questionSource(x), stage, note);
@@ -2167,6 +2385,11 @@ const Study = (() => {
   /* 作答：i 是选项序号（-1 = 不认识 / 不会）；拼写传 input */
   function answer(i, input) {
     const q = D.q; if (!q || q.state !== "ask") return;
+    if (D.book) {
+      const v = bookState(D.book);
+      if (!v || D.bookReset !== v.reset || coveredWord(q.x.word) || (v.missed[q.x.word] || 0) !== D.st.get(q.x.word).err)
+        return startBookQuiz(D.book, D.hash);
+    }
     if (dailyNewExpired()) return;
     const x = q.x, ms = Date.now() - q.t0;
     addWordClock(x.word, ms);
@@ -2230,15 +2453,15 @@ const Study = (() => {
     next();
   }
   /* 今日新词逐词过关：立刻建 srs 卡（生词本同词毕业保留原记录），记用时，整群都过完自动勾词群 */
-  function commitNewWord(x, s = {}) {
-    const t = T(), key = "srs:" + x.word, pairs = [];
+  function commitNewWord(x, s = {}, pairs = []) {
+    const t = T(), key = "srs:" + x.word;
     if (!Sync.get(key, 0)) {
       const v = vocabGet(x.word);
       if (v && !(v.bk && v.bk[2])) pairs.push(["vocab:" + x.word, 0]);
       const base = v && !(v.bk && v.bk[2])
         ? Object.fromEntries(Object.entries(v).filter(([k]) => ["a", "s", "d", "l", "r", "n", "v", "h", "q", "t", "z", "cf", "life", "recall", "skills", "attempts"].includes(k)))
-        : SRS.freshCard(t, newId());
-      let u = {...base, k: x.lid, g: x.grp.no, f: x.e.freq, o: x.e.no, p: t, pAt: Date.now()};
+        : SRS.freshCard(t, D.book ? `book:${x.word}:${t}:${D.bookReset}` : newId());
+      let u = {...base, k: x.lid, g: x.grp.no, f: x.e.freq, o: x.e.no, p: t, pAt: Date.now(), ...(D.book ? {bookSource: D.book} : {})};
       for (const [kind, r] of Object.entries(s.skills || {})) {
         const ability = skillFor(kind);
         u = SRS.rateSkill(u, ability, r, t, {id: `${D.attemptId}:${x.word}:learn:${kind}`, key: x.word});
@@ -2264,6 +2487,7 @@ const Study = (() => {
   /* 记成绩、排队：复习只记第一遍；学新词 D.stages 关都过（或错满 3 次后再对一次）才过关 */
   function settle(x, r, kind, conf = false, extra = []) {
     const ok = r !== "f" && !conf;                   // 混淆：成绩记模糊，但这一轮还要再答对一次
+    if (D.book) return settleBook(x, ok, r);
     D.queue.shift();
     let pairs = [];
     if (!D.rated.has(x.word)) { D.rated.set(x.word, r); D.res[r]++; if (!D.learn) pairs = record(x, r, kind, conf); }
@@ -2361,6 +2585,7 @@ const Study = (() => {
   function endDrill() {
     if (D.rc) { endRecall(); return; }
     stopCardLayout();
+    if (D.book) return endBook();
     const {g, m, f} = D.res;
     if (D.save) progClear(D.progressScope || D.sc);
     if (D.dailyNew) {
@@ -2587,14 +2812,19 @@ const Study = (() => {
     }
     if (m[1] === "log") { D = null; renderLog(arg); if (!arg || y) scrollBack(y, h); return; }
     if (m[1] === "notes") { D = null; await renderNotes(arg); scrollBack(y, h); return; }
-    if (m[1] === "drill") { if (!arg) { D = null; renderPicker(); } else { y = 0; if (!D || D.hash !== h || D.dailyNew && D.plan.d !== T() || D.extraNew && D.day !== T()) await startDrill(arg); else if (D.q) showCard(); else endDrill(); } }
+    if (m[1] === "drill") { if (!arg) { D = null; renderPicker(); } else { y = 0; if (!D || D.book || D.hash !== h || D.dailyNew && D.plan.d !== T() || D.extraNew && D.day !== T()) await startDrill(arg); else if (D.q) showCard(); else endDrill(); } }
     else if (m[1] === "list") { D = null; await renderList(arg); }
     else { D = null; await renderWeek(arg); }
     scrollBack(y, h);   // 加载期间又去了别的页就不动
   }
   /* 别的设备同步过来新数据：首页、周总结重画；正在巩固的不打断 */
-  function refresh() {
+  function refresh(changed = []) {
     const h = location.hash;
+    if (D?.book && D.hash === h && changed.some(k => k === bookKey(D.book) || D.items.some(x => k === "srs:" + x.word || k === "known:" + x.word))) {
+      stopAuto();
+      closePeek();
+      return startBookQuiz(D.book, h);
+    }
     if (/^#\/drill\/./.test(h)) return;
     if (/^#\/(list|log|notes)/.test(h)) return;         // 浏览、记录、笔记页不重画，免得滚动位置和未保存编辑丢掉
     render(h, scrollY);
@@ -2615,7 +2845,7 @@ const Study = (() => {
     return true;
   }
   function drillKey(e) {
-    if ((e.key === " " || e.key === "Enter") && e.target.closest?.(".meet-toggle, summary, .dbar a, #lpFab")) {
+    if ((e.key === " " || e.key === "Enter") && e.target.closest?.(".meet-toggle, summary, .dbar a, #lpFab, [data-book-map]")) {
       stopAuto();
       return;
     }
@@ -2724,6 +2954,15 @@ const Study = (() => {
       if (t.closest("#moreRound")) { if (location.hash === "#/drill/more") startDrill("more"); else location.hash = "#/drill/more"; return; }
       if (t.closest("#nextGroup")) { scrollTo(0, 0); startDrill("learn"); return; }
       if (D.learn && q && t.closest("#lpFab")) { lpToggle(); return; }
+      if (D.book && t.closest("[data-book-map]")) {
+        openPeek(lpSrc(), "map"); highlightBookWord(curQ().x.word); return;
+      }
+      const review = t.closest("[data-review-word]");
+      if (D.book && review) {
+        const x = D.items.find(item => item.word === review.dataset.reviewWord);
+        openPeek({g: x.grp, map: x.map, tab: "", rows: x.grp.entries.map(e => peekRow(e, e.word === x.word ? " here open" : "", "", false)).join(""), say: w => sayWord(x, w)}, "list");
+        highlightBookWord(x.word); return;
+      }
       if (!q) return;
       const mo = t.closest("[data-memo-open]"); if (mo && x && !D.back) { openMemoEdit(x, {link: mo.dataset.memoLink || "", src: mo.dataset.memoSrc || "back"}); return; }
       if (t.closest("[data-memo-save]")) { saveMemoEdit(); return; }
@@ -2889,5 +3128,6 @@ const Study = (() => {
   const bind = () => { view().addEventListener("click", onClick); view().addEventListener("input", onInput); view().addEventListener("change", onChange); view().addEventListener("toggle", onToggle, true); };
   bind();
 
-  return {isStudy, render, refresh, firstPlan, timeSummary, lookupCtx, markGroups, unmarkGroups, learnDate, nextGroups, vocabGet, addVocab, removeVocab, forgetBook};
+  return {isStudy, render, refresh, firstPlan, timeSummary, lookupCtx, markGroups, unmarkGroups, learnDate, nextGroups, vocabGet, addVocab, removeVocab, forgetBook,
+    bookLink, openBook, rememberBook, beginBookQuiz, nextBook, reconcileBook};
 })();

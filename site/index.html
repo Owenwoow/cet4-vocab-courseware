@@ -33,7 +33,7 @@
 <!-- 组件库 Web Awesome：只引主题变量和组件加载器（用到哪个组件自动加载哪个），不引 native.css，免得改动课文页 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/styles/themes/default.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/webawesome.loader.js"></script>
-<link rel="stylesheet" href="style.css?v=20261228-recall-reveal">
+<link rel="stylesheet" href="style.css?v=20261229-book-sidebars">
 </head>
 <body class="sideOff">
 <noscript>
@@ -67,6 +67,19 @@
 <main class="wrap" id="lessonView">
   <section id="lessonHead" class="lesson-head"></section>
   <div id="groups"></div>
+  <aside class="read-dock" id="readDock" aria-label="本轮新词" hidden>
+    <h2>本轮词表</h2>
+    <nav id="readIndex" aria-label="本轮词条定位"></nav>
+    <div class="read-progress">
+      <span id="readPosition"></span><span id="readCount"></span>
+      <div class="read-track" aria-hidden="true"></div>
+    </div>
+    <div class="read-actions">
+      <button id="readPeek" aria-controls="peek"><span data-icon="list"></span>速览</button>
+      <button id="readMask" aria-pressed="false">遮释义</button>
+      <button id="readDone" class="on">学完了</button>
+    </div>
+  </aside>
   <p class="foot">课件以刘晓艳《英语四级 · 你还在背单词吗》的词汇和词群编排为基础，加入了大量自行整理、改写和补充的学习内容。非官方课件，仅供个人学习，不可商用。 <a href="https://github.com/Owenwoow/cet4-vocab-courseware" target="_blank" rel="noopener">GitHub 项目</a></p>
 </main>
 
@@ -84,7 +97,7 @@
     <div class="onboarding-body">
       <div class="onboarding-schedule" data-step="0">
         <p>每天打开首页，在「今日学习」点开始或继续。该复习哪些词、接着学哪一课，都已经排好。</p>
-        <div class="setup-tour"><i class="mode-art flashcards" aria-hidden="true"></i><div><b>跟着词卡学，一次一小轮</b><p>先看词卡，再做练习。中途退出，当天回来可以接着做。复习时按真实记忆作答，没记牢的词会再安排。</p></div></div>
+        <div class="setup-tour"><i class="mode-art flashcards" aria-hidden="true"></i><div><b>按词群读书，读完再抽查</b><p>上下翻看本轮新词，熟词标为已会。点「学完了」开始抽查。中途退出会记住位置，明天再复习今天学过的词。</p></div></div>
         <div class="setup-tour"><i class="mode-art open-book" aria-hidden="true"></i><div><b>遇到不懂的词，随手查</b><p>点例句里的词就能查义、加入生词本。容易混淆的词可以放进「我的笔记」对比，还能从词条跳到对应的视频讲解。</p></div></div>
         <p>进度默认保存在当前浏览器。换设备后，可以从已有备份或云同步恢复。</p>
       </div>
@@ -97,7 +110,7 @@
       </div>
       <div class="onboarding-schedule" data-step="2" hidden>
         <fieldset><legend>新词想练到哪一步？</legend><div class="setup-options" id="setupPractice"></div></fieldset>
-        <fieldset><legend>一次能连续学多少词？</legend><div class="onboarding-times" id="setupRound"></div></fieldset>
+        <fieldset><legend>每轮复习多少词？</legend><div class="onboarding-times" id="setupRound"></div></fieldset>
         <fieldset><legend>复习很多的那天，怎么安排新词？</legend><div class="onboarding-times" id="setupFloor"></div></fieldset>
       </div>
       <div class="onboarding-schedule" data-step="3" id="setupPreview" hidden></div>

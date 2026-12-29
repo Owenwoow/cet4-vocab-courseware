@@ -16,6 +16,29 @@ function syncHarness(initial, remote = {}) {
   vm.runInContext(fs.readFileSync(require.resolve("../site/sync.js"), "utf8") + "\nthis.Sync=Sync", ctx);
   return {sync: ctx.Sync, storage, calls, remote: () => remote};
 }
+test("书本断点同步保留不同段和双方错词，迟到的初建卡不覆盖正式回忆", async () => {
+  const key = "book:u07-l03-g9-1", other = "book:u01-l04-g17-1";
+  const d = "2026-12-28", state = {v:1, words:["herd","pigeon"], point:"herd", seconds:20, d, at:10, reset:0, missed:{}};
+  const quiz = {...state, at:50, quizAt:40, order:["pigeon","herd"], missed:{pigeon:1}};
+  const base = {...S.freshCard(d, "herd"),bookSource:key.slice(5)};
+  const reviewed = S.rateRecall(base, "independent", S.add(d,1), {id:"official"});
+  const h = syncHarness({[key]:[quiz,50],"srs:herd":[reviewed,55]}, {
+    [other]:[{...state,words:["idle"],point:"idle"},44],
+    [key]:[{...quiz,at:60,missed:{herd:1}},60],"srs:herd":[base,61],
+  });
+  await h.sync.start();
+  assert.deepEqual(plain(h.sync.get(key).missed), {herd:1,pigeon:1});
+  assert.equal(h.sync.get(other).point, "idle");
+  assert.equal(h.sync.get("srs:herd").recall.history.length, 1);
+  const another = syncHarness({[key]:[{...state,at:80},80]}, h.remote());
+  await another.sync.start();
+  assert.equal(another.sync.get(key).quizAt, 40);
+  assert.deepEqual(plain(another.sync.get(key).order), ["pigeon","herd"]);
+  const first = plain(another.sync.dump());
+  await another.sync.syncNow();
+  assert.deepEqual(plain(another.sync.dump()), first);
+});
+
 test("同步升级保持原时间、等级及旧字段；导出重入、合并和删除都不复活旧证据", async () => {
   const old = {...S.newCard("2026-10-20"), s: 3, h: "gg", n: 2, v: 2};
   const initial = {"srs:word": [old, 123], "set:dailyCap": [120, 122]};

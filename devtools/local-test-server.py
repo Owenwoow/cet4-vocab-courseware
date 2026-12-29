@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 FALLBACK_QUERY = 'fixture=chunks-fallback'
 MODES = {
+    'book-flow': ('书本新词全流程（复习 1 词 → 成长阶段 5 词 → 抽查 → 加学或睡前回顾）', '#/'),
+    'book-large': ('大词群分段（24 词，前后各 12 词，刷新可续读）', '#/u07-l03/read9-1'),
+    'book-jump': ('翻书跳学（先读到 idle，再从另一群开学，保留两个位置）', '#/u07-l03/g9'),
     'onboarding': ('新用户首次引导（功能介绍与学习安排）', '#/'),
     'picker': ('自由抽查（题型、顺序与范围）', '#/drill'),
     'examples': ('补充例句与真题（定位到 remedy）', '#/u08-l01/w/remedy'),
@@ -54,6 +57,7 @@ MODES = {
 
 # 优先复用已有情景。只为旧记录或旧路由保留的检查收进归档，原直链继续可用。
 GROUPS = {
+    'reading': ('书本新词', ['book-flow', 'book-large', 'book-jump']),
     'daily': ('日常学习', ['home', 'due', 'picker', 'feedback-fold', 'recap-quick', 'recap-night']),
     'round': ('回炉与闯关', ['recall-window', 'retry-light', 'retry-chunks', 'chunks-fallback', 'learn', 'learn-chunks']),
     'practice': ('专项练习', ['practice-mobile', 'meaning', 'recognition', 'reverse', 'listen', 'spell', 'context']),
@@ -94,6 +98,11 @@ def entries(many=False, mode=''):
     if mode in limits:
         spec = [('u07-l01', [])]
         many = True
+    elif mode == 'book-large':
+        spec = [('u07-l03', [])]
+        many = True
+    elif mode in ('book-flow', 'book-jump'):
+        spec = [('u01-l04', ['stuff', 'infant', 'adolescent', 'idle', 'youngster', 'elder'])]
     elif mode in ('retry-light', 'retry-chunks', 'learn-chunks'):
         spec = [('u07-l01', ['visa'])]
     elif mode == 'chunks-fallback':
@@ -179,6 +188,7 @@ class Handler(SimpleHTTPRequestHandler):
               for (const [w, ref] of Object.entries(book.search)) if (!ref[2] && !keep.has(w)) doc['known:' + w] = [1, now - 10];
             };
             for (const x of items) {
+              if (mode.startsWith('book-') && x.word !== 'stuff') continue;
               const card = {...SRS.freshCard(previous, 'local-test-' + x.word), k:x.lid, g:x.group, o:x.no, f:x.freq, p:previous};
               if (['backlog','complete'].includes(mode)) {
                 Object.assign(card,{a:SRS.add(day,-20),s:2,n:3,v:3,h:'ggg',r:'g',d:SRS.add(day,-5)});
@@ -194,6 +204,20 @@ class Handler(SimpleHTTPRequestHandler):
               doc['srs:'+x.word] = [card, now]; doc[`learn:${x.lid}:g${x.group}`] = [previous, now];
             }
             const active=()=>Object.entries(doc).filter(([k])=>k.startsWith('srs:')).map(([k,[card]],order)=>({word:k.slice(4),card,order}));
+            if (mode === 'book-large') {
+              const plan = SRS.makeDailyPlan([],day,{minutes:20, id:'demo-large', created:now});
+              plan.newItems = items.filter(x => x.group === 9).map(({word,lid,no},i) => ({word,lid,no,...SRS.bookSection(lid,9,i,24)}));
+              doc['plan:'+day] = [{...plan, bookMode:true, startedAt:now, learnStages:1, roundSize:10}, now];
+            }
+            if (mode === 'book-flow' || mode === 'book-jump') {
+              const section = 'u01-l04-g17-1';
+              if (mode === 'book-jump') doc['srs:stuff'][0].d = SRS.add(day, 2);
+              const plan = SRS.makeDailyPlan(active(),day,{minutes:20, id:'demo-book', created:now, minNew:5});
+              plan.newItems = items.filter(x => x.group === 17).map(({word,lid,no}) => ({word,lid,no,section}));
+              doc['plan:'+day] = [{...plan, bookMode:true, startedAt:now, learnStages:1, roundSize:10}, now];
+              if (mode === 'book-jump') doc['book:'+section] = [{v:1, d:day, words:plan.newItems.map(x=>x.word), point:'idle', at:now, seconds:30, missed:{}, reset:0}, now];
+            }
+            if (['learn', 'learn-chunks'].includes(mode)) doc['set:newStudy'] = ['cards', now];
             if (mode === 'recall-window') {
               doc['set:minNew'] = [0, now];
               doc['set:roundSize'] = [15, now];

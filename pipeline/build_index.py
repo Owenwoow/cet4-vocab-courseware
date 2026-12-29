@@ -35,7 +35,7 @@ def main():
                     d = json.loads(f.read_text(encoding="utf-8"))
                     entries = [(g, e) for g in d["groups"] for e in g["entries"]]
                     item["count"] = len(entries)
-                    item["groups"] = [{"no": g["no"], "title": g["title"]} for g in d["groups"]]
+                    item["groups"] = [{"no": g["no"], "title": g["title"], "count": len(g["entries"])} for g in d["groups"]]
                     done += 1
                     cnt["groups"] += len(d["groups"])
                     cnt["words"] += len(entries)

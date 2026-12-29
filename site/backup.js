@@ -23,7 +23,7 @@ const Backup = (() => {
   const CATS = [
     {id: "known", name: "已会", prefixes: ["known:"], tomb: true},
     {id: "set", name: "设置", prefixes: ["set:"]},
-    {id: "study", name: "学习记录和复习卡", prefixes: ["learn:", "srs:", "log:", "evening:", "recap:", "browse:", "drill:", "plan:", "task:", "migration:", "quick:", "context:"], tomb: true},
+    {id: "study", name: "学习记录和复习卡", prefixes: ["learn:", "srs:", "log:", "evening:", "recap:", "browse:", "drill:", "book:", "plan:", "task:", "migration:", "quick:", "context:"], tomb: true},
     {id: "vocab", name: "生词本", prefixes: ["vocab:"], tomb: true},
     {id: "memo", name: "我的笔记", prefixes: ["memo:"], tomb: true},
     {id: "pos", name: "阅读位置", keys: ["last"], prefixes: ["lw:", "pos:"]},
@@ -54,16 +54,21 @@ const Backup = (() => {
     const task = typeof Recall !== "undefined" ? Recall : typeof require === "function" ? require("./recall.js") : null;
     if (rules) { localDoc = rules.upgradeDoc(localDoc); fileDoc = rules.upgradeDoc(fileDoc); }
     const on = new Set(cats), out = [];
-    for (const [k, p] of Object.entries(fileDoc)) {
+    for (const [k, pair] of Object.entries(fileDoc)) {
+      let p = pair;
       if (!on.has(catOf(k))) continue;
       if (k.startsWith("drill:") && p[0] && p[0].d !== (rules ? rules.today(now) : day(now))) continue;
+      if (k.startsWith("book:") && p[0]?.quizAt && !p[0].finished && p[0].d !== (rules ? rules.today(now) : day(now))) {
+        const {order, quizAt, ...position} = p[0];
+        p = [{...position, missed: {}}, p[1]];
+      }
       const l = localDoc[k];
       if (mode === "merge") {
         const q = [p[0], Math.min(p[1], now)]; // 将来的时间夹到 now
         const merged = rules ? rules.mergeStudyRecord(k, l, q) : !l || newer(q, l) ? q : l;
         if (!l || !same(l, merged)) out.push([k, merged]);
       }
-      else out.push([k, [p[0] && (/^(plan|task|quick|evening|recap):/.test(k) || p[0].quickSource) ? {...p[0], reset: now} : p[0], now]]); // 显式覆盖任务和回顾时开启新恢复批次
+      else out.push([k, [p[0] && (/^(plan|task|quick|evening|recap|book):/.test(k) || p[0].quickSource || p[0].bookSource) ? {...p[0], reset: now} : p[0], now]]);
     }
     if (mode === "overwrite") for (const [k, l] of Object.entries(localDoc)) {
       if (k in fileDoc) continue;
@@ -88,6 +93,7 @@ const Backup = (() => {
   /* 备份文件里「说明 → 字段含义」：d 里各种键的意思。 */
   const FIELDS = {
     "learn:<课id>:g<词群号>": "学的日期",
+    "book:<课id>-g<词群号>-<段号>": "本轮词单、阅读位置和用时、抽查顺序与错词。跨日导入保留阅读位置和已学记录。",
     "srs:<词>": "复习卡：a 学习日、s 已过几站、d 下次复习日、l 忘过几次、r 最近一次结果（g 记得 / m 模糊 / f 忘了）、n 复习次数、"
       + "v 记进熟练度的次数、t 最近复习日、h 最近 6 次第一遍结果、q 答对过的最难题型（0 看词选义 / 1 听音 / 2 例句或看义选词 / 3 拼写）、"
       + "z 斩、p 学新整群过关的日期、cf 易混词、k 课id、g 词群号、f 火苗、o 词条序号；life 卡片生命周期；recall 新回忆等级与跨天证据（不追认旧选择成绩）；skills 分专项成绩；attempts 已计分标识",
@@ -178,6 +184,12 @@ const Backup = (() => {
     for (const [key, p] of Object.entries(d)) {
       if (!Array.isArray(p) || p.length !== 2 || !Number.isFinite(p[1])) return null;
       if (/^(recap|evening):/.test(key) && !validRecapRecord(p[0])) return null;
+      if (key.startsWith("book:") && p[0] !== 0) {
+        const v = p[0], list = a => Array.isArray(a) && a.every(w => typeof w === "string");
+        if (!isObject(v) || v.v !== 1 || !list(v.words) || !v.words.length || !isObject(v.missed)
+            || !Number.isFinite(v.at) || !Number.isFinite(v.seconds) || typeof v.point !== "string"
+            || (v.quizAt && !list(v.order)) || Object.values(v.missed).some(n => ![1, 2].includes(n))) return null;
+      }
     }
     return {at: typeof o.at === "number" ? o.at : 0, origin: typeof o.origin === "string" ? o.origin : "", d};
   }

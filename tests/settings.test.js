@@ -11,6 +11,7 @@ test("新用户默认学习量与已保存设置兼容", () => {
   assert.deepEqual([fresh.dailyMinutes, fresh.minNew, fresh.roundSize, fresh.learnStages, fresh.autoNext], [20, 5, 10, 1, true]);
   assert.deepEqual([fresh.examDate, fresh.targetDate], ["", ""]);
   assert.equal(fresh.contextChunks, false);
+  assert.equal(fresh.newStudy, "book");
   assert.deepEqual(Array.from(MINUTE_OPTIONS, ([n]) => n), [15, 20, 30, 45, 60]);
   const {S: saved} = load([["dailyMinutes", 90], ["minNew", 0], ["roundSize", 25], ["learnStages", 2], ["autoNext", false], ["examDate", "2027-06-12"], ["targetDate", "2027-05-15"], ["dailyCap", 120], ["learningMode", "quick"]]);
   assert.deepEqual([saved.dailyMinutes, saved.minNew, saved.roundSize, saved.learnStages, saved.autoNext], [90, 0, 25, 2, false]);
@@ -38,7 +39,9 @@ test("设置页保留原分块结构与顺序，1/2/3 关联动显隐子开关�
     return view.innerHTML;
   }
   const h1 = renderWith({learnStages: 1});
-  const order = ["<h2>发音</h2>", "<h2>今日学习</h2>", "<h2>新词闯关</h2>", "<h2>课文阅读</h2>", "<h2>课件配套脚本</h2>", "<h2>自由抽查</h2>", "<h2>磨耳朵</h2>", "<h2>外观</h2>", "<h2>数据</h2>", 'id="syncPanel"'];
+  const order = ["<h2>发音</h2>", "<h2>今日学习</h2>", "<h2>新词学习</h2>", "<h2>课文阅读</h2>", "<h2>课件配套脚本</h2>", "<h2>自由抽查</h2>", "<h2>磨耳朵</h2>", "<h2>外观</h2>", "<h2>数据</h2>", 'id="syncPanel"'];
+  assert.match(h1, /data-set="newStudy" data-val="book"/);
+  assert.doesNotMatch(h1, /每个新词过几关/);
   const idxs = order.map(tok => h1.indexOf(tok));
   assert.ok(idxs.every(i => i >= 0));
   assert.deepEqual(idxs, [...idxs].sort((a, b) => a - b));
@@ -46,10 +49,10 @@ test("设置页保留原分块结构与顺序，1/2/3 关联动显隐子开关�
   assert.doesNotMatch(h1, /新词听音关卡|新词拼写关卡|自由学新词一次学多少|1\.25 倍|90 分钟|settings-more/);
   assert.match(h1, /句中语境理解（中文词块排序）/);
   assert.match(renderWith({contextChunks: true}), /data-set="contextChunks"[^>]*checked/);
-  const h2 = renderWith({learnStages: 2});
+  const h2 = renderWith({newStudy: "cards", learnStages: 2});
   assert.match(h2, /新词听音关卡/);
   assert.doesNotMatch(h2, /新词拼写关卡/);
-  const h3 = renderWith({learnStages: 3});
+  const h3 = renderWith({newStudy: "cards", learnStages: 3});
   assert.match(h3, /新词听音关卡/);
   assert.match(h3, /新词拼写关卡/);
 });
