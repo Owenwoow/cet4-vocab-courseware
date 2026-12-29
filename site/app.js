@@ -32,15 +32,23 @@ function setS(k, v) {
 }
 loadSettings();
 const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+function paintMaskButton(button, on) {
+  button.classList.toggle("on", on);
+  button.setAttribute("aria-pressed", String(on));
+}
+function applyBookMask() {
+  const on = reading?.mask ?? S.mask;
+  document.body.classList.toggle("mask", on);
+  paintMaskButton($("#maskFab"), on);
+}
 function applySettings() {
-  document.body.classList.toggle("mask", S.mask);
+  applyBookMask();
   document.body.classList.toggle("hideKnown", S.hideKnown);
   document.body.classList.toggle("noPhLine", !S.phLine);   // 例句词组下划线（点词组照样能查）
   if (S.theme === "auto") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.dataset.theme = S.theme;
   /* 组件库 Web Awesome 的深浅色跟着本站主题走 */
   document.documentElement.classList.toggle("wa-dark", S.theme === "dark" || (S.theme === "auto" && darkMQ.matches));
-  $("#maskFab").classList.toggle("on", S.mask);
 }
 darkMQ.addEventListener("change", applySettings);
 
@@ -489,9 +497,6 @@ function paintReading(scrolling = false) {
   $("#readDone").textContent = n ? "学完了" : "完成本轮";
   $("#readDone").setAttribute("aria-label", n ? `学完了，开始抽查 ${n} 词` : "完成本轮");
   $("#readDone").title = n ? `学完了，开始抽查 ${n} 词` : "已会词直接跳过";
-  $("#readMask .read-mask-label").textContent = reading.mask ? "看释义" : "遮释义";
-  $("#readMask").setAttribute("aria-pressed", String(reading.mask));
-  document.body.classList.toggle("mask", reading.mask);
   const list = $("#readIndex");
   const showGloss = document.body.classList.contains("read-index-open") && !reading.mask;
   for (const el of $$("[data-goto]", list)) {
@@ -529,7 +534,8 @@ function leaveReading() {
   reading = null;
   setReadIndex(false);
   document.body.classList.remove("reading-round");
-  document.body.classList.toggle("mask", S.mask);
+  $("#peekFab").after($("#maskFab"));
+  applyBookMask();
   $("#readDock").hidden = true;
   $("#peekScrim").before($("#fabs"));
   stopMarathon();
@@ -540,6 +546,8 @@ function renderReading() {
   document.body.classList.add("reading-round");
   setReadIndex(document.body.classList.contains("read-index-open"));
   $("#readDock").hidden = false;
+  $("#readDock").append($("#maskFab"));
+  applyBookMask();
   $("#crumb").textContent = `U${L.unit} L${L.lesson}`;
   document.title = `${label} · ${group.title} · 四级词汇`;
   $("#peekScrim").before($("#fabs"));
@@ -571,11 +579,6 @@ function renderReading() {
   const round = reading;
   requestAnimationFrame(() => { if (reading === round) reading.restoring = false; });
 }
-$("#readMask").onclick = () => {
-  reading.mask = !reading.mask;
-  $$("#groups .show").forEach(el => el.classList.remove("show"));
-  paintReading();
-};
 $("#readPeek").onclick = toggleReadIndex;
 $("#readDone").onclick = () => {
   saveReading();
@@ -1367,7 +1370,14 @@ $("#onboardingRestore").addEventListener("click", () => {
 });
 
 /* ---------- 右下角快捷按钮 ---------- */
-$("#maskFab").onclick = () => { setS("mask", !S.mask); $$(".show").forEach(x => x.classList.remove("show")); };
+$("#maskFab").onclick = () => {
+  $$(".show").forEach(x => x.classList.remove("show"));
+  if (!reading) { setS("mask", !S.mask); return; }
+  // 本轮回看复用课文的遮挡开关，离开后仍按原来的课文偏好显示。
+  reading.mask = !reading.mask;
+  applyBookMask();
+  paintReading();
+};
 
 /* ---------- 磨耳朵：单词×2 → 释义 → 例句 → 译文 → 扩展词 ---------- */
 let runId = 0;
@@ -1482,9 +1492,10 @@ function openPeek(src = null, tabName = "") {
     <div class="pkbody">
       <div class="pkpane" data-pane="map"><div class="mapbox pkmap">${mapHTML(g.map, true, map)}${mapCompact(g.map, map)}</div>
         <p class="pknote">${src && src.masked ? "这题答完再看释义；现在点词只读音" : `点导图里的词，下面显示它的释义${src ? "" : "；课文不会动"}`}</p></div>
-      <div class="pkpane" data-pane="list">${reading ? `<div class="pk-recall"><span>点词看记法，点箭头回到正文</span><button data-peek-mask aria-pressed="${reading.mask}">${reading.mask ? "看释义" : "遮释义"}</button></div>` : `<p class="pknote">${note}</p>`}
+      <div class="pkpane" data-pane="list">${reading ? `<div class="pk-recall"><span>点词看记法，点箭头回到正文</span><button class="fab" data-peek-mask aria-label="遮住速览释义" title="遮住速览释义">遮</button></div>` : `<p class="pknote">${note}</p>`}
         <ol class="pklist">${rows}</ol></div></div>
     <ol class="pkfoot" hidden></ol>`;
+  if (reading) paintMaskButton($("[data-peek-mask]"), reading.mask);
   peek.classList.add("open"); $("#peekScrim").classList.add("open"); (src ? $("#lpFab") : $("#peekFab"))?.classList.add("on");
   setPeekTab(tabName || store.get("peekTab", "list"), !tabName);
   /* 词表长、读到的那行在下面看不见时，滚到它，让前面读过的几行露出来 */
@@ -1531,8 +1542,7 @@ peek.addEventListener("click", e => {
   if (t.closest("#peekClose")) { closePeek(); return; }
   if (t.closest("[data-peek-mask]") && reading) {
     const on = t.getAttribute("aria-pressed") !== "true";
-    t.setAttribute("aria-pressed", String(on));
-    t.textContent = on ? "看释义" : "遮释义";
+    paintMaskButton(t, on);
     $$(".pklist .open", peek).forEach(el => el.classList.remove("open"));
     return;
   }

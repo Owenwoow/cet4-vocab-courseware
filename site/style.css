@@ -102,7 +102,8 @@ body:not(.bookPage) .wrap{transition:none}
 @media (max-width:600px){.search input{width:110px}.icon.gh{display:none}}
 
 /* 右下角快捷按钮 */
-.fabs{position:fixed;right:16px;bottom:20px;z-index:25;display:flex;flex-direction:column;gap:10px;align-items:center}
+.fabs,.read-dock #maskFab{position:fixed;right:16px;bottom:20px;z-index:25}
+.fabs{display:flex;flex-direction:column;gap:10px;align-items:center}
 .fabs[hidden]{display:none}
 .fab{width:44px;height:44px;border-radius:50%;padding:0;font-size:15px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.18)}
 .fab.main{width:54px;height:54px;font-size:22px;background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -303,13 +304,13 @@ body:not(.bookPage) .wrap{transition:none}
 .read-link:hover{text-decoration:underline}
 .ghead [data-group-start]{margin-left:auto}
 .reading-round #lessonView{padding-bottom:0}
-.reading-round #lessonView>.foot,.reading-round #peekFab,.reading-round #maskFab{display:none}
+.reading-round #lessonView>.foot,.reading-round #peekFab{display:none}
 .reading-round #fabs,#readTools{display:flex;position:static;flex-direction:row;gap:6px;align-items:center}
 .reading-round #fabs .fab,#readMap{width:44px;height:36px;padding:0;border-radius:10px;font-weight:600;font-size:13px;box-shadow:none}
 #readMap[aria-expanded=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 .reading-round #playAll:not(.on){background:var(--card);border-color:var(--line);color:var(--accent)}
 .reading-round #playAll .ui-icon{width:19px;height:19px}
-.read-title,.read-kicker,.read-progress,.book-correction{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.read-title,.read-kicker,.book-correction{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .read-kicker{font-size:14px;font-weight:500;color:var(--sub)}
 .read-kicker .read-link{font-size:inherit;color:inherit;font-weight:500}
 .read-kicker .read-link:hover{color:var(--accent)}
@@ -324,8 +325,7 @@ body:not(.bookPage) .wrap{transition:none}
 .reading-round .knowBtn{min-height:34px;font-size:13px}
 .reading-round .card.known .knowBtn::after{content:" · 撤销"}
 .pk-recall{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--sub);font-size:12px;margin-bottom:7px}
-.pk-recall button{white-space:nowrap}
-.pk-recall button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.pk-recall .fab{flex:none}
 .reading-round .peek .pklist .pk{padding-inline-end:44px;position:relative}
 .reading-round .peek .pklist .pk.read{opacity:1}
 .pk-jump{position:absolute;right:0;top:2px;width:40px;height:40px;padding:0;background:none;border:none;color:var(--sub)}
@@ -336,27 +336,29 @@ body:not(.bookPage) .wrap{transition:none}
 /* 只给正文定位预留顶栏高度，切换顶栏目录时无需滚动页面来露出按钮。 */
 html:has(> body.reading-round){scroll-padding-top:0}
 .reading-round :is(#lessonHead,#groups) :is(.card,[data-ext],:focus){scroll-margin-top:70px}
-.reading-round .card{scroll-margin-bottom:108px;overflow-wrap:anywhere}
+.reading-round .card{scroll-margin-bottom:calc(68px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
 .reading-round .word,.reading-round .ipa{min-width:0;overflow-wrap:anywhere}
 .reading-round .group{margin-bottom:0}
-.read-dock{position:sticky;bottom:0;z-index:24;margin:0 -16px;padding:8px 16px calc(12px + env(safe-area-inset-bottom));
-  background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 14px color-mix(in srgb,var(--ink) 4%,transparent)}
+/* 抽查入口跟在本段最后一词之后，阅读时只保留定位和背诵工具。 */
+.read-finish{display:none}
+.reading-round .read-finish{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 24px}
+#readCount{font-size:14px;color:var(--sub)}
+#readDone{width:min(180px,100%);height:44px;font-size:16px;font-weight:600;scroll-margin-bottom:calc(68px + env(safe-area-inset-bottom))}
+.read-dock:not([hidden]){display:flex;align-items:center;gap:10px;position:sticky;bottom:0;z-index:24;
+  margin:0 -16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));
+  background:var(--bg);color:var(--sub);border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 #readIndex{display:none}
-.read-progress,.read-actions{max-width:440px;margin-inline:auto;font-variant-numeric:tabular-nums}
-.read-progress{font-size:13px;color:var(--sub);line-height:1.4;margin-bottom:7px}
-#readPosition{overflow-wrap:anywhere;min-width:0}
+#readPosition{min-width:0;flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #readPosition b,#readPosition span{font-weight:600;color:var(--ink)}
 #readPosition span{margin-left:12px}
-#readCount{flex:none}
-.read-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.read-actions button{font-size:16px;height:44px;padding:0 3px;font-weight:600;line-height:1.15;border-radius:10px}
-#readPeek{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#readPeek{display:flex;align-items:center;gap:9px;height:44px;font-size:16px;border:0;border-radius:9px;
+  padding:0 12px;background:none;color:var(--sub)}
 #readPeek span{display:inline-flex}
-#readMask [data-icon]{display:none}
-.read-actions [aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-.wa-dark .read-actions .on,.wa-dark .reading-round .no{color:var(--bg)}
+#readPeek .ui-icon{width:17px;height:17px}
+#readPeek:is(:hover,:focus-visible){background:var(--card);color:var(--ink)}
+.wa-dark #readDone,.wa-dark .reading-round .no{color:var(--bg)}
 .wa-dark .book-end{--wa-color-brand-on-loud:var(--bg)}
-.reading-round .toast{bottom:116px}
+.reading-round .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 .book-correction{flex-wrap:wrap;font-size:14px;color:var(--sub);margin:8px 0 14px}
 .book-correction button{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:36px;color:var(--accent)}
 .book-end .round-heading h1{padding-inline-end:0}
@@ -365,7 +367,11 @@ html:has(> body.reading-round){scroll-padding-top:0}
 .study .book-end .note,.book-end .book-next{text-align:center;margin:18px 0;font-size:14px}
 .book-end .book-next{margin-top:28px;font-weight:600;overflow-wrap:anywhere}
 .book-end .read-link{display:flex;width:fit-content;margin:18px auto}
-/* 右侧只放阅读工具。展开时词表在页边独立滚动，正文不动。 */
+@media(width < 960px){
+  #readPosition{order:-1}
+  .read-dock #maskFab{position:static;flex:none}
+}
+/* 速览在页边独立滚动，下方给课文原有的「遮」留出空间。 */
 @media(min-width:960px){
   .reading-round{--read-right:clamp(184px,16vw,232px);--read-left:0px}
   .reading-round #lessonView{
@@ -377,30 +383,21 @@ html:has(> body.reading-round){scroll-padding-top:0}
     background:none;color:var(--sub);border-color:transparent}
   .reading-round #fabs .fab:not(.on):hover,.reading-round #readMap[aria-expanded=false]:hover{
     background:var(--card);color:var(--ink)}
-  .reading-round .card{scroll-margin-bottom:0}
+  .reading-round .card,#readDone{scroll-margin-bottom:0}
   .reading-round .toast{bottom:24px}
+  .reading-round .read-finish{padding-bottom:0}
   .read-dock:not([hidden]){
     --tools-top:clamp(72px,18vh,166px);
     position:fixed;top:var(--tools-top);bottom:auto;left:min(calc(100% - var(--read-right) + 8px),calc((100% + var(--read-left) - var(--read-right) + 816px)/2 + 8px));
     width:min(158px,calc(var(--read-right) - 26px));z-index:20;display:grid;grid-template-columns:1fr auto;
-    margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--sub)
+    margin:0;padding:0;gap:0;background:none;border:0
   }
-  .read-actions,.read-progress{display:contents}
-  .read-actions button{width:100%;border:0;border-radius:9px;line-height:1.3}
-  #readPeek,#readMask{display:flex;align-items:center;justify-content:start;gap:9px;
-    padding:0 12px;font-weight:400;background:none;color:var(--sub)}
   #readPeek{grid-area:1/1/2/3}
-  #readMask{grid-area:3/1/4/3}
-  #readMask [data-icon]{display:inline-flex}
-  #readMask .ui-icon,#readPeek .ui-icon{width:17px;height:17px}
   #readPosition{grid-area:1/2/2/3;align-self:center;margin-right:12px;font-size:12px;pointer-events:none}
   #readPosition b{font-weight:500;color:inherit}
-  #readPosition span,#readCount{display:none}
-  #readPeek:is(:hover,:focus-visible),#readMask:is(:hover,:focus-visible){background:var(--card);color:var(--ink)}
-  #readMask[aria-pressed=true],#readPeek[aria-expanded=true]{color:var(--accent)}
-  .reading-round #readDone{grid-area:4/1/5/3;background:var(--accent-soft);color:var(--accent);font-weight:600;margin-top:8px}
-  .reading-round #readDone:is(:hover,:focus-visible){background:var(--accent);color:var(--bg)}
-  .read-index-open #readIndex{grid-area:2/1/3/3;display:block;max-height:calc(100dvh - var(--tools-top) - 176px);
+  #readPosition span{display:none}
+  #readPeek[aria-expanded=true]{color:var(--accent)}
+  .read-index-open #readIndex{grid-area:2/1/3/3;display:block;max-height:calc(100dvh - var(--tools-top) - 128px);
     overflow-y:auto;overscroll-behavior:contain;margin:5px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .read-row{display:flex;align-items:center;min-height:34px}
   .read-row button[data-goto]{display:flex;align-items:center;min-width:0;flex:1;min-height:34px;gap:10px;text-align:left;
@@ -434,7 +431,7 @@ html:has(> body.reading-round){scroll-padding-top:0}
   .reading-round .example-audio{margin-bottom:-4px}
   .reading-round .mmc .mseg,.peek .mmc .mseg{flex-wrap:wrap;white-space:normal;max-width:100%}
   .reading-round .mmc .node,.peek .mmc .node{white-space:normal;max-width:100%;overflow-wrap:anywhere}
-  .read-dock{margin-inline:-12px;padding-inline:12px}
+  .read-dock:not([hidden]){margin-inline:-12px;padding-inline:12px}
   .read-kicker{font-size:13px}
   .read-title{margin:6px 0 12px}
   .read-title h1{font-size:22px}
@@ -443,9 +440,7 @@ html:has(> body.reading-round){scroll-padding-top:0}
 @media(max-width:285px){
   #readPeek [data-icon]{display:none}
   .reading-round .pktabs button{padding-inline:3px}
-  .read-actions{gap:4px}
-  .read-actions button{padding:0}
-  .read-kicker,.read-progress{flex-wrap:wrap}
+  .read-kicker{flex-wrap:wrap}
 }
 @media(max-width:350px){
   .reading-round .top{padding-inline:5px;gap:3px}
