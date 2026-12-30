@@ -115,6 +115,8 @@ def entries(many=False, mode=''):
         spec = [('u08-l01', ['dental', 'dentist']), ('u02-l02', ['adapt', 'adopt']), ('u07-l01', ['specific'])]
     elif mode in ('home', 'due'):
         spec = [('u07-l01', ['specific']), ('u08-l01', ['dose'])]
+    elif mode == 'backlog':
+        spec = [('u07-l01', []), ('u08-l01', [])]
     else:
         spec = [('u07-l01', ['specific']), ('u08-l01', ['dose']), ('u08-l02', ['coherent', 'integrate'])]
     for lid, words in spec:
