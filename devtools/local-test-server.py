@@ -22,6 +22,9 @@ MODES = {
     'legacy': ('旧数据无缝兼容（无校准无模式切换）', '#/'),
     'target-gap': ('首轮目标日：漏学顺延与 1.25× 上限', '#/'),
     'backlog': ('大量积压：保底 1 段新词', '#/'),
+    'overnight': ('昨日新学优先（30 分钟，首轮 15 个新词，另有 85 个逾期老词）', '#/'),
+    'quota': ('高压配额（昨日 60 词，基础计划 35 新 + 15 重学）', '#/'),
+    'quota-return': ('名额回流（昨日 60 词，基础计划 45 新 + 5 重学）', '#/'),
     'full-done': ('全书首轮学完（仅保留到期复习）', '#/'),
     'complete': ('今日已完成（仍有未学词 → 继续学新词）', '#/'),
     'strengthen': ('首答已完成（回顾入口与待巩固词）', '#/'),
@@ -40,7 +43,7 @@ MODES = {
     'relearn': ('遗忘词重新学习', '#/'),
     'empty': ('全书学完且暂无到期词', '#/'),
     'today': ('旧晚间路由（兼容）', '#/drill/today'),
-    'more': ('额外到期复习', '#/drill/more'),
+    'more': ('再复习一轮（基础计划只剩 1 词，加练 12 词分两轮）', '#/'),
     'learn': ('继续学新词（按小轮逐词）', '#/drill/learn'),
     'meaning': ('词义回忆', '#/drill/all?practice=meaning'),
     'practice-mobile': ('练习按钮与「遇见」例句', '#/drill/vocab?practice=meaning'),
@@ -61,7 +64,7 @@ GROUPS = {
     'daily': ('日常学习', ['home', 'due', 'picker', 'feedback-fold', 'recap-quick', 'recap-night']),
     'round': ('回炉与闯关', ['recall-window', 'retry-light', 'retry-chunks', 'chunks-fallback', 'learn', 'learn-chunks']),
     'practice': ('专项练习', ['practice-mobile', 'meaning', 'recognition', 'reverse', 'listen', 'spell', 'context']),
-    'plan': ('学习计划', ['light-day', 'target-gap', 'backlog', 'relearn', 'more', 'wrap', 'full-done', 'empty']),
+    'plan': ('学习计划', ['overnight', 'quota', 'quota-return', 'more', 'light-day', 'target-gap', 'backlog', 'relearn', 'wrap', 'full-done', 'empty']),
     'result': ('完成与回顾', ['complete', 'strengthen', 'recap-home']),
     'library': ('课文与笔记', ['browse', 'examples', 'memo', 'memo-confuse', 'memo-back']),
     'setup': ('设置与兼容', ['onboarding', 'settings']),
@@ -95,7 +98,11 @@ def test_page():
 def entries(many=False, mode=''):
     found = []
     limits = {'recall-window': 15, 'recap-home': 12, 'recap-quick': 12, 'recap-night': 12}
-    if mode in limits:
+    if mode in ('overnight', 'quota', 'quota-return', 'more'):
+        spec = [('u07-l01', []), ('u08-l01', []), ('u08-l02', []), ('u07-l02', [])]
+        many = True
+        limits[mode] = {'overnight': 120, 'quota': 100, 'quota-return': 65, 'more': 62}[mode]
+    elif mode in limits:
         spec = [('u07-l01', [])]
         many = True
     elif mode == 'book-large':
@@ -125,7 +132,7 @@ def entries(many=False, mode=''):
             for entry in group['entries']:
                 if entry['word'] in words or many:
                     found.append({'lid': lid, 'group': group['no'], 'word': entry['word'], 'no': entry['no'], 'freq': entry['freq']})
-    return list({x['word']: x for x in found}.values())[:limits.get(mode, 120)]
+    return list({x['word']: x for x in found}.values())[:limits.get(mode, 60 if mode == 'complete' else 120)]
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -202,10 +209,26 @@ class Handler(SimpleHTTPRequestHandler):
               }
               if (mode === 'empty') card.d = SRS.add(day,7);
               if (mode === 'relearn') Object.assign(card,SRS.rateRecall(card,'failed',previous,{id:'demo-fail-'+x.word}));
-              if (mode === 'more') Object.assign(card, {a:SRS.add(day,-10),s:2,n:2,v:2,t:previous,r:'g',h:'gg',d:day});
               doc['srs:'+x.word] = [card, now]; doc[`learn:${x.lid}:g${x.group}`] = [previous, now];
             }
             const active=()=>Object.entries(doc).filter(([k])=>k.startsWith('srs:')).map(([k,[card]],order)=>({word:k.slice(4),card,order}));
+            if (['overnight','quota','quota-return','more'].includes(mode)) {
+              const fresh = mode === 'overnight' ? 15 : mode === 'more' ? 47 : 60;
+              const weak = mode === 'overnight' ? 12 : mode === 'more' ? 15 : 20;
+              doc['set:dailyMinutes'] = [30, now];
+              doc['set:minNew'] = [0, now];
+              doc['set:roundSize'] = [mode === 'overnight' ? 15 : 10, now];
+              doc['log:'+previous] = [{revTime:{n:10,sec:360}}, now];
+              // 新词放在书序末尾，确保验收能看出调度优先级。按真实用时 36 秒/词得到 50 个复习名额。
+              for (const [i, {word,card}] of active().entries()) {
+                const age = items.length - fresh - i;
+                if (age <= 0) continue;
+                const short = age <= weak + 8, s = short ? i%2+1 : 5;
+                Object.assign(card, {a:SRS.add(day,-80),p:SRS.add(day,-80),s,n:s,v:s,r:'g',h:'g'.repeat(s),
+                  recall:{...card.recall,level:short?2:5},d:short?day:SRS.add(day,-2)});
+                if (age <= weak) Object.assign(card,SRS.rateRecall(card,'failed',previous,{id:'weak-'+word}));
+              }
+            }
             if (mode === 'book-large') {
               const plan = SRS.makeDailyPlan([],day,{minutes:20, id:'demo-large', created:now});
               plan.newItems = items.filter(x => x.group === 9).map(({word,lid,no},i) => ({word,lid,no,...SRS.bookSection(lid,9,i,24)}));
@@ -306,12 +329,18 @@ class Handler(SimpleHTTPRequestHandler):
               doc['set:minNew'] = [5, now];
               doc['set:roundSize'] = [10, now];
             }
-            if (['complete','strengthen','strengthen-done','settings'].includes(mode)) {
-              const plan=SRS.makeDailyPlan(active(),day,{minutes:mode==='strengthen'?10:20,minNew:0,id:'demo-'+mode,created:now});
+            if (['complete','more','strengthen','strengthen-done','settings'].includes(mode)) {
+              const timing = mode === 'more' ? {minutes:30,recentReviewSec:36} : {minutes:mode==='strengthen'?10:20};
+              const plan=SRS.makeDailyPlan(active(),day,{...timing,minNew:0,id:'demo-'+mode,created:now});
               plan.startedAt = now;
+              if (mode === 'more') {
+                plan.roundSize = 10;
+                doc['log:'+day] = [{g:49,m:0,f:0,dv:49,mv:49,recall:{independent:49},tasks:{due:{independent:49}}},now];
+              }
               doc['plan:'+day]=[plan,now];
               if (mode !== 'settings') {
                 for(const [i,ref] of plan.items.entries()) {
+                  if (mode === 'more' && i === plan.items.length - 1) break;
                   const c=doc['srs:'+ref.word][0], id=SRS.dailyAttempt(day,c.life);
                   const result=['strengthen','strengthen-done'].includes(mode)&&i>0?'failed':'independent';
                   doc['srs:'+ref.word]=[SRS.rateRecall(c,result,day,{id}),now];

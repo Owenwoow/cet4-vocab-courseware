@@ -16,7 +16,7 @@ test('总预算按时长约束所有到期队列；输入不变、词单可复�
   assert.equal(p.budget.retryLimit, null);
   assert.deepEqual(S.dailyBudget([], day), {minutes: 20, seconds: 20, newSeconds: p.budget.newSeconds, retryLimit: null, limit: 60});
   assert.equal(S.dailyBudget(items, day, {recentReviewSec: 30}).limit, 40);
-  assert.deepEqual(new Set(p.items.map(x=>x.kind)), new Set(['relearn','review']));
+  assert.deepEqual(new Set(p.items.map(x=>x.kind)), new Set(['new','relearn']));
   assert.ok(p.items.length * p.budget.seconds <= 20*60);
   assert.deepEqual(S.makeDailyPlan(items,day),p); assert.equal(JSON.stringify(items),before);
   const weak = items.map(x=>({...x,card:{...x.card,recall:{...x.card.recall,history:[{day:'2026-11-01',result:'failed'}]}}}));
@@ -250,6 +250,26 @@ test('离线设备另一份计划的已完成主任务抵扣总预算，并保�
   status=S.dailyStatus(plan,items,records);assert.equal(status.completed,2);assert.equal(status.finished,false);assert.equal(status.todo,1);
   assert.equal(status.rows.filter(x=>x.pendingRetry)[0].word,'w3');
 });
+test('另一计划抵扣过的词仍可加练，加练失败不重开基础任务，首答和回炉各记一次', () => {
+  const a=item(1), b=item(2), cards=[a,b], p=S.makeDailyPlan([a],day);
+  const rec=(x,first)=>({word:x.word,life:x.card.life,d:day,first});
+  const records={[b.card.life]:rec(b,{result:'independent',planned:true,task:'due'})};
+  const status=()=>S.dailyStatus(p,cards,records,{includeRemaining:true});
+  assert.equal(status().finished,true);
+  assert.deepEqual(status().remainingDue.map(x=>x.word),[a.word]);
+  const extra=records[a.card.life]={...rec(a,{result:'failed',planned:false,task:'more'}),retryWanted:true};
+  assert.deepEqual(status().remainingDue,[]);
+  assert.equal(status().finished,true);
+  assert.equal(status().reviewCompleted,1);
+  assert.equal(status().pendingRetries,0);
+  assert.equal(status().extraRows[0].pendingRetry,true);
+  assert.equal(status().workload,2);
+  extra.retry={result:'independent',passed:true};
+  assert.equal(status().workload,3);
+  assert.equal(status().retries,0);
+  assert.equal(status().extraRows[0].pendingRetry,false);
+});
+
 test('旧设备同步同一计划不会抹掉固定的每轮数量；plan:goal 按最新同步覆盖', () => {
   const old = S.makeDailyPlan([item(1)], day, {id:'same', created:1});
   const upgraded = {...old, roundSize:20};

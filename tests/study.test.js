@@ -229,7 +229,7 @@ test("计划内跳过熟词后继续加学，首页和轮末显示实际新学�
     chooseCorrect(h, h.word());
     h.click({next:"1"});
     assert.match(h.html, i ? /今天新学 2 词，含加学 1 词/ : /今天新学 1 词/);
-    assert.match(h.html, /再学一轮/);
+    assert.match(h.html, /继续学新词/);
   }
   await h.navigate("#/");
   assert.match(h.html, /今天新学 2 词，含加学 1 词/);
@@ -396,7 +396,8 @@ test("回忆自动读词，手动读音不计提示；评分后直接进入下�
 
 test("早间、晚间、自由回忆共用卡片；揭晓前隐藏视频，揭晓后显示视频和 3 个直观按钮", async () => {
   for (const hash of ["#/drill/due", "#/drill/more", "#/drill/today", "#/drill/all?practice=meaning"]) {
-    const saved = hash.endsWith("/today") ? {"learn:u07-l01:g2": day} : {};
+    const saved = hash.endsWith("/today") ? {"learn:u07-l01:g2": day} : hash.endsWith("/more")
+      ? {["plan:" + day]: {...SRS.makeDailyPlan([], day), startedAt: 1}} : {};
     const h = await harness(hash, saved).render();
     assert.match(h.html, /class="drill recall flipped"/);
     assert.doesNotMatch(h.html, /data-vi="0"/);
@@ -790,6 +791,205 @@ test("按时长预算安排到期词，完成后不会被剩余积压改成未�
   assert.doesNotMatch(h.html,/今天可以安心结束/);
   assert.ok([...h.data].filter(([k,c])=>k.startsWith('srs:')&&c.d<=day).length>0);
 });
+function dueFixture(n, extra = {}) {
+  const data = {"srs:specific":0, "srs:dose":0, "set:minNew":0, "set:dailyMinutes":30, "set:roundSize":15,
+    ["log:"+yesterday]:{revTime:{n:10,sec:360}}, ...extra};
+  const words = [];
+  for (const k of ["u07-l01","u08-l01","u08-l02","u07-l02"]) {
+    for (const g of json("data/lessons/"+k+".json").groups) for (const e of g.entries) {
+      if (words.includes(e.word)) continue;
+      const word = e.word;
+      data["srs:"+word] = {...SRS.freshCard(yesterday,word), k, g:g.no, o:e.no, f:e.freq};
+      words.push(word);
+      if (words.length === n) return {words,data};
+    }
+  }
+  assert.fail("演示词不足");
+}
+function rateToday(h,result="independent") {
+  assert.match(h.html,/dcard locked/);
+  h.click({recallReveal:"1"});
+  h.click({recallRate:result});
+}
+test("旧首页预览补到另一设备的昨日新词后，首屏直接显示 15，第一轮按计划出完才接重学", async () => {
+  const {words,data} = dueFixture(115);
+  for (const [i,w] of words.slice(0,100).entries()) {
+    const c = data["srs:"+w];
+    Object.assign(c,{s:5, d:SRS.add(day,-2), recall:{...c.recall,level:5}});
+    if (i<15) data["srs:"+w] = SRS.rateRecall(c,"failed",yesterday);
+  }
+  const h = await harness("#/",data).render(), key = "plan:"+day;
+  const old = h.data.get(key);
+  h.data.set(key,{...old,items:old.items.map(x => ({...x,kind:"review"})).reverse()});
+  await h.navigate("#/");
+  assert.match(h.html.split('<details class="today-details">')[0],/昨日新学 15 · 遗忘重学 15 · 到期复习 20/);
+  h.context.S.drillOrder = "alpha";
+  await h.navigate("#/drill/due");
+  const locked = copy(h.data.get(key));
+  assert.deepEqual(h.data.get("drill:due").w, words.slice(-15));
+  for (const word of words.slice(-15)) {
+    assert.equal(h.word(),word);
+    assert.match(h.html,/昨日新学/);
+    rateToday(h);
+  }
+  assert.match(h.html,/继续今日计划/);
+  assert.doesNotMatch(h.html,/再复习一轮/);
+  await h.navigate("#/");
+  h.context.S.dailyMinutes=5;
+  await h.navigate("#/drill/due");
+  assert.match(h.html,/遗忘重学/);
+  assert.deepEqual(h.data.get(key),locked);
+});
+
+test("基础完成后续刷按真实余量，跨轮、刷新和清零都推进正式排期，不改计划分母", async () => {
+  const {data,words} = dueFixture(54,{"set:roundSize":3});
+  for(const w of words.slice(0,15)) data["srs:"+w]=SRS.rateRecall(data["srs:"+w],"failed",yesterday);
+  const h = await harness("#/",data).render(), key="plan:"+day;
+  const p = {...h.data.get(key),startedAt:1};
+  h.data.set(key,p);
+  assert.equal(p.items.length,50);
+  assert.equal(p.items.filter(x=>x.kind==="new").length,35);
+  for (const {word,life} of p.items.slice(0,-1)) {
+    h.data.set("srs:"+word,SRS.rateRecall(data["srs:"+word],"independent",day,{id:SRS.dailyAttempt(day,life)}));
+    h.data.set(SRS.taskKey(day,life),{d:day,word,life,first:{result:"independent",planned:true}});
+  }
+  await h.navigate("#/drill/due");
+  rateToday(h);
+  const check = (page,n) => {
+    assert.match(page.html,new RegExp('variant="brand"[^>]*>再复习一轮 · '+n+'<'));
+    assert.match(page.html,new RegExp("还有 "+n+" 词到期未复习"));
+    assert.match(page.html,/href="#\/drill\/learn" appearance="outlined">继续学新词/);
+  };
+  check(h,4);
+  await h.navigate("#/");
+  check(h,4);
+  await h.navigate("#/drill/more");
+  assert.deepEqual(h.data.get("drill:more").w,words.slice(-4,-1));
+  assert.match(h.html,/昨日新学/);
+  const first=h.word(), c=data["srs:"+first];
+  rateToday(h);
+  assert.equal(h.data.get("srs:"+first).d,SRS.add(day,3));
+  const task=h.data.get(SRS.taskKey(day,c.life));
+  assert.equal(task.first.task,"more");
+  assert.equal(task.first.planned,false);
+  assert.equal(task.first.counted,true);
+  assert.equal(task.first.schedule.s,1);
+  h.click({recallReveal:"1"});
+  const resumed=await harness("#/",Object.fromEntries(h.data)).render();
+  check(resumed,3);
+  assert.match(resumed.html,/计划内首答 50\/50 词 · 加练首答 1 词/);
+  assert.match(resumed.html,/51<\/strong><span>独立想起/);
+  await resumed.navigate("#/drill/more");
+  assert.equal(resumed.word(),words.at(-3));
+  assert.match(resumed.html,/data-recall-rate=/);
+  resumed.click({recallRate:"independent"});
+  rateToday(resumed);
+  check(resumed,1);
+  resumed.click({id:"moreRound"}); await new Promise(setImmediate);
+  assert.equal(resumed.word(),words.at(-1));
+  rateToday(resumed);
+  for (const hash of ["#/drill/more","#/"]) {
+    if(hash==="#/") await resumed.navigate(hash);
+    assert.doesNotMatch(resumed.html,/再复习一轮/);
+    assert.match(resumed.html,/href="#\/drill\/learn" variant="brand">继续学新词/);
+  }
+  assert.match(resumed.html,/50 \/ 50 词已完成/);
+  assert.match(resumed.html,/另加练 4 词/);
+  assert.deepEqual(resumed.data.get(key),p);
+  assert.equal(resumed.data.get("drill:more"),0);
+  assert.equal(resumed.data.get("log:"+day).tasks.more.independent,4);
+  assert.equal(resumed.data.get("log:"+day).dv,5);
+});
+
+test("加练失败恢复两步回炉，最后一词已首答时只提示回炉，断点丢失也不重复评分", async () => {
+  const {data,words}=dueFixture(1);
+  const plan = {...SRS.makeDailyPlan([],day), startedAt:1,roundSize:10};
+  data["plan:"+day] = plan;
+  const h = await harness("#/drill/more",data).render(), w=words[0], card=data["srs:"+w];
+  rateToday(h,"failed");
+  assert.ok(h.progress().current.retry);
+  chooseCorrect(h,w);h.key(" ");
+  const key=SRS.taskKey(day,card.life);
+  assert.equal(h.data.get(key).retryProgress.step,1);
+  h.data.delete("drill:more");
+  const resumed = await harness("#/",Object.fromEntries(h.data)).render();
+  assert.match(resumed.html,/今日计划已完成/);
+  assert.match(resumed.html,/继续回炉 · 1/);
+  assert.doesNotMatch(resumed.html,/到期未复习/);
+  await resumed.navigate("#/drill/more");
+  assert.match(resumed.html,/回炉 第 2\/2 步/);
+  chooseCorrect(resumed,w);resumed.key(" ");
+  assert.equal(resumed.data.get(key).retry.passed,true);
+  assert.equal(resumed.data.get("srs:"+w).recall.history.length,1);
+  assert.equal(resumed.data.get("srs:"+w).d,SRS.add(day,1));
+  assert.equal(resumed.data.get("log:"+day).dv,1);
+  assert.equal(resumed.data.get("log:"+day).tasks.more.failed,1);
+  assert.match(resumed.html,/继续学新词/);
+  assert.doesNotMatch(resumed.html,/继续回炉|再复习一轮/);
+});
+
+test("分轮设置为不限时，加练每轮取 10 词，跨日不重放旧卡", async () => {
+  const {data,words}=dueFixture(13);
+  const p={...SRS.makeDailyPlan([],day), startedAt:1,roundSize:0};
+  data["plan:"+day]=p;
+  const h=await harness("#/drill/more",data).render();
+  assert.deepEqual(h.progress().w,words.slice(0,10));
+  h.click({recallReveal:"1"});
+  h.setDay(SRS.add(day,1)); h.click({recallRate:"failed"});
+  assert.match(h.html,/已进入新的学习日/);
+  assert.deepEqual(h.data.get("srs:"+words[0]),data["srs:"+words[0]]);
+  assert.equal(h.data.has("log:"+day),false);
+});
+
+test("书本和单卡最后一轮学完，仍有计划外到期词时都主推正式加练", async () => {
+  for (const mode of ["cards","book"]) {
+    const h=await harness("#/",{"set:newStudy":mode}).render();
+    const key="plan:"+day, plan=h.data.get(key), row=plan.newItems[0];
+    h.data.set(key,{...plan,items:[],newItems:[row],startedAt:1});
+    await h.navigate("#/");
+    assert.doesNotMatch(h.html,/再复习一轮/);
+    await h.navigate("#/drill/due");
+    if (mode==="book") {
+      const round=h.context.Study.openBook(row.section);
+      for (const x of round.rows.slice(1)) h.context.known.add(x.word);
+      const group=json("data/lessons/"+row.lid+".json").groups.find(x=>x.no===round.rows[0].group);
+      h.context.Study.beginBookQuiz(round,group);
+      await h.navigate(h.context.location.hash);
+    } else h.click({studied:"1"});
+    chooseCorrect(h,h.word()); h.click({next:"1"});
+    assert.match(h.html,/今日计划已完成/);
+    assert.match(h.html,/href="#\/drill\/more" variant="brand">再复习一轮 · 2/);
+    assert.match(h.html,/href="#\/drill\/learn" appearance="outlined">继续学新词/);
+    assert.equal(h.data.get("srs:"+row.word).d,SRS.add(day,1));
+  }
+});
+
+test("结束页随远端首答刷新，不能清掉远端新开的加练断点，过期词单不重放", async () => {
+  const {data,words}=dueFixture(4);
+  const [a,b,c,d]=words, ref=w=>({word:w,life:data["srs:"+w].life,kind:"new"});
+  data["plan:"+day]={...SRS.makeDailyPlan([],day),items:[ref(a)],startedAt:1,roundSize:2};
+  const h=await harness("#/drill/due",data).render();
+  rateToday(h);
+  assert.match(h.html,/再复习一轮 · 3/);
+  const round=Recall.create([b,c].map(word=>({word,card:data["srs:"+word]})),day,"remote");
+  const checkpoint=Recall.snapshot(round,{[b]:"new",[c]:"new"});
+  h.data.set("drill:more",checkpoint);
+  for (const word of [b,c]) {
+    const life=ref(word).life;
+    h.data.set("srs:"+word,SRS.rateRecall(data["srs:"+word],"independent",day,{id:SRS.dailyAttempt(day,life)}));
+    h.data.set(SRS.taskKey(day,life),{d:day,word,life,first:{task:"more",result:"independent",planned:false}});
+    h.context.Study.refresh(["srs:"+word]);
+    assert.deepEqual(h.data.get("drill:more"),checkpoint);
+  }
+  assert.match(h.html,/再复习一轮 · 1/);
+  await h.navigate("#/drill/more");
+  assert.equal(h.word(),d);
+  assert.deepEqual(h.data.get("drill:more").w,[d]);
+  rateToday(h);
+  assert.match(h.html,/今日到期复习已完成/);
+  assert.doesNotMatch(h.html,/再复习一轮/);
+});
+
 test("跨凌晨四点评分不会写入错误学习日，显示返回首页提示", async () => {
   const h=await harness().render();h.click({recallReveal:'1'});h.setDay(SRS.add(day,1));h.click({recallRate:'independent'});
   assert.match(h.html,/已进入新的学习日/);assert.equal(h.data.get('log:'+day),undefined);assert.equal(h.data.get('log:'+SRS.add(day,1)),undefined);

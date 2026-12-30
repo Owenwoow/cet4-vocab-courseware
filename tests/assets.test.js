@@ -2,6 +2,12 @@
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), {spawnSync} = require("node:child_process");
 
+test("遮义卡首帧静态模糊，揭晓没有滤镜渐变或动画", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../site/style.css"), "utf8");
+  assert.match(css, /\.recall\.flipped \.dcard\.locked [^{]*\.dsense[^{]*\{[^}]*filter:blur\(6px\)[^}]*transition:none/);
+  assert.doesNotMatch(css, /recall-reveal|data-revealing/);
+});
+
 test("部署兼容本地样式版本号，旧链接和已带版本链接都替换为本次提交版本", () => {
   const html = fs.readFileSync(path.join(__dirname, "../site/index.html"), "utf8");
   assert.match(html, /href="style\.css\?v=[^"\s]+"/, "本地预览必须带样式版本，避免继续命中旧缓存");

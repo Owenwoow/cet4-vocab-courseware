@@ -1,5 +1,11 @@
 /* 滚动复习规则（纯函数，不碰页面和存储；浏览器里是全局 SRS，Node 里 require 进来跑单元测试）
 
+   今日复习只排已到期且当天未首答的词。首次跨夜（昨日新学在前，补第一次在后）→ 遗忘重学
+   → 短期巩固（3 / 7 / 10 天站）→ 长期复习（14 / 21 / 45 天站）。段内按相对逾期程度、书序排列。
+   扣除保底新词与已有抵扣后，首次跨夜最多占剩余复习名额的 70%（向下取整），旧词不足时回流。
+   只锁定基础计划。完成后按同一顺序续刷，不再限比例。加练按同一生命周期记正式首答和回炉，
+   task=more 不作为另一台设备的计划抵扣，也不追加基础任务。
+
    书本初学沿用每天的复习预算和顺序。按原书词群固定分段（每段至多 12 词），先接未完成段，
    再按书序补缺。推荐量始终在段末收尾、不从词群中间截断：复习很满时按设置「先清复习」或「保底 1 整段」。
    抽查只记录识别表现，首次错题在轮末再试一次，建卡仍从次日开始正式回忆。
@@ -26,7 +32,7 @@
    还没到期就复习（途中看、睡前、周总结多刷）：记得 / 模糊不改计划也不记进熟练度，忘了照样重来。
    考前封顶：12-05 前复习、到期日又晚于 12-09 的，改到 12-05～12-09 之间，按词分散到各天；窗口里及之后复习的不封顶。
 
-   早上复习的顺序和每天上限（2026-10-20 改，见 docs/plans/2026-10-20-morning-review.md；站点和间隔不变）：
+   历史队列与负担预测（保留旧接口，不参与今日选词）：
      必做（isMust）= 到期且还没做过第一次复习（s=0：昨天学的、昨天忘的、之前拖下没做第一次的）：全部排最前，不占每天上限；
      其余按计划间隔从短到长分 5 段（band：s=1 / s=2 或 s≥3 且熟练度≤2 / s≥3 且 3 级 / 4 级 / 5 级），
        段内拖过的先、熟练度低的先；每天上限只管这部分，做不完的老词往后排（同样拖一天，新的掉得多、老的几乎不掉）。
@@ -522,18 +528,37 @@ const SRS = (() => {
     const limit = Math.min(cap, slots);
     return {minutes, ...(Number.isFinite(cap) ? {cap} : {}), seconds, newSeconds, retryLimit: null, limit};
   }
-  function makeDailyPlan(items, day, opt = {}) {
-    const budget = dailyBudget(items, day, opt), seen = new Set(), queues = {relearn: [], review: []};
+  // 答错也会把 s 归零、把 a 改为当天，不能只凭这两个字段判为昨日新学。
+  // 初学抽查只记 skills，提前答对也不算完成第一次到期复习。
+  function dailyReviews(items, day, records = {}) {
+    const seen = new Set(), rows = [], yesterday = add(day, -1);
     for (const x of items) {
       const c = x.card;
-      if (seen.has(x.word) || c.z && !isDue(c, day) || firstToday(c, day)) continue;
+      const saved = records[c.life];
+      if (seen.has(x.word) || !isDue(c, day) || firstToday(c, day) || saved?.first && (!saved.d || saved.d === day)) continue;
       seen.add(x.word);
-      if (!isDue(c, day)) continue;
-      const kind = c.recall?.result === "failed" || c.recall?.result === "hinted" || c.r === "f" ? "relearn" : "review";
-      queues[kind].push({...x, kind});
+      const result = c.recall?.result || c.recall?.history?.at(-1)?.result;
+      const weak = !c.z && (["failed", "hinted"].includes(result) || c.r === "f"
+        || !(c.s > 0) && (c.l > 0 || reviews(c) > 0 || c.recall?.day));
+      const first = !weak && !c.z && !(c.s > 0);
+      const gap = first ? 1 : stationGap(Math.max(1, c.s || 0), level(c));
+      const kind = first ? (c.a === yesterday && c.d === day ? "new" : "late") : weak ? "relearn" : "review";
+      const tier = first ? 0 : weak ? 1 : gap <= 10 ? 2 : 3;
+      rows.push({word: x.word, life: c.life, kind, tier, urgency: diff(day, c.d) / gap, order: x.order || 0});
     }
-    const urgency = x => Math.max(0, diff(day, x.card.d)) / Math.max(1, stationGap(Math.max(1, x.card.s), level(x.card))) + (x.kind === "relearn" ? 3 : 2);
-    for (const q of Object.values(queues)) q.sort((a, b) => urgency(b) - urgency(a) || (a.order || 0) - (b.order || 0) || a.word.localeCompare(b.word));
+    return rows.sort((a, b) => a.tier - b.tier || Number(b.kind === "new") - Number(a.kind === "new")
+      || b.urgency - a.urgency || a.order - b.order || a.word.localeCompare(b.word))
+      .map(({word, life, kind}) => ({word, life, kind}));
+  }
+  function selectReviews(rows, slots) {
+    if (rows.length <= slots) return rows;
+    const first = rows.filter(x => x.kind === "new" || x.kind === "late").length;
+    const old = rows.length - first;
+    const take = Math.min(first, Math.max(Math.floor(slots * 7 / 10), slots - old));
+    return rows.slice(0, take).concat(rows.slice(first, first + slots - take));
+  }
+  function makeDailyPlan(items, day, opt = {}) {
+    const budget = dailyBudget(items, day, opt), reviews = dailyReviews(items, day, opt.records);
     const book = Array.isArray(opt.book) ? opt.book : [];
     const srsCards = Array.isArray(opt.allCards) ? opt.allCards : items;
     const pending = book.length ? circularNewWords(book, srsCards, opt) : [];
@@ -549,16 +574,10 @@ const SRS = (() => {
     const reservedNewSec = floorNew * budget.newSeconds;
     const reviewBudgetSec = Math.max(0, totalSec - reservedNewSec);
     const reviewSlots = Math.floor(reviewBudgetSec / budget.seconds);
-    const available = queues.relearn.length + queues.review.length;
+    const available = reviews.length;
     const reviewCap = Math.min(budget.cap ?? Infinity, reviewSlots);
-    const credited = Math.max(0, Math.floor(+opt.credited || 0)), selected = [], used = {relearn: 0, review: 0};
-    // 按紧迫度在重学与到期复习间动态分配；空队列立即让出容量，不再把未到期旧卡提前拉进计划。
-    while (selected.length < Math.max(0, reviewCap - credited)) {
-      const kind = Object.keys(queues).filter(k => queues[k].length).sort((a, b) => urgency(queues[b][0]) / (used[b] + 1) - urgency(queues[a][0]) / (used[a] + 1))[0];
-      if (!kind) break;
-      const x = queues[kind].shift(); used[kind]++;
-      selected.push({word: x.word, life: x.card.life, kind});
-    }
+    const credited = Math.max(0, Math.floor(+opt.credited || 0));
+    const selected = selectReviews(reviews, Math.max(0, reviewCap - credited));
     const usedReviewSec = selected.length * budget.seconds;
     const leftSec = Math.max(0, totalSec - usedReviewSec);
     const maxNewByTime = Math.floor(leftSec / budget.newSeconds);
@@ -604,16 +623,26 @@ const SRS = (() => {
     });
     // 离线设备可能已完成另一份词单：这些真实主任务抵扣本计划，不能在同步后再加一轮。
     const plannedLives = new Set(rows.map(row => row.life));
-    const external = Object.entries(records).filter(([life, r]) => !plannedLives.has(life) && r.first?.planned && r.d === plan?.d)
-      .map(([life, record]) => {
-        const x = live.get(record.word), valid = x?.card.life === life;
-        return {word: record.word, life, kind: record.first.kind || "review", x: valid ? x : null, record, done: true, external: true};
-      });
+    const external = [], extraRows = [];
+    for (const [life, record] of Object.entries(records)) {
+      const first = record.first;
+      if (!first || record.d !== plan?.d) continue;
+      // 老版「多做几个」和今日复习共用 due，只有 planned=false 的才是加练。
+      const extra = first.task === "more" || first.task === "due" && first.planned === false;
+      if (!extra && (!first.planned || plannedLives.has(life))) continue;
+      const x = live.get(record.word);
+      const row = {word: record.word, life, kind: first.kind || "review", x: x?.card.life === life ? x : null, record, done: true, external: true};
+      if (extra) extraRows.push({...row, pendingRetry: !!row.x && taskNeedsRetry(record)});
+      else external.push(row);
+    }
+    // 另一设备的加练可能恰好答了本词单里已抵扣的词。只认同一词的完成，回炉和首答归加练。
+    const extraLives = new Set(extraRows.map(row => row.life));
     let credit = external.length;
     for (const row of rows.slice().reverse()) if (credit && !row.done) { row.done = true; row.waived = true; row.x = null; credit--; }
     rows.push(...external);
     for (const row of rows) {
-      const wantsRetry = taskNeedsRetry(row.record);
+      row.extra = extraLives.has(row.life);
+      const wantsRetry = !row.extra && taskNeedsRetry(row.record);
       if (wantsRetry && row.record.retryWanted !== true) row.record = {...row.record, retryWanted: true};
       row.pendingRetry = !!row.x && wantsRetry;
     }
@@ -626,17 +655,23 @@ const SRS = (() => {
     const reviewTotal = (plan?.items.length || 0) + (plan?.credited || 0);
     const reviewActual = rows.filter(x => x.done && !x.waived).length + (plan?.credited || 0);
     const reviewCompleted = Math.min(reviewTotal, reviewActual + quickCredit);
-    const retries = rows.filter(x => x.record.retry).length, pendingRetries = rows.filter(x => x.pendingRetry).length;
-    const stubbornCount = rows.filter(x => x.record.retry?.stubborn === true).length;
+    const retries = rows.filter(x => !x.extra && x.record.retry).length, pendingRetries = rows.filter(x => x.pendingRetry).length;
+    const stubbornCount = rows.filter(x => !x.extra && x.record.retry?.stubborn === true).length;
     const reviewTodo = rows.filter(x => !x.done || x.pendingRetry).length;
     const srsWords = opt.srsWords instanceof Set ? opt.srsWords : new Set(items.filter(x => !x.vocab).map(x => x.word));
     const knownSet = opt.known instanceof Set ? opt.known : new Set(opt.known || []);
     const newRows = (plan?.newItems || []).map(ref => ({...ref, done: srsWords.has(ref.word) || knownSet.has(ref.word)}));
     const newTotal = newRows.length, newCompleted = newRows.filter(x => x.done).length, newTodo = newTotal - newCompleted;
     const total = reviewTotal + newTotal, completed = reviewCompleted + newCompleted, todo = reviewTodo + newTodo;
-    return {rows, newRows, reviewCompleted, reviewTotal, reviewTodo, newCompleted, newTotal, newTodo,
+    const finished = reviewCompleted === reviewTotal && !pendingRetries && newTodo === 0;
+    // 工作量含加练及其回炉。跨设备词单重叠时，同一生命周期的首答只算一次。
+    const extraWork = extraRows.reduce((n, row) => n + Number(!plannedLives.has(row.life)) + Number(!!row.record.retry), 0);
+    // 按当前到期日重新取余量，不能用计划创建时的 available 减法推算。答题时无需每题排序。
+    const remainingDue = finished && opt.includeRemaining ? dailyReviews(items, plan.d, records).map(ref =>
+      ({...ref, x: live.get(ref.word)})) : [];
+    return {rows, newRows, extraRows, remainingDue, reviewCompleted, reviewTotal, reviewTodo, newCompleted, newTotal, newTodo,
       completed, total, quickCredit, retries, pendingRetries, stubbornCount, todo,
-      finished: reviewCompleted === reviewTotal && !pendingRetries && newTodo === 0, workload: reviewActual + retries + newCompleted};
+      finished, workload: reviewActual + retries + newCompleted + extraWork};
   }
   const earliestEvent = (x, y) => !x ? y : !y ? x
     : (x.at || 0) < (y.at || 0) || (x.at || 0) === (y.at || 0) && JSON.stringify(x) <= JSON.stringify(y) ? x : y;
@@ -818,7 +853,7 @@ const SRS = (() => {
   return {EXAM, TYPE, today, reviews, add, diff, dow, monday, stationGap, spread, stationDue, examCap, newCard, isDue,
     rate, rateRecall, rateSkill, recallResult, recallGrade, legacyLevel, upgradeCard, upgradeDoc, freshCard, chop, isHard, dueList, isPhrase, level, streak, pickType, gradeChoice, gradeSpell, editDist, similar, senseKeys, posSet, distractorTag, confAdd, confDrop, shuffleSpread, pairSimilar,
     isMust, mustKind, band, queue, loadTier, forecast, shift,
-    recalled, needsCalibration, dailyAttempt, taskKey, taskNeedsRetry, firstToday, migrationState, migrationStatus, circularNewWords, bookSection, bookOrder, bookCount, dailyBudget, makeDailyPlan, dailyStatus, mergeStudyRecord,
+    recalled, needsCalibration, dailyAttempt, taskKey, taskNeedsRetry, firstToday, migrationState, migrationStatus, circularNewWords, bookSection, bookOrder, bookCount, dailyBudget, dailyReviews, makeDailyPlan, dailyStatus, mergeStudyRecord,
     quickCheckKey, quickProgress, makeQuickPlan, quickStatus};
 })();
 if (typeof module === "object" && module.exports) module.exports = SRS;

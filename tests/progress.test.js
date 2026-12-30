@@ -16,6 +16,46 @@ function syncHarness(initial, remote = {}) {
   vm.runInContext(fs.readFileSync(require.resolve("../site/sync.js"), "utf8") + "\nthis.Sync=Sync", ctx);
   return {sync: ctx.Sync, storage, calls, remote: () => remote};
 }
+test("同一加练词在两端首答只记一次，合并回炉、恢复排期，不抵扣别的基础词", async () => {
+  const d = "2026-12-30", dayBefore = S.add(d,-1);
+  const base = S.freshCard(dayBefore,"base"), extra = S.freshCard(dayBefore,"extra");
+  const key = S.taskKey(d,extra.life), id = S.dailyAttempt(d,extra.life);
+  const plan = {...S.makeDailyPlan([{word:"base",card:base}],d),startedAt:1};
+  const make = (result,at) => {
+    const card = S.rateRecall(extra,result,d,{id,at,exam:""});
+    const first = {result,at,planned:false,kind:"new",task:"more",counted:true,due:true,must:true,schedule:card};
+    const task = {d,life:extra.life,word:"extra",first,retryWanted:result==="failed"};
+    const dailyBase = {g:0,m:0,f:0,dv:0,mv:0,recall:{},tasks:{}};
+    return {["plan:"+d]:[plan,1], "srs:base":[base,1], "vocab:extra":[card,at],
+      ["log:"+d]:[{...dailyBase,dailyBase},at], [key]:[task,at]};
+  };
+  const left=make("failed",10), right=make("independent",20);
+  left[key][0].retryProgress={step:1,tries:1,at:15,lastKind:"mean"};
+  const h=syncHarness(left,right);
+  await h.sync.start();
+  const merged=plain(h.sync.dump());
+  assert.equal(merged["vocab:extra"][0].d,S.add(d,1));
+  assert.equal(merged["vocab:extra"][0].recall.history.length,1);
+  assert.equal(merged["log:"+d][0].dv,1);
+  assert.deepEqual(merged["log:"+d][0].tasks,{more:{failed:1}});
+  const record=merged[key][0];
+  assert.equal(record.retryProgress.step,1);
+  const status=S.dailyStatus(plan,[{word:"base",card:base},{word:"extra",card:merged["vocab:extra"][0],vocab:true}],{[extra.life]:record});
+  assert.equal(status.extraRows.length,1);
+  assert.equal(status.extraRows[0].pendingRetry,true);
+  assert.equal(status.workload,1);
+  assert.equal(status.pendingRetries,0);
+  assert.equal(status.completed,0);
+  assert.equal(status.todo,1);
+  assert.equal(status.rows[0].waived,undefined);
+  const second=syncHarness(right,h.remote());
+  await second.sync.start();
+  assert.deepEqual(plain(second.sync.dump()),merged);
+  await second.sync.syncNow();
+  assert.deepEqual(plain(second.sync.dump()),merged);
+  assert.deepEqual(B.parse(B.text(merged,Date.now(),"test")).d,merged);
+});
+
 test("书本断点同步保留不同段和双方错词，迟到的初建卡不覆盖正式回忆", async () => {
   const key = "book:u07-l03-g9-1", other = "book:u01-l04-g17-1";
   const d = "2026-12-28", state = {v:1, words:["herd","pigeon"], point:"herd", seconds:20, d, at:10, reset:0, missed:{}};

@@ -7,6 +7,70 @@ const assert = require("node:assert/strict");
 const SRS = require("../site/srs.js");
 const Recall = require("../site/recall.js");
 
+test("每日调度区分课词、生词、补首次、退站重学与提前答对，站点优先于逾期天数", () => {
+  const t = "2026-12-30", y = SRS.add(t, -1), due = SRS.freshCard(y, "demo");
+  const row = (word, card, order = 0) => ({word, card: {...card, life: word}, order});
+  const station = (word, s, level, overdue = 0) => row(word, {...due, s, d: SRS.add(t, -overdue), recall: {...due.recall, level}});
+  const items = [
+    station("45天", 5, 5, 2), station("21天", 4, 4, 1), station("14天", 3, 3, 4),
+    station("7天", 2, 2), station("3天", 1, 2), station("10天", 3, 2, 1),
+    row("忘了", SRS.rateRecall(due, "failed", y), 2),
+    row("旧卡重学", {...SRS.newCard(y), l: 1}, 3),
+    row("提示", SRS.rateRecall({...due, s: 3, d: SRS.add(t,-2)}, "hinted", SRS.add(t,-2)), 1),
+    row("补首次", SRS.newCard(SRS.add(y, -6))),
+    {...row("生词", due, 4), vocab:true},
+    row("提前答对", SRS.rateRecall(due, "independent", y), 3),
+    row("课词", SRS.rateSkill(due, "recognition", "f", y), 2),
+    row("旧新卡", SRS.upgradeCard(SRS.newCard(y), "legacy"), 1),
+    row("未到期", SRS.newCard(t)), row("已作答", {...due, recall:{history:[{day:t}]}}),
+    row("已同步", due)
+  ];
+  const refs = SRS.dailyReviews([...items, items[0]], t, {"已同步": {d:t, first:{result:"independent"}}});
+  assert.deepEqual(refs.map(x => x.word), ["旧新卡","课词","提前答对","生词","补首次","提示","忘了","旧卡重学","10天","3天","7天","14天","21天","45天"]);
+  assert.deepEqual(refs.map(x => x.kind), [...Array(4).fill("new"), "late", ...Array(3).fill("relearn"), ...Array(6).fill("review")]);
+  const plan = SRS.makeDailyPlan(items, t, {minutes:30, records:{"已同步":{first:{result:"independent"}}}});
+  assert.deepEqual(plan.items, refs);
+  assert.deepEqual(Recall.create(plan.items.map(ref => items.find(x => x.word === ref.word)),t,"round").w, refs.map(x => x.word));
+});
+
+test("30 分钟遇到八十多个逾期词仍先排昨日 15 词，容量 50 时保留 30% 并回流", () => {
+  const t = "2026-12-30", y = SRS.add(t, -1);
+  const build = (n, old, cap = 50, credited = 0) => {
+    const items = Array.from({length:n+old}, (_,i) => {
+      const word = "w" + i, c = SRS.freshCard(y, word);
+      const card = i >= old ? c : i < 12 ? SRS.rateRecall(c,"failed",y)
+        : {...c, s:i < 15 ? 2 : 5, d:SRS.add(t, -2), recall:{...c.recall,level:5}};
+      return {word, order:i, card};
+    });
+    const plan = SRS.makeDailyPlan(items,t,{minutes:30, recentReviewSec:36, cap, credited});
+    const records = Object.fromEntries(plan.items.map(x => [x.life,{d:t, first:{result:"independent"}}]));
+    const status = SRS.dailyStatus(plan,items,records,{includeRemaining:true});
+    assert.equal(status.finished,true);
+    assert.equal(new Set([...plan.items,...status.remainingDue].map(x => x.word)).size,items.length);
+    assert.equal(plan.items.length, Math.min(items.length, Math.max(0,cap-credited)));
+    return {plan, rest:status.remainingDue, fresh:plan.items.filter(x => x.kind==="new").length};
+  };
+  const normal = build(15,100);
+  assert.equal(normal.plan.budget.limit,50);
+  assert.equal(normal.fresh,15);
+  assert.deepEqual(normal.plan.items.slice(0,15).map(x=>x.word),Array.from({length:15},(_,i)=>"w"+(100+i)));
+  assert.equal(build(35,100).fresh,35);
+  const peak = build(60,100);
+  assert.equal(peak.fresh,35);
+  assert.deepEqual(peak.plan.items.slice(35).map(x=>x.word),Array.from({length:15},(_,i)=>"w"+i));
+  assert.deepEqual(peak.rest.slice(0,25).map(x=>x.word),Array.from({length:25},(_,i)=>"w"+(135+i)));
+  assert.notEqual(peak.rest[25].kind,"new");
+  assert.equal(build(60,5).fresh,45);
+  assert.equal(build(60,0).fresh,50);
+  assert.equal(build(0,80).fresh,0);
+  assert.equal(build(10,2,10).fresh,8);
+  assert.equal(build(10,5,7).fresh,4);
+  assert.equal(build(10,5,10,3).fresh,4);
+  assert.equal(build(1,1,1).fresh,0);
+  assert.equal(build(1,0,1).fresh,1);
+  assert.equal(build(60,80,50,50).fresh,0);
+});
+
 test("书本按教材固定分段，2327 个主词不重不漏，所有预算都整段收尾不腰斩", () => {
   const b = require("../site/data/book.json");
   let groups = 0, count = 0, large = 0;
