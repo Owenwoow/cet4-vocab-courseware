@@ -7,7 +7,7 @@ const assert = require("node:assert/strict");
 const SRS = require("../site/srs.js");
 const Recall = require("../site/recall.js");
 
-test("书本按教材固定分段，2327 个主词不重不漏，所有预算都不人为留下 1～2 词", () => {
+test("书本按教材固定分段，2327 个主词不重不漏，所有预算都整段收尾不腰斩", () => {
   const b = require("../site/data/book.json");
   let groups = 0, count = 0, large = 0;
   for (const l of b.parts[0].units.flatMap(u => u.lessons)) {
@@ -30,9 +30,9 @@ test("书本按教材固定分段，2327 个主词不重不漏，所有预算都
   assert.deepEqual([groups, count, large], [195, 2327, 8]);
   for (let size = 4; size <= 12; size++) {
     const rows = Array.from({length: size}, () => ({section: "first"}));
-    for (let n = 1; n <= size; n++) {
-      const chosen = SRS.bookCount(rows, n, 5);
-      assert.ok(chosen >= 3 && (chosen === size || chosen <= size - 3));
+    for (let n = 0; n <= size; n++) {
+      assert.equal(SRS.bookCount(rows, n, 0), n < size ? 0 : size);
+      assert.equal(SRS.bookCount(rows, n, size), size);
     }
   }
 });
@@ -50,7 +50,47 @@ test("书本取词保留复习安排，先续读再接下一段，书末绕回�
   const active = [book[12].section, {at: 30, words: ["w14"]}];
   assert.equal(SRS.bookOrder(book, book.slice(0, 24), [active, last])[0].word, "w12");
   assert.equal(SRS.bookCount(book, 0, 0), 0);
-  assert.equal(SRS.bookCount(book, 5, 5), 5);
+  assert.equal(SRS.bookCount(book, 5, 0), 0);
+  assert.equal(SRS.bookCount(book, 5, 1), 12);
+  assert.equal(SRS.bookCount(book, 5, 12), 12);
+});
+
+test("书本模式保底按完整词群段生效，不从词群中间截断；单卡模式保持按词数", () => {
+  const mkSec = (g, n, offset) => Array.from({length: n}, (_, i) => ({
+    word: `g${g}w${i}`, lid: "u01-l01", no: offset + i + 1, ...SRS.bookSection("u01-l01", g, i, n),
+  }));
+  const book = [...mkSec(1, 9, 0), ...mkSec(2, 10, 9), ...mkSec(3, 7, 19)];
+  const day = "2026-01-10";
+  const heavy = Array.from({length: 100}, (_, i) => ({word: "r" + i, order: i, card: SRS.freshCard("2026-01-01", "r" + i)}));
+  // 复习积压时：minNew=5 和历史 minNew=10 在书本模式下都只保底第 1 整段（9 词），不拆半段也不切进下一段
+  for (const minNew of [5, 10]) {
+    const p = SRS.makeDailyPlan(heavy, day, {minutes: 20, book, minNew, bookMode: true});
+    assert.equal(p.newItems.length, 9);
+    assert.equal(p.budget.minNewSections, 1);
+    assert.ok(p.newItems.every(x => x.section === "u01-l01-g1-1"));
+    assert.ok(p.items.length * p.budget.seconds + p.newItems.length * p.budget.newSeconds <= 20 * 60);
+  }
+  // 先清复习（minNew=0）：复习占满时 0 新词；剩余时间不足 1 整段（如剩 4 分钟 ≈ 5 词）时也不硬切半段
+  const zeroFull = SRS.makeDailyPlan(heavy, day, {minutes: 20, book, minNew: 0, bookMode: true});
+  assert.equal(zeroFull.newItems.length, 0);
+  assert.equal(zeroFull.budget.minNewSections, 0);
+  assert.equal(zeroFull.items.length, 60);
+  const partialLeft = SRS.makeDailyPlan(heavy.slice(0, 48), day, {minutes: 20, book, minNew: 0, bookMode: true});
+  assert.equal(partialLeft.items.length, 48);
+  assert.equal(partialLeft.newItems.length, 0);
+  // 首段已学一半（剩 4 词）且复习积压时，保底 1 段只补齐首段剩余 4 词
+  const halfDone = SRS.makeDailyPlan(heavy, day, {minutes: 20, book, minNew: 5, bookMode: true, known: book.slice(0, 5).map(x => x.word)});
+  assert.equal(halfDone.newItems.length, 4);
+  assert.ok(halfDone.newItems.every(x => x.section === "u01-l01-g1-1"));
+  // 无复习且远期目标日使日均需求 < 首段词数，即使 minNew=0 也安排 1 整段而不是停摆为 0
+  const farGoal = SRS.makeDailyPlan([], day, {minutes: 20, book, minNew: 0, bookMode: true, targetDate: SRS.add(day, 20)});
+  assert.equal(farGoal.newItems.length, 9);
+  // 单卡模式（bookMode=false）保持原有按词数保底
+  const cards5 = SRS.makeDailyPlan(heavy, day, {minutes: 20, book, minNew: 5, bookMode: false});
+  const cards10 = SRS.makeDailyPlan(heavy, day, {minutes: 20, book, minNew: 10, bookMode: false});
+  assert.equal(cards5.newItems.length, 5);
+  assert.equal(cards10.newItems.length, 10);
+  assert.equal(cards5.budget.minNewSections, undefined);
 });
 
 test("同段合并不会从抽查退回阅读，保留双方错题，已完成和显式重学优先", () => {

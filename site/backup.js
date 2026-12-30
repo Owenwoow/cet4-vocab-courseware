@@ -110,7 +110,7 @@ const Backup = (() => {
     "evening:<日期>": "睡前回顾：v 为格式版本，d 为学习日，scope 为范围，weak 为薄弱词，seen 为已回顾词，items 为分词结果，finished 和 finishedAt 记录完成状态和时间；兼容旧晚间任务及 skipped，reset 为覆盖批次",
     "recap:<日期>": "抽空回顾的当日轮换：d 为学习日，seen 为已回顾词，batches 为批次数，updatedAt 为更新时间，reset 为覆盖批次",
     "browse:<日期>": "途中浏览记录，不计回忆成功",
-    "plan:<日期>": "当日固定推荐词单：items 为到期复习和重学词，newItems 为自动新词；budget 含每日时长、预计用时及保底新词，retryLimit 为 null 表示回炉无全天配额；finish 为预计首轮完成日，reset 为覆盖批次，plan:goal 记录首轮目标日基线",
+    "plan:<日期>": "当日固定推荐词单：items 为到期复习和重学词，newItems 为自动新词；budget 含每日时长、预计用时及保底设置（书本模式按整段 minNewSections，单卡模式按词数 minNew），retryLimit 为 null 表示回炉无全天配额；finish 为预计首轮完成日，reset 为覆盖批次，plan:goal 记录首轮目标日基线",
     "task:<日期>:<生命周期>": "同一词当天按生命周期去重的首答和回炉记录：first 决定正式排期；retryWanted 表示待安排回炉，retryProgress 保存当前步数、次数、上次题型、是否已做过词块题和时间，retry 保存过关或顽固词终态，reset 为覆盖批次",
     "context:<课id>:<词>": "该词最近提交的词块测试句，用于在测试句之间轮换",
     "migration:state": "历史旧词校准阶段记录（新版不再使用，保留兼容）",
