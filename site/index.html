@@ -33,7 +33,7 @@
 <!-- 组件库 Web Awesome：只引主题变量和组件加载器（用到哪个组件自动加载哪个），不引 native.css，免得改动课文页 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/styles/themes/default.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/webawesome.loader.js"></script>
-<link rel="stylesheet" href="style.css?v=20261229-book-mask">
+<link rel="stylesheet" href="style.css?v=20261230-book-map">
 </head>
 <body class="sideOff">
 <noscript>
@@ -50,7 +50,7 @@
   <p>本页需要开启 JavaScript。源代码：<a href="https://github.com/Owenwoow/cet4-vocab-courseware">GitHub · cet4-vocab-courseware</a></p>
 </noscript>
 <header class="top">
-  <button class="icon" id="menuBtn" aria-label="目录" data-icon="menu"></button>
+  <button class="icon" id="menuBtn" aria-label="目录" aria-controls="drawer" aria-expanded="false" data-icon="menu"></button>
   <a class="icon" id="homeBtn" href="#/" aria-label="首页" title="首页" data-icon="home"></a>
   <div class="crumb" id="crumb">加载中…</div>
   <div class="search">
@@ -71,11 +71,6 @@
     <span id="readCount"></span>
     <button id="readDone" class="on">学完了</button>
   </div>
-  <aside class="read-dock" id="readDock" aria-label="本轮新词" hidden>
-    <button id="readPeek" aria-controls="peek"><span data-icon="list"></span><span class="read-peek-label">速览</span></button>
-    <span id="readPosition"></span>
-    <nav id="readIndex" aria-label="本轮词条定位"></nav>
-  </aside>
   <p class="foot">课件以刘晓艳《英语四级 · 你还在背单词吗》的词汇和词群编排为基础，加入了大量自行整理、改写和补充的学习内容。非官方课件，仅供个人学习，不可商用。 <a href="https://github.com/Owenwoow/cet4-vocab-courseware" target="_blank" rel="noopener">GitHub 项目</a></p>
 </main>
 
@@ -120,10 +115,10 @@
 </dialog>
 
 <div class="fabs" id="fabs">
-  <button class="fab" id="peekFab" title="词群速览：本群导图和词表（M）">群</button>
-  <button class="fab" id="maskFab" title="背诵模式：遮住中文" aria-label="背诵模式，遮住中文" aria-pressed="false">遮</button>
-  <button class="fab fab-split" id="splitFab" title="B 站分屏：用一个固定的 B 站标签看讲解，之后点视频按钮都让它跳过去（只电脑端）">B站</button>
-  <button class="fab main" id="playAll" title="磨耳朵" aria-label="磨耳朵"></button>
+  <button class="fab" id="peekFab" title="词群速览：本群导图和词表（M）" aria-label="词群速览：本群导图和词表（M）" aria-controls="peek" aria-expanded="false"><span data-icon="list"></span><span class="fab-badge" id="peekBadge" hidden></span></button>
+  <button class="fab" id="maskFab" title="背诵模式：遮住中文" aria-label="背诵模式：遮住中文" aria-pressed="false"></button>
+  <button class="fab fab-split" id="splitFab" title="B 站分屏：用一个固定的 B 站标签看讲解，之后点视频按钮都让它跳过去（只电脑端）" aria-label="B 站分屏：固定 B 站讲解标签" aria-pressed="false" data-icon="split"></button>
+  <button class="fab main" id="playAll" title="磨耳朵" aria-label="磨耳朵" aria-pressed="false"></button>
 </div>
 
 <div id="peekScrim" class="peek-scrim"></div>

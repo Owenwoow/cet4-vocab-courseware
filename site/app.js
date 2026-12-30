@@ -32,9 +32,13 @@ function setS(k, v) {
 }
 loadSettings();
 const darkMQ = matchMedia("(prefers-color-scheme: dark)");
-function paintMaskButton(button, on) {
+function paintMaskButton(button, on, scope = "中文") {
   button.classList.toggle("on", on);
   button.setAttribute("aria-pressed", String(on));
+  button.innerHTML = icon(on ? "eyeOff" : "eye");
+  const tip = on ? `关闭遮挡：显示${scope}` : `背诵模式：遮住${scope}`;
+  button.title = tip;
+  button.setAttribute("aria-label", tip);
 }
 function applyBookMask() {
   const on = reading?.mask ?? S.mask;
@@ -164,7 +168,14 @@ function closeVideo() { if (vp) { vp.remove(); vp = null; } document.body.classL
    状态只在当前页面内存里，刷新后再点一次「B站」按钮，同名窗口会被接管，不会多开 */
 const SPLIT_NAME = "cet4-bili";
 let splitWin = null;   // 分屏状态：分屏标签的引用，没在分屏是 null
-function splitSet(w) { splitWin = w; $("#splitFab").classList.toggle("on", !!w); }
+function splitSet(w) {
+  splitWin = w;
+  const button = $("#splitFab");
+  button.classList.toggle("on", !!w);
+  button.setAttribute("aria-pressed", String(!!w));
+  button.title = w ? "退出 B 站分屏（不关闭 B 站标签）" : "B 站分屏：用一个固定的 B 站标签看讲解，之后点视频按钮都让它跳过去（只电脑端）";
+  button.setAttribute("aria-label", w ? "退出 B 站分屏" : "B 站分屏：固定 B 站讲解标签");
+}
 /* 分屏状态是否有效（只电脑端）；标签已被关掉就退出分屏 */
 function splitCheck() {
   if (!splitWin) return false;
@@ -318,27 +329,34 @@ function syncDrawerPosition(group) {
   if (rect.top < box.top + 16 || rect.bottom > box.bottom - 16)
     drawer.scrollTop += rect.top - box.top - box.height / 3;
 }
-const openDrawer = v => { $("#drawer").classList.toggle("open", v); $("#scrim").classList.toggle("open", v); };
-/* 只有课文沿用阅读时的目录偏好。其余页面手动展开只在当前页有效。 */
+const openDrawer = v => {
+  $("#drawer").classList.toggle("open", v);
+  $("#scrim").classList.toggle("open", v);
+  if (!wide.matches) $("#menuBtn")?.setAttribute("aria-expanded", String(v));
+};
+/* 全站默认收起左侧目录，宽屏在书本内手动展开后跨课保留，离开书本或刷新恢复收起。 */
 const wide = matchMedia("(min-width:1180px)");
-let pageSide = false, settingsSide = false;
+let pageSide = false, bookSide = false, settingsSide = false;
 const inHome = () => ["", "#", "#/"].includes(location.hash);
 const inSettings = () => location.hash === "#/settings";
 const lessonRoute = /^#\/(u\d\d-l\d\d)(?:\/(g\d+|w\/.+|learn|cont|read\d+-\d+))?$/;
-const inBook = () => {
-  const match = location.hash.match(lessonRoute);
+const inBookHash = (h = location.hash) => {
+  const match = h.match(lessonRoute);
   return !!match && match[2] !== "learn";
 };
+const inBook = () => inBookHash();
 const applySide = () => {
   document.body.classList.toggle("bookPage", inBook());
-  const sideOpen = inSettings() ? settingsSide : inBook() ? !store.get("sideOff", false) : pageSide;
+  const sideOpen = inSettings() ? settingsSide : inBook() ? bookSide : pageSide;
   document.body.classList.toggle("sideOff", !sideOpen);
+  $("#menuBtn")?.setAttribute("aria-expanded", String(wide.matches ? sideOpen : $("#drawer").classList.contains("open")));
 };
+wide.addEventListener("change", applySide);
 $("#menuBtn").onclick = () => {
-  if (!wide.matches) { openDrawer(true); return; }
+  if (!wide.matches) { openDrawer(!$("#drawer").classList.contains("open")); return; }
   if (inSettings()) settingsSide = !settingsSide;
-  else if (!inBook()) pageSide = !pageSide;
-  else store.set("sideOff", !store.get("sideOff", false));
+  else if (inBook()) bookSide = !bookSide;
+  else pageSide = !pageSide;
   applySide();
 };
 $("#scrim").onclick = () => openDrawer(false);
@@ -385,6 +403,8 @@ const ICON_PATHS = {
   play: "M7 4 20 12 7 20z",
   menu: "M4 5h16M4 12h16M4 19h16",
   eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+  eyeOff: "M17.9 17.9A10.1 10.1 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9M9.9 5.2A9.1 9.1 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 0 1-4.2-4.2M3 3l18 18",
+  split: "M5 5h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM12 5v14",
   home: "M3 11 12 3l9 8m-16-1v11h14V10M10 21v-7h4v7",
   settings: "M10 2h4l.6 2.5 2 .9L19 4.2 21.8 9l-2 1.6v2.8l2 1.6-2.8 4.8-2.4-1.2-2 .9L14 22h-4l-.6-2.5-2-.9L5 19.8 2.2 15l2-1.6v-2.8L2.2 9 5 4.2l2.4 1.2 2-.9z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",
   back: "M20 12H4m7-7-7 7 7 7",
@@ -461,30 +481,9 @@ function cardHTML(e) {
   </article>`;
 }
 
-/* 读新词也走课文页。只缩小正文范围，保留整课查词表和整群导图。 */
+/* 读新词也走课文页。只缩小正文范围，复用右下角工具栏和右侧速览抽屉。 */
 let reading = null, readTimer = null, readFrame = null;
-const indexWide = matchMedia("(min-width:960px)");
-// 宽屏速览和跳词共用一份词表，窄屏沿用课文抽屉。
-function setReadIndex(open) {
-  const button = $("#readPeek");
-  document.body.classList.toggle("read-index-open", open);
-  button.setAttribute("aria-controls", indexWide.matches ? "readIndex" : "peek");
-  if (indexWide.matches) button.setAttribute("aria-expanded", String(open));
-  else button.removeAttribute("aria-expanded");
-  button.title = open ? "收起速览（M）" : "本轮速览（M）";
-  button.querySelector(".read-peek-label").textContent = open ? "收起" : "速览";
-}
-function toggleReadIndex() {
-  if (!indexWide.matches) { openPeek(null, "list"); return; }
-  setReadIndex(!document.body.classList.contains("read-index-open"));
-  paintReading();
-}
-indexWide.addEventListener("change", () => {
-  if (!reading) return;
-  if (peekOpen()) closePeek();
-  setReadIndex(false);
-  paintReading();
-});
+const PEEK_DEFAULT_TIP = "词群速览：本群导图和词表（M）";
 function paintReading(scrolling = false) {
   if (!reading) return;
   const {rows} = reading, card = readingCard($("#groups .group"));
@@ -492,33 +491,22 @@ function paintReading(scrolling = false) {
   if (scrolling && reading.current === i) return;
   reading.current = i;
   const n = rows.filter(x => !known.has(x.word) && !Sync.get("srs:" + x.word, 0)).length;
-  $("#readPosition").innerHTML = `<b>${i + 1}</b> / ${rows.length}<span>${esc(rows[i].word)}</span>`;
+  const badge = $("#peekBadge"), peekBtn = $("#peekFab");
+  badge.textContent = `${i + 1}/${rows.length}`;
+  badge.hidden = false;
+  const peekTip = `本轮速览：导图和本轮词表，当前 ${i + 1}/${rows.length} ${rows[i].word}（M）`;
+  peekBtn.title = peekTip;
+  peekBtn.setAttribute("aria-label", peekTip);
   $("#readCount").textContent = n ? `${n} 词待抽查` : "全部已会";
   $("#readDone").textContent = n ? "学完了" : "完成本轮";
   $("#readDone").setAttribute("aria-label", n ? `学完了，开始抽查 ${n} 词` : "完成本轮");
   $("#readDone").title = n ? `学完了，开始抽查 ${n} 词` : "已会词直接跳过";
-  const list = $("#readIndex");
-  const showGloss = document.body.classList.contains("read-index-open") && !reading.mask;
-  for (const el of $$("[data-goto]", list)) {
-    const on = known.has(el.dataset.goto);
-    el.parentElement.classList.toggle("known", on);
-    const gloss = showGloss ? sensesText(WORDMAP.get(el.dataset.goto).senses) : "";
-    el.title = gloss;
-    el.setAttribute("aria-label", `定位到 ${el.dataset.goto}${on ? "，已会" : ""}${gloss ? "，" + gloss : ""}`);
-    if (el.dataset.goto !== rows[i].word) { el.removeAttribute("aria-current"); continue; }
-    el.setAttribute("aria-current", "location");
-    if (list.clientHeight) {
-      const box = list.getBoundingClientRect(), rect = el.getBoundingClientRect();
-      if (rect.top < box.top || rect.bottom > box.bottom) list.scrollTop += rect.top - box.top - box.height * .4;
-    }
-  }
   return scrollY < 50 ? "" : rows[i].word;
 }
 function saveReading(leaving = false) {
   clearTimeout(readTimer);
   if (!reading || !posReady || reading.restoring || reading.paused) return;
   // 点顶栏、返回整课时浏览器可能先滚动页面，离开时沿用最后一次停稳的词。
-  // 回到页首展开导图不清空刚才读到的位置。
   const point = leaving && reading.point ? reading.point : paintReading() || reading.point || "";
   const now = Date.now();
   reading.point = point;
@@ -532,43 +520,32 @@ function leaveReading() {
   cancelAnimationFrame(readFrame);
   readFrame = null;
   reading = null;
-  setReadIndex(false);
   document.body.classList.remove("reading-round");
-  $("#peekFab").after($("#maskFab"));
+  const badge = $("#peekBadge"), peekBtn = $("#peekFab");
+  badge.hidden = true;
+  badge.textContent = "";
+  peekBtn.title = PEEK_DEFAULT_TIP;
+  peekBtn.setAttribute("aria-label", PEEK_DEFAULT_TIP);
   applyBookMask();
-  $("#readDock").hidden = true;
-  $("#peekScrim").before($("#fabs"));
   stopMarathon();
 }
 function renderReading() {
   const {rows, label, planned, group} = reading;
   const entries = group.entries.filter(e => rows.some(x => x.word === e.word));
   document.body.classList.add("reading-round");
-  setReadIndex(document.body.classList.contains("read-index-open"));
-  $("#readDock").hidden = false;
-  $("#readDock").append($("#maskFab"));
   applyBookMask();
   $("#crumb").textContent = `U${L.unit} L${L.lesson}`;
   document.title = `${label} · ${group.title} · 四级词汇`;
-  $("#peekScrim").before($("#fabs"));
   $("#lessonHead").innerHTML = `<div class="read-kicker"><span>${planned ? "今日新词" : "自主加学"} · ${label}</span>
     <a class="read-link" href="#/${L.id}/g${group.no}">${icon("book")} 整课</a></div>
-    <div class="read-title"><h1>${esc(group.title)}</h1>
-      <div id="readTools"><button id="readMap" aria-expanded="false" aria-controls="roundMap" title="展开整群导图">导图</button></div></div>`;
-  $("#readIndex").innerHTML = rows.map(({word, no}) => `<div class="read-row">
-    <button data-goto="${esc(word)}"><span>${String(no).padStart(2,"0")}</span>${esc(word)}${icon("check")}</button>
-    <button class="spk" data-say="${esc(word)}" aria-label="朗读 ${esc(word)}">${SPEAKER_SVG}</button>
-    </div>`).join("");
-  $("#readTools").append($("#fabs"));
+    <div class="read-title"><h1>${esc(group.title)}</h1></div>`;
+  const segmented = rows.length < group.entries.length;
   $("#groups").innerHTML = `<section class="group" id="g${group.no}" data-g="${group.no}">
-    <div class="mapbox read-map" id="roundMap" hidden>${mapHTML(group.map, true)}${mapCompact(group.map)}</div>
+    <details class="mapbox read-map" id="roundMap" open>
+      <summary class="read-map-bar"><span>思维导图${segmented ? `<small>本段 ${rows.length} 词高亮</small>` : ""}</span><span class="read-map-toggle" aria-hidden="true"></span></summary>
+      <div class="read-map-body">${mapHTML(group.map, true)}${mapCompact(group.map)}</div>
+    </details>
     ${entries.map(cardHTML).join("")}</section>`;
-  $("#readMap").onclick = e => {
-    const map = $("#roundMap"), button = e.currentTarget;
-    map.hidden = !map.hidden;
-    button.setAttribute("aria-expanded", String(!map.hidden));
-    button.title = map.hidden ? "展开整群导图" : "收起整群导图";
-  };
   for (const el of $$(".read-map .node.entry")) el.classList.toggle("outside", !rows.some(x => x.word === el.dataset.goto));
   updateProgress();
   const target = rows.find(x => x.word === reading.v.point);
@@ -579,7 +556,6 @@ function renderReading() {
   const round = reading;
   requestAnimationFrame(() => { if (reading === round) reading.restoring = false; });
 }
-$("#readPeek").onclick = toggleReadIndex;
 $("#readDone").onclick = () => {
   saveReading();
   stopMarathon();
@@ -675,9 +651,11 @@ async function route() {
   const pageHash = inHome() ? "#/" : h;
   const returningFromSettings = curHash === "#/settings" && pageHash === prevHash;
   if (h !== curHash) viewY.set(curHash, scrollY);
+  const prevInBook = inBookHash(curHash);
   curHash = h;
   closePeek();
   if (isSettings) settingsSide = false;
+  else if (inBook()) { if (!prevInBook && !returningFromSettings) bookSide = false; }
   else if (!returningFromSettings) pageSide = false;
   applySide();
   openDrawer(false);
@@ -1462,7 +1440,7 @@ function readingCard(sec) {
 }
 /* 词表里的一行：序号 · 单词 · 音标 · 释义；展开后是记忆法、扩展词和「跳到」 */
 const peekRow = (e, cls = "", mark = "", go = true) => `<li class="pk${cls}${known.has(e.word) ? " known" : ""}" data-pk="${esc(e.word)}">
-    <div class="pkh"><span class="no">${String(e.no).padStart(2, "0")}</span><b>${esc(e.word)}</b><span class="ipa">${esc(e.prons.map(p => p.ipa).join(" "))}</span>${mark}</div>
+    <div class="pkh"><span class="no">${String(e.no).padStart(2, "0")}</span><b>${esc(e.word)}</b><span class="ipa">${esc(e.prons.map(p => p.ipa).join(" "))}</span><button type="button" class="spk sm pk-say" data-pksay="${esc(e.word)}" title="朗读" aria-label="朗读 ${esc(e.word)}">${SPEAKER_SVG}</button>${mark}</div>
     <div class="pkm">${e.prons.flatMap(p => p.senses).map(s => `<span class="pos">${esc(s.pos)}</span>${meanHTML(s.mean)}`).join("　")}</div>
     <div class="pkx">${e.tip ? `<div class="tip"><span class="tag ${esc(e.tip.type)}">${esc(e.tip.type)}</span>${esc(e.tip.text)}</div>` : ""}
       ${e.ext && e.ext.length ? `<div class="pkext">${e.ext.map(x => `<span data-pkext="${esc(x.word)}"><span class="tag">扩</span><b>${esc(x.word)}</b> ${x.senses.map(s => `${esc(s.pos)} ${meanHTML(s.mean)}`).join("；")}</span>`).join("")}</div>` : ""}
@@ -1492,11 +1470,18 @@ function openPeek(src = null, tabName = "") {
     <div class="pkbody">
       <div class="pkpane" data-pane="map"><div class="mapbox pkmap">${mapHTML(g.map, true, map)}${mapCompact(g.map, map)}</div>
         <p class="pknote">${src && src.masked ? "这题答完再看释义；现在点词只读音" : `点导图里的词，下面显示它的释义${src ? "" : "；课文不会动"}`}</p></div>
-      <div class="pkpane" data-pane="list">${reading ? `<div class="pk-recall"><span>点词看记法，点箭头回到正文</span><button class="fab" data-peek-mask aria-label="遮住速览释义" title="遮住速览释义">遮</button></div>` : `<p class="pknote">${note}</p>`}
+      <div class="pkpane" data-pane="list">${reading && !src ? `<div class="pk-recall"><span>点词看记法，点箭头回到正文</span><button class="fab" data-peek-mask aria-label="背诵模式：遮住速览释义" title="背诵模式：遮住速览释义" aria-pressed="false"></button></div>` : `<p class="pknote">${note}</p>`}
         <ol class="pklist">${rows}</ol></div></div>
     <ol class="pkfoot" hidden></ol>`;
-  if (reading) paintMaskButton($("[data-peek-mask]"), reading.mask);
-  peek.classList.add("open"); $("#peekScrim").classList.add("open"); (src ? $("#lpFab") : $("#peekFab"))?.classList.add("on");
+  if (reading && !src) {
+    paintMaskButton($("[data-peek-mask]"), reading.mask, "速览释义");
+    for (const el of $$(".pkmap .node.entry", peek))
+      el.classList.toggle("outside", !reading.rows.some(x => x.word === el.dataset.goto));
+  }
+  peek.classList.add("open"); $("#peekScrim").classList.add("open");
+  const trigger = src ? $("#lpFab") : $("#peekFab");
+  trigger?.classList.add("on");
+  trigger?.setAttribute("aria-expanded", "true");
   setPeekTab(tabName || store.get("peekTab", "list"), !tabName);
   /* 词表长、读到的那行在下面看不见时，滚到它，让前面读过的几行露出来 */
   const h = peek.querySelector(".pk.here"), body = peek.querySelector(".pkbody");
@@ -1532,17 +1517,27 @@ function highlightBookWord(word) {
 }
 function closePeek() {
   if (!peekOpen()) return;
-  peek.classList.remove("open"); $("#peekScrim").classList.remove("open"); $("#peekFab").classList.remove("on"); $("#lpFab")?.classList.remove("on");
+  const returnFocus = peek.contains(document.activeElement);
+  const trigger = peekSrc ? $("#lpFab") : $("#peekFab");
+  peek.classList.remove("open"); $("#peekScrim").classList.remove("open");
+  for (const button of [$("#peekFab"), $("#lpFab")]) {
+    button?.classList.remove("on");
+    button?.setAttribute("aria-expanded", "false");
+  }
+  if (returnFocus) trigger?.focus({preventScroll: true});
 }
-const togglePeek = () => (peekOpen() ? closePeek() : reading ? toggleReadIndex() : openPeek());
+const togglePeek = () => (peekOpen() ? closePeek() : openPeek());
 $("#peekFab").onclick = togglePeek;
 $("#peekScrim").onclick = closePeek;
 peek.addEventListener("click", e => {
   const t = e.target;
   if (t.closest("#peekClose")) { closePeek(); return; }
-  if (t.closest("[data-peek-mask]") && reading) {
-    const on = t.getAttribute("aria-pressed") !== "true";
-    paintMaskButton(t, on);
+  const say = t.closest("[data-pksay]");
+  if (say) { peekSay(say.dataset.pksay); return; }
+  const maskBtn = t.closest("[data-peek-mask]");
+  if (maskBtn && reading) {
+    const on = maskBtn.getAttribute("aria-pressed") !== "true";
+    paintMaskButton(maskBtn, on, "速览释义");
     $$(".pklist .open", peek).forEach(el => el.classList.remove("open"));
     return;
   }
@@ -1557,11 +1552,6 @@ peek.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && peekOpen()) { closePeek(); e.stopImmediatePropagation(); return; }   // 不让巩固页的 Esc 同时生效
-  if (e.key === "Escape" && reading && document.body.classList.contains("read-index-open")) {
-    toggleReadIndex();
-    $("#readPeek").focus({preventScroll:true});
-    return;
-  }
   if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey && !$("#lessonView").hidden &&
       !(e.target.closest && e.target.closest("input,select,textarea"))) togglePeek();
 });

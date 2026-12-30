@@ -951,7 +951,7 @@ const Study = (() => {
     return `<div class="dbar"><span class="dtitle">${esc(D.title)}${label ? " · " + label : ""}</span>
       ${detail}<wa-progress-bar label="练习进度" value="${total ? Math.round(value / total * 100) : 0}"></wa-progress-bar>
       <span class="dstatus">${status}</span>${restart}
-      ${D.learn ? `<div class="fabs"><button class="fab" id="lpFab" title="词群速览：本群导图和词表（M）">群</button></div>` : ""}
+      ${D.learn ? `<div class="fabs"><button class="fab" id="lpFab" title="词群速览：本群导图和词表（M）" aria-label="词群速览：本群导图和词表（M）" aria-controls="peek" aria-expanded="false">${icon("list")}</button></div>` : ""}
       <a href="${D.recap ? "#/list/recap" : "#/"}" class="dx" title="${exit}" aria-label="${exit}">退出</a></div>`;
   }
   const recapProgress = () => drillBar(D.index + 1, D.items.length, {save: true});
