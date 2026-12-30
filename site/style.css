@@ -1198,7 +1198,6 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .study .recall.flipped .dcard.locked :is(.dsense,.dext-mean,.dnote,.tip,.dzh,.dmemo){filter:blur(6px);cursor:pointer;transition:none;user-select:none}
 .study .recall.flipped .dcard.locked .dzh~:is(.anBtn,.an){filter:blur(6px);pointer-events:none;user-select:none}
 .study .recall .recall-cover *{pointer-events:none}
-.study .recall .dzh.recall-cover~.anBtn,.study .recall .dzh.recall-cover~.an{filter:blur(6px);pointer-events:none;user-select:none}
 .study .recall .recall-cover:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .recall .dops>.recall-rubric,.recall .dops>.recall-verdict{flex-basis:100%;margin:0;text-align:center}
 .recall-ratings{--rating-count:1;display:flex;flex:1 0 100%;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
