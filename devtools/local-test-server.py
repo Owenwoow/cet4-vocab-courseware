@@ -379,7 +379,7 @@ class Handler(SimpleHTTPRequestHandler):
             if (mode !== 'onboarding') {
               for (const [k,v] of Object.entries({autoSay:false,autoEx:false,voice:'ava'})) doc['set:'+k]=[v,now];
             }
-            if (mode === 'recap-quick') doc['set:autoSay'] = [true, now];
+            if (mode === 'recap-quick' || mode === 'reverse') doc['set:autoSay'] = [true, now];
             if (localStorage.getItem('lx:local-test:sync:cfg')) {
               document.body.textContent = '测试专用存储中存在云同步配置，已停止初始化。';
               throw new Error('测试地址存在已有数据');

@@ -1030,6 +1030,7 @@ const Study = (() => {
     stopAll();
     q.pick = pick; q.r = pick === q.ans ? "g" : "f";
     revealRecapCard();
+    sayReverseAnswer(q);
   }
   function advanceRecap(result) {
     const w = D.q.x.word;
@@ -1985,6 +1986,8 @@ const Study = (() => {
     }
     return false;
   }
+  const recallRateKeys = ["independent", "effort", "failed"];
+  const hasThreeRatings = c => !c.choiceWrong && !c.hints.length;
   function showRecall() {
     const q = D.rc.current, x = D.q.x, s = Recall.summary(D.rc);
     const retry = D.rc.active[x.word] || D.rc.retry[x.word];
@@ -2000,9 +2003,12 @@ const Study = (() => {
     const open = !!(q.revealed || q.answered);
     const head = `${wordHead(x, open)}${backHTML(x, {covered: !open})}`;
     const kindLabel = D.daily ? REVIEW_LABELS[D.mk[x.word]] || "" : "";
-    const rate = (r, label, variant) => `<wa-button variant="${variant}" data-recall-rate="${r}">${label}</wa-button>`;
+    const rate = (r, variant) => {
+      const key = hasThreeRatings(q) ? recallRateKeys.indexOf(r) + 1 : 0;
+      return `<wa-button variant="${variant}" data-recall-rate="${r}"${key ? ` aria-keyshortcuts="${key}"` : ""}>${RECALL_LABEL[r]}${key ? ` <kbd>${key}</kbd>` : ""}</wa-button>`;
+    };
     const controls = q.answered ? verdict + continueButton : open
-      ? `<div class="recall-ratings">${q.choiceWrong ? "" : q.hints.length ? rate("hinted", "提示后想起", "warning") : rate("independent", "想起来了", "success") + rate("effort", "想得费劲", "brand")}${rate("failed", "没想起来", "danger")}</div>`
+      ? `<div class="recall-ratings">${q.choiceWrong ? "" : q.hints.length ? rate("hinted", "warning") : rate("independent", "success") + rate("effort", "brand")}${rate("failed", "danger")}</div>`
       : `<wa-button variant="brand" data-recall-reveal="1">揭晓 <kbd>空格</kbd></wa-button>${q.retry ? retryChop : chopBtn(x)}`;
     renderPractice({bar: recallBar(s, step || kindLabel), mode: "recall flipped", locked: !open, content: head, ops: controls});
   }
@@ -2092,6 +2098,7 @@ const Study = (() => {
     }
     progSave(pairs);
     showRecall();
+    sayReverseAnswer(q);
     if (q.chunks) view().querySelector(".qverdict")?.focus({preventScroll: true});
   }
   function answerRecall(result) {
@@ -2414,6 +2421,10 @@ const Study = (() => {
     } : undefined;
     if (S.autoSay) sayWord(x, x.word, ex); else ex?.();
   }
+  // 看义选词只在提交时读正确单词，重绘反馈或恢复断点不重播。
+  function sayReverseAnswer(q) {
+    if (q.kind === "reverse" && S.autoSay) sayWord(q.x);
+  }
   /* 读当前题的词：听音题从第一次读完（出错也算）才开始计时，之后按 R 重听不重新计时 */
   function sayQ(q) {
     if (q.kind !== "listen" || q.heard) { sayWord(q.x); return; }
@@ -2463,7 +2474,8 @@ const Study = (() => {
     if (q.es) noteConf(x, q);
     showCard();
     if (q.chunks) view().querySelector(".qverdict")?.focus({preventScroll: true});
-    if (!q.chunks && q.r !== "f" && q.kind !== "mean") sayWord(x);
+    if (q.kind === "reverse") sayReverseAnswer(q);
+    else if (!q.chunks && q.r !== "f" && q.kind !== "mean") sayWord(x);
     if (!q.chunks && S.autoNext && q.r === "g" && !q.conf) armAuto(q);
   }
   /* 答对后自动下一题：停 AUTO_MS 再走；期间按任意键、点页面就停在这张卡（stopAuto） */
@@ -2923,6 +2935,7 @@ const Study = (() => {
     if (D.rc) {
       const c = D.rc.current;
       if (e.target.closest?.("input,select,textarea")) return;
+      if (e.repeat && /^[1-3]$/.test(e.key)) return; // 按住评分键切到回炉题时，不能顺带选中答案。
       if (chunkKey(q, e)) return;
       const covered = e.target.closest?.("[data-recall-cover]");
       if (covered && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revealRecall(); return; }
@@ -2933,6 +2946,11 @@ const Study = (() => {
         if (q.opts && !c.answered) return;
         e.preventDefault();
         if (c.answered) next(); else if (!c.revealed) revealRecall();
+      }
+      else if (q.kind === "recall" && c.revealed && !c.answered && hasThreeRatings(c) && /^[1-3]$/.test(e.key)) {
+        if (e.isComposing || e.shiftKey || e.defaultPrevented || e.target.isContentEditable || D.memoEdit) return;
+        e.preventDefault();
+        answerRecall(recallRateKeys[+e.key - 1]);
       }
       else if (q.opts && /^[0-4]$/.test(e.key) && +e.key <= q.opts.length) answerRetry(+e.key - 1);
       return;

@@ -105,7 +105,7 @@ function harness(hash = "#/drill/due", saved = {}, {withoutContextFor} = {}) {
       handlers.click(event);
       for (const listener of listeners.get("click") || []) if (!listener.capture) listener.fn(event);
     },
-    key(key) { for (const {fn} of listeners.get("keydown") || []) fn({key, target: {closest: () => null}, preventDefault() {}}); },
+    key(key, options = {}) { for (const {fn} of listeners.get("keydown") || []) fn({key, target: {closest: () => null}, preventDefault() {}, ...options}); },
   };
   return h;
 }
@@ -426,6 +426,21 @@ test("点任意模糊区（含译文）整卡揭晓且始终出 3 按钮；独�
   assert.doesNotMatch(h.html, /data-recall-/);
 });
 
+test("三档回忆评分只在揭晓后接受数字键，按键与按钮顺序一致", async () => {
+  for (const [key, result] of [["1", "independent"], ["2", "effort"], ["3", "failed"]]) {
+    const h = await harness().render(), word = h.word();
+    h.key(key);
+    assert.equal(h.progress().current.revealed, false);
+    h.key(" ");
+    assert.ok(h.html.includes(`data-recall-rate="${result}" aria-keyshortcuts="${key}"`));
+    for (const options of [{ctrlKey:true}, {repeat:true}, {isComposing:true}, {target:{id:"memoText"}}]) h.key(key, options);
+    assert.equal(h.progress().first[word], undefined);
+    h.key(key);
+    assert.equal(h.progress().first[word].result, result);
+    assert.equal(Object.keys(h.progress().first).length, 1);
+  }
+});
+
 test("旧四选一断点只保留提示/失败证据，不再恢复混合题或数字键选项", async () => {
   let h = await harness().render();
   const saved = h.data.get("drill:due");
@@ -436,6 +451,8 @@ test("旧四选一断点只保留提示/失败证据，不再恢复混合题或�
   h.key("1");
   assert.equal(h.progress().current.revealed, false);
   h.click({recallReveal: "1"});
+  assert.match(h.html, /data-recall-rate="hinted"/);
+  h.key("1");
   assert.match(h.html, /data-recall-rate="hinted"/);
 });
 
@@ -496,6 +513,59 @@ test("普通练习和快刷答对后保留释义、折叠补充，答错和遮�
   assert.doesNotMatch(recall.html, /feedback-fold/);
   recall.click({recallReveal:"1"});
   assert.doesNotMatch(recall.html, /feedback-fold/);
+});
+
+test("看义选词答对、答错、不认识都只读一次正确单词，关闭自动读词后保持安静", async () => {
+  const audio = json("data/audio/u07-l01.json").w.specific.ava;
+  for (const pick of ["right", "wrong", "unknown", "silent"]) {
+    const h = harness("#/drill/all?practice=reverse", {"srs:dose": 0});
+    h.context.S.autoSay = pick !== "silent";
+    await h.render();
+    assert.deepEqual(h.plays, []);
+    if (pick === "wrong") {
+      const wrong = [...h.html.matchAll(/data-opt="([0-3])"[^>]*><kbd>\d<\/kbd><span>([^<]+)<\/span>/g)].find(m => m[2] !== "specific");
+      h.click({opt: wrong[1]});
+      assert.match(h.html, /quiz wrong/);
+    } else if (pick === "unknown") h.key("0");
+    else chooseCorrect(h, "specific");
+    assert.deepEqual(h.plays, pick === "silent" ? [] : [audio]);
+    assert.deepEqual(h.speech, []);
+  }
+});
+
+test("快刷和回炉的看义选词在提交时读词，恢复反馈不重播", async () => {
+  const audio = json("data/audio/u07-l01.json").w;
+  const quick = "#/drill/recap-quick", h = harness(quick, recapModeSeed().cards);
+  h.context.S.autoSay = true;
+  h.context.S.quizListen = false;
+  await h.render();
+  h.key("0"); h.key(" ");
+  assert.match(h.html, /看义选词/);
+  const word = h.data.get("drill:recap-quick").current;
+  h.plays.length = 0;
+  h.key("0");
+  assert.deepEqual(h.plays, [audio[word].ava]);
+  const resumed = harness(quick, Object.fromEntries(h.data));
+  resumed.context.S.autoSay = true;
+  resumed.context.S.quizListen = false;
+  await resumed.render();
+  assert.match(resumed.html, /看一下释义/);
+  assert.deepEqual(resumed.plays, []);
+
+  const retry = harness("#/drill/all?practice=meaning", reviewSeed(1).cards);
+  retry.context.S.autoSay = true;
+  retry.context.S.quizListen = false;
+  await retry.render();
+  const target = retry.word();
+  retry.key(" "); retry.key("3");
+  retry.key("3", {repeat:true});
+  assert.match(retry.html, /class="qopts"/);
+  chooseCorrect(retry, target);
+  retry.key(" ");
+  assert.match(retry.html, /看义选词/);
+  retry.plays.length = 0;
+  chooseCorrect(retry, target);
+  assert.deepEqual(retry.plays, [audio[target].ava]);
 });
 
 test("听音、看义选词和例句填空共用答题反馈，想得久或看过提示后选对仍折叠", async () => {
