@@ -1289,7 +1289,7 @@ test("睡前默认重点，可切全部、回看、跨刷新续做，完成后�
   assert.doesNotMatch(h.html, /data-recall-rate=|data-opt=/);
   h.key(" ");
   assert.match(h.html, /class="dcard"><div class="dmeta">.*class="dback"/s);
-  assert.match(h.html, /data-revealing/);
+  assert.doesNotMatch(h.html, /data-revealing|dcard locked/);
   h.click({nightRate: "weak"});
   assert.doesNotMatch(h.html, /data-revealing/);
   h.key("ArrowLeft");
@@ -1433,13 +1433,12 @@ test('学习新词默认显示并朗读助记补充，教材例句可切换', as
   assert.equal(typeof ctx.exampleGloss, 'object');
 });
 
-test('遮义卡首帧锁定，仅主动揭晓时播放动画，评分与切题不重播', async () => {
+test('遮义卡首帧静态模糊锁定，揭晓时直接清晰显示、不附加动效标记', async () => {
   const h = await harness('#/drill/due').render();
   assert.match(h.html, /class="dcard locked"/);
   assert.doesNotMatch(h.html, /data-revealing/);
   h.click({recallReveal: '1'});
-  assert.match(h.html, /data-revealing/);
-  assert.doesNotMatch(h.html, /dcard locked/);
+  assert.doesNotMatch(h.html, /data-revealing|dcard locked/);
   h.click({recallRate: 'independent'});
   assert.doesNotMatch(h.html, /data-revealing/);
   if (h.html.includes('data-next=')) h.click({next: '1'});

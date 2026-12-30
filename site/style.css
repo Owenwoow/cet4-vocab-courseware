@@ -1194,12 +1194,9 @@ body.vp-open{padding-bottom:calc(min(460px,100vw - 32px) * 9 / 16 + 64px)}
 .recall .dcard{cursor:default}
 /* 沿用原背诵遮挡的 6px 模糊、点击展开；只影响当前回忆卡，不改全站遮挡设置。 */
 .mask .study .recall .tip{filter:none;transition:none}
-/* locked 随题卡一起插入，首次布局就遮义，不等 JS 补齐点击和键盘属性。 */
+/* locked 随题卡一起插入，首次布局就静态遮义，揭晓时直接清晰显示、不播动效。 */
 .study .recall.flipped .dcard.locked :is(.dsense,.dext-mean,.dnote,.tip,.dzh,.dmemo){filter:blur(6px);cursor:pointer;transition:none;user-select:none}
-@keyframes recall-reveal{from{filter:blur(6px)}to{filter:none}}
-@media (prefers-reduced-motion:no-preference){
-  .study .recall[data-revealing] .dcard :is(.dsense,.dext-mean,.dnote,.tip,.dzh,.dmemo:not(.dmemo-empty)){animation:recall-reveal .2s ease-out}
-}
+.study .recall.flipped .dcard.locked .dzh~:is(.anBtn,.an){filter:blur(6px);pointer-events:none;user-select:none}
 .study .recall .recall-cover *{pointer-events:none}
 .study .recall .dzh.recall-cover~.anBtn,.study .recall .dzh.recall-cover~.an{filter:blur(6px);pointer-events:none;user-select:none}
 .study .recall .recall-cover:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

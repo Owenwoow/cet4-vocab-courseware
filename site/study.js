@@ -957,7 +957,7 @@ const Study = (() => {
   const recapProgress = () => drillBar(D.index + 1, D.items.length, {save: true});
   const recapScopeSeg = () => `<span class="seg" role="group" aria-label="睡前词单范围">
     ${[["focus", `今日重点${D.focusCount ? " " + D.focusCount : ""}`], ["all", `今日全部${D.allCount ? " " + D.allCount : ""}`]].map(([key, text]) => `<button type="button" data-recap-scope="${key}" class="${D.scope === key ? "on" : ""}" aria-pressed="${D.scope === key}">${text}</button>`).join("")}</span>`;
-  function showRecapCard(revealing = false) {
+  function showRecapCard() {
     const q = D.q, x = q.x, done = q.state === "done";
     const loc = x.nb ? "生词本" : x.lid ? lesTitle(x.lid) : "";
     const source = [RECAP_LABEL[x.category], loc].filter(Boolean).join(" · ");
@@ -975,12 +975,12 @@ const Study = (() => {
     const prevBtn = D.index ? '<wa-button appearance="outlined" data-recap-prev="1">← 上一张</wa-button>' : "";
     const ops = `<div class="recall-ratings">${prevBtn}<wa-button variant="success" data-night-rate="pass">过</wa-button><wa-button appearance="outlined" data-night-rate="weak">还不熟</wa-button></div>`;
     const tools = `<div class="recap-subbar">${recapScopeSeg()}<button type="button" class="recap-listen-btn${D.playing ? " on" : ""}" data-recap-play="1" aria-pressed="${!!D.playing}">${nightPlayLabel(D.playing)}</button></div>`;
-    renderPractice({bar, mode: "recall flipped recap-drill recap-night", tools, locked: !done, revealing, content: meta + wordHead(x, done) + back, ops});
+    renderPractice({bar, mode: "recall flipped recap-drill recap-night", tools, locked: !done, content: meta + wordHead(x, done) + back, ops});
   }
   const nightPlayLabel = playing => playing ? `${icon("stop")} 停止连播` : `${icon("headphones")} 连播磨耳朵`;
   function revealRecapCard() {
     if (D.q.state === "done") return;
-    D.q.state = "done"; showRecapCard(true); saveRecap();
+    D.q.state = "done"; showRecapCard(); saveRecap();
   }
   function answerQuick(pick) {
     const q = D.q;
@@ -1936,7 +1936,7 @@ const Study = (() => {
     }
     return false;
   }
-  function showRecall(revealing = false) {
+  function showRecall() {
     const q = D.rc.current, x = D.q.x, s = Recall.summary(D.rc);
     const retry = D.rc.active[x.word] || D.rc.retry[x.word];
     const step = q.retry ? `回炉 第 ${Math.min(D.rc.stepsRequired, D.q.step ?? (retry?.step || 0) + 1)}/${D.rc.stepsRequired} 步` : "";
@@ -1956,11 +1956,11 @@ const Study = (() => {
     const controls = q.answered ? verdict + continueButton : open
       ? `<div class="recall-ratings">${q.choiceWrong ? "" : q.hints.length ? rate("hinted", "提示后想起", "warning") : rate("independent", "想起来了", "success") + rate("effort", "想得费劲", "brand")}${rate("failed", "没想起来", "danger")}</div>`
       : `<wa-button variant="brand" data-recall-reveal="1">揭晓 <kbd>空格</kbd></wa-button>${q.retry ? retryChop : chopBtn(x)}`;
-    renderPractice({bar: recallBar(s, step || kindLabel), mode: "recall flipped", locked: !open, revealing, content: head, ops: controls});
+    renderPractice({bar: recallBar(s, step || kindLabel), mode: "recall flipped", locked: !open, content: head, ops: controls});
   }
   function revealRecall() {
     if (!D.rc.current || D.rc.current.answered) return;
-    D.rc.current.revealed = true; stopAll(); progSave(); showRecall(true);
+    D.rc.current.revealed = true; stopAll(); progSave(); showRecall();
   }
   function chopRecall() {
     const q = D.rc.current, x = D.q.x, c = Sync.get(cardKey(x), 0);
@@ -2224,10 +2224,10 @@ const Study = (() => {
   }
 
   // 所有练习入口共用骨架。换题回到题首，同题展开、编辑不重置阅读位置。
-  function renderPractice({bar, mode, content, ops, tools = "", locked = false, revealing = false}) {
+  function renderPractice({bar, mode, content, ops, tools = "", locked = false}) {
     stopCardLayout();
     const question = curQ();
-    view().innerHTML = `<div class="drill${mode ? " " + mode : ""}" data-kind="${question.kind}"${revealing ? " data-revealing" : ""}>${bar}${tools}<div class="dcard${locked ? " locked" : ""}">${content}</div><div class="dops">${ops}</div></div>`;
+    view().innerHTML = `<div class="drill${mode ? " " + mode : ""}" data-kind="${question.kind}">${bar}${tools}<div class="dcard${locked ? " locked" : ""}">${content}</div><div class="dops">${ops}</div></div>`;
     if (D.shown !== question || (D.waiting && question.state === "done")) scrollBack(0, D.hash);
     D.shown = question;
     D.waiting = question.state === "ask";
