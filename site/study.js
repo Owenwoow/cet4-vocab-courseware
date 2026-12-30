@@ -243,9 +243,14 @@ const Study = (() => {
       if (!preview) Sync.set(key, p);
     }
     if (p.startedAt) return p;
-    const stale = p.budget.minutes !== minutes || (p.budget.minNew ?? 5) !== minNew
+    const isBook = bookMode();
+    const minNewSections = minNew > 0 ? 1 : 0;
+    const floorChanged = isBook
+      ? p.budget.minNewSections !== minNewSections
+      : (p.budget.minNew ?? 5) !== minNew;
+    const stale = p.budget.minutes !== minutes || floorChanged
       || (p.targetDate || "") !== targetDate || (p.learnStages && p.learnStages !== learnStages)
-      || !Array.isArray(p.newItems) || !!p.bookMode !== bookMode();
+      || !Array.isArray(p.newItems) || !!p.bookMode !== isBook;
     if (stale) {
       if (dailyStarted(p)) start = true;
       else p = {...p, bookMode: false, ...SRS.makeDailyPlan(liveCards(), day, buildPlanOpt(day, {credited: p.credited, id: start ? newId() : p.id, created: p.created}, preview)), learnStages};

@@ -1,7 +1,7 @@
 /* 滚动复习规则（纯函数，不碰页面和存储；浏览器里是全局 SRS，Node 里 require 进来跑单元测试）
 
    书本初学沿用每天的复习预算和顺序。按原书词群固定分段（每段至多 12 词），先接未完成段，
-   再按书序补缺。推荐量在段末收尾，保底或时间不足时允许短段，避免留下 1～2 词。
+   再按书序补缺。推荐量始终在段末收尾、不从词群中间截断：复习很满时按设置「先清复习」或「保底 1 整段」。
    抽查只记录识别表现，首次错题在轮末再试一次，建卡仍从次日开始正式回忆。
 
    2026-12-06：收拢为唯一一套每日学习计划（docs/plans/2026-12-06-recall-and-daily-schedule.md）：
@@ -488,16 +488,20 @@ const SRS = (() => {
     const ordered = first > 0 ? [...book.slice(first), ...book.slice(0, first)] : book;
     return ordered.filter(x => byWord.has(x.word)).sort((a, b) => (open.get(b.section) || 0) - (open.get(a.section) || 0));
   }
-  function bookCount(rows, target, floor) {
+  function sectionEnd(rows, start = 0) {
+    if (start >= rows.length) return start;
+    const sec = rows[start].section;
+    let end = start + 1;
+    if (sec) while (end < rows.length && rows[end].section === sec) end++;
+    return end;
+  }
+  function bookCount(rows, target, floor = 0) {
     let n = 0;
-    while (n < target) {
-      let end = n + 1;
-      while (end < rows.length && rows[end].section === rows[n].section) end++;
+    while (n < rows.length) {
+      const end = sectionEnd(rows, n);
       if (end > target) {
-        if (n && n >= floor) break;
-        // 复习很满时只安排一小段。差一两个词能读完的，直接收尾。
-        const cut = n + Math.max(3, target - n);
-        return end - cut <= 2 ? end : cut;
+        if (n >= floor) break;
+        return end;
       }
       n = end;
     }
@@ -537,7 +541,11 @@ const SRS = (() => {
     const remaining = pendingNew.length, totalBook = book.length, covered = Math.max(0, totalBook - remaining);
     const totalSec = budget.minutes * 60;
     const minNew = book.length ? Math.max(0, Math.min(30, opt.minNew ?? 5)) : 0;
-    const floorNew = Math.min(remaining, minNew, Math.floor(totalSec / budget.newSeconds));
+    const firstSecLen = opt.bookMode ? sectionEnd(pendingNew, 0) : 0;
+    const minNewSections = opt.bookMode ? (minNew > 0 ? 1 : 0) : 0;
+    const floorNew = opt.bookMode
+      ? (minNewSections ? firstSecLen : 0)
+      : Math.min(remaining, minNew, Math.floor(totalSec / budget.newSeconds));
     const reservedNewSec = floorNew * budget.newSeconds;
     const reviewBudgetSec = Math.max(0, totalSec - reservedNewSec);
     const reviewSlots = Math.floor(reviewBudgetSec / budget.seconds);
@@ -570,10 +578,15 @@ const SRS = (() => {
         newCount = Math.min(remaining, Math.max(floorNew, Math.min(maxNewByTime, autoCap)));
       }
     }
-    if (opt.bookMode) newCount = bookCount(pendingNew, newCount, floorNew);
+    if (opt.bookMode) {
+      if (newCount > 0 && newCount < firstSecLen && (!available || targetDate && maxNewByTime >= firstSecLen)) {
+        newCount = firstSecLen;
+      }
+      newCount = bookCount(pendingNew, newCount, floorNew);
+    }
     const newItems = pendingNew.slice(0, newCount).map(x => ({word: x.word, lid: x.lid, no: x.no, ...(opt.bookMode ? {section: x.section} : {})}));
     const finish = !remaining ? (totalBook ? day : "") : newItems.length ? add(day, Math.max(0, Math.ceil(remaining / newItems.length) - 1)) : "";
-    const finalBudget = {...budget, limit: reviewCap, minNew};
+    const finalBudget = {...budget, limit: reviewCap, minNew, ...(opt.bookMode ? {minNewSections} : {})};
     return {v: 1, d: day, id: opt.id || day, created: opt.created || 0, budget: finalBudget, credited, available,
       items: selected, newItems, ...(opt.bookMode ? {bookMode: true} : {}), targetDate, finish, covered, remaining, totalBook};
   }

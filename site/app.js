@@ -16,7 +16,7 @@ const VOICE_NAMES = {ava: "Ava", andrew: "Andrew", sonia: "Sonia", ryan: "Ryan"}
 const VOICE_DESC = {ava: "美式 · 女声", andrew: "美式 · 男声", sonia: "英式 · 女声", ryan: "英式 · 男声"};
 const DEFAULTS = {voice: "ava", rate: 1, mask: false, hideKnown: false, scope: "group", withZh: true, loop: false, theme: "auto",
   examDate: "", targetDate: "", dailyMinutes: 20, minNew: 5, autoSay: true, drillOrder: "course", drillMode: "quiz", phLine: true, videoPrefer: "精讲带背", videoWebfull: true,
-  /* 学习新词、复习（study.js 用）：dailyMinutes 每日时长预算；minNew 每天保底新词（0 / 5 / 10）；targetDate 可选首轮过完目标日；
+  /* 学习新词、复习（study.js 用）：dailyMinutes 每日时长预算；minNew 复习很满时的保底（0 先清复习；书本模式 >0 保底 1 整段，单卡模式 5 / 10 词）；targetDate 可选首轮过完目标日；
      learnStages 每个新词过几关（1 看词选义 / 2 + 听音选义 / 3 + 拼写）；learnSize 保留兼容旧同步；
      autoEx 学新词词卡读完单词接着读例句；autoNext 答对（记得）后 1.5 秒自动下一题；slowMode 想得久算模糊；
      quizListen、quizSpell 出不出听音、拼写题；roundSize 每轮词数（0 = 不限） */
@@ -1052,7 +1052,11 @@ function renderSettings() {
   const timeSummary = time.started
     ? `今日词单已锁定（${time.minutes} 分钟、${time.words} 词）；按当前设置，明日预计约 ${next.words} 词（${next.minutes} 分钟${nextDetail ? `：${nextDetail}` : ""}）。`
     : `今日预计约 ${time.words} 词（${time.minutes} 分钟${timeDetail ? `：${timeDetail}` : ""}）${time.allAvailable ? "，已排完所有可学词" : ""}。`;
+  const isBook = S.newStudy !== "cards";
   const stages = Math.min(3, Math.max(1, +S.learnStages || 1));
+  const floorSeg = isBook
+    ? `<div class="seg"><button data-set="minNew" data-val="0" class="${!S.minNew ? "on" : ""}">先清复习</button><button data-set="minNew" data-val="5" class="${S.minNew ? "on" : ""}">保底 1 段</button></div>`
+    : seg("minNew", [[0, "先清复习"], [5, "保底 5 词"], [10, "保底 10 词"]]);
   $("#settingsView").innerHTML = `
     <a class="back" href="${back}">← 返回${bm ? ` Unit ${+bm[1]} · Lesson ${+bm[2]}` : Study.isStudy(back) && !/^#\/(drill|list|week|log|notes)/.test(back) ? "首页" : ""}</a>
     <h1>设置</h1>
@@ -1069,8 +1073,8 @@ function renderSettings() {
     <section class="panel"><h2>今日学习</h2>
       <div class="row"><span><b>每日学习时长</b><small>每天大概投入多久，系统自动分配复习和新词。</small><small class="time-preview">${timeSummary}</small></span>
         ${seg("dailyMinutes", MINUTE_OPTIONS)}</div>
-      <div class="row"><span><b>复习很满时</b><small>只在复习占满时长时生效；复习不忙时会自动多排新词</small></span>
-        ${seg("minNew", [[0, "先清复习"], [5, "保底 5 词"], [10, "保底 10 词"]])}</div>
+      <div class="row"><span><b>复习很满时</b><small>${isBook ? "只在复习占满时长时生效；书本学习按完整词群段保底（约 4–12 词），不拆半段" : "只在复习占满时长时生效；复习不忙时会自动多排新词"}</small></span>
+        ${floorSeg}</div>
       <div class="row"><span><b>每轮词数</b><small>复习和单卡学习按此分轮，明天生效。书本学习按词群分段。</small></span>
         ${seg("roundSize", [[10, "10"], [15, "15"], [20, "20"], [0, "不限"]])}</div>
       <div class="row"><span><label for="settingsTargetDate"><b>首轮过完目标日</b></label><small>选填；想在某天前过完第一轮可填，系统会自动调节每天新词量</small></span><input id="settingsTargetDate" type="date" data-set="targetDate" value="${esc(S.targetDate)}"></div>
@@ -1290,7 +1294,7 @@ function setupSummary() {
   $("#setupPreview").innerHTML = `
     <div class="setup-total"><strong>${count} 个新词</strong>约 ${minutes} 分钟 · 共 ${rounds} 轮</div>
     <div><b>第一轮 · ${Math.min(count, size)} 词</b><p>从 ${esc(plan.newItems[0]?.word || "第一课")} 开始。${practice}。</p></div>
-    <div><b>以后每天 · ${s.dailyMinutes} 分钟</b><p>有到期词就先复习，剩余时间学新词。${s.minNew ? `复习多时尽量留出 ${s.minNew} 个新词的位置。` : "复习排满时暂停新词。"}系统会根据实际用时调整词量。</p></div>
+    <div><b>以后每天 · ${s.dailyMinutes} 分钟</b><p>有到期词就先复习，剩余时间学新词。${s.minNew ? (plan.bookMode ? "复习多时尽量保留 1 整段新词的位置。" : `复习多时尽量留出 ${s.minNew} 个新词的位置。`) : "复习排满时暂停新词。"}系统会根据实际用时调整词量。</p></div>
     ${s.targetDate ? `<div class="setup-goal"><b>首轮目标 · ${esc(s.targetDate)}</b><p>${late ? `按今天的速度，约到 ${esc(plan.finish)} 才能过完。可以返回增加时长，或保持当前安排，进度自动顺延。` : "按今天的速度有望赶上。后续复习会占用时间，预计进度会随之调整。"}</p></div>` : ""}
     ${s.examDate && s.targetDate > s.examDate ? "<p>首轮目标晚于考试。如果想在考前过完，可以返回调整日期。</p>" : ""}
     <p>下次从首页「今日学习」继续。以上安排可在设置里调整。</p>`;
@@ -1308,6 +1312,13 @@ function showSetupStep(step) {
   $(".onboarding-body").scrollTop = 0;
   $("#onboardingTitle").focus();
 }
+function syncSetupFloor(selected) {
+  const practice = +(onboardingForm.elements.practice?.value || 0);
+  const isBook = setupPractice[practice][2] === 1;
+  const cur = selected ?? +(onboardingForm.elements.floor?.value ?? 5);
+  const opts = isBook ? [[0, "先清复习"], [5, "保底 1 段"]] : [[0, "先清复习"], [5, "留 5 词"], [10, "留 10 词"]];
+  setupChoices("#setupFloor", "floor", opts, isBook ? (cur ? 5 : 0) : cur);
+}
 function showOnboarding() {
   onboardingForm.reset();
   followExam = true;
@@ -1318,7 +1329,8 @@ function showOnboarding() {
   setupChoices("#setupMinutes", "minutes", MINUTE_OPTIONS.map(([n]) => [n, n]), 20);
   setupChoices("#setupPractice", "practice", setupPractice.map(([label, hint], i) => [i, label, hint]), 0);
   setupChoices("#setupRound", "round", [[10, "10"], [15, "15"], [20, "20"], [0, "不限"]], 10);
-  setupChoices("#setupFloor", "floor", [[0, "先清复习"], [5, "留 5 词"], [10, "留 10 词"]], 5);
+  syncSetupFloor(5);
+  $("#setupPractice").onchange = () => syncSetupFloor();
   onboarding.showModal();
   showSetupStep(0);
 }

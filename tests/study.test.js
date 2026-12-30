@@ -971,6 +971,41 @@ test("未开始时按新时长/保底/目标日重算推荐量，进入首题之
   assert.match(h.html, /今天推荐 30 词/);
 });
 
+test("书本模式大量积压时，未开始前切换先清复习/保底 1 段立即按整段重算，开始后锁定", async () => {
+  const extra = {"set:dailyMinutes": 20, "set:minNew": 5};
+  for (const lid of ["u07-l01", "u08-l01"]) {
+    const lesson = json(`data/lessons/${lid}.json`);
+    for (const g of lesson.groups) for (const e of g.entries)
+      extra["srs:" + e.word] = {...SRS.freshCard(yesterday, e.word), k: lesson.id, g: g.no, o: e.no, f: e.freq};
+  }
+  const h = await harness("#/", extra).render(), key = "plan:" + day;
+  const firstPlan = h.data.get(key);
+  assert.equal(firstPlan.bookMode, true);
+  assert.equal(firstPlan.budget.minNewSections, 1);
+  assert.ok(firstPlan.newItems.length >= 4 && firstPlan.newItems.length <= 12);
+  assert.equal(new Set(firstPlan.newItems.map(x => x.section)).size, 1);
+  const fullSectionLen = firstPlan.newItems.length;
+  // 切换为先清复习：未开始前立即重算为 0 新词
+  h.context.S.minNew = 0;
+  const sum0 = h.context.Study.timeSummary();
+  assert.equal(sum0.newWords, 0);
+  assert.equal(sum0.reviewWords, 60);
+  await h.navigate("#/");
+  assert.match(h.html, /今天推荐 60 词/);
+  // 切回保底 1 段并进入首题锁定
+  h.context.S.minNew = 5;
+  await h.navigate("#/drill/due");
+  const locked = h.data.get(key);
+  assert.equal(locked.newItems.length, fullSectionLen);
+  assert.ok(locked.startedAt);
+  // 开始后切换设置不影响今日已锁定计划，明日预览实时更新
+  h.context.S.minNew = 0;
+  const after = h.context.Study.timeSummary();
+  assert.equal(after.started, true);
+  assert.equal(after.newWords, fullSectionLen);
+  assert.equal(after.next.newWords, 0);
+});
+
 test("设置预览包含复习与自动新词，已锁定时仍实时估算明日安排且不提前保存计划", async () => {
   const h = harness("#/settings", fullBookDone());
   const s1 = copy(h.context.Study.timeSummary());

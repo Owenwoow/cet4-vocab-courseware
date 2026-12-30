@@ -41,6 +41,10 @@ test("设置页保留原分块结构与顺序，1/2/3 关联动显隐子开关�
   const h1 = renderWith({learnStages: 1});
   const order = ["<h2>发音</h2>", "<h2>今日学习</h2>", "<h2>新词学习</h2>", "<h2>课文阅读</h2>", "<h2>课件配套脚本</h2>", "<h2>自由抽查</h2>", "<h2>磨耳朵</h2>", "<h2>外观</h2>", "<h2>数据</h2>", 'id="syncPanel"'];
   assert.match(h1, /data-set="newStudy" data-val="book"/);
+  assert.match(h1, /data-set="minNew" data-val="0" class="">先清复习<\/button><button data-set="minNew" data-val="5" class="on">保底 1 段<\/button>/);
+  assert.doesNotMatch(h1, /保底 5 词|保底 10 词/);
+  assert.match(renderWith({minNew: 10}), /data-set="minNew" data-val="5" class="on">保底 1 段<\/button>/);
+  assert.match(renderWith({minNew: 0}), /data-set="minNew" data-val="0" class="on">先清复习<\/button>/);
   assert.doesNotMatch(h1, /每个新词过几关/);
   const idxs = order.map(tok => h1.indexOf(tok));
   assert.ok(idxs.every(i => i >= 0));
@@ -50,6 +54,9 @@ test("设置页保留原分块结构与顺序，1/2/3 关联动显隐子开关�
   assert.match(h1, /句中语境理解（中文词块排序）/);
   assert.match(renderWith({contextChunks: true}), /data-set="contextChunks"[^>]*checked/);
   const h2 = renderWith({newStudy: "cards", learnStages: 2});
+  assert.match(h2, /保底 5 词/);
+  assert.match(h2, /保底 10 词/);
+  assert.doesNotMatch(h2, /保底 1 段/);
   assert.match(h2, /新词听音关卡/);
   assert.doesNotMatch(h2, /新词拼写关卡/);
   const h3 = renderWith({newStudy: "cards", learnStages: 3});
